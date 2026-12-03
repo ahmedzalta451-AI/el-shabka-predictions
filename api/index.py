@@ -28,7 +28,17 @@ except Exception:  # pragma: no cover - بيظهر بس لو حصلت مشكلة
                     "headers": [(b"content-type", b"text/plain; charset=utf-8")]})
         await send({"type": "http.response.body", "body": body})
 else:
+    async def _receive_ignore(receive):
+        return await receive()
+
     async def app(scope, receive, send):
+        dbg = {}
+        async def _send(msg):
+            if msg.get("type") == "http.response.start":
+                hdrs = list(msg.get("headers") or [])
+                hdrs.append((b"x-el-shabka-debug", dbg.get("info", "none").encode()))
+                msg = dict(msg); msg["headers"] = hdrs
+            await send(msg)
         if scope.get("type") == "http":
             raw_qs = scope.get("query_string", b"").decode("utf-8", "replace")
             if raw_qs:
@@ -45,4 +55,7 @@ else:
                     scope["path"] = "/" + original.lstrip("/")
                     scope["raw_path"] = scope["path"].encode()
                     scope["query_string"] = urllib.parse.urlencode(kept).encode()
-        await _real_app(scope, receive, send)
+                    dbg["info"] = "orig=%s path=%s" % (original, scope["path"])
+                else:
+                    dbg["info"] = "no-path-param qs=%s" % raw_qs
+        await _real_app(scope, _receive_ignore(receive), _send)
