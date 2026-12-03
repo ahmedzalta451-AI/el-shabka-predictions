@@ -13,12 +13,13 @@ api/main.py — الـ API بتاع توقعات الشبكة (FastAPI)
 افتح:        http://127.0.0.1:8000
 """
 
+import json
 import sys
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parent
@@ -56,6 +57,32 @@ def predict(m: Match):
     if not r.get("ok"):
         raise HTTPException(status_code=404, detail=r.get("error", "فريق غير معروف"))
     return r
+
+
+def _json_file(name: str):
+    path = ROOT / "data" / name
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="مفيش بيانات")
+    return JSONResponse(json.loads(path.read_text(encoding="utf-8")),
+                        headers={"Cache-Control": "public, max-age=600"})
+
+
+@app.get("/api/form")
+def form():
+    """آخر 5 نتائج حقيقية لكل فريق."""
+    return _json_file("form.json")
+
+
+@app.get("/api/xg")
+def xg():
+    """ماتشات حديثة: الـ xG المتوقع vs الأهداف الفعلية."""
+    return _json_file("xg_cards.json")
+
+
+@app.get("/api/record")
+def record():
+    """سجل التوقعات العلني."""
+    return _json_file("record.json")
 
 
 @app.get("/")

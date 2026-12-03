@@ -56,6 +56,50 @@
   .pill{display:inline-block;background:#0c1512;border:1px solid var(--line);color:var(--muted);
         border-radius:999px;padding:3px 10px;font-size:11px;margin:0 0 10px}
   .err{color:#ff8b8b;font-size:14px;text-align:center}
+
+  /* ---- أقسام جديدة: فورم / xG / سجل ---- */
+  .nav{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 0 6px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:13px;background:var(--card);
+         border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+  .nav a:active{color:var(--text)}
+  .chips{display:flex;gap:5px;direction:rtl}
+  .chip{min-width:38px;text-align:center;font-size:12px;font-weight:700;padding:6px 4px;border-radius:8px;
+        font-variant-numeric:tabular-nums;direction:ltr;color:#04150c}
+  .chip.W{background:var(--home)} .chip.D{background:var(--draw)} .chip.L{background:#ff6b6b}
+  .frow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .frow:last-child{border-bottom:0}
+  .frow .nm{flex:1;min-width:0}
+  .frow .nm small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  .fl{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .fl .frow{padding:6px 0;border:0;font-size:13px;color:var(--text)}
+  .xc{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+  .xc .hd{color:var(--muted);font-size:11px;margin-bottom:8px}
+  .xc .sc{display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:center}
+  .xc .sc div{flex:1;font-size:14px}
+  .xc .sc b{flex:0 0 auto;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:2px;direction:rtl}
+  .xr{display:grid;grid-template-columns:62px 1fr 38px;gap:8px;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
+  .xr .bar{height:8px;grid-column:auto}
+  .xr em{font-style:normal;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;text-align:left}
+  .xc .vd{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.7}
+  .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .stats3 div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+  .stats3 b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+  .stats3 span{font-size:11px;color:var(--muted)}
+  .rec{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .rec:last-child{border-bottom:0}
+  .rec small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  .tag{flex:0 0 auto;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#0c1512;border:1px solid var(--line);color:var(--muted)}
+  .tag.ok{color:var(--home);border-color:var(--accent2)} .tag.no{color:#ff8b8b;border-color:#6b2e2e}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  details:last-of-type{border-bottom:0}
+  summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:before{content:"＋";color:var(--accent);margin-left:8px}
+  details[open] summary:before{content:"－"}
+  details p{color:var(--muted);font-size:13px;line-height:1.9;margin:8px 0 0}
+  .ex{background:#0c1512;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.9;color:var(--text)}
+  section{scroll-margin-top:12px}
 </style>
 </head>
 <body>
@@ -85,6 +129,13 @@
     <button class="btn" id="go">احسب التوقعات</button>
   </div>
 
+  <nav class="nav">
+    <a href="#form">الفورم</a>
+    <a href="#xgcards">المتوقع والفعلي</a>
+    <a href="#record">سجل التوقعات</a>
+    <a href="#xg-learn">يعني إيه xG؟</a>
+  </nav>
+
   <div class="card hidden" id="result"></div>
 
   <div class="card">
@@ -92,6 +143,49 @@
     <div id="fixtures"></div>
     <p class="note">دوس على أي ماتش يحطه في الحاسبة فوق.</p>
   </div>
+
+
+  <section class="card" id="form">
+    <h2>الفورم: آخر 5 ماتشات</h2>
+    <div class="field"><select id="formLeague"></select></div>
+    <div id="formList"><p class="note">بيحمّل…</p></div>
+    <p class="note">أخضر فوز، أصفر تعادل، أحمر خسارة، والرقم هو السكور (أهداف الفريق - أهداف المنافس). الأحدث على اليمين. النتايج حقيقية من آخر ماتشات الفريق.</p>
+  </section>
+
+  <section class="card" id="xgcards">
+    <h2>المتوقع والفعلي</h2>
+    <p class="note" style="margin-top:-6px;margin-bottom:12px">آخر ماتشات في الدوريات الخمس الكبرى: الـ xG (الأهداف المتوقعة من جودة الفرص) جنب الأهداف اللي اتسجلت فعلاً.</p>
+    <div id="xgList"><p class="note">بيحمّل…</p></div>
+  </section>
+
+  <section class="card" id="record">
+    <h2>سجل التوقعات</h2>
+    <div id="recBox"><p class="note">بيحمّل…</p></div>
+  </section>
+
+  <section class="card" id="xg-learn">
+    <h2>يعني إيه xG؟</h2>
+    <details open>
+      <summary>الفكرة في 30 ثانية</summary>
+      <p>xG اختصار Expected Goals يعني الأهداف المتوقعة. كل تسديدة ليها رقم بين 0 و1 بيقول احتمال إنها تبقى جول، حسب مكانها وزاويتها ونوعها. ركلة الجزاء حوالي 0.76، وتسديدة من برا الماتش حوالي 0.03. لما تجمع أرقام كل تسديدات الفريق في ماتش بتطلع الـ xG بتاعته.</p>
+    </details>
+    <details>
+      <summary>إزاي أقرأ الرقم؟</summary>
+      <p>لو فريق xG بتاعه 2.1 وسجل جولين، يبقى النتيجة قريبة من جودة الفرص اللي صنعها. لو xG بتاعه 0.6 وسجل 3 أهداف، يبقى استفاد من فرص قليلة أو ضرب تسديدات صعبة وحظه حلو. الرقم بيقيس الفرص، مش النتيجة.</p>
+    </details>
+    <details>
+      <summary>مثال من ماتش حقيقي</summary>
+      <p id="xgExample">بيحمّل…</p>
+    </details>
+    <details>
+      <summary>ليه xG أحسن من التسديدات والاستحواذ؟</summary>
+      <p>10 تسديدات بعيدة مش زي 3 فرص خطيرة. xG بيوزن كل تسديدة بجودتها، فبيفرق بين فريق ضغط كتير من غير خطر وفريق صنع فرص قليلة بس خطيرة.</p>
+    </details>
+    <details>
+      <summary>حدود الرقم</summary>
+      <p>xG مش بيشوف الحارس ولا مهارة اللاعب ولا الماتش اللي اتحسم بكرت أحمر، وفي ماتش واحد ممكن يضلل. قيمته الحقيقية بتبان على 5 أو 10 ماتشات مش على ماتش واحد.</p>
+    </details>
+  </section>
 
   <footer>
     التوقعات من موديل إحصائي (Elo + فورمة + أرض الملعب)، مش ضمان.
@@ -221,6 +315,7 @@ async function show(homeName, awayName){
       <span>Elo: ${h.elo ?? "-"} / ${a.elo ?? "-"}</span>
       <span>آخر 5: ${h.form5_pts ?? "-"} / ${a.form5_pts ?? "-"} نقطة</span>
     </div>
+    ${formBlock(r.home || homeName, r.away || awayName)}
     <p class="note">الأرقام دي احتمالات، مش نتيجة مضمونة. الموديل بيغلط في حوالي ٥٠٪ من الماتشات لما يختار الأقرب.</p>`;
 }
 
@@ -269,6 +364,129 @@ $("swap").addEventListener("click", () => {
   $("home").value = a; $("away").value = h;
 });
 $("go").addEventListener("click", () => show($("home").value, $("away").value));
+
+/* ============================================================
+   أقسام الفورم / المتوقع والفعلي / السجل
+   ============================================================ */
+const LGN = {E0:"الدوري الإنجليزي",SP1:"الدوري الإسباني",D1:"الدوري الألماني",I1:"الدوري الإيطالي",F1:"الدوري الفرنسي"};
+const AR_DIG = n => Number(n).toLocaleString("ar-EG");
+const esc = x => String(x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let FORM = null;
+
+function chipsFor(team){
+  const f = FORM && FORM.teams[team];
+  if (!f) return null;
+  return '<div class="chips">' + f.slice().reverse().map(m =>
+    `<span class="chip ${m.r}" title="${esc(nameOf(m.opp))} (${m.home ? "على أرضه" : "برا"})">${m.gf}-${m.ga}</span>`).join("") + '</div>';
+}
+function formSummary(team){
+  const f = FORM && FORM.teams[team];
+  if (!f) return "";
+  const pts = f.reduce((s,m) => s + (m.r==="W"?3:m.r==="D"?1:0), 0);
+  const gf = f.reduce((s,m)=>s+m.gf,0), ga = f.reduce((s,m)=>s+m.ga,0);
+  return `${AR_DIG(pts)} نقطة · سجل ${AR_DIG(gf)} واستقبل ${AR_DIG(ga)}`;
+}
+function formBlock(h, a){
+  if (!FORM || (!FORM.teams[h] && !FORM.teams[a])) return "";
+  const row = t => FORM.teams[t] ? `<div class="frow"><div class="nm">${esc(nameOf(t))}<small>${formSummary(t)}</small></div>${chipsFor(t)}</div>` : "";
+  return `<div class="fl">الفورم: آخر 5 ماتشات${row(h)}${row(a)}</div>`;
+}
+
+async function loadJSON(url){
+  try{ const r = await fetch(url); return r.ok ? await r.json() : null; }catch(e){ return null; }
+}
+
+function renderForm(){
+  const box = $("formList");
+  if (!FORM){ box.innerHTML = '<p class="note">الفورم مش متاح دلوقتي.</p>'; return; }
+  const lg = $("formLeague").value;
+  const inLg = new Set(DATA.teams.filter(t => t.league === lg).map(t => t.team));
+  const rows = Object.keys(FORM.teams).filter(t => inLg.has(t)).map(t => {
+    const f = FORM.teams[t];
+    return {t, pts: f.reduce((s,m)=>s+(m.r==="W"?3:m.r==="D"?1:0),0), gd: f.reduce((s,m)=>s+m.gf-m.ga,0)};
+  }).sort((a,b) => b.pts-a.pts || b.gd-a.gd);
+  box.innerHTML = rows.length ? rows.map(r => `
+    <div class="frow"><div class="nm">${esc(nameOf(r.t))}<small>${formSummary(r.t)}</small></div>${chipsFor(r.t)}</div>`).join("")
+    : '<p class="note">مفيش فورم لفرق الدوري ده.</p>';
+}
+
+function xgVerdict(c){
+  const parts = [];
+  const side = (n, g, x) => {
+    const d = g - x;
+    if (d >= 0.75) parts.push(`${nameOf(n)} سجل أكتر من المتوقع`);
+    else if (d <= -0.75) parts.push(`${nameOf(n)} سجل أقل من المتوقع`);
+  };
+  side(c.home, c.hg, c.hxg); side(c.away, c.ag, c.axg);
+  const dx = c.hxg - c.axg;
+  if (Math.abs(dx) >= 0.5){
+    const better = dx > 0 ? c.home : c.away;
+    const won = c.hg === c.ag ? null : (c.hg > c.ag ? c.home : c.away);
+    parts.push(`الـ xG كانت لصالح ${nameOf(better)}` + (won && won !== better ? " والنتيجة جت عكسها" : ""));
+  } else parts.push("الفرص كانت متقاربة");
+  return parts.join(" · ");
+}
+function renderXG(d){
+  const box = $("xgList");
+  if (!d || !d.cards.length){ box.innerHTML = '<p class="note">مفيش ماتشات متاحة دلوقتي.</p>'; return; }
+  const mx = Math.max(3, ...d.cards.slice(0,10).flatMap(c => [c.hg,c.ag,c.hxg,c.axg]));
+  const row = (lbl, v, col) => `<div class="xr"><span>${lbl}</span><div class="bar"><i style="width:${(v/mx*100).toFixed(0)}%;background:${col}"></i></div><em>${typeof v==="number" && !Number.isInteger(v) ? v.toFixed(2) : v}</em></div>`;
+  box.innerHTML = d.cards.slice(0,10).map(c => `
+    <div class="xc">
+      <div class="hd">${LGN[c.lg]||""} · ${c.date}</div>
+      <div class="sc"><div>${esc(nameOf(c.home))}</div><b>${c.hg} - ${c.ag}</b><div>${esc(nameOf(c.away))}</div></div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text)">${esc(nameOf(c.home))}</div>
+      ${row("xG", c.hxg, "var(--away)")}${row("الفعلي", c.hg, "var(--home)")}
+      <div style="margin-top:10px;font-size:12px;color:var(--text)">${esc(nameOf(c.away))}</div>
+      ${row("xG", c.axg, "var(--away)")}${row("الفعلي", c.ag, "var(--home)")}
+      <div class="vd">${xgVerdict(c)}</div>
+    </div>`).join("");
+  const ex = d.cards.find(c => Math.abs(c.hxg-c.axg) >= 0.5 && c.hg !== c.ag) || d.cards[0];
+  $("xgExample").innerHTML = `${esc(nameOf(ex.home))} ${ex.hg} - ${ex.ag} ${esc(nameOf(ex.away))} (${ex.date}): الـ xG كانت ${ex.hxg.toFixed(2)} مقابل ${ex.axg.toFixed(2)}. يعني ${ex.hxg>ex.axg ? nameOf(ex.home) : nameOf(ex.away)} صنع فرص أخطر، والأهداف الفعلية كانت ${ex.hg} و${ex.ag}.`;
+}
+
+const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const PICK = {H:"فوز صاحب الأرض", D:"تعادل", A:"فوز الضيف"};
+function renderRecord(d){
+  const box = $("recBox");
+  if (!d){ box.innerHTML = '<p class="err">السجل مش متاح دلوقتي.</p>'; return; }
+  const E = d.entries.slice().sort((a,b) => (b.date+b.time).localeCompare(a.date+a.time));
+  const done = E.filter(e => e.result), hits = done.filter(e => e.hit).length;
+  const months = {};
+  E.forEach(e => { (months[e.date.slice(0,7)] = months[e.date.slice(0,7)] || []).push(e); });
+  const label = k => { const [y,m] = k.split("-"); return `${MONTHS[+m-1]} ${AR_DIG(y).replace(/٬/g,"")}`; };
+  const sum = `
+    <div class="stats3">
+      <div><b>${AR_DIG(E.length)}</b><span>توقع اتسجل</span></div>
+      <div><b>${AR_DIG(done.length)}</b><span>ماتش اتحسم</span></div>
+      <div><b>${done.length ? AR_DIG(hits) + " من " + AR_DIG(done.length) : "-"}</b><span>صح</span></div>
+    </div>`;
+  box.innerHTML = `
+    <p class="note" style="margin-top:-6px;margin-bottom:12px">كل توقع بيتسجل قبل الماتش ومبيتعدلش بعده، وبنكتب الصح والغلط بنفس الوضوح. "التوقع" هو أعلى احتمال في الموديل (فوز / تعادل / فوز الضيف). السجل بدأ في ${d.started}.</p>
+    ${sum}
+    ${Object.keys(months).sort().reverse().map(k => {
+      const L = months[k], dn = L.filter(e => e.result), h = dn.filter(e => e.hit).length;
+      return `<h2 style="margin-top:14px">${label(k)} <span class="note" style="font-weight:400">· ${dn.length ? `صح ${AR_DIG(h)} من ${AR_DIG(dn.length)}` : "لسه مفيش ماتش اتحسم"}${L.length-dn.length ? ` · ${AR_DIG(L.length-dn.length)} مستني` : ""}</span></h2>` +
+        L.map(e => `
+        <div class="rec">
+          <div>${esc(nameOf(e.home))} × ${esc(nameOf(e.away))}
+            <small>${e.date} · ${e.competition} · توقعنا: ${PICK[e.pick]} (${Math.round(Math.max(...e.p)*100)}%)${e.result ? ` · النتيجة ${e.result.hg} مقابل ${e.result.ag}` : ""}</small></div>
+          <span class="tag ${e.result ? (e.hit ? "ok" : "no") : ""}">${e.result ? (e.hit ? "صح" : "غلط") : "مستني"}</span>
+        </div>`).join("");
+    }).join("")}
+    <p class="note">للمقارنة: على ٧٬٨٤٠ ماتش اختبار الموديل اختار النتيجة الصح في حوالي ٥٠٪ منها. ده تقييم على بيانات قديمة، مش جزء من السجل فوق.</p>`;
+}
+
+(async () => {
+  const [f, x, r] = await Promise.all([loadJSON("/api/form"), loadJSON("/api/xg"), loadJSON("/api/record")]);
+  FORM = f;
+  const sel = $("formLeague");
+  const lgs = f ? [...new Set(DATA.teams.filter(t => f.teams[t.team]).map(t => t.league))] : [];
+  sel.innerHTML = lgs.map(c => `<option value="${c}">${DATA.leagues[c]}</option>`).join("");
+  if (lgs.includes("E0")) sel.value = "E0";
+  sel.addEventListener("change", renderForm);
+  renderForm(); renderXG(x); renderRecord(r);
+})();
 </script>
 </body>
 </html>
