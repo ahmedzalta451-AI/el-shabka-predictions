@@ -1,38 +1,28 @@
 # -*- coding: utf-8 -*-
-"""Temporary diagnostic probe (EL SHABKA). Replaced once the deploy is healthy."""
-import json
+"""
+api/index.py — نقطة دخول Vercel
+==============================
+Vercel بيدوّر على متغير اسمه `app` جوه أي ملف في مجلد api/ ويشغّله كـ ASGI.
+الملف ده بس بيوصّل التطبيق الحقيقي اللي في api/main.py، فالكود يفضل واحد
+في كل مكان (لوكال، Render، Vercel).
+"""
+
 import os
 import sys
 import traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-info = {"python": sys.version.split()[0], "root": str(ROOT), "cwd": os.getcwd()}
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 try:
-    import numpy
-    import pandas
-    import fastapi
-    info["deps"] = {"numpy": numpy.__version__, "pandas": pandas.__version__,
-                    "fastapi": fastapi.__version__}
-except Exception:
-    info["deps_error"] = traceback.format_exc()[-900:]
+    from api.main import app  # noqa: E402,F401
+except Exception:  # pragma: no cover - بيظهر بس لو حصلت مشكلة في التحميل
+    _err = traceback.format_exc()
 
-try:
-    files = [str(p.relative_to(ROOT)) for p in ROOT.rglob("*") if p.is_file()]
-    info["files"] = sorted(files)[:80]
-except Exception:
-    info["files_error"] = traceback.format_exc()[-400:]
-
-try:
-    from api.main import app as _real_app  # noqa: F401
-    info["app_import"] = "ok"
-except Exception:
-    info["app_import"] = traceback.format_exc()[-1600:]
-
-
-async def app(scope, receive, send):
-    body = json.dumps(info, ensure_ascii=False, indent=1).encode()
-    await send({"type": "http.response.start", "status": 200,
-                "headers": [(b"content-type", b"application/json; charset=utf-8")]})
-    await send({"type": "http.response.body", "body": body})
+    async def app(scope, receive, send):  # type: ignore[no-redef]
+        body = ("EL SHABKA import failed\n\n" + _err).encode()
+        await send({"type": "http.response.start", "status": 500,
+                    "headers": [(b"content-type", b"text/plain; charset=utf-8")]})
+        await send({"type": "http.response.body", "body": body})

@@ -24,8 +24,13 @@ DATA = ROOT / "data"
 MODEL_DIR = ROOT / "model"
 OUTPUT = ROOT / "output"
 
-for p in (DATA_RAW, DATA, MODEL_DIR, OUTPUT):
-    p.mkdir(parents=True, exist_ok=True)
+# بنعمل المجلدات لو مش موجودة، وبنتجاهل الخطأ لو الملفات للقراءة فقط
+# (زي سيرفرات Vercel اللي بتشغّل الكود من /var/task للقراءة فقط)
+for _p in (DATA_RAW, DATA, MODEL_DIR, OUTPUT):
+    try:
+        _p.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
 
 # الدوريات المتاحة مجانا على football-data.co.uk
 # القيمة = (اسم الدوري بالعربي, كود الملف, هل هو "دوري كبير" نستخدمه في التقييم)
