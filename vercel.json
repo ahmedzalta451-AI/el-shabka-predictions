@@ -1,11 +1,14 @@
 {
   "functions": {
-    "api/index.py": {
+    "api/handler.py": {
       "includeFiles": "{model/**,data/**,api/static/**,common.py,predictor.py}",
       "maxDuration": 60
     }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index?path=$1" }
+    {
+      "source": "/(.*)",
+      "destination": "/api/handler?path=$1"
+    }
   ]
 }
