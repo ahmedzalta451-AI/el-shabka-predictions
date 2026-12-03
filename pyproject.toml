@@ -1,0 +1,8 @@
+[project]
+name = "el-shabka-predictions"
+version = "1.0.0"
+description = "EL SHABKA football match prediction API"
+requires-python = ">=3.10"
+
+[tool.vercel]
+entrypoint = "shabka_api:app"

@@ -1,14 +1,8 @@
 {
   "functions": {
-    "api/handler.py": {
-      "includeFiles": "{model/**,data/**,api/static/**,common.py,predictor.py,shabka_api.py}",
+    "shabka_api.py": {
+      "includeFiles": "{model/**,data/**,api/static/**,common.py,predictor.py}",
       "maxDuration": 60
     }
-  },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/api/handler?path=$1"
-    }
-  ]
+  }
 }
