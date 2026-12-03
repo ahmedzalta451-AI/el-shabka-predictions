@@ -1,15 +1,11 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "api/index.py",
-      "use": "@vercel/python",
-      "config": {
-        "includeFiles": ["model/**", "data/**", "api/static/**", "common.py", "predictor.py"]
-      }
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{model/**,data/**,api/static/**,common.py,predictor.py}",
+      "maxDuration": 60
     }
-  ],
-  "routes": [
-    { "src": "/(.*)", "dest": "/api/index.py" }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/index" }
   ]
 }
