@@ -9,7 +9,7 @@ api/main.py — الـ API بتاع توقعات الشبكة (FastAPI)
   GET  /api/teams        → كل الفرق المتاحة
   POST /api/predict      → {"home": "...", "away": "..."} → احتمالات فوز/تعادل/خسارة
 
-شغّل محليا:  uvicorn api.main:app --reload
+شغّل محليا:  uvicorn shabka_api:app --reload
 افتح:        http://127.0.0.1:8000
 """
 
@@ -21,7 +21,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from predictor import Predictor  # noqa: E402

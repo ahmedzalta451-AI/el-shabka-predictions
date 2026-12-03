@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/handler.py": {
-      "includeFiles": "{model/**,data/**,api/static/**,common.py,predictor.py}",
+      "includeFiles": "{model/**,data/**,api/static/**,common.py,predictor.py,shabka_api.py}",
       "maxDuration": 60
     }
   },

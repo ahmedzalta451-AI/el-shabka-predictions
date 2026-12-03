@@ -29,7 +29,7 @@ FastAPI + numpy. الاحتمالات بتتحسب من أوزان Logistic Regr
 
 ```bash
 pip install -r requirements.txt
-uvicorn api.main:app --reload
+uvicorn shabka_api:app --reload
 # http://127.0.0.1:8000
 ```
 
