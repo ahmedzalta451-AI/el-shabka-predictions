@@ -168,6 +168,23 @@ def record_page():
     return FileResponse(ROOT / "api" / "static" / "record.html")
 
 
+@app.get("/simulation")
+def simulation_page():
+    return FileResponse(ROOT / "api" / "static" / "simulation.html")
+
+
+@app.get("/api/simulation")
+def simulation():
+    """محاكاة باقي الموسم (data/simulation.json بيتبني بـ scripts/build_simulation.py)."""
+    return _json_file("simulation.json")
+
+
+@app.get("/shell.js")
+def shell_js():
+    return FileResponse(ROOT / "api" / "static" / "shell.js", media_type="application/javascript",
+                        headers={"Cache-Control": "public, max-age=300"})
+
+
 @app.get("/predict")
 def predict_page():
     return FileResponse(ROOT / "api" / "static" / "index.html")
