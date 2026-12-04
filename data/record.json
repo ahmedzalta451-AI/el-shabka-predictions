@@ -38,10 +38,15 @@
    ],
    "pick": "H",
    "recorded_at": "2026-12-03",
-   "result": null,
-   "hit": null,
+   "result": {
+    "hg": 2,
+    "ag": 2,
+    "res": "D"
+   },
+   "hit": false,
    "kickoff_utc": "2026-12-04T20:00:00Z",
-   "verified": true
+   "verified": true,
+   "result_source": "BBC Sport / ESPN full time"
   },
   {
    "date": "2026-12-05",
