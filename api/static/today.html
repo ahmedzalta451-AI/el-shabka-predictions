@@ -114,7 +114,7 @@ function card(m){
   const q = "home=" + encodeURIComponent(m.home) + "&away=" + encodeURIComponent(m.away) + "&date=" + m.date;
   let res = "", tag = "";
   if(m.result){ const ok = m.result.res === m.pick;
-    res = '<div class="res ' + (ok ? "hit" : "miss") + '">النتيجة ' + m.result.hg + "-" + m.result.ag + (ok ? " ✓ التوقع صح" : " ✗ التوقع غلط") + '</div>'; }
+    res = '<div class="res ' + (ok ? "hit" : "miss") + '">النتيجة <span dir="ltr">' + m.result.hg + "-" + m.result.ag + '</span>' + (ok ? " ✓ التوقع صح" : " ✗ التوقع غلط") + '</div>'; }
   const st = m.status || (m.result ? "finished" : "upcoming");
   if(st === "finished") tag = '<em class="tg">خلصت</em>'; else if(st === "started") tag = '<em class="tg">بدأت</em>';
   else if(st === "postponed") tag = '<em class="tg">مؤجلة</em>'; else if(st === "abandoned") tag = '<em class="tg">متوقفة</em>';
