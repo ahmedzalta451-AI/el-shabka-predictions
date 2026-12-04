@@ -56,6 +56,23 @@ def fetch(lg):
 
 
 PINNED = [("SP1", "2026-12-02", "Barcelona", "Ath Madrid")]   # الحلقة 1 من سلسلة عالم موازٍ: لازم تفضل في الصفحة
+# أسماء العرض في صفحة عالم موازٍ بس: الأندية اللي اسم الداتا بتاعها مش الاسم المعروف. الباقي بيفضل زي ما هو.
+DISPLAY = {
+    "Man City": "Manchester City", "Man United": "Manchester United", "Nott'm Forest": "Nottingham Forest", "Hull": "Hull City",
+    "Ath Madrid": "Atlético Madrid", "Ath Bilbao": "Athletic Bilbao", "Celta": "Celta Vigo", "Espanol": "Espanyol",
+    "La Coruna": "Deportivo La Coruña", "Malaga": "Málaga", "Alaves": "Alavés", "Sociedad": "Real Sociedad",
+    "Vallecano": "Rayo Vallecano", "Betis": "Real Betis", "Santander": "Racing Santander",
+    "Ein Frankfurt": "Eintracht Frankfurt", "FC Koln": "FC Köln", "M'gladbach": "Borussia M'gladbach", "Leverkusen": "Bayer Leverkusen",
+    "Hamburg": "Hamburger SV", "Elversberg": "SV Elversberg", "Mainz": "Mainz 05",
+    "Milan": "AC Milan", "Paris SG": "Paris Saint-Germain",
+    "For Sittard": "Fortuna Sittard", "Nijmegen": "NEC Nijmegen", "Zwolle": "PEC Zwolle", "Den Haag": "ADO Den Haag", "PSV Eindhoven": "PSV",
+    "Sp Lisbon": "Sporting CP", "Sp Braga": "Sporting Braga", "Guimaraes": "Vitória Guimarães", "Academico Viseu": "Académico Viseu",
+    "Famalicao": "Famalicão", "Maritimo": "Marítimo", "Estrela": "Estrela da Amadora",
+    "Buyuksehyr": "İstanbul Başakşehir", "Besiktas": "Beşiktaş", "Fenerbahce": "Fenerbahçe", "Gaziantep": "Gaziantep FK",
+    "Genclerbirligi": "Gençlerbirliği", "Goztep": "Göztepe", "Kasimpasa": "Kasımpaşa", "Eyupspor": "Eyüpspor", "Corum": "Çorum FK",
+    "Rizespor": "Çaykur Rizespor",
+}
+dn = lambda t: DISPLAY.get(t, t)
 WINDOW_DAYS = 14        # السيناريوهات المرشحة = ماتشات آخر أسبوعين في كل دوري
 MAX_SCEN = 8
 cands = []
@@ -141,7 +158,15 @@ for lg, (name, n_teams, n_rel) in LEAGUES.items():
         moved = [i for i in range(n_teams) if rk0[i] != rk1[i]]
         zone0 = {i for i in range(n_teams) if n_rel and rk0[i] >= n_teams - n_rel}
         zone1 = {i for i in range(n_teams) if n_rel and rk1[i] >= n_teams - n_rel}
-        shown = sorted(set(moved) | {h, a}, key=lambda i: rk1[i])
+        # الصفوف اللي بتحكي القصة الأول: ماتش العكس، بعدين اللي دخل/خرج من الهبوط أو بدّل القمة، بعدين أكتر الفرق حركة (لحد 5 صفوف)
+        story = [h, a] + [i for i in sorted(zone0 ^ zone1, key=lambda i: rk1[i])] + \
+                [i for i in (pos0[0], pos1[0]) if pos0[0] != pos1[0]]
+        shown = []
+        for i in story:
+            if i not in shown: shown.append(i)
+        rest = sorted((i for i in moved if i not in shown), key=lambda i: (-abs(rk0[i] - rk1[i]), rk1[i]))
+        shown += rest[:max(0, 5 - len(shown))]
+        hidden_moved = len([i for i in moved if i not in shown])
         top3 = sorted(range(n_teams), key=lambda i: -max(title[i], title2[i]))[:3]
         top3 = sorted(top3, key=lambda i: -title[i])
         cands.append({
@@ -151,11 +176,11 @@ for lg, (name, n_teams, n_rel) in LEAGUES.items():
             "favourite_before": teams[int(title.argmax())], "favourite_after": teams[int(title2.argmax())],
             "zone_in": sorted(teams[i] for i in zone1 - zone0), "zone_out": sorted(teams[i] for i in zone0 - zone1),
             "d_title": float(np.abs(title2 - title).max()), "d_rel": float(np.abs(rel2 - rel).max()),
-            "remaining": len(rem), "sims": N_SIMS, "relegation_spots": n_rel,
+            "hidden_moved": hidden_moved, "remaining": len(rem), "sims": N_SIMS, "relegation_spots": n_rel,
             "table": [{"team": teams[i], "rank_before": rk0[i] + 1, "rank_after": rk1[i] + 1,
                        "pts_before": int(pts[i]), "pts_after": int(pts2[i]), "moved": rk0[i] != rk1[i],
                        "zone_before": i in zone0, "zone_after": i in zone1,
-                       "in_match": i in (h, a)} for i in shown],
+                       "in_match": i in (h, a), "entered_zone": i in zone1 - zone0, "left_zone": i in zone0 - zone1} for i in shown],
             "title": [{"team": teams[i], "before": round(float(title[i]), 1), "after": round(float(title2[i]), 1)} for i in top3],
             "rel": [{"team": teams[i], "before": round(float(rel[i]), 1), "after": round(float(rel2[i]), 1)}
                     for i in sorted(range(n_teams), key=lambda i: -max(rel[i], rel2[i]))[:3]] if n_rel else [],
@@ -191,6 +216,14 @@ for _ in range(MAX_SCEN):
 par = {"generated": out["generated"], "sims": N_SIMS, "season": out["season"], "seed": 2026,
        "note": "كل سيناريو بيعكس نتيجة ماتش اتلعب فعلاً ويشغّل نفس محاكاة الموسم بنفس العشوائية، فالفرق الوحيد هو النتيجة. تقييمات الموديل (Elo) ما بتتعدلش.",
        "scenarios": [{k: v for k, v in c.items() if k not in ("pinned",)} | {"episode": 1 if c["pinned"] else None} for c in chosen]}
+def _dn(c):
+    c = copy.deepcopy(c)
+    for k in ("home", "away", "leader_before", "leader_after", "favourite_before", "favourite_after"): c[k] = dn(c[k])
+    for k in ("zone_in", "zone_out"): c[k] = [dn(t) for t in c[k]]
+    for k in ("table", "title", "rel"):
+        for r in c[k]: r["team"] = dn(r["team"])
+    return c
+par["scenarios"] = [_dn(c) for c in par["scenarios"]]
 (ROOT / "data" / "parallel.json").write_text(json.dumps(par, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 for c in chosen: print("scenario", c["kind"], c["league"], c["date"], c["home"], c["real"], c["away"], "dT=%.1f dR=%.1f moved=%d" % (c["d_title"], c["d_rel"], c["n_moved"]))
 

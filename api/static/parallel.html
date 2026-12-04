@@ -32,7 +32,7 @@
   .box{background:var(--card2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
   .g.h{color:var(--muted);font-size:11px;text-align:center;background:#0f1714}
   .g.h span:first-child{text-align:right}
-  .g .n{direction:ltr;text-align:left;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .g .n{direction:ltr;text-align:left;font-weight:600;min-width:0;line-height:1.3}
   .g .v{text-align:center;font-variant-numeric:tabular-nums;border-radius:8px;padding:4px 0}
   .g.mv{background:rgba(37,211,102,.10)}
   .g.mv .v.a{color:var(--accent);font-weight:700}
@@ -98,7 +98,7 @@ function card(s){
       + '<span class="v' + zb + '">#' + r.rank_before + ' · ' + r.pts_before + '</span>'
       + '<span class="v a' + za + '">#' + r.rank_after + ' · ' + r.pts_after + '</span></div>';
   }
-  h += '</div><p class="foot">الصفوف الملونة = فرق اتغيّر مكانها. الأحمر = منطقة الهبوط.</p>';
+  h += '</div>' + (s.hidden_moved ? '<p class="foot">و ' + s.hidden_moved + ' فرق تانية اتحركت مكان واحد بس ومش معروضة.</p>' : '') + '<p class="foot">الصفوف الملونة = فرق اتغيّر مكانها. الأحمر = منطقة الهبوط.</p>';
   h += '<h3>حظوظ اللقب (أعلى 3)</h3>' + oddsRows(s.title, "الفريق");
   if(s.relegation_spots && (s.kind === "relegation" || s.d_rel >= 5)) h += '<h3>حظوظ الهبوط (أعلى 3)</h3>' + oddsRows(s.rel, "الفريق");
   h += '<p class="foot">باقي ' + s.remaining + ' ماتش · ' + s.sims + ' محاكاة</p></div>';
