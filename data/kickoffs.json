@@ -1,0 +1,438 @@
+{
+ "note": "Verified kickoff instants in UTC. ESPN schedule pages read in ET, converted +5h (December). Cross-checked against BBC Sport fixture pages (UK time = UTC in December).",
+ "generated": "2026-12-05",
+ "fixtures": [
+  {
+   "date": "2026-12-03",
+   "home": "Tottenham",
+   "away": "Fulham",
+   "kickoff_utc": null,
+   "verified": false,
+   "source": "unconfirmed"
+  },
+  {
+   "date": "2026-12-04",
+   "home": "Alaves",
+   "away": "Espanol",
+   "kickoff_utc": null,
+   "verified": false,
+   "source": "unconfirmed"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Chelsea",
+   "away": "Liverpool",
+   "kickoff_utc": "2026-12-05T12:30:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Santander",
+   "away": "La Coruna",
+   "kickoff_utc": "2026-12-05T13:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Bournemouth",
+   "away": "Hull",
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Aston Villa",
+   "away": "Crystal Palace",
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Leeds",
+   "away": "Ipswich",
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Man United",
+   "away": "Coventry",
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Vallecano",
+   "away": "Levante",
+   "kickoff_utc": "2026-12-05T15:15:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Nott'm Forest",
+   "away": "Brighton",
+   "kickoff_utc": "2026-12-05T17:30:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Villarreal",
+   "away": "Sociedad",
+   "kickoff_utc": "2026-12-05T17:30:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Brentford",
+   "away": "Man City",
+   "kickoff_utc": "2026-12-05T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Barcelona",
+   "away": "Celta",
+   "kickoff_utc": "2026-12-05T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-06",
+   "home": "Osasuna",
+   "away": "Elche",
+   "kickoff_utc": "2026-12-06T13:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-06",
+   "home": "Everton",
+   "away": "Fulham",
+   "kickoff_utc": "2026-12-06T14:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-06",
+   "home": "Newcastle",
+   "away": "Sunderland",
+   "kickoff_utc": "2026-12-06T14:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-06",
+   "home": "Ath Bilbao",
+   "away": "Real Madrid",
+   "kickoff_utc": "2026-12-06T15:15:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-06",
+   "home": "Tottenham",
+   "away": "Arsenal",
+   "kickoff_utc": "2026-12-06T16:30:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-06",
+   "home": "Getafe",
+   "away": "Valencia",
+   "kickoff_utc": "2026-12-06T17:30:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-06",
+   "home": "Ath Madrid",
+   "away": "Betis",
+   "kickoff_utc": "2026-12-06T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-07",
+   "home": "Sevilla",
+   "away": "Malaga",
+   "kickoff_utc": "2026-12-07T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-08",
+   "home": "AEK",
+   "away": "Galatasaray",
+   "kickoff_utc": "2026-12-08T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-08",
+   "home": "Roma",
+   "away": "Sp Lisbon",
+   "kickoff_utc": "2026-12-08T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-08",
+   "home": "Aston Villa",
+   "away": "Paris SG",
+   "kickoff_utc": "2026-12-08T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-08",
+   "home": "Barcelona",
+   "away": "Man City",
+   "kickoff_utc": "2026-12-08T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-08",
+   "home": "Man United",
+   "away": "RB Leipzig",
+   "kickoff_utc": "2026-12-08T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-09",
+   "home": "Betis",
+   "away": "Como",
+   "kickoff_utc": "2026-12-09T17:45:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-09",
+   "home": "Vallecano",
+   "away": "Ath Bilbao",
+   "kickoff_utc": "2026-12-09T19:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-09",
+   "home": "Arsenal",
+   "away": "Real Madrid",
+   "kickoff_utc": "2026-12-09T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-09",
+   "home": "Dortmund",
+   "away": "Inter",
+   "kickoff_utc": "2026-12-09T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-09",
+   "home": "Lens",
+   "away": "Bodo/Glimt",
+   "kickoff_utc": "2026-12-09T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-09",
+   "home": "Liverpool",
+   "away": "Porto",
+   "kickoff_utc": "2026-12-09T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-09",
+   "home": "PSV Eindhoven",
+   "away": "Ath Madrid",
+   "kickoff_utc": "2026-12-09T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-09",
+   "home": "Stuttgart",
+   "away": "Lille",
+   "kickoff_utc": "2026-12-09T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-11",
+   "home": "Elche",
+   "away": "Sevilla",
+   "kickoff_utc": "2026-12-11T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-12",
+   "home": "Levante",
+   "away": "Alaves",
+   "kickoff_utc": "2026-12-12T13:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-12",
+   "home": "Fulham",
+   "away": "Brentford",
+   "kickoff_utc": "2026-12-12T15:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-12",
+   "home": "Ipswich",
+   "away": "Newcastle",
+   "kickoff_utc": "2026-12-12T15:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-12",
+   "home": "Liverpool",
+   "away": "Leeds",
+   "kickoff_utc": "2026-12-12T15:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-12",
+   "home": "Villarreal",
+   "away": "Vallecano",
+   "kickoff_utc": "2026-12-12T15:15:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-12",
+   "home": "Man City",
+   "away": "Chelsea",
+   "kickoff_utc": "2026-12-12T17:30:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-12",
+   "home": "Malaga",
+   "away": "Barcelona",
+   "kickoff_utc": "2026-12-12T17:30:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-12",
+   "home": "Betis",
+   "away": "Santander",
+   "kickoff_utc": "2026-12-12T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-13",
+   "home": "Arsenal",
+   "away": "Bournemouth",
+   "kickoff_utc": "2026-12-13T14:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-13",
+   "home": "Brighton",
+   "away": "Everton",
+   "kickoff_utc": "2026-12-13T14:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-13",
+   "home": "Sunderland",
+   "away": "Nott'm Forest",
+   "kickoff_utc": "2026-12-13T14:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-13",
+   "home": "Ath Madrid",
+   "away": "Valencia",
+   "kickoff_utc": "2026-12-13T13:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-13",
+   "home": "La Coruna",
+   "away": "Ath Bilbao",
+   "kickoff_utc": "2026-12-13T15:15:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-13",
+   "home": "Coventry",
+   "away": "Aston Villa",
+   "kickoff_utc": "2026-12-13T16:30:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-13",
+   "home": "Sociedad",
+   "away": "Getafe",
+   "kickoff_utc": "2026-12-13T17:30:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-13",
+   "home": "Crystal Palace",
+   "away": "Man United",
+   "kickoff_utc": "2026-12-13T19:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-13",
+   "home": "Real Madrid",
+   "away": "Osasuna",
+   "kickoff_utc": "2026-12-13T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-14",
+   "home": "Hull",
+   "away": "Tottenham",
+   "kickoff_utc": "2026-12-14T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  },
+  {
+   "date": "2026-12-14",
+   "home": "Espanol",
+   "away": "Celta",
+   "kickoff_utc": "2026-12-14T20:00:00Z",
+   "verified": true,
+   "source": "ESPN fixtures (ET+5=UTC)"
+  }
+ ]
+}

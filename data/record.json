@@ -21,7 +21,9 @@
     "ag": 1,
     "res": "D"
    },
-   "hit": false
+   "hit": false,
+   "kickoff_utc": null,
+   "verified": false
   },
   {
    "date": "2026-12-04",
@@ -37,11 +39,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": null,
+   "verified": false
   },
   {
    "date": "2026-12-05",
-   "time": "12:30",
+   "time": "14:30",
    "competition": "الدوري الإنجليزي",
    "home": "Chelsea",
    "away": "Liverpool",
@@ -53,11 +57,13 @@
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-05T12:30:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-05",
-   "time": "15:00",
+   "time": "17:00",
    "competition": "الدوري الإنجليزي",
    "home": "Bournemouth",
    "away": "Hull",
@@ -69,11 +75,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-05",
-   "time": "15:00",
+   "time": "17:00",
    "competition": "الدوري الإنجليزي",
    "home": "Aston Villa",
    "away": "Crystal Palace",
@@ -85,11 +93,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-05",
-   "time": "15:00",
+   "time": "17:00",
    "competition": "الدوري الإنجليزي",
    "home": "Leeds",
    "away": "Ipswich",
@@ -101,11 +111,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-05",
-   "time": "15:00",
+   "time": "17:00",
    "competition": "الدوري الإنجليزي",
    "home": "Man United",
    "away": "Coventry",
@@ -117,11 +129,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-05",
-   "time": "17:30",
+   "time": "19:30",
    "competition": "الدوري الإنجليزي",
    "home": "Nott'm Forest",
    "away": "Brighton",
@@ -133,11 +147,13 @@
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-05T17:30:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-05",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "الدوري الإنجليزي",
    "home": "Brentford",
    "away": "Man City",
@@ -149,11 +165,13 @@
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-05T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-05",
-   "time": "13:00",
+   "time": "15:00",
    "competition": "الدوري الإسباني",
    "home": "Santander",
    "away": "La Coruna",
@@ -165,11 +183,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-05T13:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-05",
-   "time": "15:15",
+   "time": "17:15",
    "competition": "الدوري الإسباني",
    "home": "Vallecano",
    "away": "Levante",
@@ -181,11 +201,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:15:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-05",
-   "time": "17:30",
+   "time": "19:30",
    "competition": "الدوري الإسباني",
    "home": "Villarreal",
    "away": "Sociedad",
@@ -197,11 +219,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-05T17:30:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-05",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "الدوري الإسباني",
    "home": "Barcelona",
    "away": "Celta",
@@ -213,11 +237,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-05T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-06",
-   "time": "14:00",
+   "time": "16:00",
    "competition": "الدوري الإنجليزي",
    "home": "Everton",
    "away": "Fulham",
@@ -229,11 +255,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-06T14:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-06",
-   "time": "14:00",
+   "time": "16:00",
    "competition": "الدوري الإنجليزي",
    "home": "Newcastle",
    "away": "Sunderland",
@@ -245,11 +273,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-06T14:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-06",
-   "time": "16:30",
+   "time": "18:30",
    "competition": "الدوري الإنجليزي",
    "home": "Tottenham",
    "away": "Arsenal",
@@ -261,11 +291,13 @@
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-06T16:30:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-06",
-   "time": "13:00",
+   "time": "15:00",
    "competition": "الدوري الإسباني",
    "home": "Osasuna",
    "away": "Elche",
@@ -277,11 +309,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-06T13:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-06",
-   "time": "15:15",
+   "time": "17:15",
    "competition": "الدوري الإسباني",
    "home": "Ath Bilbao",
    "away": "Real Madrid",
@@ -293,11 +327,13 @@
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-06T15:15:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-06",
-   "time": "17:30",
+   "time": "19:30",
    "competition": "الدوري الإسباني",
    "home": "Getafe",
    "away": "Valencia",
@@ -309,11 +345,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-06T17:30:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-06",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "الدوري الإسباني",
    "home": "Ath Madrid",
    "away": "Betis",
@@ -325,11 +363,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-06T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-07",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "الدوري الإسباني",
    "home": "Sevilla",
    "away": "Malaga",
@@ -341,11 +381,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-07T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-08",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "دوري أبطال أوروبا",
    "home": "AEK",
    "away": "Galatasaray",
@@ -357,11 +399,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-08T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-08",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "دوري أبطال أوروبا",
    "home": "Roma",
    "away": "Sp Lisbon",
@@ -373,11 +417,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-08T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-08",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "دوري أبطال أوروبا",
    "home": "Aston Villa",
    "away": "Paris SG",
@@ -389,11 +435,13 @@
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-08T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-08",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "دوري أبطال أوروبا",
    "home": "Barcelona",
    "away": "Man City",
@@ -405,11 +453,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-08T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-08",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "دوري أبطال أوروبا",
    "home": "Man United",
    "away": "RB Leipzig",
@@ -421,11 +471,13 @@
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-08T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-09",
-   "time": "19:00",
+   "time": "21:00",
    "competition": "الدوري الإسباني",
    "home": "Vallecano",
    "away": "Ath Bilbao",
@@ -437,11 +489,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-09T19:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-09",
-   "time": "17:45",
+   "time": "19:45",
    "competition": "دوري أبطال أوروبا",
    "home": "Betis",
    "away": "Como",
@@ -453,11 +507,13 @@
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-09T17:45:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-09",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "دوري أبطال أوروبا",
    "home": "Arsenal",
    "away": "Real Madrid",
@@ -469,11 +525,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-09T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-09",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "دوري أبطال أوروبا",
    "home": "Dortmund",
    "away": "Inter",
@@ -485,11 +543,13 @@
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-09T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-09",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "دوري أبطال أوروبا",
    "home": "Lens",
    "away": "Bodo/Glimt",
@@ -501,11 +561,13 @@
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-09T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-09",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "دوري أبطال أوروبا",
    "home": "Liverpool",
    "away": "Porto",
@@ -517,11 +579,13 @@
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-09T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-09",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "دوري أبطال أوروبا",
    "home": "PSV Eindhoven",
    "away": "Ath Madrid",
@@ -533,11 +597,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-09T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-09",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "دوري أبطال أوروبا",
    "home": "Stuttgart",
    "away": "Lille",
@@ -549,11 +615,13 @@
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-09T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-11",
-   "time": "21:00",
+   "time": "22:00",
    "competition": "الدوري الإسباني",
    "home": "Elche",
    "away": "Sevilla",
@@ -565,11 +633,13 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-11T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-12",
-   "time": "15:00",
+   "time": "17:00",
    "competition": "الدوري الإنجليزي",
    "home": "Fulham",
    "away": "Brentford",
@@ -581,11 +651,13 @@
    "pick": "A",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-12T15:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-12",
-   "time": "15:00",
+   "time": "17:00",
    "competition": "الدوري الإنجليزي",
    "home": "Ipswich",
    "away": "Newcastle",
@@ -597,11 +669,13 @@
    "pick": "A",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-12T15:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-12",
-   "time": "15:00",
+   "time": "17:00",
    "competition": "الدوري الإنجليزي",
    "home": "Liverpool",
    "away": "Leeds",
@@ -613,11 +687,13 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-12T15:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-12",
-   "time": "17:30",
+   "time": "19:30",
    "competition": "الدوري الإنجليزي",
    "home": "Man City",
    "away": "Chelsea",
@@ -629,11 +705,13 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-12T17:30:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-13",
-   "time": "14:00",
+   "time": "16:00",
    "competition": "الدوري الإنجليزي",
    "home": "Arsenal",
    "away": "Bournemouth",
@@ -645,11 +723,13 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-13T14:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-13",
-   "time": "14:00",
+   "time": "16:00",
    "competition": "الدوري الإنجليزي",
    "home": "Brighton",
    "away": "Everton",
@@ -661,11 +741,13 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-13T14:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-13",
-   "time": "14:00",
+   "time": "16:00",
    "competition": "الدوري الإنجليزي",
    "home": "Sunderland",
    "away": "Nott'm Forest",
@@ -677,11 +759,13 @@
    "pick": "A",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-13T14:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-13",
-   "time": "16:30",
+   "time": "18:30",
    "competition": "الدوري الإنجليزي",
    "home": "Coventry",
    "away": "Aston Villa",
@@ -693,11 +777,13 @@
    "pick": "A",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-13T16:30:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-13",
-   "time": "19:00",
+   "time": "21:00",
    "competition": "الدوري الإنجليزي",
    "home": "Crystal Palace",
    "away": "Man United",
@@ -709,11 +795,13 @@
    "pick": "A",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-13T19:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-14",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "الدوري الإنجليزي",
    "home": "Hull",
    "away": "Tottenham",
@@ -725,11 +813,13 @@
    "pick": "A",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-14T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-12",
-   "time": "14:00",
+   "time": "15:00",
    "competition": "الدوري الإسباني",
    "home": "Levante",
    "away": "Alaves",
@@ -741,11 +831,13 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-12T13:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-12",
-   "time": "16:15",
+   "time": "17:15",
    "competition": "الدوري الإسباني",
    "home": "Villarreal",
    "away": "Vallecano",
@@ -757,11 +849,13 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-12T15:15:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-12",
-   "time": "18:30",
+   "time": "19:30",
    "competition": "الدوري الإسباني",
    "home": "Malaga",
    "away": "Barcelona",
@@ -773,11 +867,13 @@
    "pick": "A",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-12T17:30:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-12",
-   "time": "21:00",
+   "time": "22:00",
    "competition": "الدوري الإسباني",
    "home": "Betis",
    "away": "Santander",
@@ -789,11 +885,13 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-12T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-13",
-   "time": "14:00",
+   "time": "15:00",
    "competition": "الدوري الإسباني",
    "home": "Ath Madrid",
    "away": "Valencia",
@@ -805,11 +903,13 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-13T13:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-13",
-   "time": "16:15",
+   "time": "17:15",
    "competition": "الدوري الإسباني",
    "home": "La Coruna",
    "away": "Ath Bilbao",
@@ -821,11 +921,13 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-13T15:15:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-13",
-   "time": "18:30",
+   "time": "19:30",
    "competition": "الدوري الإسباني",
    "home": "Sociedad",
    "away": "Getafe",
@@ -837,11 +939,13 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-13T17:30:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-13",
-   "time": "21:00",
+   "time": "22:00",
    "competition": "الدوري الإسباني",
    "home": "Real Madrid",
    "away": "Osasuna",
@@ -853,11 +957,13 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-13T20:00:00Z",
+   "verified": true
   },
   {
    "date": "2026-12-14",
-   "time": "21:00",
+   "time": "22:00",
    "competition": "الدوري الإسباني",
    "home": "Espanol",
    "away": "Celta",
@@ -869,7 +975,9 @@
    "pick": "H",
    "recorded_at": "2026-12-04",
    "result": null,
-   "hit": null
+   "hit": null,
+   "kickoff_utc": "2026-12-14T20:00:00Z",
+   "verified": true
   }
  ]
 }

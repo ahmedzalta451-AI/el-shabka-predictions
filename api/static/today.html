@@ -32,6 +32,8 @@
   .lg{font-size:13px;color:var(--accent);margin:16px 4px 8px;font-weight:700}
   .m{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
   .top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:8px}
+  .kl{font-style:normal;font-size:10px;font-weight:400;color:#6f8a81;margin-inline-start:6px;white-space:nowrap}
+  .kl.unv{color:#d9a93a}
   .teams{font-size:19px;font-weight:700;line-height:1.5;text-align:center;direction:ltr}
   .teams span{display:block}
   .teams i{display:block;font-style:normal;color:var(--muted);font-size:12px;font-weight:400}
@@ -113,7 +115,9 @@ function card(m){
     res = '<div class="res ' + (ok ? "hit" : "miss") + '">النتيجة ' + m.result.hg + "-" + m.result.ag + (ok ? " ✓ التوقع صح" : " ✗ التوقع غلط") + '</div>'; }
   const st = m.status || (m.result ? "finished" : "upcoming");
   if(st === "finished") tag = '<em class="tg">خلصت</em>'; else if(st === "started") tag = '<em class="tg">بدأت</em>';
-  return '<div class="m' + (st !== "upcoming" ? " done" : "") + '"><div class="top"><span>' + esc(m.time) + tag + '</span><span>' + esc(m.competition) + '</span></div>'
+  const unv = m.verified === false;
+  const when = (unv ? '' : esc(m.time)) + (unv ? '<i class="kl unv">الوقت غير مؤكد</i>' : '<i class="kl">موعد انطلاق المباراة</i>');
+  return '<div class="m' + (st !== "upcoming" ? " done" : "") + '"><div class="top"><span>' + when + tag + '</span><span>' + esc(m.competition) + '</span></div>'
     + '<div class="teams"><span>' + esc(m.home) + '</span><i>vs</i><span>' + esc(m.away) + '</span></div>'
     + '<div class="bar">' + pc.map((v,i)=>'<b style="width:'+v+'%;background:'+cols[i]+'"></b>').join("") + '</div>'
     + '<div class="pc">' + pc.map((v,i)=>'<div class="' + (v===mx?"top1":"") + '" style="color:' + cols[i] + '"><strong>' + v + '%</strong><small style="color:var(--muted)">'

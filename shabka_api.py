@@ -169,7 +169,8 @@ def today(date: str = ""):
         return {"date": date or _cairo_today().isoformat(), "asked": date, "fallback": False, "matches": [],
                 "prev": None, "next": None, "error": "data_unavailable"}
     asked = date or _cairo_today().isoformat()
-    days = sorted({e["date"] for e in ents})
+    rows = [(lambda p: (p[0], p[1], e))(_cairo_parts(e)) for e in ents]
+    days = sorted({r[0] for r in rows})
     day, fallback = asked, False
     if day not in days:
         later = [d for d in days if d >= asked]
@@ -177,11 +178,9 @@ def today(date: str = ""):
             return {"date": asked, "asked": asked, "fallback": False, "matches": [],
                     "prev": days[-1] if days else None, "next": None}
         day, fallback = later[0], True
-    ms = [e for e in ents if e["date"] == day]
-    ms.sort(key=lambda e: (COMP_ORDER.get(e["competition"], 9), e["time"], e["home"]))
-    out = [{"date": e["date"], "time": e["time"], "competition": e["competition"],
-            "home": e["home"], "away": e["away"], "p": e["p"], "pick": e.get("pick"),
-            "result": e.get("result"), "conf": _conf(e["home"], e["away"], e["p"], e["competition"], e["date"])} for e in ms]
+    ms = [r for r in rows if r[0] == day]
+    ms.sort(key=lambda r: (COMP_ORDER.get(r[2]["competition"], 9), r[1], r[2]["home"]))
+    out = [_match(r[2], r[0], r[1]) for r in ms]
     i = days.index(day)
     return {"date": day, "asked": asked, "fallback": fallback, "matches": out,
             "prev": days[i - 1] if i > 0 else None, "next": days[i + 1] if i + 1 < len(days) else None}
@@ -195,22 +194,55 @@ def _conf(home, away, p, competition="", date=""):
         return None
 
 
-def _status(e, now):
-    if e.get("result"):
-        return "finished"
-    try:
-        kick = datetime.fromisoformat(e["date"] + "T" + e["time"])
-        return "started" if kick <= now else "upcoming"
-    except Exception:  # noqa: BLE001
-        return "upcoming"
-
-
-def _cairo_now():
+def _cairo_zone():
     try:
         from zoneinfo import ZoneInfo
-        return datetime.now(ZoneInfo("Africa/Cairo")).replace(tzinfo=None)
+        return ZoneInfo("Africa/Cairo")
     except Exception:  # noqa: BLE001
-        return (datetime.now(timezone.utc) + timedelta(hours=2)).replace(tzinfo=None)
+        return timezone(timedelta(hours=2))
+
+
+def _kickoff_utc(e):
+    """موعد انطلاق الماتش كـ UTC. المصدر الموثّق هو kickoff_utc؛ لو مش موجود بناخد التاريخ والوقت المخزنين كـ UTC."""
+    k = e.get("kickoff_utc")
+    if isinstance(k, str) and k:
+        try:
+            return datetime.fromisoformat(k.replace("Z", "+00:00")).astimezone(timezone.utc)
+        except Exception:  # noqa: BLE001
+            pass
+    try:
+        return datetime.fromisoformat(e["date"] + "T" + e["time"]).replace(tzinfo=timezone.utc)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _cairo_parts(e):
+    """(تاريخ القاهرة، الساعة في القاهرة HH:MM) — التاريخ بيتقلب لوحده للماتشات اللي بعد نص الليل."""
+    k = _kickoff_utc(e)
+    if k is None:
+        return e.get("date", ""), e.get("time", "")
+    loc = k.astimezone(_cairo_zone())
+    return loc.date().isoformat(), loc.strftime("%H:%M")
+
+
+def _status(e, now_utc):
+    if e.get("result"):
+        return "finished"
+    k = _kickoff_utc(e)
+    if k is None:
+        return "upcoming"
+    return "started" if k <= now_utc else "upcoming"
+
+
+def _match(e, cdate, ctime):
+    k = _kickoff_utc(e)
+    return {"date": cdate, "time": ctime, "tz": "Africa/Cairo",
+            "kickoff_utc": k.strftime("%Y-%m-%dT%H:%M:%SZ") if k else None,
+            "verified": e.get("verified", True) is not False,
+            "competition": e["competition"], "home": e["home"], "away": e["away"], "p": e["p"],
+            "pick": e.get("pick"), "result": e.get("result"),
+            "status": _status(e, datetime.now(timezone.utc)),
+            "conf": _conf(e["home"], e["away"], e["p"], e["competition"], e["date"])}
 
 
 @app.get("/api/feed")
@@ -218,10 +250,11 @@ def feed(min_matches: int = 4):
     """الصفحة الرئيسية: ماتشات النهاردة، ولو أقل من min_matches بنكمّل بالأيام اللي بعده.
     جوه كل يوم: القادمة الأول، وبعدين اللي بدأت/خلصت."""
     ents = _entries()
-    now = _cairo_now()
-    today_s = now.date().isoformat()
-    tomorrow_s = (now.date() + timedelta(days=1)).isoformat()
-    days_all = sorted({e["date"] for e in ents})
+    today_d = _cairo_today()
+    today_s = today_d.isoformat()
+    tomorrow_s = (today_d + timedelta(days=1)).isoformat()
+    rows = [(lambda p: (p[0], p[1], e))(_cairo_parts(e)) for e in ents]
+    days_all = sorted({r[0] for r in rows})
     if not days_all:
         return {"today": today_s, "days": [], "prev": None, "next": None, "error": "data_unavailable"}
     min_matches = max(1, min(min_matches, 12))
@@ -230,12 +263,9 @@ def feed(min_matches: int = 4):
     for d in shown:
         if total >= min_matches:
             break
-        ms = [e for e in ents if e["date"] == d]
+        ms = [r for r in rows if r[0] == d]
         rank = {"upcoming": 0, "started": 1, "finished": 2}
-        items = [{"date": e["date"], "time": e["time"], "competition": e["competition"], "home": e["home"],
-                  "away": e["away"], "p": e["p"], "pick": e.get("pick"), "result": e.get("result"),
-                  "status": _status(e, now),
-                  "conf": _conf(e["home"], e["away"], e["p"], e["competition"], e["date"])} for e in ms]
+        items = [_match(r[2], r[0], r[1]) for r in ms]
         items.sort(key=lambda x: (rank[x["status"]], COMP_ORDER.get(x["competition"], 9), x["time"], x["home"]))
         label = "النهاردة" if d == today_s else ("بكرة" if d == tomorrow_s else "")
         days.append({"date": d, "label": label, "matches": items})
@@ -354,6 +384,26 @@ def terms_page():
 @app.get("/contact")
 def contact_page():
     return _static_page("contact.html")
+
+
+_BRAND_DIR = ROOT / "api" / "static" / "brand"
+_BRAND_TYPES = {".png": "image/png", ".ico": "image/x-icon", ".zip": "application/zip"}
+
+
+@app.get("/brand")
+def brand_page():
+    if not (ROOT / "api" / "static" / "brand.html").is_file():
+        raise HTTPException(status_code=404)
+    return _static_page("brand.html")
+
+
+@app.get("/brand/{filename}")
+def brand_file(filename: str):
+    p = _BRAND_DIR / filename
+    if filename.startswith(".") or not p.is_file():
+        raise HTTPException(status_code=404)
+    return FileResponse(p, media_type=_BRAND_TYPES.get(p.suffix.lower(), "application/octet-stream"),
+                        headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.get("/og.png")
