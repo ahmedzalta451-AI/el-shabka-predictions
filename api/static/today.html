@@ -47,6 +47,7 @@
   .cf summary{cursor:pointer;color:var(--accent);font-size:13px;padding:8px 0 2px;min-height:32px}
   .cf ul{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.7}
   .cf li{padding:3px 0;border-bottom:1px solid var(--line)}.cf li.w{color:#f5b301}.cf li.k{color:var(--text)}
+  .cf li.gh{color:var(--accent);font-weight:700;border-bottom:none;padding-top:10px;list-style:none}
   .cf p{font-size:11px;color:var(--muted);margin:6px 0 0}
   .m.done{opacity:.78}
   .tg{font-style:normal;background:#1c2622;color:var(--muted);border-radius:999px;padding:1px 8px;margin-right:8px;font-size:11px}
@@ -88,8 +89,12 @@ function conf(c){
       + '<details><summary>ليه؟</summary><ul>' + why0 + '</ul><p>الأرقام دي من بيانات الموديل، مش تقدير.</p></details></div>';
   }
   const cl = c.level === "عالية" ? "hi" : c.level === "متوسطة" ? "mid" : "lo";
-  const why = (c.why || []).map(w => '<li class="' + (w.warn ? "w" : "k") + '">' + (w.warn ? "⚠ " : "✓ ") + esc(w.text) + '</li>').join("");
-  return '<div class="cf ' + cl + '"><div class="cfh"><b>ثقة ' + esc(c.level) + '</b><span>في الباقة دي (' + esc(c.band) + ') أعلى توقع كان صح <b>' + c.hit + '%</b> من ' + c.n + ' ماتش</span></div>'
+  const li = w => '<li class="' + (w.warn ? "w" : "k") + '">' + (w.warn ? "⚠ " : "✓ ") + esc(w.text) + '</li>';
+  const pos = (c.why || []).filter(w => !w.warn), neg = (c.why || []).filter(w => w.warn);
+  let why = "";
+  if(pos.length) why += '<li class="gh">اللي بيخلينا واثقين أكتر</li>' + pos.map(li).join("");
+  if(neg.length) why += '<li class="gh">اللي بيقلل ثقتنا</li>' + neg.map(li).join("");
+  return '<div class="cf ' + cl + '"><div class="cfh"><b>ثقة ' + esc(c.level) + '</b><span>التوقعات اللي زي دي بتصح <b>' + c.hit + '</b> مرة من كل 100</span></div>'
     + '<details><summary>ليه؟</summary><ul>' + why + '</ul><p>الأرقام دي من اختبار الموديل ومن بياناته، مش تقدير.</p></details></div>';
 }
 function card(m){

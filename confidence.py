@@ -73,31 +73,47 @@ def confidence(P, home, away, p, competition="", match_date=""):
     elif b:
         out.update({"band": b["bin"], "hit": round(b["hit"] * 100), "n": b["n"], "level": level(b["hit"])})
     why = out["why"]
-    # 1) الفرق بين أول وتاني احتمال
+    # 1) الموديل واخد قراره ولا محتار (الفرق بين أول وتاني اختيار)
     s = sorted(p, reverse=True)
+    labels = [home, "التعادل", away]
+    order = sorted(range(3), key=lambda i: -p[i])
+    lead, second = labels[order[0]], labels[order[1]]
     gap = round((s[0] - s[1]) * 100)
-    why.append({"warn": gap < 10, "text": f"الفرق بين أعلى احتمال وتاني احتمال {gap} نقطة" + (" (صغير، النتيجة ممكن تروح لأي اتجاه)" if gap < 10 else "")})
-    # 2) المسابقة في بيانات التدريب
+    if gap < 10:
+        why.append({"warn": True, "text": f"الموديل محتار: {lead} {round(s[0]*100)}% ووراه {second} {round(s[1]*100)}% على بعد {gap} نقاط بس، فالنتيجة ممكن تروح لأي اتجاه"})
+    else:
+        why.append({"warn": False, "text": f"الموديل مش محتار: {lead} {round(s[0]*100)}% وأقرب واحد وراه {second} {round(s[1]*100)}%"})
+    # 2) المسابقة دي الموديل اتدرب عليها ولا لأ
     if competition and trained(competition):
-        why.append({"warn": False, "text": f"{competition} موجود في بيانات تدريب الموديل"})
+        why.append({"warn": False, "text": f"الموديل بيعرف {competition} كويس لأنه اتدرب على ماتشاته"})
     elif competition:
-        why.append({"warn": True, "text": f"{competition} مش في بيانات التدريب (الموديل اتدرب على الدوريات المحلية بس)، فنسب الصح المقاسة مش بتنطبق عليه"})
-    # 3) عدد الماتشات + آخر ماتش لكل فريق
+        why.append({"warn": True, "text": f"{competition} مش من الدوريات اللي الموديل اتدرب عليها، فمش بنقدر نقيس نسبة صح التوقع هنا"})
+    # 3) قد إيه الموديل عارف كل فريق، وبياناته حديثة ولا لأ
     h, a = P.resolve(home), P.resolve(away)
     q10 = float(P.state["matches"].quantile(0.1))
     for name, rs in ((home, h), (away, a)):
         if rs is None:
-            why.append({"warn": True, "text": f"{name}: مفيش بيانات عنه في الموديل"}); continue
+            why.append({"warn": True, "text": f"الموديل ما شافش {name} قبل كده خالص، فالتوقع هنا مبني على معلومات ناقصة"}); continue
         n = int(P.state.loc[rs, "matches"])
         low = n < q10
-        why.append({"warn": low, "text": f"{name}: {n} ماتش في بيانات التدريب" + (f" (قليل، أقل من أغلب الفرق)" if low else "")})
+        if low:
+            why.append({"warn": True, "text": f"الموديل شاف {name} في {n} مباراة بس، أقل من أغلب الفرق، فبيعرفه أقل"})
+        else:
+            why.append({"warn": False, "text": f"الموديل شاف {name} في {n} مباراة، يعني بيعرفه كويس"})
         last = str(P.state.loc[rs, "last_date"])
         f = FORM.get(rs) or []
         if f:
             last = max(last, f[-1]["date"])
         d = _days(last, match_date) if match_date else None
         if d is not None and d >= 0:
-            why.append({"warn": d > 14, "text": f"{name}: آخر ماتش في بياناتنا من {d} يوم" + (" (فجوة طويلة)" if d > 14 else "")})
+            if d == 0:
+                why.append({"warn": False, "text": f"آخر ماتش لـ{name} عندنا النهاردة، فالبيانات حديثة جداً"})
+            elif d == 1:
+                why.append({"warn": False, "text": f"آخر ماتش لـ{name} عندنا إمبارح، فالبيانات حديثة"})
+            elif d > 14:
+                why.append({"warn": True, "text": f"آخر ماتش لـ{name} عندنا من {d} يوم، فجوة طويلة ممكن تكون الفورمة اتغيرت فيها"})
+            else:
+                why.append({"warn": False, "text": f"آخر ماتش لـ{name} عندنا من {d} يوم، فالبيانات حديثة"})
     # 4) لقاءات سابقة
     if h and a:
         key = "|".join(sorted([h, a]))
@@ -105,9 +121,18 @@ def confidence(P, home, away, p, competition="", match_date=""):
         if r:
             first = key.split("|")[0]
             hw, dr, aw = (r[0], r[1], r[2]) if first == h else (r[2], r[1], r[0])
-            why.append({"warn": False, "text": f"اتقابلوا {r[3]} مرة في البيانات: {home} فاز {hw}، تعادل {dr}، {away} فاز {aw}"})
+            base = f"اتقابلوا {r[3]} مرة: {home} فاز {hw}، تعادل {dr}، {away} فاز {aw}"
+            if r[3] >= 3 and dr >= hw and dr >= aw and dr * 5 >= r[3] * 2:
+                imp = "، فتاريخياً الماتش ده بيتقفل"
+            elif hw > aw and hw > dr:
+                imp = f"، فالتاريخ في صف {home}"
+            elif aw > hw and aw > dr:
+                imp = f"، فالتاريخ في صف {away}"
+            else:
+                imp = "، فمفيش كفة واضحة من التاريخ"
+            why.append({"warn": False, "text": base + imp})
         else:
-            why.append({"warn": True, "text": "ما اتقابلوش قبل كده في البيانات (مفيش تاريخ بينهم)"})
+            why.append({"warn": True, "text": "دي أول مرة يتقابلوا في البيانات، فمفيش تاريخ بينهم يرجّح كفة"})
     out["warns"] = sum(1 for w in why if w["warn"])
     return out
 
@@ -118,4 +143,4 @@ def short_line(c):
         return ""
     if c["level"] == "غير مقاس":
         return "ثقة غير مقاسة - المسابقة دي مش في بيانات الموديل"
-    return f"ثقة {c['level']} - في الباقة دي التوقع كان صح {c['hit']} مرة من كل 100"
+    return f"ثقة {c['level']} - التوقعات اللي زي دي بتصح {c['hit']} مرة من كل 100"
