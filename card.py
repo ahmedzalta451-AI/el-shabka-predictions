@@ -23,8 +23,11 @@ def font(kind, size):
     return _cache[key]
 
 
+_RESHAPER = arabic_reshaper.ArabicReshaper(configuration={"delete_harakat": False})   # عشان التنوين (ٍ) يفضل
+
+
 def ar(s):
-    return get_display(arabic_reshaper.reshape(s))
+    return get_display(_RESHAPER.reshape(s))
 
 
 def fit(d, text, kind, size, maxw):
@@ -163,7 +166,7 @@ def render_parallel(s, fmt="square"):
     y += sc(210)
     center(d, y, ar("عالم موازٍ"), font("ar", sc(64)), AMBER)
     center(d, y + sc(68), ar(s["league_name"] + " - " + ar_when(s["date"], "")), fit(d, ar(s["league_name"] + " - " + ar_when(s["date"], "")), "ar_r", sc(32), 940), MUTED)
-    y += sc(150) + (90 if story else 36)
+    y += sc(150) + (30 if story else 36)
     # النتيجة الحقيقية والمعكوسة
     for label, sco, col in (("اللي حصل فعلاً", s["real"], TEXT), ("لو اتعكست", s["flipped"], AMBER)):
         bh = sc(170)
@@ -172,7 +175,7 @@ def render_parallel(s, fmt="square"):
         line = f'{s["home"]}  {sco[0]}-{sco[1]}  {s["away"]}'
         center(d, y + sc(105), line, fit(d, line, "en", sc(46), 900), col)
         y += bh + sc(22)
-    y += sc(20) + (110 if story else 30)
+    y += sc(20) + (40 if story else 30)
     # الرقم اللي اتحرك أكتر
     m = s["move"]
     what = "حظوظ اللقب" if m["kind"] == "title" else "حظوظ الهبوط"
@@ -196,10 +199,28 @@ def render_parallel(s, fmt="square"):
     d.polygon([(ax + aw + sc(6), ay), (ax + aw - sc(22), ay - sc(24)), (ax + aw - sc(22), ay + sc(24))], fill=MUTED)
     d.text((x0 + wb + gap + wa / 2, y + sc(82)), ar("لو اتعكست"), font=font("ar_r", sc(30)), fill=col_after, anchor="mm")
     d.text((x0 + wb / 2, y + sc(82)), ar("في الحقيقة"), font=font("ar_r", sc(30)), fill=MUTED, anchor="mm")
+    if story and s.get("table"):
+        ty = int(y + 120)
+        rows = s["table"][:5]
+        rh2 = 62
+        d.rounded_rectangle((70, ty, W - 70, ty + 56 + rh2 * len(rows)), 26, fill=CARD, outline=LINE, width=2)
+        cx_b, cx_a = 640, 900
+        d.text((cx_b, ty + 30), ar("في الحقيقة"), font=font("ar_r", 26), fill=MUTED, anchor="mm")
+        d.text((cx_a, ty + 30), ar("لو اتعكست"), font=font("ar_r", 26), fill=AMBER, anchor="mm")
+        d.text((110, ty + 30), ar("الترتيب"), font=font("ar_r", 26), fill=MUTED, anchor="lm")
+        for i, r in enumerate(rows):
+            ry = ty + 56 + i * rh2 + rh2 / 2
+            if r["moved"]:
+                d.rounded_rectangle((84, ry - rh2 / 2 + 4, W - 84, ry + rh2 / 2 - 4), 14, fill=(20, 52, 40))
+            d.text((110, ry), r["team"], font=fit(d, r["team"], "en", 30, 380), fill=TEXT, anchor="lm")
+            zb = (255, 90, 90) if r.get("zone_before") else MUTED
+            za = (255, 90, 90) if r.get("zone_after") else (AMBER if r["moved"] else TEXT)
+            d.text((cx_b, ry), f'#{r["rank_before"]} | {r["pts_before"]} pts', font=font("en_r", 30), fill=zb, anchor="mm")
+            d.text((cx_a, ry), f'#{r["rank_after"]} | {r["pts_after"]} pts', font=font("en", 30), fill=za, anchor="mm")
     # سطر الأمانة
     foot1 = ar("سيناريو افتراضي مش حقيقي، الأرقام من محاكاة الموديل نفسه")
     foot2 = ar(f'{s["sims"]} محاكاة لباقي الموسم، والنتيجة الحقيقية اتعكست بس')
-    fy = H - (230 if story else 112)
+    fy = H - (205 if story else 112)
     center(d, fy, foot1, fit(d, foot1, "ar_r", sc(30) if not story else 32, 960), MUTED)
     center(d, fy + sc(46), foot2, fit(d, foot2, "ar_r", sc(28) if not story else 30, 960), MUTED)
     center(d, H - (90 if story else 36), "el.shabka", font("en", 34 if story else 26), C_HOME)

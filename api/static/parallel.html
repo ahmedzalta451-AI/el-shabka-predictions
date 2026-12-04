@@ -109,15 +109,22 @@ function moveLine(m){
   const w = m.kind === "title" ? "حظوظ اللقب" : "حظوظ الهبوط";
   return w + " " + T(m.team) + '<br><span class="lat"><em>' + f1(m.before) + "% → " + f1(m.after) + "%</em></span>";
 }
-function ranking(D){
+function rankList(D, ids, key, title, sub){
   const by = {}; D.scenarios.forEach(s => by[s.id] = s);
-  const list = (D.ranking || []).map(i => by[i]).filter(Boolean);
+  const list = (ids || []).map(i => by[i]).filter(Boolean);
   if(!list.length) return "";
-  let h = '<div class="rk"><h2>أكبر تأثير فراشة</h2><p class="s">ترتيب السيناريوهات اللي حسبناها بس (' + D.computed + ' ماتش اتلعبوا في آخر ' + D.window_days + ' يوم في الدوريات اللي بنحاكيها)، مش كل ماتش في الموسم. بنرتّب بأكبر تغيّر في رقم واحد، سواء حظوظ لقب أو حظوظ هبوط.</p>';
+  let h = '<div class="rk"><h2>' + title + '</h2><p class="s">' + sub + '</p>';
   list.forEach((s, i) => {
-    h += '<a class="ri" href="#s-' + esc(s.id) + '"><span class="no">' + (i+1) + '</span><span><b>' + esc(s.home) + ' ' + s.real[0] + '-' + s.real[1] + ' ' + esc(s.away) + '</b><small>لو اتعكست: ' + moveLine(s.move) + '</small></span></a>';
+    h += '<a class="ri" href="#s-' + esc(s.id) + '"><span class="no">' + (i+1) + '</span><span><b>' + esc(s.home) + ' ' + s.real[0] + '-' + s.real[1] + ' ' + esc(s.away) + '</b><small>لو اتعكست: ' + moveLine(s[key]) + '</small></span></a>';
   });
   return h + '</div>';
+}
+function ranking(D){
+  const scope = D.computed + ' ماتش اتلعبوا في آخر ' + D.window_days + ' يوم في الدوريات اللي بنحاكيها';
+  return rankList(D, D.ranking, "move", "أكبر تأثير فراشة",
+      'ترتيب السيناريوهات اللي حسبناها بس (' + scope + ')، مش كل ماتش في الموسم. بنرتّب بأكبر تغيّر في رقم واحد، سواء حظوظ لقب أو حظوظ هبوط.')
+    + rankList(D, D.ranking_title, "title_move", "أكبر تأثير على اللقب",
+      'نفس السيناريوهات المحسوبة (' + scope + ')، مترتبة بأكبر تغيّر في حظوظ اللقب بس.');
 }
 function card(s){
   let h = '<div class="sc" id="s-' + esc(s.id) + '"><div class="top"><span>' + esc(s.league_name) + ' · ' + esc(s.date) + '</span>' + (s.episode ? '<span class="ep">الحلقة ' + s.episode + '</span>' : '') + '</div>';

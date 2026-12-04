@@ -174,8 +174,9 @@ for lg, (name, n_teams, n_rel) in LEAGUES.items():
             move = {"kind": "title", "team": teams[it], "before": round(float(title[it]), 1), "after": round(float(title2[it]), 1)}
         else:
             move = {"kind": "rel", "team": teams[ir], "before": round(float(rel[ir]), 1), "after": round(float(rel2[ir]), 1)}
+        tmove = {"kind": "title", "team": teams[it], "before": round(float(title[it]), 1), "after": round(float(title2[it]), 1)}
         cands.append({
-            "pinned": pinned, "move": move, "id": f"{lg}-{d_iso.replace('-', '')}-{zlib.crc32((r['HomeTeam'] + '|' + r['AwayTeam']).encode()):08x}", "league": lg, "league_name": name, "date": d_iso, "home": r["HomeTeam"], "away": r["AwayTeam"],
+            "pinned": pinned, "move": move, "title_move": tmove, "id": f"{lg}-{d_iso.replace('-', '')}-{zlib.crc32((r['HomeTeam'] + '|' + r['AwayTeam']).encode()):08x}", "league": lg, "league_name": name, "date": d_iso, "home": r["HomeTeam"], "away": r["AwayTeam"],
             "real": [hg, ag], "flipped": [ag, hg], "n_moved": len(moved),
             "leader_before": teams[pos0[0]], "leader_after": teams[pos1[0]],
             "favourite_before": teams[int(title.argmax())], "favourite_after": teams[int(title2.argmax())],
@@ -206,8 +207,9 @@ impact = lambda c: (c["d_title"] + c["d_rel"] + c["n_moved"])
 swing = lambda c: max(c["d_title"], c["d_rel"])
 by_swing = sorted(cands, key=lambda c: -swing(c))
 ranking = by_swing[:5]                       # الترتيب: أكبر تأثير بين كل السيناريوهات اللي اتحسبت (مش كل ماتش في الموسم)
+ranking_title = sorted(cands, key=lambda c: -c["d_title"])[:3]      # ترتيب تاني: أكبر تغيّر في حظوظ اللقب بس
 chosen = [c for c in cands if c["pinned"]]
-for c in ranking:
+for c in ranking + ranking_title:
     if c not in chosen: chosen.append(c)
 def take(pred, key):
     if any(pred(c) for c in chosen): return           # النوع ده ظاهر بالفعل
@@ -226,13 +228,13 @@ for _ in range(MAX_SCEN):
 chosen.sort(key=lambda c: (not c["pinned"], -swing(c)))
 par = {"generated": out["generated"], "sims": N_SIMS, "season": out["season"], "seed": 2026,
        "note": "كل سيناريو بيعكس نتيجة ماتش اتلعب فعلاً ويشغّل نفس محاكاة الموسم بنفس العشوائية، فالفرق الوحيد هو النتيجة. تقييمات الموديل (Elo) ما بتتعدلش.",
-       "computed": len(cands), "window_days": WINDOW_DAYS, "ranking": [c["id"] for c in ranking],
+       "computed": len(cands), "window_days": WINDOW_DAYS, "ranking": [c["id"] for c in ranking], "ranking_title": [c["id"] for c in ranking_title],
        "scenarios": [{k: v for k, v in c.items() if k not in ("pinned",)} | {"episode": 1 if c["pinned"] else None} for c in chosen]}
 def _dn(c):
     c = copy.deepcopy(c)
     for k in ("home", "away", "leader_before", "leader_after", "favourite_before", "favourite_after"): c[k] = dn(c[k])
     for k in ("zone_in", "zone_out"): c[k] = [dn(t) for t in c[k]]
-    c["move"]["team"] = dn(c["move"]["team"])
+    c["move"]["team"] = dn(c["move"]["team"]); c["title_move"]["team"] = dn(c["title_move"]["team"])
     for k in ("table", "title", "rel"):
         for r in c[k]: r["team"] = dn(r["team"])
     return c
