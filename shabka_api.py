@@ -294,6 +294,16 @@ def simulation_page():
     return FileResponse(ROOT / "api" / "static" / "simulation.html")
 
 
+@app.get("/parallel")
+def parallel_page():
+    return FileResponse(ROOT / "api" / "static" / "parallel.html")
+
+
+@app.get("/api/parallel")
+def parallel():
+    return _json_file("parallel.json", {"scenarios": [], "error": "data_unavailable"})
+
+
 @app.get("/api/simulation")
 def simulation():
     """محاكاة باقي الموسم (data/simulation.json بيتبني بـ scripts/build_simulation.py)."""

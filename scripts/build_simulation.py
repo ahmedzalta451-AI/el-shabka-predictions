@@ -6,8 +6,8 @@ scripts/build_simulation.py - محاكاة باقي الموسم 1000 مرة ل�
 الاحتمالات من نفس الموديل (Predictor). أي دوري القايمة بتاعته مش كاملة بيتخطى.
 التشغيل:  python scripts/build_simulation.py
 """
-import csv, io, json, sys, urllib.request
-from datetime import date
+import copy, csv, io, json, sys, urllib.request
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -31,10 +31,40 @@ P = Predictor()
 rng = np.random.default_rng(2026)
 
 
+def simulate(pts, gd, probs, hi, ai, rng):
+    """نفس المحاكاة بالظبط. بترجّع نقاط كل محاكاة وترتيب كل فريق (0 = الأول)."""
+    n_teams = len(pts)
+    u = rng.random((N_SIMS, len(hi)))
+    outc = np.where(u < probs[:, 0], 0, np.where(u < probs[:, 0] + probs[:, 1], 1, 2))   # 0=H 1=D 2=A
+    margin = 1 + rng.geometric(0.6, size=outc.shape) - 1
+    P_ = np.tile(pts, (N_SIMS, 1)); G_ = np.tile(gd, (N_SIMS, 1))
+    for k in range(len(hi)):
+        o = outc[:, k]; m = margin[:, k]
+        P_[:, hi[k]] += np.where(o == 0, 3, np.where(o == 1, 1, 0))
+        P_[:, ai[k]] += np.where(o == 2, 3, np.where(o == 1, 1, 0))
+        G_[:, hi[k]] += np.where(o == 0, m, np.where(o == 2, -m, 0))
+        G_[:, ai[k]] += np.where(o == 2, m, np.where(o == 0, -m, 0))
+    score = P_ * 10000 + G_ * 10 + rng.random(P_.shape)       # النقاط، بعدين فرق الأهداف، بعدين قرعة
+    rank = (-score).argsort(axis=1).argsort(axis=1)            # 0 = الأول
+    return P_, rank
+
+
 def fetch(lg):
     url = f"https://football-data.co.uk/mmz4281/{SEASON}/{lg}.csv"
     raw = urllib.request.urlopen(url, timeout=30).read().decode("utf-8-sig", "replace")
     return [r for r in csv.DictReader(io.StringIO(raw)) if r.get("FTR") and r.get("HomeTeam")], url
+
+
+PINNED = [("SP1", "2026-12-02", "Barcelona", "Ath Madrid")]   # الحلقة 1 من سلسلة عالم موازٍ: لازم تفضل في الصفحة
+WINDOW_DAYS = 14        # السيناريوهات المرشحة = ماتشات آخر أسبوعين في كل دوري
+MAX_SCEN = 8
+cands = []
+POS = lambda a, g: sorted(range(len(a)), key=lambda i: (-a[i], -g[i]))   # الترتيب: النقاط ثم فرق الأهداف
+
+
+def iso(d):
+    dd, mm, yy = d.split("/"); yy = int(yy) + (2000 if int(yy) < 100 else 0)
+    return f"{yy:04d}-{int(mm):02d}-{int(dd):02d}"
 
 
 out = {"generated": date.today().isoformat(), "sims": N_SIMS, "season": "2026/27",
@@ -71,18 +101,8 @@ for lg, (name, n_teams, n_rel) in LEAGUES.items():
     order = [CLASSES.index(c) for c in ("H", "D", "A")]
     probs = probs[:, order]
     hi = np.array([idx[h] for h, a in rem]); ai = np.array([idx[a] for h, a in rem])
-    u = rng.random((N_SIMS, len(rem)))
-    outc = np.where(u < probs[:, 0], 0, np.where(u < probs[:, 0] + probs[:, 1], 1, 2))   # 0=H 1=D 2=A
-    margin = 1 + rng.geometric(0.6, size=outc.shape) - 1
-    P_ = np.tile(pts, (N_SIMS, 1)); G_ = np.tile(gd, (N_SIMS, 1))
-    for k in range(len(rem)):
-        o = outc[:, k]; m = margin[:, k]
-        P_[:, hi[k]] += np.where(o == 0, 3, np.where(o == 1, 1, 0))
-        P_[:, ai[k]] += np.where(o == 2, 3, np.where(o == 1, 1, 0))
-        G_[:, hi[k]] += np.where(o == 0, m, np.where(o == 2, -m, 0))
-        G_[:, ai[k]] += np.where(o == 2, m, np.where(o == 0, -m, 0))
-    score = P_ * 10000 + G_ * 10 + rng.random(P_.shape)       # النقاط، بعدين فرق الأهداف، بعدين قرعة
-    rank = (-score).argsort(axis=1).argsort(axis=1)            # 0 = الأول
+    state0 = copy.deepcopy(rng.bit_generator.state)   # حالة العشوائية قبل المحاكاة: السيناريوهات بتبدأ منها بالظبط
+    P_, rank = simulate(pts, gd, probs, hi, ai, rng)
     title = (rank == 0).mean(0) * 100
     top4 = (rank < 4).mean(0) * 100
     rel = (rank >= n_teams - n_rel).mean(0) * 100 if n_rel else np.zeros(n_teams)
@@ -99,9 +119,80 @@ for lg, (name, n_teams, n_rel) in LEAGUES.items():
             d, m, y = r["Date"].split("/"); y = int(y) + (2000 if int(y) < 100 else 0)
             dates.append(f"{y:04d}-{int(m):02d}-{int(d):02d}")
         except ValueError: pass
+    # ---- عالم موازٍ: نعكس نتيجة ماتش اتلعب ونشغّل نفس المحاكاة من نفس نقطة العشوائية، فالفرق الوحيد هو النتيجة ----
+    cut = (date.fromisoformat(max(dates)) - timedelta(days=WINDOW_DAYS)).isoformat()
+    pos0 = POS(pts, gd); rk0 = {i: k for k, i in enumerate(pos0)}
+    for r in rows:
+        try: d_iso = iso(r["Date"])
+        except ValueError: continue
+        hg, ag = int(r["FTHG"]), int(r["FTAG"])
+        pinned = (lg, d_iso, r["HomeTeam"], r["AwayTeam"]) in PINNED
+        if hg == ag or (d_iso < cut and not pinned): continue      # التعادل مفيهوش "عكس" واضح فمش بنعكسه
+        h, a = idx[r["HomeTeam"]], idx[r["AwayTeam"]]
+        pts2, gd2 = pts.copy(), gd.copy()
+        w, l, wg, lg_ = (h, a, hg, ag) if hg > ag else (a, h, ag, hg)       # الكسبان والخسران بالنتيجة الحقيقية
+        pts2[w] -= 3; pts2[l] += 3                                          # بعد العكس: الخسران هو اللي بيكسب
+        gd2[w] -= 2 * (wg - lg_); gd2[l] += 2 * (wg - lg_)
+        r2 = np.random.default_rng(); r2.bit_generator.state = copy.deepcopy(state0)
+        P2, rank2 = simulate(pts2, gd2, probs, hi, ai, r2)
+        title2 = (rank2 == 0).mean(0) * 100
+        rel2 = (rank2 >= n_teams - n_rel).mean(0) * 100 if n_rel else np.zeros(n_teams)
+        pos1 = POS(pts2, gd2); rk1 = {i: k for k, i in enumerate(pos1)}
+        moved = [i for i in range(n_teams) if rk0[i] != rk1[i]]
+        zone0 = {i for i in range(n_teams) if n_rel and rk0[i] >= n_teams - n_rel}
+        zone1 = {i for i in range(n_teams) if n_rel and rk1[i] >= n_teams - n_rel}
+        shown = sorted(set(moved) | {h, a}, key=lambda i: rk1[i])
+        top3 = sorted(range(n_teams), key=lambda i: -max(title[i], title2[i]))[:3]
+        top3 = sorted(top3, key=lambda i: -title[i])
+        cands.append({
+            "pinned": pinned, "league": lg, "league_name": name, "date": d_iso, "home": r["HomeTeam"], "away": r["AwayTeam"],
+            "real": [hg, ag], "flipped": [ag, hg], "n_moved": len(moved),
+            "leader_before": teams[pos0[0]], "leader_after": teams[pos1[0]],
+            "favourite_before": teams[int(title.argmax())], "favourite_after": teams[int(title2.argmax())],
+            "zone_in": sorted(teams[i] for i in zone1 - zone0), "zone_out": sorted(teams[i] for i in zone0 - zone1),
+            "d_title": float(np.abs(title2 - title).max()), "d_rel": float(np.abs(rel2 - rel).max()),
+            "remaining": len(rem), "sims": N_SIMS, "relegation_spots": n_rel,
+            "table": [{"team": teams[i], "rank_before": rk0[i] + 1, "rank_after": rk1[i] + 1,
+                       "pts_before": int(pts[i]), "pts_after": int(pts2[i]), "moved": rk0[i] != rk1[i],
+                       "zone_before": i in zone0, "zone_after": i in zone1,
+                       "in_match": i in (h, a)} for i in shown],
+            "title": [{"team": teams[i], "before": round(float(title[i]), 1), "after": round(float(title2[i]), 1)} for i in top3],
+            "rel": [{"team": teams[i], "before": round(float(rel[i]), 1), "after": round(float(rel2[i]), 1)}
+                    for i in sorted(range(n_teams), key=lambda i: -max(rel[i], rel2[i]))[:3]] if n_rel else [],
+        })
     out["leagues"].append({"code": lg, "name": name, "relegation_spots": n_rel, "played_matches": len(rows),
                            "remaining_matches": len(rem), "results_through": max(dates), "source_url": url,
                            "teams": t_out})
     print(lg, name, "played", len(rows), "left", len(rem), "through", max(dates), "leader", t_out[0]["team"], t_out[0]["title"])
+def kind_of(c):
+    if c["favourite_before"] != c["favourite_after"] or c["leader_before"] != c["leader_after"]: return "leader"
+    if c["zone_in"] or c["zone_out"]: return "relegation"
+    if c["d_title"] < 1.0 and c["d_rel"] < 2.0: return "nothing"
+    return "swing"
+
+
+for c in cands: c["kind"] = kind_of(c)
+impact = lambda c: (c["d_title"] + c["d_rel"] + c["n_moved"])
+chosen = [c for c in cands if c["pinned"]]
+def take(pred, key, kind_tag):
+    pool = [c for c in cands if c not in chosen and pred(c)]
+    if pool and len(chosen) < MAX_SCEN: chosen.append(sorted(pool, key=key)[0])
+take(lambda c: c["kind"] == "leader", lambda c: -impact(c), "leader")
+take(lambda c: c["kind"] == "relegation", lambda c: -impact(c), "relegation")
+take(lambda c: c["kind"] == "nothing", lambda c: (impact(c), c["league"]), "nothing")   # الأكتر "مفيش حاجة اتغيرت"
+# باقي الأماكن: أكبر تأثير، ومن دوريات مختلفة الأول
+for _ in range(MAX_SCEN):
+    if len(chosen) >= MAX_SCEN: break
+    used = {c["league"] for c in chosen}
+    pool = [c for c in cands if c not in chosen and c["kind"] in ("swing", "leader", "relegation") and impact(c) > 0]
+    pool.sort(key=lambda c: (c["league"] in used, -impact(c)))
+    if not pool: break
+    chosen.append(pool[0])
+par = {"generated": out["generated"], "sims": N_SIMS, "season": out["season"], "seed": 2026,
+       "note": "كل سيناريو بيعكس نتيجة ماتش اتلعب فعلاً ويشغّل نفس محاكاة الموسم بنفس العشوائية، فالفرق الوحيد هو النتيجة. تقييمات الموديل (Elo) ما بتتعدلش.",
+       "scenarios": [{k: v for k, v in c.items() if k not in ("pinned",)} | {"episode": 1 if c["pinned"] else None} for c in chosen]}
+(ROOT / "data" / "parallel.json").write_text(json.dumps(par, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+for c in chosen: print("scenario", c["kind"], c["league"], c["date"], c["home"], c["real"], c["away"], "dT=%.1f dR=%.1f moved=%d" % (c["d_title"], c["d_rel"], c["n_moved"]))
+
 (ROOT / "data" / "simulation.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("skipped:", [(s["code"], s["reason"]) for s in out["skipped"]])
