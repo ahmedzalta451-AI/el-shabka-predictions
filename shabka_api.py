@@ -77,6 +77,7 @@ def calibration():
     return {"bands": [{"band": b["bin"], "predicted": b["pred"], "hit_rate": b["hit"], "n": b["n"],
                        "level": CONF.level(b["hit"])} for b in CONF.BANDS],
             "rule": "عالية لو نسبة الصح >= 60%، متوسطة 45-60%، منخفضة أقل من 45%",
+            "scope": "الباقات اتقاست على الدوريات المحلية بس. مفيش قياس لدوري الأبطال، فالمستوى هناك 'غير مقاس'.",
             "source": "model/metrics.json (اختبار الموديل)"}
 
 

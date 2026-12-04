@@ -42,7 +42,7 @@
        border:1px solid var(--line);border-radius:10px;padding:10px 4px;font-size:13px}
   .dl a:active{background:var(--card2)}
   .cf{margin-top:10px;border-radius:10px;padding:10px;background:#0f1815;border-right:3px solid var(--muted)}
-  .cf.hi{border-color:#25d366}.cf.mid{border-color:#f5b301}.cf.lo{border-color:#ff8b8b}
+  .cf.lo0{border-color:#6b7d76}.cf.hi{border-color:#25d366}.cf.mid{border-color:#f5b301}.cf.lo{border-color:#ff8b8b}
   .cfh b:first-child{font-size:14px}.cfh span{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.6}
   .cf summary{cursor:pointer;color:var(--accent);font-size:13px;padding:8px 0 2px;min-height:32px}
   .cf ul{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.7}
@@ -82,6 +82,11 @@ function fmt(d){ const [y,m,dd] = d.split("-").map(Number); const w = new Date(D
   return DAYS[w] + " " + dd + " " + MONTHS[m-1] + " " + y; }
 function conf(c){
   if(!c || !c.level) return "";
+  if(c.level === "غير مقاس"){
+    const why0 = (c.why || []).map(w => '<li class="' + (w.warn ? "w" : "k") + '">' + (w.warn ? "⚠ " : "✓ ") + esc(w.text) + '</li>').join("");
+    return '<div class="cf lo0"><div class="cfh"><b>ثقة غير مقاسة</b><span>المسابقة دي مش في بيانات الموديل، فمعندناش نسبة صح مقاسة ليها</span></div>'
+      + '<details><summary>ليه؟</summary><ul>' + why0 + '</ul><p>الأرقام دي من بيانات الموديل، مش تقدير.</p></details></div>';
+  }
   const cl = c.level === "عالية" ? "hi" : c.level === "متوسطة" ? "mid" : "lo";
   const why = (c.why || []).map(w => '<li class="' + (w.warn ? "w" : "k") + '">' + (w.warn ? "⚠ " : "✓ ") + esc(w.text) + '</li>').join("");
   return '<div class="cf ' + cl + '"><div class="cfh"><b>ثقة ' + esc(c.level) + '</b><span>في الباقة دي (' + esc(c.band) + ') أعلى توقع كان صح <b>' + c.hit + '%</b> من ' + c.n + ' ماتش</span></div>'

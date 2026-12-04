@@ -11,7 +11,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 # المسابقات اللي موجودة في بيانات التدريب (الدوريات المحلية). دوري الأبطال مش فيها.
-TRAINED = {"الدوري الإنجليزي": "E0", "الدوري الإسباني": "SP1"}
+# أي مسابقة اسمها فيه الكلمات دي (أبطال أوروبا، كؤوس...) مش في البيانات، فنسب الباقات متقاسة عليها لأ.
+NOT_TRAINED_MARKERS = ("أبطال", "الأوروبي", "كأس", "كاس")
+
+
+def trained(competition):
+    return bool(competition) and not any(m in competition for m in NOT_TRAINED_MARKERS)
 
 
 def _load(path):
@@ -63,7 +68,9 @@ def confidence(P, home, away, p, competition="", match_date=""):
     top = max(p) * 100
     b = band_for(top)
     out = {"top": round(top), "why": []}
-    if b:
+    if competition and not trained(competition):
+        out.update({"level": "غير مقاس", "band": b["bin"] if b else "", "measured": False})
+    elif b:
         out.update({"band": b["bin"], "hit": round(b["hit"] * 100), "n": b["n"], "level": level(b["hit"])})
     why = out["why"]
     # 1) الفرق بين أول وتاني احتمال
@@ -71,10 +78,10 @@ def confidence(P, home, away, p, competition="", match_date=""):
     gap = round((s[0] - s[1]) * 100)
     why.append({"warn": gap < 10, "text": f"الفرق بين أعلى احتمال وتاني احتمال {gap} نقطة" + (" (صغير، النتيجة ممكن تروح لأي اتجاه)" if gap < 10 else "")})
     # 2) المسابقة في بيانات التدريب
-    if competition in TRAINED:
+    if competition and trained(competition):
         why.append({"warn": False, "text": f"{competition} موجود في بيانات تدريب الموديل"})
     elif competition:
-        why.append({"warn": True, "text": f"{competition} مش في بيانات التدريب (الموديل اتدرب على الدوريات المحلية بس)"})
+        why.append({"warn": True, "text": f"{competition} مش في بيانات التدريب (الموديل اتدرب على الدوريات المحلية بس)، فنسب الصح المقاسة مش بتنطبق عليه"})
     # 3) عدد الماتشات + آخر ماتش لكل فريق
     h, a = P.resolve(home), P.resolve(away)
     q10 = float(P.state["matches"].quantile(0.1))
@@ -106,7 +113,9 @@ def confidence(P, home, away, p, competition="", match_date=""):
 
 
 def short_line(c):
-    """سطر واحد للكارت (من غير رموز خاصة عشان الخط): ثقة متوسطة - في الباقة دي التوقع كان صح 53 مرة من كل 100"""
+    """سطر واحد للكارت (من غير رموز خاصة عشان الخط)."""
     if not c or "level" not in c:
         return ""
+    if c["level"] == "غير مقاس":
+        return "ثقة غير مقاسة - المسابقة دي مش في بيانات الموديل"
     return f"ثقة {c['level']} - في الباقة دي التوقع كان صح {c['hit']} مرة من كل 100"

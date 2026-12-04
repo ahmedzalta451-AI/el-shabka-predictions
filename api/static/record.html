@@ -26,6 +26,12 @@
   .r .pk{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-top:6px;gap:8px}
   .badge{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
   .badge.hit{background:#0e3b24;color:#25d366}.badge.miss{background:#3b1414;color:#ff8b8b}
+  .cal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin-bottom:10px}
+  .cal summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--accent);font-size:14px}
+  .cal table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}
+  .cal th{color:var(--muted);font-weight:400;padding:6px 2px;border-bottom:1px solid var(--line)}
+  .cal td{padding:8px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .calnote{color:var(--muted);font-size:12px;line-height:1.7;margin:8px 0}
   .empty{text-align:center;color:var(--muted);padding:26px 0}
   footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
 
@@ -38,6 +44,8 @@
     <p class="sub" id="note">بيحمّل…</p>
   </header>
   <div class="stats" id="stats"></div>
+  <details class="cal"><summary>جدول الثقة (إزاي بنحسبها)</summary><div id="cal"><p class="empty">بيحمّل…</p></div>
+    <p class="calnote">النسب دي اتقاست على الدوريات المحلية بس. لأي مسابقة الموديل ما اتدربش عليها (زي دوري الأبطال) المستوى بيبقى "غير مقاس" ومفيش معنى للنسب دي.</p></details>
   <div id="list"><p class="empty">بيحمّل…</p></div>
   <footer>التوقع = أعلى احتمال. بيتسجل قبل الماتش ومبيتعدلش بعد كده.</footer>
 </div>
@@ -49,6 +57,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 function fmt(d){ const [y,m,dd]=d.split("-").map(Number); return DAYS[new Date(Date.UTC(y,m-1,dd)).getUTCDay()]+" "+dd+" "+MONTHS[m-1]; }
 const PK = {H:"فوز صاحب الأرض", D:"تعادل", A:"فوز الضيف"};
 (async()=>{
+  if(location.hash === "#cal") document.querySelector(".cal").open = true;
+  try{ const c = await (await fetch("/api/calibration")).json();
+    $("cal").innerHTML = '<table><tr><th>أعلى احتمال</th><th>صح فعلًا</th><th>ماتشات</th><th>المستوى</th></tr>'
+      + c.bands.map(b => '<tr><td style="direction:ltr">' + esc(b.band) + '</td><td>' + (b.hit_rate*100).toFixed(1) + '%</td><td>' + b.n + '</td><td>' + esc(b.level) + '</td></tr>').join("") + '</table>';
+  }catch(e){ $("cal").innerHTML = '<p class="empty">الجدول مش متاح دلوقتي.</p>'; }
   let j; try{ j = await (await fetch("/api/record")).json(); }catch(e){ $("note").textContent=""; $("list").innerHTML='<p class="empty">حصلت مشكلة في التحميل.</p>'; return; }
   if(!j || j.error || !Array.isArray(j.entries)){ $("note").textContent = ""; $("list").innerHTML='<p class="empty">السجل مش متاح دلوقتي، جرّب كمان شوية.</p>'; return; }
   $("note").textContent = "كل توقع بيتسجل قبل الماتش، وبعدين نكتب النتيجة ونقول التوقع صح ولا غلط. بدأنا من " + (j.started ? fmt(j.started) : "-");
