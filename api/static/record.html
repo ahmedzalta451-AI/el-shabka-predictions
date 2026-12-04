@@ -58,8 +58,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 function fmt(d){ const [y,m,dd]=d.split("-").map(Number); return DAYS[new Date(Date.UTC(y,m-1,dd)).getUTCDay()]+" "+dd+" "+MONTHS[m-1]; }
 const PK = {H:"فوز صاحب الأرض", D:"تعادل", A:"فوز الضيف"};
 (async()=>{
-  let j; try{ j = await (await fetch("/api/record")).json(); }catch(e){ $("list").innerHTML='<p class="empty">حصلت مشكلة في التحميل.</p>'; return; }
-  $("note").textContent = "كل توقع بيتسجل قبل الماتش، وبعدين نكتب النتيجة ونقول التوقع صح ولا غلط. بدأنا من " + fmt(j.started);
+  let j; try{ j = await (await fetch("/api/record")).json(); }catch(e){ $("note").textContent=""; $("list").innerHTML='<p class="empty">حصلت مشكلة في التحميل.</p>'; return; }
+  if(!j || j.error || !Array.isArray(j.entries)){ $("note").textContent = ""; $("list").innerHTML='<p class="empty">السجل مش متاح دلوقتي، جرّب كمان شوية.</p>'; return; }
+  $("note").textContent = "كل توقع بيتسجل قبل الماتش، وبعدين نكتب النتيجة ونقول التوقع صح ولا غلط. بدأنا من " + (j.started ? fmt(j.started) : "-");
   const done = j.entries.filter(e => e.result), hits = done.filter(e => e.hit).length;
   $("stats").innerHTML = '<div><strong>' + done.length + '</strong><small>ماتش اتحسم</small></div>'
     + '<div><strong>' + hits + '</strong><small>توقع صح</small></div>'

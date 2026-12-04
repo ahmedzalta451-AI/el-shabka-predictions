@@ -65,6 +65,7 @@ function render(){
 }
 (async()=>{
   try{ D = await (await fetch("/api/simulation")).json(); }catch(e){ $("tbl").innerHTML='<p class="empty">حصلت مشكلة في التحميل.</p>'; return; }
+  if(!D || D.error || !D.leagues || !D.leagues.length){ $("tbl").innerHTML='<p class="empty">المحاكاة مش متاحة دلوقتي، جرّب كمان شوية.</p>'; return; }
   $("lg").innerHTML = D.leagues.map((l,i) => '<option value="' + i + '">' + esc(l.name) + '</option>').join("");
   $("lg").onchange = render;
   document.querySelectorAll("#sort button").forEach(b => b.onclick = () => {

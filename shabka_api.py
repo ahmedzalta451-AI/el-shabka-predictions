@@ -28,10 +28,31 @@ sys.path.insert(0, str(ROOT))
 from predictor import Predictor  # noqa: E402
 from datetime import datetime, timedelta, timezone  # noqa: E402
 
+# بنقفل صفحات التوثيق التلقائية (/docs, /openapi.json) عشان مفيش داعي تتعرض للعامة
 app = FastAPI(title="EL SHABKA Predictions API", version="1.0",
-              description="احتمالات فوز/تعادل/خسارة لأي ماتش بين فريقين")
+              docs_url=None, redoc_url=None, openapi_url=None)
 
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; "
+       "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+
+
+@app.middleware("http")
+async def security_headers(request, call_next):
+    try:
+        resp = await call_next(request)
+    except Exception:  # noqa: BLE001  رسالة عامة بدون أي تفاصيل داخلية
+        resp = JSONResponse({"detail": "حصلت مشكلة عندنا، جرّب بعد شوية."}, status_code=500)
+    h = resp.headers
+    h["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"
+    h["X-Content-Type-Options"] = "nosniff"
+    h["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    h["Content-Security-Policy"] = CSP
+    h["X-Frame-Options"] = "DENY"
+    h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    return resp
+
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Content-Type"])
 
 P = Predictor()          # بنحمّل الموديل مرة واحدة عند تشغيل السيرفر
 
@@ -41,10 +62,28 @@ class Match(BaseModel):
     away: str
 
 
+def _read_json(name: str):
+    """بيقرا ملف بيانات للقراءة بس. لو مش موجود أو بايظ بيرجع None بدل ما يوقع الصفحة."""
+    try:
+        return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "trained_until": P.trained_until,
-            "n_matches": P.n_matches, "teams": len(P.state)}
+    """السيرفر شغال + البيانات متحدثة لحد إمتى."""
+    rec, form, xg, sim = (_read_json(n) for n in ("record.json", "form.json", "xg_cards.json", "simulation.json"))
+    fresh = {
+        "record": rec.get("updated") if isinstance(rec, dict) else None,
+        "form": form.get("updated") if isinstance(form, dict) else None,
+        "xg": xg.get("updated") if isinstance(xg, dict) else None,
+        "simulation": sim.get("generated") if isinstance(sim, dict) else None,
+    }
+    ok = all(v for v in fresh.values())
+    return {"status": "ok" if ok else "degraded", "trained_until": P.trained_until,
+            "n_matches": P.n_matches, "teams": len(P.state), "data_updated": fresh,
+            "today": _cairo_today().isoformat()}
 
 
 @app.get("/api/teams")
@@ -60,12 +99,14 @@ def predict(m: Match):
     return r
 
 
-def _json_file(name: str):
-    path = ROOT / "data" / name
-    if not path.exists():
+def _json_file(name: str, empty=None):
+    """بيرجع الملف، ولو مش موجود/بايظ بيرجع `empty` (أو 404 لو مفيش) بدل 500."""
+    data = _read_json(name)
+    if data is None:
+        if empty is not None:
+            return JSONResponse(empty, headers={"Cache-Control": "no-store"})
         raise HTTPException(status_code=404, detail="مفيش بيانات")
-    return JSONResponse(json.loads(path.read_text(encoding="utf-8")),
-                        headers={"Cache-Control": "public, max-age=600"})
+    return JSONResponse(data, headers={"Cache-Control": "public, max-age=600"})
 
 
 @app.get("/api/form")
@@ -83,7 +124,7 @@ def xg():
 @app.get("/api/record")
 def record():
     """سجل التوقعات العلني."""
-    return _json_file("record.json")
+    return _json_file("record.json", {"entries": [], "started": "", "error": "data_unavailable"})
 
 
 COMP_ORDER = {"دوري أبطال أوروبا": 0, "الدوري الإنجليزي": 1, "الدوري الإسباني": 2}
@@ -98,7 +139,14 @@ def _cairo_today():
 
 
 def _entries():
-    return json.loads((ROOT / "data" / "record.json").read_text(encoding="utf-8"))["entries"]
+    data = _read_json("record.json")
+    raw = data.get("entries") if isinstance(data, dict) else None
+    need = ("date", "time", "competition", "home", "away", "p")
+    out = []
+    for e in raw if isinstance(raw, list) else []:
+        if isinstance(e, dict) and all(k in e for k in need) and isinstance(e["p"], list) and len(e["p"]) == 3:
+            out.append(e)
+    return out
 
 
 @app.get("/api/today")
@@ -106,6 +154,9 @@ def today(date: str = ""):
     """ماتشات اليوم (بتوقيت القاهرة) مرتبة: الأبطال، بعدين الإنجليزي، بعدين الإسباني، وكل واحد بالوقت.
     لو مفيش ماتشات في اليوم ده بيرجع أقرب يوم فيه ماتشات (fallback=true)."""
     ents = _entries()
+    if not ents:
+        return {"date": date or _cairo_today().isoformat(), "asked": date, "fallback": False, "matches": [],
+                "prev": None, "next": None, "error": "data_unavailable"}
     asked = date or _cairo_today().isoformat()
     days = sorted({e["date"] for e in ents})
     day, fallback = asked, False
@@ -176,7 +227,7 @@ def simulation_page():
 @app.get("/api/simulation")
 def simulation():
     """محاكاة باقي الموسم (data/simulation.json بيتبني بـ scripts/build_simulation.py)."""
-    return _json_file("simulation.json")
+    return _json_file("simulation.json", {"leagues": [], "skipped": [], "error": "data_unavailable"})
 
 
 @app.get("/shell.js")

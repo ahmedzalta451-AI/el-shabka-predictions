@@ -91,6 +91,7 @@ async function load(date){
     ? '<div class="notice">مفيش ماتشات النهاردة في الموديل، دي أقرب ماتشات جاية.</div>' : "";
   $("pv").disabled = !j.prev; $("nx").disabled = !j.next;
   $("pv").onclick = () => load(j.prev); $("nx").onclick = () => load(j.next);
+  if(j.error){ $("list").innerHTML = '<p class="empty">البيانات مش متاحة دلوقتي، جرّب كمان شوية.</p>'; return; }
   if(!j.matches.length){ $("list").innerHTML = '<p class="empty">مفيش ماتشات متسجلة لليوم ده.</p>'; return; }
   let html = "", last = "";
   for(const m of j.matches){
