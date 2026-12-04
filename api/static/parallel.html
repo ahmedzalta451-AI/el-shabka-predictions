@@ -98,7 +98,7 @@ function card(s){
       + '<span class="v' + zb + '">#' + r.rank_before + ' · ' + r.pts_before + '</span>'
       + '<span class="v a' + za + '">#' + r.rank_after + ' · ' + r.pts_after + '</span></div>';
   }
-  h += '</div>' + (s.hidden_moved ? '<p class="foot">و ' + s.hidden_moved + ' فرق تانية اتحركت مكان واحد بس ومش معروضة.</p>' : '') + '<p class="foot">الصفوف الملونة = فرق اتغيّر مكانها. الأحمر = منطقة الهبوط.</p>';
+  h += '</div>' + (s.hidden_moved ? '<p class="foot">و ' + s.hidden_moved + ' فرق تانية اتحركت أقل ومش معروضة.</p>' : '') + '<p class="foot">الصفوف الملونة = فرق اتغيّر مكانها. الأحمر = منطقة الهبوط.</p>';
   h += '<h3>حظوظ اللقب (أعلى 3)</h3>' + oddsRows(s.title, "الفريق");
   if(s.relegation_spots && (s.kind === "relegation" || s.d_rel >= 5)) h += '<h3>حظوظ الهبوط (أعلى 3)</h3>' + oddsRows(s.rel, "الفريق");
   h += '<p class="foot">باقي ' + s.remaining + ' ماتش · ' + s.sims + ' محاكاة</p></div>';
