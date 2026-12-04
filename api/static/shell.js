@@ -26,15 +26,21 @@
   + '.dr-open .dr{transform:none}.dr-open .dr-bg{opacity:1;pointer-events:auto}'
   + '.dr-h{padding:22px 18px 16px;border-bottom:1px solid #22322c}.dr-h b{display:block;font-size:22px;color:#25d366}.dr-h small{color:#8fa8a0;font-size:12px}'
   + '.dr a{display:flex;align-items:center;gap:14px;padding:0 18px;min-height:54px;color:#e9f2ee;text-decoration:none;font-size:16px}'
+  + '.dr-f{margin-top:auto;border-top:1px solid #22322c;padding:8px 0 calc(12px + env(safe-area-inset-bottom))}.dr .dr-f a{min-height:44px;font-size:14px;color:#8fa8a0}'
+  + '.shf{text-align:center;padding:18px 0 4px;font-size:12px;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#5d746c}.shf a{color:#8fa8a0;text-decoration:none;padding:10px 8px;display:inline-block}.shf span{margin:0 2px}'
   + '.dr a:active{background:#18231f}.dr a.on{color:#25d366;background:#13241c;font-weight:700}';
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var here = location.pathname.replace(/\/$/, "") || "/";
+  var FOOT = [{href:"/privacy",label:"الخصوصية"},{href:"/terms",label:"الشروط"},{href:"/contact",label:"تواصل معانا"}];
   var items = MENU.map(function(m){
     return '<a href="'+m.href+'"'+(m.href===here?' class="on"':'')+'>'+m.icon+'<span>'+m.label+'</span></a>';
   }).join("");
   var wrap = document.createElement("div");
-  wrap.innerHTML = '<div class="dr-bg"></div><aside class="dr" aria-label="القايمة"><div class="dr-h"><b>الشبكة</b><small>EL SHABKA</small></div>'+items+'</aside>';
+  wrap.innerHTML = '<div class="dr-bg"></div><aside class="dr" aria-label="القايمة"><div class="dr-h"><b>الشبكة</b><small>EL SHABKA</small></div>'+items+'<div class="dr-f">'+FOOT.map(function(l){return '<a href="'+l.href+'">'+l.label+'</a>';}).join("")+'</div></aside>';
   document.body.appendChild(wrap);
+  var ft = document.createElement("footer"); ft.className = "shf";
+  ft.innerHTML = FOOT.map(function(l){return '<a href="'+l.href+'">'+l.label+'</a>';}).join("<span>·</span>");
+  document.body.appendChild(ft);
   var tb = document.createElement("nav"); tb.className = "tabbar"; tb.setAttribute("aria-label","التنقل");
   tb.innerHTML = TABS.map(function(t){
     var on = t.href === here;

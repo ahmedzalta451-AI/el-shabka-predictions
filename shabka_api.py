@@ -319,3 +319,43 @@ def shell_js():
 @app.get("/predict")
 def predict_page():
     return FileResponse(ROOT / "api" / "static" / "index.html")
+
+
+def _static_page(name):
+    return FileResponse(ROOT / "api" / "static" / name, headers={"Cache-Control": "public, max-age=300"})
+
+
+@app.get("/privacy")
+def privacy_page():
+    return _static_page("privacy.html")
+
+
+@app.get("/terms")
+def terms_page():
+    return _static_page("terms.html")
+
+
+@app.get("/contact")
+def contact_page():
+    return _static_page("contact.html")
+
+
+@app.get("/og.png")
+def og_image():
+    return FileResponse(ROOT / "assets" / "og.png", media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
+
+
+_SITE = "https://el-shabka-predictions-api.vercel.app"
+_PAGES = ["/", "/predict", "/record", "/simulation", "/parallel", "/privacy", "/terms", "/contact"]
+
+
+@app.get("/robots.txt")
+def robots():
+    return Response("User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: " + _SITE + "/sitemap.xml\n", media_type="text/plain")
+
+
+@app.get("/sitemap.xml")
+def sitemap():
+    body = "".join(f"<url><loc>{_SITE}{p}</loc></url>" for p in _PAGES)
+    return Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>",
+                    media_type="application/xml")
