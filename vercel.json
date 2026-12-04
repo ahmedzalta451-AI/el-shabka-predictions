@@ -1,7 +1,7 @@
 {
   "functions": {
     "shabka_api.py": {
-      "includeFiles": "{model/**,data/**,api/static/**,common.py,predictor.py,card.py,assets/**}",
+      "includeFiles": "{model/**,data/**,api/static/**,common.py,predictor.py,card.py,confidence.py,assets/**}",
       "maxDuration": 60
     }
   }

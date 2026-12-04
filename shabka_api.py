@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from predictor import Predictor  # noqa: E402
+import confidence as CONF  # noqa: E402
 from datetime import datetime, timedelta, timezone  # noqa: E402
 
 # بنقفل صفحات التوثيق التلقائية (/docs, /openapi.json) عشان مفيش داعي تتعرض للعامة
@@ -68,6 +69,15 @@ def _read_json(name: str):
         return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         return None
+
+
+@app.get("/api/calibration")
+def calibration():
+    """جدول المعايرة: نسبة صحة أعلى توقع في كل باقة (من اختبار الموديل على 7,840 ماتش)."""
+    return {"bands": [{"band": b["bin"], "predicted": b["pred"], "hit_rate": b["hit"], "n": b["n"],
+                       "level": CONF.level(b["hit"])} for b in CONF.BANDS],
+            "rule": "عالية لو نسبة الصح >= 60%، متوسطة 45-60%، منخفضة أقل من 45%",
+            "source": "model/metrics.json (اختبار الموديل)"}
 
 
 @app.get("/api/health")
@@ -170,10 +180,18 @@ def today(date: str = ""):
     ms.sort(key=lambda e: (COMP_ORDER.get(e["competition"], 9), e["time"], e["home"]))
     out = [{"date": e["date"], "time": e["time"], "competition": e["competition"],
             "home": e["home"], "away": e["away"], "p": e["p"], "pick": e.get("pick"),
-            "result": e.get("result")} for e in ms]
+            "result": e.get("result"), "conf": _conf(e["home"], e["away"], e["p"], e["competition"], e["date"])} for e in ms]
     i = days.index(day)
     return {"date": day, "asked": asked, "fallback": fallback, "matches": out,
             "prev": days[i - 1] if i > 0 else None, "next": days[i + 1] if i + 1 < len(days) else None}
+
+
+def _conf(home, away, p, competition="", date=""):
+    """مقياس الثقة؛ لو حصل أي خطأ بيرجع None والصفحة تكمل عادي."""
+    try:
+        return CONF.confidence(P, home, away, p, competition, date)
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def _status(e, now):
@@ -215,7 +233,8 @@ def feed(min_matches: int = 4):
         rank = {"upcoming": 0, "started": 1, "finished": 2}
         items = [{"date": e["date"], "time": e["time"], "competition": e["competition"], "home": e["home"],
                   "away": e["away"], "p": e["p"], "pick": e.get("pick"), "result": e.get("result"),
-                  "status": _status(e, now)} for e in ms]
+                  "status": _status(e, now),
+                  "conf": _conf(e["home"], e["away"], e["p"], e["competition"], e["date"])} for e in ms]
         items.sort(key=lambda x: (rank[x["status"]], COMP_ORDER.get(x["competition"], 9), x["time"], x["home"]))
         label = "النهاردة" if d == today_s else ("بكرة" if d == tomorrow_s else "")
         days.append({"date": d, "label": label, "matches": items})
@@ -246,7 +265,8 @@ def card_image(home: str, away: str, date: str = "", format: str = "story", down
             raise HTTPException(status_code=404, detail=r.get("error", "فريق غير معروف"))
         pr = r["probabilities"]
         p, league, d, t, h, a = [pr["home_win"], pr["draw"], pr["away_win"]], r["league"], date, "", r["home"], r["away"]
-    png = card.render(h, a, league, d, t, p, format)
+    line = CONF.short_line(_conf(h, a, p, league, d))
+    png = card.render(h, a, league, d, t, p, format, line)
     headers = {"Cache-Control": "public, max-age=600"}
     if download:
         headers["Content-Disposition"] = "attachment; filename=" + f"el-shabka-{h}-vs-{a}-{format}.png".replace(" ", "_").replace("'", "")

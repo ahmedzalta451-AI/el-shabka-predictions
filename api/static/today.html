@@ -41,6 +41,13 @@
   .dl a{flex:1;text-align:center;text-decoration:none;color:var(--text);background:transparent;
        border:1px solid var(--line);border-radius:10px;padding:10px 4px;font-size:13px}
   .dl a:active{background:var(--card2)}
+  .cf{margin-top:10px;border-radius:10px;padding:10px;background:#0f1815;border-right:3px solid var(--muted)}
+  .cf.hi{border-color:#25d366}.cf.mid{border-color:#f5b301}.cf.lo{border-color:#ff8b8b}
+  .cfh b:first-child{font-size:14px}.cfh span{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.6}
+  .cf summary{cursor:pointer;color:var(--accent);font-size:13px;padding:8px 0 2px;min-height:32px}
+  .cf ul{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.7}
+  .cf li{padding:3px 0;border-bottom:1px solid var(--line)}.cf li.w{color:#f5b301}.cf li.k{color:var(--text)}
+  .cf p{font-size:11px;color:var(--muted);margin:6px 0 0}
   .m.done{opacity:.78}
   .tg{font-style:normal;background:#1c2622;color:var(--muted);border-radius:999px;padding:1px 8px;margin-right:8px;font-size:11px}
   .empty{text-align:center;color:var(--muted);padding:30px 0}
@@ -73,6 +80,13 @@ const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function fmt(d){ const [y,m,dd] = d.split("-").map(Number); const w = new Date(Date.UTC(y,m-1,dd)).getUTCDay();
   return DAYS[w] + " " + dd + " " + MONTHS[m-1] + " " + y; }
+function conf(c){
+  if(!c || !c.level) return "";
+  const cl = c.level === "عالية" ? "hi" : c.level === "متوسطة" ? "mid" : "lo";
+  const why = (c.why || []).map(w => '<li class="' + (w.warn ? "w" : "k") + '">' + (w.warn ? "⚠ " : "✓ ") + esc(w.text) + '</li>').join("");
+  return '<div class="cf ' + cl + '"><div class="cfh"><b>ثقة ' + esc(c.level) + '</b><span>في الباقة دي (' + esc(c.band) + ') أعلى توقع كان صح <b>' + c.hit + '%</b> من ' + c.n + ' ماتش</span></div>'
+    + '<details><summary>ليه؟</summary><ul>' + why + '</ul><p>الأرقام دي من اختبار الموديل ومن بياناته، مش تقدير.</p></details></div>';
+}
 function card(m){
   const pc = m.p.map(v => Math.round(v*100)); pc[pc.indexOf(Math.max(...pc))] += 100 - pc.reduce((a,b)=>a+b,0);
   const mx = Math.max(...pc), cols = ["var(--home)","var(--draw)","var(--away)"];
@@ -87,7 +101,7 @@ function card(m){
     + '<div class="bar">' + pc.map((v,i)=>'<b style="width:'+v+'%;background:'+cols[i]+'"></b>').join("") + '</div>'
     + '<div class="pc">' + pc.map((v,i)=>'<div class="' + (v===mx?"top1":"") + '" style="color:' + cols[i] + '"><strong>' + v + '%</strong><small style="color:var(--muted)">'
         + [esc(m.home), "تعادل", esc(m.away)][i] + '</small></div>').join("") + '</div>'
-    + res
+    + res + conf(m.conf)
     + '<div class="dl"><a href="/api/card?' + q + '&format=story&download=1" download>⬇ ستوري</a>'
     + '<a href="/api/card?' + q + '&format=square&download=1" download>⬇ مربع</a></div></div>';
 }
@@ -126,6 +140,7 @@ async function load(date){
     }
   }
   $("list").innerHTML = html;
+  if(location.hash === "#why"){ const d = document.querySelectorAll(".cf details"); const x = d[1] || d[0]; if(x){ x.open = true; x.scrollIntoView({block:"center"}); } }
 }
 load(new URLSearchParams(location.search).get("date") || "");
 </script>

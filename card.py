@@ -69,7 +69,7 @@ def center(d, y, text, f, fill, w=1080):
     d.text((w / 2, y), text, font=f, fill=fill, anchor="mm")
 
 
-def render(home, away, league, date, time, p, fmt="story"):
+def render(home, away, league, date, time, p, fmt="story", conf_line=""):
     """p = [home, draw, away] كنسب 0..1"""
     W = 1080
     H = 1920 if fmt == "story" else 1080
@@ -130,8 +130,10 @@ def render(home, away, league, date, time, p, fmt="story"):
         d.rounded_rectangle((bx1 - wfill, by - 9, bx1, by + 9), 9, fill=col)
         y += rh
 
+    if conf_line:
+        center(d, y + (22 if story else 20), ar(conf_line), fit(d, ar(conf_line), "ar_r", 30 if story else 24, 940), MUTED)
     foot = ar("احتمالات من موديل إحصائي، مش ضمان") 
-    center(d, H - (150 if story else 62), foot, font("ar_r", 30 if story else 24), MUTED)
+    center(d, H - (150 if story else 24), foot, font("ar_r", 30 if story else 24), MUTED)
     if story:
         center(d, H - 90, "el.shabka", font("en", 36), C_HOME)
     buf = io.BytesIO()
