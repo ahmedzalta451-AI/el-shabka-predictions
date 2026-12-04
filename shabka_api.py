@@ -13,11 +13,14 @@ api/main.py — الـ API بتاع توقعات الشبكة (FastAPI)
 افتح:        http://127.0.0.1:8000
 """
 
+import base64
 import json
+import os
 import sys
+import urllib.request
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel
@@ -136,6 +139,75 @@ def xg():
 def record():
     """سجل التوقعات العلني."""
     return _json_file("record.json", {"entries": [], "started": "", "error": "data_unavailable"})
+
+
+# ---------------------------------------------------------------- auto-recorded results
+# تشغيل تلقائي: Vercel بينادي الراوت ده كل ١٥ دقيقة، بيسجّل نتيجة أي ماتش خلص،
+# وبعدين بيعمل كوميت لملف data/record.json على جيتهاب (التوكن في GH_COMMIT_TOKEN).
+CRON_REPO = "ahmedzalta451-AI/el-shabka-predictions"
+CRON_PATH = "data/record.json"
+CRON_BRANCH = "main"
+
+
+def _gh_headers(token):
+    return {"Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "el-shabka-auto-results"}
+
+
+def _gh_get_file(token):
+    url = "https://api.github.com/repos/%s/contents/%s?ref=%s" % (CRON_REPO, CRON_PATH, CRON_BRANCH)
+    req = urllib.request.Request(url, headers=_gh_headers(token))
+    with urllib.request.urlopen(req, timeout=20) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    return base64.b64decode(data["content"]).decode("utf-8"), data["sha"]
+
+
+def _gh_put_file(token, text, sha, message):
+    url = "https://api.github.com/repos/%s/contents/%s" % (CRON_REPO, CRON_PATH)
+    body = json.dumps({"message": message, "branch": CRON_BRANCH, "sha": sha,
+                       "content": base64.b64encode(text.encode("utf-8")).decode("ascii")}).encode("utf-8")
+    req = urllib.request.Request(url, data=body, method="PUT",
+                                 headers=dict(_gh_headers(token), **{"Content-Type": "application/json"}))
+    with urllib.request.urlopen(req, timeout=25) as r:
+        return json.loads(r.read().decode("utf-8"))["commit"]["sha"]
+
+
+def _auto_results_module():
+    import importlib.util
+    path = ROOT / "scripts" / "auto_results.py"
+    spec = importlib.util.spec_from_file_location("auto_results", str(path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@app.get("/api/cron/results")
+def cron_results(request: Request):
+    """بيسجّل نتايج الماتشات اللي خلصت. بيتنادى من Vercel schedule بسر في الهيدر."""
+    secret = os.environ.get("CRON_SECRET", "")
+    if not secret or request.headers.get("authorization") != "Bearer " + secret:
+        raise HTTPException(status_code=401, detail="unauthorized")
+    token = os.environ.get("GH_COMMIT_TOKEN", "")
+    if not token:
+        return JSONResponse({"ok": False, "error": "no commit token configured"}, status_code=500)
+    try:
+        text, sha = _gh_get_file(token)
+        record = json.loads(text)
+        mod = _auto_results_module()
+        changed, log, meta = mod.compute(record)
+    except Exception as exc:  # noqa: BLE001 - أي فشل: مفيش كتابة، ونحاول تاني المرة الجاية
+        return JSONResponse({"ok": False, "changed": False, "error": str(exc)[:300]}, status_code=502)
+    commit = None
+    if changed:
+        try:
+            new_text = json.dumps(record, ensure_ascii=False, indent=1)
+            done = ", ".join("%s %s" % (r["fixture"].split(" ", 1)[-1], r["score"]) for r in meta["recorded"])
+            commit = _gh_put_file(token, new_text, sha, ("Auto-record results: " + done)[:120])
+        except Exception as exc:  # noqa: BLE001
+            return JSONResponse({"ok": False, "changed": True, "commit": None,
+                                 "error": str(exc)[:300], "log": log}, status_code=502)
+    return {"ok": True, "changed": changed, "commit": commit, "log": log, "meta": meta}
 
 
 COMP_ORDER = {"دوري أبطال أوروبا": 0, "الدوري الإنجليزي": 1, "الدوري الإسباني": 2}

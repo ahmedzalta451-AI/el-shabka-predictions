@@ -1,8 +1,15 @@
 {
   "functions": {
     "shabka_api.py": {
-      "includeFiles": "{model/**,data/**,api/static/**,common.py,predictor.py,card.py,confidence.py,assets/**}",
+      "includeFiles": "{model/**,data/**,api/static/**,common.py,predictor.py,card.py,confidence.py,assets/**,scripts/auto_results.py}",
       "maxDuration": 60
+    }
+  },
+  "schedules": {
+    "results": {
+      "schedule": "*/15 * * * *",
+      "path": "/api/cron/results",
+      "requestMethod": "GET"
     }
   }
 }

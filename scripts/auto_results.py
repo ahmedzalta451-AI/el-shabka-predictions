@@ -218,19 +218,23 @@ def res_of(hg, ag):
     return "H" if hg > ag else ("D" if hg == ag else "A")
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--dry-run", action="store_true")
-    args = ap.parse_args(argv)
+def compute(record, now=None):
+    """Work out the results that can be written, in place. Returns (changed, log, meta).
 
-    now = datetime.now(timezone.utc)
-    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    Reads nothing from disk and writes nothing: the CLI and the scheduled function share it.
+    """
+    log = []
+    meta = {"checked": 0, "espn_pages": 0, "bbc_pages": 0, "sources_ok": False,
+            "recorded": [], "states": [], "skipped": []}
+    now = now or datetime.now(timezone.utc)
     entries = record.get("entries", [])
 
     todo = [e for e in entries if pending(e, now) or correction_candidate(e, now)]
-    print("checked at %sZ, %d fixture(s) to look at" % (now.strftime("%Y-%m-%dT%H:%M"), len(todo)))
+    meta["checked"] = len(todo)
+    log.append("checked at %sZ, %d fixture(s) to look at"
+               % (now.strftime("%Y-%m-%dT%H:%M"), len(todo)))
     if not todo:
-        return 0
+        return False, log, meta
 
     espn_cache, bbc_cache = {}, {}
     for e in todo:
@@ -247,13 +251,14 @@ def main(argv=None):
     for d in list(bbc_cache):
         bbc_cache[d] = bbc_day(d)
 
-    espn_ok = sum(1 for v in espn_cache.values() if v is not None)
-    bbc_ok = sum(1 for v in bbc_cache.values() if v is not None)
-    print("sources: ESPN %d/%d pages, BBC %d/%d pages" % (
-        espn_ok, len(espn_cache), bbc_ok, len(bbc_cache)))
-    if not espn_ok and not bbc_ok:
-        print("no source reachable, nothing written")
-        return 0
+    meta["espn_pages"] = sum(1 for v in espn_cache.values() if v is not None)
+    meta["bbc_pages"] = sum(1 for v in bbc_cache.values() if v is not None)
+    meta["sources_ok"] = bool(meta["espn_pages"] or meta["bbc_pages"])
+    log.append("sources: ESPN %d/%d pages, BBC %d/%d pages"
+               % (meta["espn_pages"], len(espn_cache), meta["bbc_pages"], len(bbc_cache)))
+    if not meta["sources_ok"]:
+        log.append("no source reachable, nothing written")
+        return False, log, meta
 
     changed = False
     last_write = None
@@ -277,7 +282,7 @@ def main(argv=None):
 
         label = "%s %s-%s" % (e.get("date"), e.get("home"), e.get("away"))
         if not reports:
-            print("  %s: no report yet" % label)
+            log.append("  %s: no report yet" % label)
             continue
 
         fts = [(src, r) for src, r in reports if r.get("state") == "FT"]
@@ -286,31 +291,36 @@ def main(argv=None):
         if fts:
             scores = {(r["hg"], r["ag"]) for src, r in fts}
             if len(scores) > 1:
-                print("  %s: sources disagree %s - nothing written" % (label, sorted(scores)))
+                log.append("  %s: sources disagree %s - nothing written" % (label, sorted(scores)))
+                meta["skipped"].append({"fixture": label, "why": "sources disagree"})
                 continue
             hg, ag = scores.pop()
             srcs = sorted({src for src, _ in fts})
             old = e.get("result")
             if old and (old.get("hg"), old.get("ag")) == (hg, ag):
-                print("  %s: already %d-%d, unchanged" % (label, hg, ag))
+                log.append("  %s: already %d-%d, unchanged" % (label, hg, ag))
                 continue
             if old:
                 if not (len(srcs) >= 2 or srcs == ["ESPN"]):
-                    print("  %s: single-source correction (%s) not applied" % (label, ",".join(srcs)))
+                    log.append("  %s: single-source correction (%s) not applied" % (label, ",".join(srcs)))
+                    meta["skipped"].append({"fixture": label, "why": "single-source correction"})
                     continue
                 e.setdefault("result_history", []).append({
                     "hg": old.get("hg"), "ag": old.get("ag"), "res": old.get("res"),
                     "source": e.get("result_source"), "recorded_at": e.get("result_recorded_at")})
-                print("  %s: CORRECTION %s -> %d-%d (%s)" % (
+                log.append("  %s: CORRECTION %s -> %d-%d (%s)" % (
                     label, "%s-%s" % (old.get("hg"), old.get("ag")), hg, ag, "+".join(srcs)))
             else:
-                print("  %s: record %d-%d (%s)" % (label, hg, ag, "+".join(srcs)))
+                log.append("  %s: record %d-%d (%s)" % (label, hg, ag, "+".join(srcs)))
             e["result"] = {"hg": hg, "ag": ag, "res": res_of(hg, ag)}
             e["hit"] = bool(e.get("pick")) and e["pick"] == e["result"]["res"]
             e["result_source"] = " + ".join(srcs)
             e["result_recorded_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
             for k in ("state", "state_source", "state_recorded_at"):
                 e.pop(k, None)
+            meta["recorded"].append({"fixture": label, "score": "%d-%d" % (hg, ag),
+                                     "source": e["result_source"], "hit": e["hit"],
+                                     "correction": bool(old)})
             changed = True
             last_write = now
             continue
@@ -319,27 +329,38 @@ def main(argv=None):
         if known:
             state = known[0]
             if e.get("state") != state:
-                print("  %s: %s - no score written" % (label, state))
+                log.append("  %s: %s - no score written" % (label, state))
                 e["state"] = state
                 e["state_source"] = "+".join(sorted({src for src, r in reports
                                                      if r.get("state") == state}))
                 e["state_recorded_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+                meta["states"].append({"fixture": label, "state": state})
                 changed = True
             continue
 
-        print("  %s: no final score yet" % label)
+        log.append("  %s: no final score yet" % label)
 
-    if not changed:
-        print("no change")
-        return 0
-
-    if last_write is not None:
+    if changed and last_write is not None:
         record["updated"] = last_write.astimezone(CAIRO).date().isoformat()
+    if not changed:
+        log.append("no change")
+    return changed, log, meta
 
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args(argv)
+
+    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    changed, log, meta = compute(record)
+    for line in log:
+        print(line)
+    if not changed:
+        return 0
     if args.dry_run:
         print("dry run: nothing written")
         return 0
-
     RECORD.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
     print("record.json written, updated=%s" % record.get("updated"))
     return 0
