@@ -1,7 +1,7 @@
 {
  "note": "سجل علني: التوقعات بتتسجل قبل الماتش ومبتتعدلش بعد كده. التوقع = أعلى احتمال.",
  "started": "2026-12-03",
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "entries": [
   {
    "date": "2026-12-03",
@@ -16,8 +16,12 @@
    ],
    "pick": "H",
    "recorded_at": "2026-12-03",
-   "result": null,
-   "hit": null
+   "result": {
+    "hg": 1,
+    "ag": 1,
+    "res": "D"
+   },
+   "hit": false
   },
   {
    "date": "2026-12-04",
@@ -544,6 +548,326 @@
    ],
    "pick": "H",
    "recorded_at": "2026-12-03",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-11",
+   "time": "21:00",
+   "competition": "الدوري الإسباني",
+   "home": "Elche",
+   "away": "Sevilla",
+   "p": [
+    0.3945,
+    0.2834,
+    0.3221
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-12",
+   "time": "15:00",
+   "competition": "الدوري الإنجليزي",
+   "home": "Fulham",
+   "away": "Brentford",
+   "p": [
+    0.3131,
+    0.2538,
+    0.4332
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-12",
+   "time": "15:00",
+   "competition": "الدوري الإنجليزي",
+   "home": "Ipswich",
+   "away": "Newcastle",
+   "p": [
+    0.3346,
+    0.2571,
+    0.4083
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-12",
+   "time": "15:00",
+   "competition": "الدوري الإنجليزي",
+   "home": "Liverpool",
+   "away": "Leeds",
+   "p": [
+    0.5277,
+    0.2386,
+    0.2338
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-12",
+   "time": "17:30",
+   "competition": "الدوري الإنجليزي",
+   "home": "Man City",
+   "away": "Chelsea",
+   "p": [
+    0.6968,
+    0.1692,
+    0.134
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-13",
+   "time": "14:00",
+   "competition": "الدوري الإنجليزي",
+   "home": "Arsenal",
+   "away": "Bournemouth",
+   "p": [
+    0.6065,
+    0.2138,
+    0.1797
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-13",
+   "time": "14:00",
+   "competition": "الدوري الإنجليزي",
+   "home": "Brighton",
+   "away": "Everton",
+   "p": [
+    0.5449,
+    0.2386,
+    0.2165
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-13",
+   "time": "14:00",
+   "competition": "الدوري الإنجليزي",
+   "home": "Sunderland",
+   "away": "Nott'm Forest",
+   "p": [
+    0.3506,
+    0.2649,
+    0.3845
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:30",
+   "competition": "الدوري الإنجليزي",
+   "home": "Coventry",
+   "away": "Aston Villa",
+   "p": [
+    0.3346,
+    0.2507,
+    0.4147
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-13",
+   "time": "19:00",
+   "competition": "الدوري الإنجليزي",
+   "home": "Crystal Palace",
+   "away": "Man United",
+   "p": [
+    0.3744,
+    0.2336,
+    0.392
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-14",
+   "time": "20:00",
+   "competition": "الدوري الإنجليزي",
+   "home": "Hull",
+   "away": "Tottenham",
+   "p": [
+    0.3493,
+    0.2807,
+    0.3699
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-12",
+   "time": "14:00",
+   "competition": "الدوري الإسباني",
+   "home": "Levante",
+   "away": "Alaves",
+   "p": [
+    0.4089,
+    0.2803,
+    0.3109
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-12",
+   "time": "16:15",
+   "competition": "الدوري الإسباني",
+   "home": "Villarreal",
+   "away": "Vallecano",
+   "p": [
+    0.5716,
+    0.2512,
+    0.1771
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-12",
+   "time": "18:30",
+   "competition": "الدوري الإسباني",
+   "home": "Malaga",
+   "away": "Barcelona",
+   "p": [
+    0.0661,
+    0.1812,
+    0.7528
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-12",
+   "time": "21:00",
+   "competition": "الدوري الإسباني",
+   "home": "Betis",
+   "away": "Santander",
+   "p": [
+    0.59,
+    0.2441,
+    0.1658
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-13",
+   "time": "14:00",
+   "competition": "الدوري الإسباني",
+   "home": "Ath Madrid",
+   "away": "Valencia",
+   "p": [
+    0.6971,
+    0.1988,
+    0.1041
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:15",
+   "competition": "الدوري الإسباني",
+   "home": "La Coruna",
+   "away": "Ath Bilbao",
+   "p": [
+    0.3815,
+    0.2853,
+    0.3332
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:30",
+   "competition": "الدوري الإسباني",
+   "home": "Sociedad",
+   "away": "Getafe",
+   "p": [
+    0.5303,
+    0.2665,
+    0.2032
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-13",
+   "time": "21:00",
+   "competition": "الدوري الإسباني",
+   "home": "Real Madrid",
+   "away": "Osasuna",
+   "p": [
+    0.8219,
+    0.1258,
+    0.0523
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
+   "result": null,
+   "hit": null
+  },
+  {
+   "date": "2026-12-14",
+   "time": "21:00",
+   "competition": "الدوري الإسباني",
+   "home": "Espanol",
+   "away": "Celta",
+   "p": [
+    0.4087,
+    0.2926,
+    0.2987
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-04",
    "result": null,
    "hit": null
   }
