@@ -176,6 +176,55 @@ def today(date: str = ""):
             "prev": days[i - 1] if i > 0 else None, "next": days[i + 1] if i + 1 < len(days) else None}
 
 
+def _status(e, now):
+    if e.get("result"):
+        return "finished"
+    try:
+        kick = datetime.fromisoformat(e["date"] + "T" + e["time"])
+        return "started" if kick <= now else "upcoming"
+    except Exception:  # noqa: BLE001
+        return "upcoming"
+
+
+def _cairo_now():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Africa/Cairo")).replace(tzinfo=None)
+    except Exception:  # noqa: BLE001
+        return (datetime.now(timezone.utc) + timedelta(hours=2)).replace(tzinfo=None)
+
+
+@app.get("/api/feed")
+def feed(min_matches: int = 4):
+    """الصفحة الرئيسية: ماتشات النهاردة، ولو أقل من min_matches بنكمّل بالأيام اللي بعده.
+    جوه كل يوم: القادمة الأول، وبعدين اللي بدأت/خلصت."""
+    ents = _entries()
+    now = _cairo_now()
+    today_s = now.date().isoformat()
+    tomorrow_s = (now.date() + timedelta(days=1)).isoformat()
+    days_all = sorted({e["date"] for e in ents})
+    if not days_all:
+        return {"today": today_s, "days": [], "prev": None, "next": None, "error": "data_unavailable"}
+    min_matches = max(1, min(min_matches, 12))
+    days, total = [], 0
+    shown = [d for d in days_all if d >= today_s]
+    for d in shown:
+        if total >= min_matches:
+            break
+        ms = [e for e in ents if e["date"] == d]
+        rank = {"upcoming": 0, "started": 1, "finished": 2}
+        items = [{"date": e["date"], "time": e["time"], "competition": e["competition"], "home": e["home"],
+                  "away": e["away"], "p": e["p"], "pick": e.get("pick"), "result": e.get("result"),
+                  "status": _status(e, now)} for e in ms]
+        items.sort(key=lambda x: (rank[x["status"]], COMP_ORDER.get(x["competition"], 9), x["time"], x["home"]))
+        label = "النهاردة" if d == today_s else ("بكرة" if d == tomorrow_s else "")
+        days.append({"date": d, "label": label, "matches": items})
+        total += len(items)
+    prev = [d for d in days_all if d < today_s]
+    nxt = [d for d in days_all if d > (days[-1]["date"] if days else today_s)]
+    return {"today": today_s, "days": days, "prev": prev[-1] if prev else None, "next": nxt[0] if nxt else None}
+
+
 @app.get("/api/card")
 def card_image(home: str, away: str, date: str = "", format: str = "story", download: int = 0):
     """كارت مشاركة PNG: format=story (1080x1920) أو square (1080x1080)."""

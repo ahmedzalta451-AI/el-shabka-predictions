@@ -1,11 +1,22 @@
 /* القايمة الجانبية (Drawer). عشان تضيف صفحة جديدة: ضيف سطر في MENU بس. */
 (function(){
+  /* التابات السفلية: بتتضاف تلقائي لكل صفحة بتحمّل shell.js. عشان تغيّر/تضيف تاب عدّل TABS بس. */
+  var TABS = [
+    {href:"/", label:"توقعات النهاردة", icon:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'},
+    {href:"/predict", label:"احسب توقع", icon:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>'},
+    {href:"/record", label:"السجل", icon:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'}
+  ];
   var MENU = [
     {href:"/simulation", label:"محاكاة الموسم",
      icon:'<svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/></svg>'}
     // ضيف هنا: {href:"/xxx", label:"الاسم", icon:'<svg viewBox="0 0 24 24">...</svg>'},
   ];
-  var css = '.mbtn{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:12px;border:1px solid #22322c;background:#121a17;color:#e9f2ee;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;padding:0}'
+  var css = '.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;direction:rtl;background:rgba(14,22,19,.96);border-top:1px solid #22322c;padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px)}'
+  + '.tabbar a{flex:1;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8fa8a0;text-decoration:none;font-size:12px;position:relative;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif}'
+  + '.tabbar a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
+  + '.tabbar a.on{color:#25d366;font-weight:700}.tabbar a.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:#25d366}'
+  + 'body{padding-bottom:calc(84px + env(safe-area-inset-bottom)) !important}'
+  + '.mbtn{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:12px;border:1px solid #22322c;background:#121a17;color:#e9f2ee;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;padding:0}'
   + '.mbtn svg,.dr svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
   + '.dr-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}'
   + '.dr{position:fixed;top:0;bottom:0;right:0;width:min(300px,84vw);background:#0f1714;border-left:1px solid #22322c;z-index:100;direction:rtl;'
@@ -22,6 +33,12 @@
   var wrap = document.createElement("div");
   wrap.innerHTML = '<div class="dr-bg"></div><aside class="dr" aria-label="القايمة"><div class="dr-h"><b>الشبكة</b><small>EL SHABKA</small></div>'+items+'</aside>';
   document.body.appendChild(wrap);
+  var tb = document.createElement("nav"); tb.className = "tabbar"; tb.setAttribute("aria-label","التنقل");
+  tb.innerHTML = TABS.map(function(t){
+    var on = t.href === here;
+    return '<a href="'+t.href+'"'+(on?' class="on" aria-current="page"':'')+'>'+t.icon+'<span>'+t.label+'</span></a>';
+  }).join("");
+  document.body.appendChild(tb);
   var btn = document.createElement("button");
   btn.className = "mbtn"; btn.setAttribute("aria-label","القايمة");
   btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
