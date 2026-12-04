@@ -1,5 +1,5 @@
 {
- "note": "Verified kickoff instants in UTC. ESPN schedule pages read in ET, converted +5h (December). Cross-checked against BBC Sport fixture pages (UK time = UTC in December).",
+ "note": "Verified kickoff instants in UTC. ESPN schedule pages read in ET, converted +5h (December). Cross-checked against BBC Sport fixture pages (UK time = UTC in December). Alaves-Espanyol confirmed by the user (22:00 Cairo = 20:00 UTC).",
  "generated": "2026-12-05",
  "fixtures": [
   {
@@ -14,9 +14,9 @@
    "date": "2026-12-04",
    "home": "Alaves",
    "away": "Espanol",
-   "kickoff_utc": null,
-   "verified": false,
-   "source": "unconfirmed"
+   "kickoff_utc": "2026-12-04T20:00:00Z",
+   "verified": true,
+   "source": "user confirmation: 22:00 Cairo on 4 December"
   },
   {
    "date": "2026-12-05",
