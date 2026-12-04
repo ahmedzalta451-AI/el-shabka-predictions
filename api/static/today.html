@@ -36,6 +36,8 @@
   .kl.unv{color:#d9a93a}
   .teams{font-size:19px;font-weight:700;line-height:1.5;text-align:center;direction:ltr}
   .teams span{display:block}
+  .teams a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+  .teams a:active{border-color:var(--accent)}
   .teams i{display:block;font-style:normal;color:var(--muted);font-size:12px;font-weight:400}
   .bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:12px 0 8px;direction:ltr;background:#0c1512}
   .bar b{display:block;height:100%}
@@ -119,8 +121,11 @@ function card(m){
   else if(st === "canceled") tag = '<em class="tg">ملغية</em>';
   const unv = m.verified === false;
   const when = (unv ? '' : esc(m.time)) + (unv ? '<i class="kl unv">الوقت غير مؤكد</i>' : '<i class="kl">موعد انطلاق المباراة</i>');
-  return '<div class="m' + (st !== "upcoming" ? " done" : "") + '"><div class="top"><span>' + when + tag + '</span><span>' + esc(m.competition) + '</span></div>'
-    + '<div class="teams"><span>' + esc(m.home) + '</span><i>vs</i><span>' + esc(m.away) + '</span></div>'
+  const mid = "m-" + (m.home_slug || "") + "-" + (m.away_slug || "");
+  const hn = m.home_slug ? '<a href="/team/' + m.home_slug + '">' + esc(m.home) + '</a>' : esc(m.home);
+  const an = m.away_slug ? '<a href="/team/' + m.away_slug + '">' + esc(m.away) + '</a>' : esc(m.away);
+  return '<div class="m' + (st !== "upcoming" ? " done" : "") + '" id="' + mid + '"><div class="top"><span>' + when + tag + '</span><span>' + esc(m.competition) + '</span></div>'
+    + '<div class="teams"><span>' + hn + '</span><i>vs</i><span>' + an + '</span></div>'
     + '<div class="bar">' + pc.map((v,i)=>'<b style="width:'+v+'%;background:'+cols[i]+'"></b>').join("") + '</div>'
     + '<div class="pc">' + pc.map((v,i)=>'<div class="' + (v===mx?"top1":"") + '" style="color:' + cols[i] + '"><strong>' + v + '%</strong><small style="color:var(--muted)">'
         + [esc(m.home), "تعادل", esc(m.away)][i] + '</small></div>').join("") + '</div>'
@@ -163,6 +168,10 @@ async function load(date){
     }
   }
   $("list").innerHTML = html;
+  if(location.hash && location.hash.length > 2 && location.hash !== "#why"){
+    const el = document.querySelector(location.hash);
+    if(el) el.scrollIntoView({block:"center"});
+  }
   if(location.hash === "#why"){ const d = document.querySelectorAll(".cf details"); const x = d[1] || d[0]; if(x){ x.open = true; } }
 }
 load(new URLSearchParams(location.search).get("date") || "");

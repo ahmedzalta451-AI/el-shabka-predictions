@@ -7,6 +7,8 @@
     {href:"/record", label:"السجل", icon:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'}
   ];
   var MENU = [
+    {href:"/week", label:"أهم ماتشات الأسبوع",
+     icon:'<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg>'},
     {href:"/simulation", label:"محاكاة الموسم",
      icon:'<svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/></svg>'},
     {href:"/parallel", label:"عالم موازٍ",

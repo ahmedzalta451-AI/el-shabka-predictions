@@ -16,7 +16,9 @@ api/main.py — الـ API بتاع توقعات الشبكة (FastAPI)
 import base64
 import json
 import os
+import re
 import sys
+import unicodedata
 import urllib.request
 from pathlib import Path
 
@@ -29,6 +31,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from predictor import Predictor  # noqa: E402
+from common import LEAGUE_NAMES  # noqa: E402
 import confidence as CONF  # noqa: E402
 from datetime import datetime, timedelta, timezone  # noqa: E402
 
@@ -297,6 +300,132 @@ def _cairo_parts(e):
     return loc.date().isoformat(), loc.strftime("%H:%M")
 
 
+# ---------------------------------------------------------------- صفحات الفرق + ترتيب الأسبوع
+def _slugify(name):
+    s = unicodedata.normalize("NFKD", name)
+    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s or "team"
+
+
+_TEAM_SLUG, _SLUG_TEAM = {}, {}
+
+
+def _teams_index():
+    """لينكات الفرق: بس الفرق اللي ليها ماتشات في البيانات، ومفيش صفحة لغيره."""
+    global _TEAM_SLUG, _SLUG_TEAM
+    if not _TEAM_SLUG:
+        names = sorted({e["home"] for e in _entries()} | {e["away"] for e in _entries()})
+        slug_map, used = {}, {}
+        for n in names:
+            sl = _slugify(n)
+            if sl in used:
+                sl = "%s-%d" % (sl, len(used))
+            used[sl] = n
+            slug_map[n] = sl
+        _TEAM_SLUG, _SLUG_TEAM = slug_map, {v: k for k, v in slug_map.items()}
+    return _TEAM_SLUG
+
+
+def _team_slug(name):
+    return _teams_index().get(name)
+
+
+def _model_row(team):
+    try:
+        r = P.state.loc[team]
+    except KeyError:
+        return None
+    return {"elo": round(float(r["elo"]), 1),
+            "form5_pts": round(float(r["form5_pts"]), 2),
+            "form5_gf": round(float(r["form5_gf"]), 2),
+            "form5_ga": round(float(r["form5_ga"]), 2),
+            "home3_pts": round(float(r["home3_pts"]), 2),
+            "away3_pts": round(float(r["away3_pts"]), 2),
+            "matches": int(r["matches"]),
+            "last_date": str(r["last_date"]),
+            "league": LEAGUE_NAMES.get(r["league"], r["league"])}
+
+
+def _expected_goals(home, away):
+    """الأهداف المتوقعة من قوة هجوم ودفاع الفريقين (متوسط آخر 5 ماتشات لكل واحد)."""
+    try:
+        h, a = P.state.loc[home], P.state.loc[away]
+    except KeyError:
+        return None
+    lam_h = (float(h["form5_gf"]) + float(a["form5_ga"])) / 2.0
+    lam_a = (float(a["form5_gf"]) + float(h["form5_ga"])) / 2.0
+    return lam_h, lam_a
+
+
+WEEK_DAYS = 7
+
+
+@app.get("/api/week")
+def week():
+    """أهم ماتشات الأسبوع: ترتيب على قد إيه النسب قريبة + قد إيه الأهداف متوقعة."""
+    today = _cairo_today()
+    horizon = today + timedelta(days=WEEK_DAYS)
+    now = datetime.now(timezone.utc)
+    out = []
+    for e in _entries():
+        d_s, t_s = _cairo_parts(e)
+        try:
+            d = datetime.strptime(d_s, "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if not (today <= d < horizon) or e.get("result"):
+            continue
+        k = _kickoff_utc(e)
+        if k is not None and k <= now:
+            continue
+        p = e.get("p") or []
+        if len(p) != 3:
+            continue
+        xg = _expected_goals(e["home"], e["away"])
+        if xg is None:
+            continue
+        evenness = 1.0 - (max(p) - min(p))
+        exp_goals = xg[0] + xg[1]
+        goals_factor = min(exp_goals / 4.0, 1.0)
+        m = _match(e, d_s, t_s)
+        m.update({"evenness": round(evenness, 3),
+                  "xg_home": round(xg[0], 2), "xg_away": round(xg[1], 2),
+                  "exp_goals": round(exp_goals, 2),
+                  "score": round(0.5 * evenness + 0.5 * goals_factor, 3),
+                  "reason": "النسب قريبة" if evenness >= goals_factor else "متوقع أهداف كتير"})
+        out.append(m)
+    out.sort(key=lambda m: (-m["score"], m["date"], m["time"]))
+    return {"from": today.isoformat(), "to": (horizon - timedelta(days=1)).isoformat(),
+            "basis": "الترتيب على حاجتين بس، بالتساوي: قد إيه النسب التلاتة قريبة من بعض، وقد إيه الماتش متوقع فيه أهداف "
+                     "على حسب قوة هجوم ودفاع الفريقين في آخر 5 ماتشات.",
+            "count": min(len(out), 5), "matches": out[:5]}
+
+
+@app.get("/api/team")
+def team(slug: str):
+    _teams_index()
+    name = _SLUG_TEAM.get(slug)
+    if not name:
+        raise HTTPException(status_code=404, detail="مفيش صفحة للفريق ده")
+    rows = []
+    for e in _entries():
+        if name not in (e["home"], e["away"]):
+            continue
+        d_s, t_s = _cairo_parts(e)
+        m = _match(e, d_s, t_s)
+        m["is_home"] = e["home"] == name
+        rows.append(m)
+    rows.sort(key=lambda m: (m["date"], m["time"]))
+    settled = [m for m in rows if m.get("result")]
+    upcoming = [m for m in rows if not m.get("result") and m["status"] in ("upcoming", "started")]
+    form = (_read_json("form.json") or {}).get("teams", {}).get(name)
+    return {"team": name, "slug": slug, "model": _model_row(name),
+            "form": form, "upcoming": upcoming, "settled": settled,
+            "record": {"settled": len(settled),
+                       "hits": sum(1 for m in settled if m["result"]["res"] == m["pick"])}}
+
+
 def _status(e, now_utc):
     if e.get("result"):
         return "finished"
@@ -315,6 +444,7 @@ def _match(e, cdate, ctime):
             "kickoff_utc": k.strftime("%Y-%m-%dT%H:%M:%SZ") if k else None,
             "verified": e.get("verified", True) is not False,
             "competition": e["competition"], "home": e["home"], "away": e["away"], "p": e["p"],
+            "home_slug": _team_slug(e["home"]), "away_slug": _team_slug(e["away"]),
             "pick": e.get("pick"), "result": e.get("result"),
             "status": _status(e, datetime.now(timezone.utc)),
             "conf": _conf(e["home"], e["away"], e["p"], e["competition"], e["date"])}
@@ -461,13 +591,26 @@ def contact_page():
     return _static_page("contact.html")
 
 
+@app.get("/week")
+def week_page():
+    return _static_page("week.html")
+
+
+@app.get("/team/{slug}")
+def team_page(slug: str):
+    _teams_index()
+    if slug not in _SLUG_TEAM:
+        raise HTTPException(status_code=404)
+    return _static_page("team.html")
+
+
 @app.get("/og.png")
 def og_image():
     return FileResponse(ROOT / "assets" / "og.png", media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
 
 
 _SITE = "https://el-shabka-predictions-api.vercel.app"
-_PAGES = ["/", "/predict", "/record", "/simulation", "/parallel", "/privacy", "/terms", "/contact"]
+_PAGES = ["/", "/predict", "/record", "/week", "/simulation", "/parallel", "/privacy", "/terms", "/contact"]
 
 
 @app.get("/robots.txt")
@@ -477,6 +620,7 @@ def robots():
 
 @app.get("/sitemap.xml")
 def sitemap():
-    body = "".join(f"<url><loc>{_SITE}{p}</loc></url>" for p in _PAGES)
+    paths = list(_PAGES) + ["/team/" + sl for sl in sorted(_teams_index().values())]
+    body = "".join(f"<url><loc>{_SITE}{p}</loc></url>" for p in paths)
     return Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>",
                     media_type="application/xml")

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشبكة | أهم ماتشات الأسبوع</title>
+<meta name="description" content="ترتيب ماتشات الأسبوع على المتعة المتوقعة: قد إيه النسب قريبة، وقد إيه الماتش متوقع فيه أهداف، من أرقام الموديل.">
+<link rel="canonical" href="https://el-shabka-predictions-api.vercel.app/week">
+<meta property="og:type" content="website"><meta property="og:site_name" content="الشبكة | El Shabka"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="الشبكة | أهم ماتشات الأسبوع"><meta property="og:description" content="ترتيب ماتشات الأسبوع على المتعة المتوقعة: قد إيه النسب قريبة، وقد إيه الماتش متوقع فيه أهداف، من أرقام الموديل."><meta property="og:url" content="https://el-shabka-predictions-api.vercel.app/week">
+<meta property="og:image" content="https://el-shabka-predictions-api.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="الشبكة | أهم ماتشات الأسبوع"><meta name="twitter:description" content="ترتيب ماتشات الأسبوع على المتعة المتوقعة: قد إيه النسب قريبة، وقد إيه الماتش متوقع فيه أهداف."><meta name="twitter:image" content="https://el-shabka-predictions-api.vercel.app/og.png">
+<meta name="theme-color" content="#0a0f0d">
+<style>
+  :root{--bg:#0a0f0d;--card:#121a17;--card2:#18231f;--line:#22322c;--text:#e9f2ee;--muted:#8fa8a0;
+        --accent:#25d366;--accent2:#0e7a45;--home:#25d366;--draw:#f5b301;--away:#3b9dff}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#123227 0%,var(--bg) 60%);color:var(--text);
+       font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;min-height:100vh;padding:16px 12px 40px}
+  .wrap{max-width:640px;margin:0 auto}
+  header{text-align:center;margin-bottom:10px}
+  h1{margin:0;font-size:25px}
+  .sub{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+  .w{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 13px 11px;margin-bottom:10px;
+     display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+  .rank{width:34px;height:34px;border-radius:11px;background:#0f1815;border:1px solid var(--line);color:var(--accent);
+        display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;margin-top:2px}
+  .top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-bottom:6px}
+  .kl{font-style:normal;font-size:10px;color:#6f8a81;margin-inline-start:5px;white-space:nowrap}
+  .kl.unv{color:#d9a93a}
+  .teams{font-size:17px;font-weight:700;line-height:1.45;text-align:center;direction:ltr;margin-bottom:8px}
+  .teams i{display:block;font-style:normal;color:var(--muted);font-size:11px;font-weight:400}
+  .teams a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+  .teams a:active{border-color:var(--accent)}
+  .bar{display:flex;height:9px;border-radius:6px;overflow:hidden;margin:6px 0 7px;direction:ltr;background:#0c1512}
+  .bar b{display:block;height:100%}
+  .pc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;text-align:center;direction:ltr}
+  .pc div{background:var(--card2);border-radius:9px;padding:6px 2px}
+  .pc strong{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+  .pc small{display:block;font-size:10px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+  .pc .top1{outline:2px solid currentColor}
+  .why{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px;color:var(--muted)}
+  .chip{background:#13241c;color:var(--accent);border:1px solid #1d4a33;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+  .more{display:block;text-align:center;margin-top:9px;padding:9px;border:1px solid var(--line);border-radius:10px;
+        color:var(--text);text-decoration:none;font-size:13px}
+  .more:active{background:var(--card2)}
+  .empty{text-align:center;color:var(--muted);padding:30px 0}
+  footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>أهم ماتشات الأسبوع</h1>
+    <p class="sub" id="basis">…</p>
+  </header>
+  <div id="list"><p class="empty">بيحمّل…</p></div>
+  <footer>الترتيب من أرقام الموديل، مش من حجم الفريق.<br>الأرقام احتمالات، مش ضمان.</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmt(d){ const [y,m,dd] = d.split("-").map(Number); const w = new Date(Date.UTC(y,m-1,dd)).getUTCDay();
+  return DAYS[w] + " " + dd + " " + MONTHS[m-1]; }
+function slugOf(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+function cardLink(m){ return "/today?date=" + m.date + "#m-" + (m.home_slug || slugOf(m.home)) + "-" + (m.away_slug || slugOf(m.away)); }
+function nameLink(m, side){
+  const n = side === "home" ? m.home : m.away;
+  const sl = side === "home" ? m.home_slug : m.away_slug;
+  return sl ? '<a href="/team/' + sl + '">' + esc(n) + '</a>' : esc(n);
+}
+function card(m, i){
+  const pc = m.p.map(v => Math.round(v*100)); pc[pc.indexOf(Math.max(...pc))] += 100 - pc.reduce((a,b)=>a+b,0);
+  const mx = Math.max(...pc), cols = ["var(--home)","var(--draw)","var(--away)"];
+  const when = (m.verified === false) ? '<i class="kl unv">الوقت غير مؤكد</i>' : esc(m.time) + '<i class="kl">موعد انطلاق المباراة</i>';
+  return '<div class="w"><div class="rank">' + (i+1) + '</div><div>'
+    + '<div class="top"><span>' + when + '</span><span>' + fmt(m.date) + ' · ' + esc(m.competition) + '</span></div>'
+    + '<div class="teams"><span>' + nameLink(m,"home") + '</span><i>vs</i><span>' + nameLink(m,"away") + '</span></div>'
+    + '<div class="bar">' + pc.map((v,k)=>'<b style="width:'+v+'%;background:'+cols[k]+'"></b>').join("") + '</div>'
+    + '<div class="pc">' + pc.map((v,k)=>'<div class="' + (v===mx?"top1":"") + '" style="color:' + cols[k] + '"><strong>' + v + '%</strong><small>'
+        + [esc(m.home), "تعادل", esc(m.away)][k] + '</small></div>').join("") + '</div>'
+    + '<div class="why"><b class="chip">' + esc(m.reason) + '</b><span>متوقع ~' + m.exp_goals.toFixed(1) + ' هدف</span></div>'
+    + '<a class="more" href="' + cardLink(m) + '">الكارت كامل ←</a>'
+    + '</div></div>';
+}
+(async function(){
+  let j;
+  try{ j = await (await fetch("/api/week")).json(); }
+  catch(e){ $("list").innerHTML = '<p class="empty">حصلت مشكلة في التحميل، جرّب تاني.</p>'; return; }
+  if(!j || j.error || !Array.isArray(j.matches)){ $("list").innerHTML = '<p class="empty">البيانات مش متاحة دلوقتي.</p>'; return; }
+  $("basis").textContent = j.basis;
+  if(!j.matches.length){ $("list").innerHTML = '<p class="empty">مفيش ماتشات جاية في الأسبوع ده.</p>'; return; }
+  $("list").innerHTML = j.matches.map(card).join("");
+})();
+</script>
+<script src="/shell.js"></script>
+</body>
+</html>
