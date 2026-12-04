@@ -56,6 +56,17 @@ def band_for(top_pct):
     return None
 
 
+def _meetings(n):
+    """صيغة العدد مع مرة: 1 مرة واحدة، 2 مرتين، 3-10 مرات، 11+ مرة."""
+    if n == 1:
+        return "مرة واحدة"
+    if n == 2:
+        return "مرتين"
+    if 3 <= n <= 10:
+        return f"{n} مرات"
+    return f"{n} مرة"
+
+
 def _days(frm, to):
     try:
         return (_date.fromisoformat(to) - _date.fromisoformat(frm)).days
@@ -121,18 +132,22 @@ def confidence(P, home, away, p, competition="", match_date=""):
         if r:
             first = key.split("|")[0]
             hw, dr, aw = (r[0], r[1], r[2]) if first == h else (r[2], r[1], r[0])
-            base = f"اتقابلوا {r[3]} مرة: {home} فاز {hw}، تعادل {dr}، {away} فاز {aw}"
+            base = f"اتقابلوا {_meetings(r[3])}: {home} فاز {hw}، تعادل {dr}، {away} فاز {aw}"
+            pick = labels[order[0]]
             if r[3] >= 3 and dr >= hw and dr >= aw and dr * 5 >= r[3] * 2:
-                imp = "، فتاريخياً الماتش ده بيتقفل"
+                imp, wr = "، فتاريخياً الماتش ده بيتقفل", True
             elif hw > aw and hw > dr:
-                imp = f"، فالتاريخ في صف {home}"
+                imp, wr = f"، فالتاريخ في صف {home}", pick != home
             elif aw > hw and aw > dr:
-                imp = f"، فالتاريخ في صف {away}"
+                imp, wr = f"، فالتاريخ في صف {away}", pick != away
             else:
-                imp = "، فمفيش كفة واضحة من التاريخ"
-            why.append({"warn": False, "text": base + imp})
+                imp, wr = "، فمفيش كفة واضحة من التاريخ", True
+            why.append({"warn": wr, "text": base + imp})
         else:
             why.append({"warn": True, "text": "دي أول مرة يتقابلوا في البيانات، فمفيش تاريخ بينهم يرجّح كفة"})
+    # كارت الثقة المنخفضة لازم يبقى فيه سبب واضح تحت "اللي بيقلل ثقتنا"
+    if out.get("level") == "منخفضة":
+        why.append({"warn": True, "text": "التوقعات اللي زي دي بتصح أقل من النص، فخدها بحذر"})
     out["warns"] = sum(1 for w in why if w["warn"])
     return out
 
