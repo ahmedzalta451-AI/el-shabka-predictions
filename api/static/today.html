@@ -140,7 +140,7 @@ async function load(date){
     }
   }
   $("list").innerHTML = html;
-  if(location.hash === "#why"){ const d = document.querySelectorAll(".cf details"); const x = d[1] || d[0]; if(x){ x.open = true; x.scrollIntoView({block:"center"}); } }
+  if(location.hash === "#why"){ const d = document.querySelectorAll(".cf details"); const x = d[1] || d[0]; if(x){ x.open = true; } }
 }
 load(new URLSearchParams(location.search).get("date") || "");
 </script>
