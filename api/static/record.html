@@ -82,7 +82,8 @@ const PK = {H:"فوز صاحب الأرض", D:"تعادل", A:"فوز الضيف
   for(const e of done){
     if(e.date !== last){ html += '<div class="d">' + fmt(e.date) + '</div>'; last = e.date; }
     const top = Math.round(Math.max(...e.p)*100);
-    html += '<div class="r"><div class="t"><span>' + esc(e.time) + '</span><span>' + esc(e.competition) + '</span></div>'
+    const when = (e.verified === false) ? '<span title="الوقت غير مؤكد">—</span>' : esc(e.time);
+    html += '<div class="r"><div class="t"><span>' + when + '</span><span>' + esc(e.competition) + '</span></div>'
       + '<div class="n">' + esc(e.home) + '<i>vs</i>' + esc(e.away) + '</div>'
       + '<div class="sc">' + e.result.hg + " - " + e.result.ag + '</div>'
       + '<div class="pk"><span>توقعنا: ' + PK[e.pick] + " (" + top + '%)</span><span class="badge ' + (e.hit ? "hit" : "miss") + '">' + (e.hit ? "✓ صح" : "✗ غلط") + '</span></div></div>';
