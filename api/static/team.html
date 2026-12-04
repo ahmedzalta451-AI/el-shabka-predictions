@@ -35,11 +35,13 @@
   .more{display:block;text-align:center;margin-top:9px;padding:9px;border:1px solid var(--line);border-radius:10px;
         color:var(--text);text-decoration:none;font-size:13px}
   .more:active{background:var(--card2)}
-  .form{display:flex;gap:6px;direction:ltr;flex-wrap:wrap}
-  .form div{flex:1;min-width:58px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center}
-  .form b{display:block;font-size:15px;font-weight:700}
-  .form b.W{color:var(--accent)} .form b.D{color:var(--draw)} .form b.L{color:#ff8b8b}
-  .form small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .frm{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+       padding:9px 12px;margin-bottom:7px;font-size:13.5px}
+  .frm b{font-size:12.5px;font-weight:700;min-width:44px;text-align:center;border-radius:8px;padding:4px 6px;background:#0f1815}
+  .frm b.W{color:var(--accent)} .frm b.D{color:var(--draw)} .frm b.L{color:#ff8b8b}
+  .frm .sc{font-variant-numeric:tabular-nums;font-weight:700;direction:ltr;min-width:44px;text-align:center}
+  .frm .op{flex:1;min-width:0;direction:ltr;text-align:right;color:var(--text)}
+  .frm .hm{color:var(--muted);font-size:11px;min-width:34px;text-align:left}
   .rec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
   .rec div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
   .rec strong{display:block;font-size:20px}
@@ -97,8 +99,10 @@ function settledRow(m){
     + '<div class="' + (ok ? "ok" : "no") + '">' + (ok ? "✓ صح" : "✗ غلط") + '</div></div>';
 }
 function formRow(f){
-  return '<div><b class="' + f.r + '">' + (f.r === "W" ? "فوز" : f.r === "D" ? "تعادل" : "خسارة") + '</b>'
-    + '<small>' + f.gf + '-' + f.ga + ' ضد ' + esc(f.opp) + '</small></div>';
+  return '<div class="frm"><b class="' + f.r + '">' + (f.r === "W" ? "فوز" : f.r === "D" ? "تعادل" : "خسارة") + '</b>'
+    + '<span class="sc">' + f.gf + '-' + f.ga + '</span>'
+    + '<span class="op">' + esc(f.opp) + '</span>'
+    + '<span class="hm">' + (f.home ? "على أرضه" : "بره") + '</span></div>';
 }
 (async function(){
   const slug = location.pathname.replace(/^\/team\//, "").replace(/\/$/, "");
@@ -117,7 +121,7 @@ function formRow(f){
     html += '<h2>الماتشات الجاية</h2>' + j.upcoming.map(m => match(m, j.team)).join("");
   }
   if(j.form && j.form.length){
-    html += '<h2>آخر ' + j.form.length + ' ماتشات</h2><div class="form">' + j.form.map(formRow).join("") + '</div>';
+    html += '<h2>آخر ' + j.form.length + ' ماتشات</h2>' + j.form.slice().reverse().map(formRow).join("");
   }
   if(j.record && j.record.settled){
     html += '<h2>سجل توقعاتنا على ماتشاته</h2>'
@@ -130,10 +134,10 @@ function formRow(f){
     html += '<h2>أرقام الموديل عنه</h2><div class="grid">'
       + '<div><strong>' + mo.elo + '</strong><small>تصنيف Elo</small></div>'
       + '<div><strong>' + mo.matches + '</strong><small>ماتش في بيانات الموديل</small></div>'
-      + '<div><strong>' + mo.form5_pts + '</strong><small>نقاط في آخر 5 (من 15)</small></div>'
+      + '<div><strong>' + mo.form5_pts + '</strong><small>متوسط نقاطه في آخر 5 ماتشات</small></div>'
       + '<div><strong>' + mo.form5_gf + ' / ' + mo.form5_ga + '</strong><small>أهداف له / عليه لكل ماتش (آخر 5)</small></div>'
-      + '<div><strong>' + mo.home3_pts + '</strong><small>نقاط آخر 3 على أرضه</small></div>'
-      + '<div><strong>' + mo.away3_pts + '</strong><small>نقاط آخر 3 بره</small></div>'
+      + '<div><strong>' + mo.home3_pts + '</strong><small>متوسط نقاطه في آخر 3 على أرضه</small></div>'
+      + '<div><strong>' + mo.away3_pts + '</strong><small>متوسط نقاطه في آخر 3 بره</small></div>'
       + '</div>';
   }
   $("body").innerHTML = html || '<p class="empty">مفيش بيانات عن الفريق ده.</p>';

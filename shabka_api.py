@@ -391,14 +391,24 @@ def week():
         m = _match(e, d_s, t_s)
         m.update({"evenness": round(evenness, 3),
                   "xg_home": round(xg[0], 2), "xg_away": round(xg[1], 2),
-                  "exp_goals": round(exp_goals, 2),
-                  "score": round(0.5 * evenness + 0.5 * goals_factor, 3),
-                  "reason": "النسب قريبة" if evenness >= goals_factor else "متوقع أهداف كتير"})
+                  "exp_goals": round(exp_goals, 2)})
         out.append(m)
+    # الحاجتين بيتقاسوا على ماتشات الأسبوع نفسه (من الأقل للأكتر) عشان يبقوا على نفس المسطرة،
+    # وبعدين بياخدوا نفس الوزن بالظبط.
+    if out:
+        e_lo, e_hi = min(m["evenness"] for m in out), max(m["evenness"] for m in out)
+        g_lo, g_hi = min(m["exp_goals"] for m in out), max(m["exp_goals"] for m in out)
+        for m in out:
+            en = (m["evenness"] - e_lo) / (e_hi - e_lo) if e_hi > e_lo else 0.5
+            gn = (m["exp_goals"] - g_lo) / (g_hi - g_lo) if g_hi > g_lo else 0.5
+            m["evenness_norm"] = round(en, 3)
+            m["goals_norm"] = round(gn, 3)
+            m["score"] = round(0.5 * en + 0.5 * gn, 4)
+            m["reason"] = "النسب قريبة" if en >= gn else "متوقع أهداف كتير"
     out.sort(key=lambda m: (-m["score"], m["date"], m["time"]))
     return {"from": today.isoformat(), "to": (horizon - timedelta(days=1)).isoformat(),
-            "basis": "الترتيب على حاجتين بس، بالتساوي: قد إيه النسب التلاتة قريبة من بعض، وقد إيه الماتش متوقع فيه أهداف "
-                     "على حسب قوة هجوم ودفاع الفريقين في آخر 5 ماتشات.",
+            "basis": "الترتيب على حاجتين بالتساوي: قد إيه النسب التلاتة قريبة، وقد إيه الماتش متوقع فيه أهداف "
+                     "حسب هجوم ودفاع الفريقين في آخر 5 ماتشات.",
             "count": min(len(out), 5), "matches": out[:5]}
 
 
