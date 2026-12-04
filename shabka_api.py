@@ -163,6 +163,11 @@ def today_page():
     return FileResponse(ROOT / "api" / "static" / "today.html")
 
 
+@app.get("/record")
+def record_page():
+    return FileResponse(ROOT / "api" / "static" / "record.html")
+
+
 @app.get("/predict")
 def predict_page():
     return FileResponse(ROOT / "api" / "static" / "index.html")
