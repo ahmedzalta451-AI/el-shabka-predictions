@@ -6,7 +6,7 @@ scripts/build_simulation.py - محاكاة باقي الموسم 1000 مرة ل�
 الاحتمالات من نفس الموديل (Predictor). أي دوري القايمة بتاعته مش كاملة بيتخطى.
 التشغيل:  python scripts/build_simulation.py
 """
-import copy, csv, io, json, sys, urllib.request
+import copy, csv, io, json, sys, urllib.request, zlib
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -74,7 +74,7 @@ DISPLAY = {
 }
 dn = lambda t: DISPLAY.get(t, t)
 WINDOW_DAYS = 14        # السيناريوهات المرشحة = ماتشات آخر أسبوعين في كل دوري
-MAX_SCEN = 8
+MAX_SCEN = 9
 cands = []
 POS = lambda a, g: sorted(range(len(a)), key=lambda i: (-a[i], -g[i]))   # الترتيب: النقاط ثم فرق الأهداف
 
@@ -169,8 +169,13 @@ for lg, (name, n_teams, n_rel) in LEAGUES.items():
         hidden_moved = len([i for i in moved if i not in shown])
         top3 = sorted(range(n_teams), key=lambda i: -max(title[i], title2[i]))[:3]
         top3 = sorted(top3, key=lambda i: -title[i])
+        it = int(np.abs(title2 - title).argmax()); ir = int(np.abs(rel2 - rel).argmax())
+        if abs(title2[it] - title[it]) >= abs(rel2[ir] - rel[ir]):
+            move = {"kind": "title", "team": teams[it], "before": round(float(title[it]), 1), "after": round(float(title2[it]), 1)}
+        else:
+            move = {"kind": "rel", "team": teams[ir], "before": round(float(rel[ir]), 1), "after": round(float(rel2[ir]), 1)}
         cands.append({
-            "pinned": pinned, "league": lg, "league_name": name, "date": d_iso, "home": r["HomeTeam"], "away": r["AwayTeam"],
+            "pinned": pinned, "move": move, "id": f"{lg}-{d_iso.replace('-', '')}-{zlib.crc32((r['HomeTeam'] + '|' + r['AwayTeam']).encode()):08x}", "league": lg, "league_name": name, "date": d_iso, "home": r["HomeTeam"], "away": r["AwayTeam"],
             "real": [hg, ag], "flipped": [ag, hg], "n_moved": len(moved),
             "leader_before": teams[pos0[0]], "leader_after": teams[pos1[0]],
             "favourite_before": teams[int(title.argmax())], "favourite_after": teams[int(title2.argmax())],
@@ -198,14 +203,19 @@ def kind_of(c):
 
 for c in cands: c["kind"] = kind_of(c)
 impact = lambda c: (c["d_title"] + c["d_rel"] + c["n_moved"])
+swing = lambda c: max(c["d_title"], c["d_rel"])
+by_swing = sorted(cands, key=lambda c: -swing(c))
+ranking = by_swing[:5]                       # الترتيب: أكبر تأثير بين كل السيناريوهات اللي اتحسبت (مش كل ماتش في الموسم)
 chosen = [c for c in cands if c["pinned"]]
-def take(pred, key, kind_tag):
+for c in ranking:
+    if c not in chosen: chosen.append(c)
+def take(pred, key):
+    if any(pred(c) for c in chosen): return           # النوع ده ظاهر بالفعل
     pool = [c for c in cands if c not in chosen and pred(c)]
     if pool and len(chosen) < MAX_SCEN: chosen.append(sorted(pool, key=key)[0])
-take(lambda c: c["kind"] == "leader", lambda c: -impact(c), "leader")
-take(lambda c: c["kind"] == "relegation", lambda c: -impact(c), "relegation")
-take(lambda c: c["kind"] == "nothing", lambda c: (impact(c), c["league"]), "nothing")   # الأكتر "مفيش حاجة اتغيرت"
-# باقي الأماكن: أكبر تأثير، ومن دوريات مختلفة الأول
+take(lambda c: c["kind"] == "leader", lambda c: -impact(c))
+take(lambda c: c["kind"] == "relegation", lambda c: -impact(c))
+take(lambda c: c["kind"] == "nothing", lambda c: (impact(c), c["league"]))   # الأكتر "مفيش حاجة اتغيرت"
 for _ in range(MAX_SCEN):
     if len(chosen) >= MAX_SCEN: break
     used = {c["league"] for c in chosen}
@@ -213,13 +223,16 @@ for _ in range(MAX_SCEN):
     pool.sort(key=lambda c: (c["league"] in used, -impact(c)))
     if not pool: break
     chosen.append(pool[0])
+chosen.sort(key=lambda c: (not c["pinned"], -swing(c)))
 par = {"generated": out["generated"], "sims": N_SIMS, "season": out["season"], "seed": 2026,
        "note": "كل سيناريو بيعكس نتيجة ماتش اتلعب فعلاً ويشغّل نفس محاكاة الموسم بنفس العشوائية، فالفرق الوحيد هو النتيجة. تقييمات الموديل (Elo) ما بتتعدلش.",
+       "computed": len(cands), "window_days": WINDOW_DAYS, "ranking": [c["id"] for c in ranking],
        "scenarios": [{k: v for k, v in c.items() if k not in ("pinned",)} | {"episode": 1 if c["pinned"] else None} for c in chosen]}
 def _dn(c):
     c = copy.deepcopy(c)
     for k in ("home", "away", "leader_before", "leader_after", "favourite_before", "favourite_after"): c[k] = dn(c[k])
     for k in ("zone_in", "zone_out"): c[k] = [dn(t) for t in c[k]]
+    c["move"]["team"] = dn(c["move"]["team"])
     for k in ("table", "title", "rel"):
         for r in c[k]: r["team"] = dn(r["team"])
     return c

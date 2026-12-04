@@ -304,6 +304,22 @@ def parallel():
     return _json_file("parallel.json", {"scenarios": [], "error": "data_unavailable"})
 
 
+@app.get("/api/parallel-card")
+def parallel_card(id: str, format: str = "square", download: int = 0):
+    """كارت مشاركة لسيناريو عالم موازٍ (من data/parallel.json)."""
+    import card
+    if format not in ("story", "square"):
+        raise HTTPException(status_code=400, detail="format لازم story أو square")
+    data = _read_json("parallel.json") or {}
+    sc = next((x for x in data.get("scenarios", []) if x.get("id") == id), None)
+    if not sc:
+        raise HTTPException(status_code=404, detail="السيناريو ده مش موجود (ممكن يكون اتحدّث)")
+    headers = {"Cache-Control": "public, max-age=600"}
+    if download:
+        headers["Content-Disposition"] = f"attachment; filename=el-shabka-parallel-{id}-{format}.png"
+    return Response(card.render_parallel(sc, format), media_type="image/png", headers=headers)
+
+
 @app.get("/api/simulation")
 def simulation():
     """محاكاة باقي الموسم (data/simulation.json بيتبني بـ scripts/build_simulation.py)."""

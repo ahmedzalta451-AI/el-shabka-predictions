@@ -48,6 +48,18 @@
   .none{color:var(--muted);font-size:13px;padding:6px 2px}
   .foot{color:var(--muted);font-size:12px;line-height:1.8;margin-top:10px}
   .empty{text-align:center;color:var(--muted);padding:26px 0}
+  .rk{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--amber);border-radius:16px;padding:12px;margin-bottom:16px}
+  .rk h2{margin:0 0 2px;font-size:18px} .rk .s{color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 10px}
+  .ri{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--text)}
+  .ri .no{width:30px;height:30px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--amber)}
+  .ri:first-of-type .no{background:var(--amber);color:#1b1300;border-color:var(--amber)}
+  .ri b{display:block;font-size:14px;direction:ltr;text-align:left;unicode-bidi:isolate;line-height:1.5}
+  .ri small{display:block;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .ri small .lat{color:var(--text)} .ri small em{font-style:normal;color:var(--amber);font-weight:700;font-variant-numeric:tabular-nums}
+  .sh{display:flex;gap:8px;margin-top:12px}
+  .sh a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;background:var(--card2);color:var(--accent);border:1px solid var(--line);border-radius:10px;text-decoration:none;font-size:13px;font-weight:700}
+  .sh a:first-child{background:var(--accent);color:#04150c;border-color:var(--accent)}
+  .sc{scroll-margin-top:12px}
   .note{color:var(--muted);font-size:12px;line-height:1.8;margin-top:14px;text-align:center}
 </style>
 </head>
@@ -93,8 +105,22 @@ function oddsRows(list, label){
   }
   return h + '</div>';
 }
+function moveLine(m){
+  const w = m.kind === "title" ? "حظوظ اللقب" : "حظوظ الهبوط";
+  return w + " " + T(m.team) + ": <em>" + f1(m.before) + "% ← " + f1(m.after) + "%</em>";
+}
+function ranking(D){
+  const by = {}; D.scenarios.forEach(s => by[s.id] = s);
+  const list = (D.ranking || []).map(i => by[i]).filter(Boolean);
+  if(!list.length) return "";
+  let h = '<div class="rk"><h2>أكبر تأثير فراشة</h2><p class="s">ترتيب السيناريوهات اللي حسبناها بس (' + D.computed + ' ماتش اتلعبوا في آخر ' + D.window_days + ' يوم في الدوريات اللي بنحاكيها)، مش كل ماتش في الموسم. بنرتّب بأكبر تغيّر في رقم واحد، سواء حظوظ لقب أو حظوظ هبوط.</p>';
+  list.forEach((s, i) => {
+    h += '<a class="ri" href="#s-' + esc(s.id) + '"><span class="no">' + (i+1) + '</span><span><b>' + esc(s.home) + ' ' + s.real[0] + '-' + s.real[1] + ' ' + esc(s.away) + '</b><small>لو اتعكست: ' + moveLine(s.move) + '</small></span></a>';
+  });
+  return h + '</div>';
+}
 function card(s){
-  let h = '<div class="sc"><div class="top"><span>' + esc(s.league_name) + ' · ' + esc(s.date) + '</span>' + (s.episode ? '<span class="ep">الحلقة ' + s.episode + '</span>' : '') + '</div>';
+  let h = '<div class="sc" id="s-' + esc(s.id) + '"><div class="top"><span>' + esc(s.league_name) + ' · ' + esc(s.date) + '</span>' + (s.episode ? '<span class="ep">الحلقة ' + s.episode + '</span>' : '') + '</div>';
   h += '<div class="hd">' + head(s) + '</div>' + detail(s);
   h += '<div class="res"><div><small>اللي حصل فعلاً</small><b>' + esc(s.home) + ' ' + s.real[0] + '-' + s.real[1] + ' ' + esc(s.away) + '</b></div>'
      + '<div class="alt"><small>لو اتعكست</small><b>' + esc(s.home) + ' ' + s.flipped[0] + '-' + s.flipped[1] + ' ' + esc(s.away) + '</b></div></div>';
@@ -108,14 +134,16 @@ function card(s){
   h += '</div>' + (s.hidden_moved ? '<p class="foot">و ' + s.hidden_moved + ' فرق تانية اتحركت أقل ومش معروضة.</p>' : '') + '<p class="foot">الصفوف الملونة = فرق اتغيّر مكانها. الأحمر = منطقة الهبوط.</p>';
   h += '<h3>حظوظ اللقب (أعلى 3)</h3>' + oddsRows(s.title, "الفريق");
   if(s.relegation_spots && (s.kind === "relegation" || s.d_rel >= 5)) h += '<h3>حظوظ الهبوط (أعلى 3)</h3>' + oddsRows(s.rel, "الفريق");
-  h += '<p class="foot">باقي ' + s.remaining + ' ماتش · ' + s.sims + ' محاكاة</p></div>';
+  h += '<p class="foot">باقي ' + s.remaining + ' ماتش · ' + s.sims + ' محاكاة</p>';
+  const q = '/api/parallel-card?id=' + encodeURIComponent(s.id);
+  h += '<div class="sh"><a href="' + q + '&format=square" target="_blank" rel="noopener">كارت للمشاركة</a><a href="' + q + '&format=story" target="_blank" rel="noopener">نسخة ستوري</a></div></div>';
   return h;
 }
 (async()=>{
   let D;
   try{ D = await (await fetch("/api/parallel")).json(); }catch(e){ $("list").innerHTML='<p class="empty">حصلت مشكلة في التحميل.</p>'; return; }
   if(!D || D.error || !D.scenarios || !D.scenarios.length){ $("list").innerHTML='<p class="empty">السيناريوهات مش متاحة دلوقتي، جرّب كمان شوية.</p>'; return; }
-  $("list").innerHTML = D.scenarios.map(card).join("");
+  $("list").innerHTML = ranking(D) + D.scenarios.map(card).join("");
   $("note").textContent = "اتحسبت بتاريخ " + D.generated + ". تقييمات الموديل (Elo) ما بتتعدلش بعد العكس، الجدول بس هو اللي بيتغيّر.";
 })();
 </script>

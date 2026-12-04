@@ -139,3 +139,70 @@ def render(home, away, league, date, time, p, fmt="story", conf_line=""):
     buf = io.BytesIO()
     img.save(buf, "PNG", optimize=True)
     return buf.getvalue()
+
+
+AMBER = (245, 185, 66)
+
+
+def render_parallel(s, fmt="square"):
+    """كارت عالم موازٍ: الماتش، النتيجة الحقيقية، النتيجة المعكوسة، والرقم اللي اتحرك أكتر، مع جملة إنه افتراضي."""
+    from PIL import ImageFilter
+    W = 1080
+    H = 1920 if fmt == "story" else 1080
+    story = fmt == "story"
+    img = Image.new("RGB", (W, H), BG)
+    glow = Image.new("RGB", (W, H), BG)
+    ImageDraw.Draw(glow).ellipse((-200, -500, W + 200, 500), fill=(18, 50, 39))
+    img = Image.blend(img, glow.filter(ImageFilter.GaussianBlur(140)), 0.9)
+    d = ImageDraw.Draw(img)
+    k = 1.0 if story else 0.72          # مقياس للمربع
+    sc = lambda v: int(v * k)
+    y = sc(150) if story else 60
+    center(d, y, ar("الشبكة"), font("ar", sc(100)), C_HOME)
+    center(d, y + sc(88), "EL SHABKA", font("en", sc(32)), MUTED)
+    y += sc(210)
+    center(d, y, ar("عالم موازٍ"), font("ar", sc(64)), AMBER)
+    center(d, y + sc(68), ar(s["league_name"] + " - " + ar_when(s["date"], "")), fit(d, ar(s["league_name"] + " - " + ar_when(s["date"], "")), "ar_r", sc(32), 940), MUTED)
+    y += sc(150) + (90 if story else 36)
+    # النتيجة الحقيقية والمعكوسة
+    for label, sco, col in (("اللي حصل فعلاً", s["real"], TEXT), ("لو اتعكست", s["flipped"], AMBER)):
+        bh = sc(170)
+        d.rounded_rectangle((70, y, W - 70, y + bh), 26, fill=CARD, outline=AMBER if col == AMBER else LINE, width=3 if col == AMBER else 2)
+        center(d, y + sc(34), ar(label), font("ar_r", sc(32)), AMBER if col == AMBER else MUTED)
+        line = f'{s["home"]}  {sco[0]}-{sco[1]}  {s["away"]}'
+        center(d, y + sc(105), line, fit(d, line, "en", sc(46), 900), col)
+        y += bh + sc(22)
+    y += sc(20) + (110 if story else 30)
+    # الرقم اللي اتحرك أكتر
+    m = s["move"]
+    what = "حظوظ اللقب" if m["kind"] == "title" else "حظوظ الهبوط"
+    center(d, y, ar("أكتر رقم اتحرك: " + what), font("ar", sc(40)), TEXT)
+    center(d, y + sc(62), m["team"], fit(d, m["team"], "en", sc(46), 900), MUTED)
+    y += sc(190)
+    up = m["after"] > m["before"]
+    # الهبوط: الزيادة وحشة (أحمر)، اللقب: الزيادة كويسة (أخضر)
+    good = up if m["kind"] == "title" else not up
+    col_after = AMBER
+    fb, fa_ = font("en", sc(112)), font("en", sc(112))
+    tb, ta = f'{m["before"]:.1f}%', f'{m["after"]:.1f}%'
+    wb, wa = d.textlength(tb, font=fb), d.textlength(ta, font=fa_)
+    gap = sc(120)
+    x0 = (W - (wb + gap + wa)) / 2
+    d.text((x0, y), tb, font=fb, fill=MUTED, anchor="lm")
+    d.text((x0 + wb + gap, y), ta, font=fa_, fill=col_after, anchor="lm")
+    ax, ay = x0 + wb + gap / 2, y
+    aw = sc(34)
+    d.line((ax - aw, ay, ax + aw, ay), fill=MUTED, width=sc(9))
+    d.polygon([(ax + aw + sc(6), ay), (ax + aw - sc(22), ay - sc(24)), (ax + aw - sc(22), ay + sc(24))], fill=MUTED)
+    d.text((x0 + wb + gap + wa / 2, y + sc(82)), ar("لو اتعكست"), font=font("ar_r", sc(30)), fill=col_after, anchor="mm")
+    d.text((x0 + wb / 2, y + sc(82)), ar("في الحقيقة"), font=font("ar_r", sc(30)), fill=MUTED, anchor="mm")
+    # سطر الأمانة
+    foot1 = ar("سيناريو افتراضي مش حقيقي، الأرقام من محاكاة الموديل نفسه")
+    foot2 = ar(f'{s["sims"]} محاكاة لباقي الموسم، والنتيجة الحقيقية اتعكست بس')
+    fy = H - (230 if story else 112)
+    center(d, fy, foot1, fit(d, foot1, "ar_r", sc(30) if not story else 32, 960), MUTED)
+    center(d, fy + sc(46), foot2, fit(d, foot2, "ar_r", sc(28) if not story else 30, 960), MUTED)
+    center(d, H - (90 if story else 36), "el.shabka", font("en", 34 if story else 26), C_HOME)
+    buf = io.BytesIO()
+    img.save(buf, "PNG", optimize=True)
+    return buf.getvalue()
