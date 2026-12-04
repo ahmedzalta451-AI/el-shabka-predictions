@@ -228,6 +228,9 @@ def _cairo_parts(e):
 def _status(e, now_utc):
     if e.get("result"):
         return "finished"
+    state = e.get("state")
+    if state in ("postponed", "abandoned", "canceled", "suspended"):
+        return state
     k = _kickoff_utc(e)
     if k is None:
         return "upcoming"
@@ -266,7 +269,7 @@ def feed(min_matches: int = 4):
         ms = [r for r in rows if r[0] == d]
         rank = {"upcoming": 0, "started": 1, "finished": 2}
         items = [_match(r[2], r[0], r[1]) for r in ms]
-        items.sort(key=lambda x: (rank[x["status"]], COMP_ORDER.get(x["competition"], 9), x["time"], x["home"]))
+        items.sort(key=lambda x: (rank.get(x["status"], 3), COMP_ORDER.get(x["competition"], 9), x["time"], x["home"]))
         label = "النهاردة" if d == today_s else ("بكرة" if d == tomorrow_s else "")
         days.append({"date": d, "label": label, "matches": items})
         total += len(items)

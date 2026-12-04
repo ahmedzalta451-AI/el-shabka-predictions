@@ -1,7 +1,7 @@
 {
  "note": "سجل علني: التوقعات بتتسجل قبل الماتش ومبتتعدلش بعد كده. التوقع = أعلى احتمال.",
  "started": "2026-12-03",
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "entries": [
   {
    "date": "2026-12-03",
@@ -46,7 +46,8 @@
    "hit": false,
    "kickoff_utc": "2026-12-04T20:00:00Z",
    "verified": true,
-   "result_source": "BBC Sport / ESPN full time"
+   "result_source": "BBC Sport / ESPN full time",
+   "result_recorded_at": "2026-12-04T23:07:00Z"
   },
   {
    "date": "2026-12-05",

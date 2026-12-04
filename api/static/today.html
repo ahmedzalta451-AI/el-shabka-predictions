@@ -115,6 +115,8 @@ function card(m){
     res = '<div class="res ' + (ok ? "hit" : "miss") + '">النتيجة ' + m.result.hg + "-" + m.result.ag + (ok ? " ✓ التوقع صح" : " ✗ التوقع غلط") + '</div>'; }
   const st = m.status || (m.result ? "finished" : "upcoming");
   if(st === "finished") tag = '<em class="tg">خلصت</em>'; else if(st === "started") tag = '<em class="tg">بدأت</em>';
+  else if(st === "postponed") tag = '<em class="tg">مؤجلة</em>'; else if(st === "abandoned") tag = '<em class="tg">متوقفة</em>';
+  else if(st === "canceled") tag = '<em class="tg">ملغية</em>';
   const unv = m.verified === false;
   const when = (unv ? '' : esc(m.time)) + (unv ? '<i class="kl unv">الوقت غير مؤكد</i>' : '<i class="kl">موعد انطلاق المباراة</i>');
   return '<div class="m' + (st !== "upcoming" ? " done" : "") + '"><div class="top"><span>' + when + tag + '</span><span>' + esc(m.competition) + '</span></div>'
