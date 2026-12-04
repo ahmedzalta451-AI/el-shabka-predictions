@@ -461,26 +461,6 @@ def contact_page():
     return _static_page("contact.html")
 
 
-_BRAND_DIR = ROOT / "api" / "static" / "brand"
-_BRAND_TYPES = {".png": "image/png", ".ico": "image/x-icon", ".zip": "application/zip"}
-
-
-@app.get("/brand")
-def brand_page():
-    if not (ROOT / "api" / "static" / "brand.html").is_file():
-        raise HTTPException(status_code=404)
-    return _static_page("brand.html")
-
-
-@app.get("/brand/{filename}")
-def brand_file(filename: str):
-    p = _BRAND_DIR / filename
-    if filename.startswith(".") or not p.is_file():
-        raise HTTPException(status_code=404)
-    return FileResponse(p, media_type=_BRAND_TYPES.get(p.suffix.lower(), "application/octet-stream"),
-                        headers={"Cache-Control": "public, max-age=86400"})
-
-
 @app.get("/og.png")
 def og_image():
     return FileResponse(ROOT / "assets" / "og.png", media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
