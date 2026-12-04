@@ -132,7 +132,23 @@ def confidence(P, home, away, p, competition="", match_date=""):
         if r:
             first = key.split("|")[0]
             hw, dr, aw = (r[0], r[1], r[2]) if first == h else (r[2], r[1], r[0])
-            base = f"اتقابلوا {_meetings(r[3])}: {home} فاز {hw}، تعادل {dr}، {away} فاز {aw}"
+            parts = []
+            if hw:
+                parts.append(f"{home} فاز {hw}")
+            if dr:
+                parts.append(f"تعادل {dr}")
+            if aw:
+                parts.append(f"{away} فاز {aw}")
+            zeros = []
+            if not hw:
+                zeros.append(f"فوز لـ{home}")
+            if not dr:
+                zeros.append("تعادل")
+            if not aw:
+                zeros.append(f"فوز لـ{away}")
+            base = f"اتقابلوا {_meetings(r[3])}: " + "، ".join(parts)
+            if zeros:
+                base += "، ومفيش " + " ولا ".join(zeros)
             pick = labels[order[0]]
             if r[3] >= 3 and dr >= hw and dr >= aw and dr * 5 >= r[3] * 2:
                 imp, wr = "، فتاريخياً الماتش ده بيتقفل", True
