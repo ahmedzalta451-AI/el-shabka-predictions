@@ -67,7 +67,7 @@ function head(s){
   }
   if(k === "relegation"){
     const i = s.zone_in.map(T).join("، "), o = s.zone_out.map(T).join("، ");
-    return "منطقة الهبوط بتتغيّر: " + i + " بتدخلها و" + o + " بتطلع منها";
+    return "منطقة الهبوط بتتغيّر: " + i + " بتدخلها، و " + o + " بتطلع منها";
   }
   if(k === "nothing") return "الماتش ده مش بيغيّر حاجة";
   return s.d_title >= s.d_rel ? "حظوظ اللقب بتتحرك " + f1(s.d_title) + " نقطة مئوية" : "حظوظ الهبوط بتتحرك " + f1(s.d_rel) + " نقطة مئوية";
