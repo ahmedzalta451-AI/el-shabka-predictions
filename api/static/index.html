@@ -335,7 +335,7 @@ function renderFixtures(){
   }
   box.innerHTML = DATA.fixtures.map((f, i) => `
     <div class="fx" data-i="${i}" style="cursor:pointer">
-      <div class="t">${nameOf(f.home)} × ${nameOf(f.away)}
+      <div class="t">${tl(f.home)} × ${tl(f.away)}
         <small>${f.competition} · ${f.date} ${f.time || ""}</small></div>
       <div class="mini">
         <b style="color:var(--home)">${Math.round(f.p[0]*100)}%</b>
@@ -343,7 +343,8 @@ function renderFixtures(){
         <b style="color:var(--away)">${Math.round(f.p[2]*100)}%</b>
       </div>
     </div>`).join("");
-  box.querySelectorAll(".fx").forEach(el => el.addEventListener("click", async () => {
+  box.querySelectorAll(".fx").forEach(el => el.addEventListener("click", async (ev) => {
+    if(ev.target.closest && ev.target.closest("a")) return;
     const f = DATA.fixtures[+el.dataset.i];
     await pick(f.home, f.away);
   }));
@@ -379,6 +380,9 @@ $("go").addEventListener("click", () => show($("home").value, $("away").value));
 const LGN = {E0:"الدوري الإنجليزي",SP1:"الدوري الإسباني",D1:"الدوري الألماني",I1:"الدوري الإيطالي",F1:"الدوري الفرنسي"};
 const AR_DIG = n => Number(n).toLocaleString("ar-EG");
 const esc = x => String(x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let SLG = {};
+const slgP = fetch('/api/slugs').then(r => r.json()).then(j => { SLG = j; }).catch(() => {});
+const tl = (n, d) => SLG[n] ? '<a class="tl" href="/team/' + SLG[n] + '">' + esc(d || nameOf(n)) + '</a>' : esc(d || nameOf(n));
 let FORM = null;
 
 function chipsFor(team){
@@ -396,7 +400,7 @@ function formSummary(team){
 }
 function formBlock(h, a){
   if (!FORM || (!FORM.teams[h] && !FORM.teams[a])) return "";
-  const row = t => FORM.teams[t] ? `<div class="frow"><div class="nm">${esc(nameOf(t))}<small>${formSummary(t)}</small></div>${chipsFor(t)}</div>` : "";
+  const row = t => FORM.teams[t] ? `<div class="frow"><div class="nm">${tl(t)}<small>${formSummary(t)}</small></div>${chipsFor(t)}</div>` : "";
   return `<div class="fl">الفورم: آخر 5 ماتشات${row(h)}${row(a)}</div>`;
 }
 
@@ -414,7 +418,7 @@ function renderForm(){
     return {t, pts: f.reduce((s,m)=>s+(m.r==="W"?3:m.r==="D"?1:0),0), gd: f.reduce((s,m)=>s+m.gf-m.ga,0)};
   }).sort((a,b) => b.pts-a.pts || b.gd-a.gd);
   box.innerHTML = rows.length ? rows.map(r => `
-    <div class="frow"><div class="nm">${esc(nameOf(r.t))}<small>${formSummary(r.t)}</small></div>${chipsFor(r.t)}</div>`).join("")
+    <div class="frow"><div class="nm">${tl(r.t)}<small>${formSummary(r.t)}</small></div>${chipsFor(r.t)}</div>`).join("")
     : '<p class="note">مفيش فورم لفرق الدوري ده.</p>';
 }
 
@@ -422,15 +426,15 @@ function xgVerdict(c){
   const parts = [];
   const side = (n, g, x) => {
     const d = g - x;
-    if (d >= 0.75) parts.push(`${nameOf(n)} سجل أكتر من المتوقع`);
-    else if (d <= -0.75) parts.push(`${nameOf(n)} سجل أقل من المتوقع`);
+    if (d >= 0.75) parts.push(`${tl(n)} سجل أكتر من المتوقع`);
+    else if (d <= -0.75) parts.push(`${tl(n)} سجل أقل من المتوقع`);
   };
   side(c.home, c.hg, c.hxg); side(c.away, c.ag, c.axg);
   const dx = c.hxg - c.axg;
   if (Math.abs(dx) >= 0.5){
     const better = dx > 0 ? c.home : c.away;
     const won = c.hg === c.ag ? null : (c.hg > c.ag ? c.home : c.away);
-    parts.push(`الـ xG كانت لصالح ${nameOf(better)}` + (won && won !== better ? " والنتيجة جت عكسها" : ""));
+    parts.push(`الـ xG كانت لصالح ${tl(better)}` + (won && won !== better ? " والنتيجة جت عكسها" : ""));
   } else parts.push("الفرص كانت متقاربة");
   return parts.join(" · ");
 }
@@ -442,15 +446,15 @@ function renderXG(d){
   box.innerHTML = d.cards.slice(0,10).map(c => `
     <div class="xc">
       <div class="hd">${LGN[c.lg]||""} · ${c.date}</div>
-      <div class="sc"><div>${esc(nameOf(c.home))}</div><b>${c.hg} - ${c.ag}</b><div>${esc(nameOf(c.away))}</div></div>
-      <div style="margin-top:10px;font-size:12px;color:var(--text)">${esc(nameOf(c.home))}</div>
+      <div class="sc"><div>${tl(c.home)}</div><b>${c.hg} - ${c.ag}</b><div>${tl(c.away)}</div></div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text)">${tl(c.home)}</div>
       ${row("xG", c.hxg, "var(--away)")}${row("الفعلي", c.hg, "var(--home)")}
-      <div style="margin-top:10px;font-size:12px;color:var(--text)">${esc(nameOf(c.away))}</div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text)">${tl(c.away)}</div>
       ${row("xG", c.axg, "var(--away)")}${row("الفعلي", c.ag, "var(--home)")}
       <div class="vd">${xgVerdict(c)}</div>
     </div>`).join("");
   const ex = d.cards.find(c => Math.abs(c.hxg-c.axg) >= 0.5 && c.hg !== c.ag) || d.cards[0];
-  $("xgExample").innerHTML = `${esc(nameOf(ex.home))} ${ex.hg} - ${ex.ag} ${esc(nameOf(ex.away))} (${ex.date}): الـ xG كانت ${ex.hxg.toFixed(2)} مقابل ${ex.axg.toFixed(2)}. يعني ${ex.hxg>ex.axg ? nameOf(ex.home) : nameOf(ex.away)} صنع فرص أخطر، والأهداف الفعلية كانت ${ex.hg} و${ex.ag}.`;
+  $("xgExample").innerHTML = `${tl(ex.home)} ${ex.hg} - ${ex.ag} ${tl(ex.away)} (${ex.date}): الـ xG كانت ${ex.hxg.toFixed(2)} مقابل ${ex.axg.toFixed(2)}. يعني ${ex.hxg>ex.axg ? tl(ex.home) : tl(ex.away)} صنع فرص أخطر، والأهداف الفعلية كانت ${ex.hg} و${ex.ag}.`;
 }
 
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
@@ -477,7 +481,7 @@ function renderRecord(d){
       return `<h2 style="margin-top:14px">${label(k)} <span class="note" style="font-weight:400">· ${dn.length ? `صح ${AR_DIG(h)} من ${AR_DIG(dn.length)}` : "لسه مفيش ماتش اتحسم"}${L.length-dn.length ? ` · ${AR_DIG(L.length-dn.length)} مستني` : ""}</span></h2>` +
         L.map(e => `
         <div class="rec">
-          <div>${esc(nameOf(e.home))} × ${esc(nameOf(e.away))}
+          <div>${tl(e.home)} × ${tl(e.away)}
             <small>${e.date} · ${e.competition} · توقعنا: ${PICK[e.pick]} (${Math.round(Math.max(...e.p)*100)}%)${e.result ? ` · النتيجة ${e.result.hg} مقابل ${e.result.ag}` : ""}</small></div>
           <span class="tag ${e.result ? (e.hit ? "ok" : "no") : ""}">${e.result ? (e.hit ? "صح" : "غلط") : "مستني"}</span>
         </div>`).join("");
@@ -486,6 +490,7 @@ function renderRecord(d){
 }
 
 (async () => {
+  await slgP;
   const [f, x, r] = await Promise.all([loadJSON("/api/form"), loadJSON("/api/xg"), loadJSON("/api/record")]);
   FORM = f;
   const sel = $("formLeague");

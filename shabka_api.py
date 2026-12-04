@@ -141,7 +141,12 @@ def xg():
 @app.get("/api/record")
 def record():
     """سجل التوقعات العلني."""
-    return _json_file("record.json", {"entries": [], "started": "", "error": "data_unavailable"})
+    data = _read_json("record.json")
+    if data is None:
+        return JSONResponse({"entries": [], "started": "", "error": "data_unavailable"}, headers={"Cache-Control": "no-store"})
+    for e in data.get("entries", []):
+        e["home_slug"], e["away_slug"] = _team_slug(e["home"]), _team_slug(e["away"])
+    return JSONResponse(data, headers={"Cache-Control": "public, max-age=600"})
 
 
 # ---------------------------------------------------------------- auto-recorded results
@@ -412,6 +417,12 @@ def week():
             "count": min(len(out), 5), "matches": out[:5]}
 
 
+@app.get("/api/slugs")
+def slugs():
+    """خريطة اسم الفريق ← السلاج، عشان أي صفحة تعمل لينك لصفحة الفريق."""
+    return JSONResponse(_teams_index(), headers={"Cache-Control": "public, max-age=600"})
+
+
 @app.get("/api/team")
 def team(slug: str):
     _teams_index()
@@ -430,6 +441,8 @@ def team(slug: str):
     settled = [m for m in rows if m.get("result")]
     upcoming = [m for m in rows if not m.get("result") and m["status"] in ("upcoming", "started")]
     form = (_read_json("form.json") or {}).get("teams", {}).get(name)
+    if form:
+        form = [dict(f, opp_slug=_team_slug(P.resolve(f["opp"]) or f["opp"])) for f in form]
     return {"team": name, "slug": slug, "model": _model_row(name),
             "form": form, "upcoming": upcoming, "settled": settled,
             "record": {"settled": len(settled),

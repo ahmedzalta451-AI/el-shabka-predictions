@@ -76,7 +76,14 @@
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const T = n => '<span class="lat">' + esc(n) + '</span>';
+const T = n => '<span class="lat">' + tl(n) + '</span>';
+let SLG = {};
+const slgP = fetch('/api/slugs').then(r => r.json()).then(j => { SLG = j; }).catch(() => {});
+const tl = (n, d) => SLG[n] ? '<a class="tl" href="/team/' + SLG[n] + '">' + esc(d || n) + '</a>' : esc(d || n);
+document.addEventListener('click', e => {
+  const r = e.target.closest ? e.target.closest('.ri[data-href]') : null;
+  if(r && !(e.target.closest('a'))) location.hash = r.dataset.href;
+});
 const f1 = v => v.toFixed(1);
 function head(s){
   const k = s.kind;
@@ -100,7 +107,7 @@ function oddsRows(list, label){
   let h = '<div class="box"><div class="g h"><span>' + label + '</span><span>في الحقيقة</span><span>لو اتعكس</span></div>';
   for(const t of list){
     const d = t.after - t.before, c = Math.abs(d) < 0.05 ? "" : d > 0 ? "up" : "dn";
-    h += '<div class="g"><span class="n">' + esc(t.team) + '</span><span class="v">' + f1(t.before) + '%</span><span class="v ' + c + '">' + f1(t.after) + '%'
+    h += '<div class="g"><span class="n">' + tl(t.team) + '</span><span class="v">' + f1(t.before) + '%</span><span class="v ' + c + '">' + f1(t.after) + '%'
       + (c ? (d > 0 ? " ▲" : " ▼") : "") + '</span></div>';
   }
   return h + '</div>';
@@ -115,7 +122,7 @@ function rankList(D, ids, key, title, sub){
   if(!list.length) return "";
   let h = '<div class="rk"><h2>' + title + '</h2><p class="s">' + sub + '</p>';
   list.forEach((s, i) => {
-    h += '<a class="ri" href="#s-' + esc(s.id) + '"><span class="no">' + (i+1) + '</span><span><b>' + esc(s.home) + ' ' + s.real[0] + '-' + s.real[1] + ' ' + esc(s.away) + '</b><small>لو اتعكست: ' + moveLine(s[key]) + '</small></span></a>';
+    h += '<div class="ri" data-href="#s-' + esc(s.id) + '" style="cursor:pointer"><span class="no">' + (i+1) + '</span><span><b>' + tl(s.home) + ' ' + s.real[0] + '-' + s.real[1] + ' ' + tl(s.away) + '</b><small>لو اتعكست: ' + moveLine(s[key]) + '</small></span></div>';
   });
   return h + '</div>';
 }
@@ -129,12 +136,12 @@ function ranking(D){
 function card(s){
   let h = '<div class="sc" id="s-' + esc(s.id) + '"><div class="top"><span>' + esc(s.league_name) + ' · ' + esc(s.date) + '</span>' + (s.episode ? '<span class="ep">الحلقة ' + s.episode + '</span>' : '') + '</div>';
   h += '<div class="hd">' + head(s) + '</div>' + detail(s);
-  h += '<div class="res"><div><small>اللي حصل فعلاً</small><b>' + esc(s.home) + ' ' + s.real[0] + '-' + s.real[1] + ' ' + esc(s.away) + '</b></div>'
-     + '<div class="alt"><small>لو اتعكست</small><b>' + esc(s.home) + ' ' + s.flipped[0] + '-' + s.flipped[1] + ' ' + esc(s.away) + '</b></div></div>';
+  h += '<div class="res"><div><small>اللي حصل فعلاً</small><b>' + tl(s.home) + ' ' + s.real[0] + '-' + s.real[1] + ' ' + tl(s.away) + '</b></div>'
+     + '<div class="alt"><small>لو اتعكست</small><b>' + tl(s.home) + ' ' + s.flipped[0] + '-' + s.flipped[1] + ' ' + tl(s.away) + '</b></div></div>';
   h += '<h3>الترتيب (النقاط)</h3><div class="box"><div class="g h"><span>الفريق</span><span>في الحقيقة</span><span>لو اتعكس</span></div>';
   for(const r of s.table){
     const zb = r.zone_before ? ' z' : '', za = r.zone_after ? ' z' : '';
-    h += '<div class="g' + (r.moved ? ' mv' : '') + '"><span class="n">' + esc(r.team) + '</span>'
+    h += '<div class="g' + (r.moved ? ' mv' : '') + '"><span class="n">' + tl(r.team) + '</span>'
       + '<span class="v' + zb + '">#' + r.rank_before + ' · ' + r.pts_before + '</span>'
       + '<span class="v a' + za + '">#' + r.rank_after + ' · ' + r.pts_after + '</span></div>';
   }
@@ -147,6 +154,7 @@ function card(s){
   return h;
 }
 (async()=>{
+  await slgP;
   let D;
   try{ D = await (await fetch("/api/parallel")).json(); }catch(e){ $("list").innerHTML='<p class="empty">حصلت مشكلة في التحميل.</p>'; return; }
   if(!D || D.error || !D.scenarios || !D.scenarios.length){ $("list").innerHTML='<p class="empty">السيناريوهات مش متاحة دلوقتي، جرّب كمان شوية.</p>'; return; }

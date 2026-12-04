@@ -108,6 +108,7 @@ function conf(c){
   return '<div class="cf ' + cl + '"><div class="cfh"><b>ثقة ' + esc(c.level) + '</b><span>التوقعات اللي زي دي بتصح <b>' + c.hit + '</b> مرة من كل 100</span></div>'
     + '<details><summary>ليه؟</summary><ul>' + why + '</ul><p>الأرقام دي من اختبار الموديل ومن بياناته، مش تقدير.</p></details></div>';
 }
+function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n) + '</a>' : esc(n); }
 function card(m){
   const pc = m.p.map(v => Math.round(v*100)); pc[pc.indexOf(Math.max(...pc))] += 100 - pc.reduce((a,b)=>a+b,0);
   const mx = Math.max(...pc), cols = ["var(--home)","var(--draw)","var(--away)"];
@@ -122,13 +123,12 @@ function card(m){
   const unv = m.verified === false;
   const when = (unv ? '' : esc(m.time)) + (unv ? '<i class="kl unv">الوقت غير مؤكد</i>' : '<i class="kl">موعد انطلاق المباراة</i>');
   const mid = "m-" + (m.home_slug || "") + "-" + (m.away_slug || "");
-  const hn = m.home_slug ? '<a href="/team/' + m.home_slug + '">' + esc(m.home) + '</a>' : esc(m.home);
-  const an = m.away_slug ? '<a href="/team/' + m.away_slug + '">' + esc(m.away) + '</a>' : esc(m.away);
+  const hn = tl(m.home, m.home_slug), an = tl(m.away, m.away_slug);
   return '<div class="m' + (st !== "upcoming" ? " done" : "") + '" id="' + mid + '"><div class="top"><span>' + when + tag + '</span><span>' + esc(m.competition) + '</span></div>'
     + '<div class="teams"><span>' + hn + '</span><i>vs</i><span>' + an + '</span></div>'
     + '<div class="bar">' + pc.map((v,i)=>'<b style="width:'+v+'%;background:'+cols[i]+'"></b>').join("") + '</div>'
     + '<div class="pc">' + pc.map((v,i)=>'<div class="' + (v===mx?"top1":"") + '" style="color:' + cols[i] + '"><strong>' + v + '%</strong><small style="color:var(--muted)">'
-        + [esc(m.home), "تعادل", esc(m.away)][i] + '</small></div>').join("") + '</div>'
+        + [hn, "تعادل", an][i] + '</small></div>').join("") + '</div>'
     + res + conf(m.conf)
     + '<div class="dl"><a href="/api/card?' + q + '&format=story&download=1" download>⬇ ستوري</a>'
     + '<a href="/api/card?' + q + '&format=square&download=1" download>⬇ مربع</a></div></div>';

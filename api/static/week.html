@@ -66,10 +66,11 @@ function fmt(d){ const [y,m,dd] = d.split("-").map(Number); const w = new Date(D
   return DAYS[w] + " " + dd + " " + MONTHS[m-1]; }
 function slugOf(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
 function cardLink(m){ return "/today?date=" + m.date + "#m-" + (m.home_slug || slugOf(m.home)) + "-" + (m.away_slug || slugOf(m.away)); }
+function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n) + '</a>' : esc(n); }
 function nameLink(m, side){
   const n = side === "home" ? m.home : m.away;
   const sl = side === "home" ? m.home_slug : m.away_slug;
-  return sl ? '<a href="/team/' + sl + '">' + esc(n) + '</a>' : esc(n);
+  return tl(n, sl);
 }
 function card(m, i){
   const pc = m.p.map(v => Math.round(v*100)); pc[pc.indexOf(Math.max(...pc))] += 100 - pc.reduce((a,b)=>a+b,0);
@@ -80,7 +81,7 @@ function card(m, i){
     + '<div class="teams"><span>' + nameLink(m,"home") + '</span><i>vs</i><span>' + nameLink(m,"away") + '</span></div>'
     + '<div class="bar">' + pc.map((v,k)=>'<b style="width:'+v+'%;background:'+cols[k]+'"></b>').join("") + '</div>'
     + '<div class="pc">' + pc.map((v,k)=>'<div class="' + (v===mx?"top1":"") + '" style="color:' + cols[k] + '"><strong>' + v + '%</strong><small>'
-        + [esc(m.home), "تعادل", esc(m.away)][k] + '</small></div>').join("") + '</div>'
+        + [tl(m.home,m.home_slug), "تعادل", tl(m.away,m.away_slug)][k] + '</small></div>').join("") + '</div>'
     + '<div class="why"><b class="chip">' + esc(m.reason) + '</b><span>متوقع ~' + m.exp_goals.toFixed(1) + ' هدف</span></div>'
     + '<a class="more" href="' + cardLink(m) + '">الكارت كامل ←</a>'
     + '</div></div>';

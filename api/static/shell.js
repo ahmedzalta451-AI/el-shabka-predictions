@@ -31,6 +31,7 @@
   + '.dr-f{margin-top:auto;border-top:1px solid #22322c;padding:8px 0 calc(12px + env(safe-area-inset-bottom))}.dr .dr-f a{min-height:44px;font-size:14px;color:#8fa8a0}'
   + '.shf{text-align:center;padding:18px 0 4px;font-size:12px;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#5d746c}.shf a{color:#8fa8a0;text-decoration:none;padding:10px 8px;display:inline-block}.shf span{margin:0 2px}'
   + '.dr a:active{background:#18231f}.dr a.on{color:#25d366;background:#13241c;font-weight:700}';
+  css += '.tl{color:#25d366 !important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;max-width:100%;box-sizing:border-box}.tl:active{background:#18231f;border-radius:8px}';
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var here = location.pathname.replace(/\/$/, "") || "/";
   var FOOT = [{href:"/privacy",label:"الخصوصية"},{href:"/terms",label:"الشروط"},{href:"/contact",label:"تواصل معانا"}];
