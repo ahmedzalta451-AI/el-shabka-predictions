@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشبكة | توقعات النهاردة</title>
+<style>
+  :root{--bg:#0a0f0d;--card:#121a17;--card2:#18231f;--line:#22322c;--text:#e9f2ee;--muted:#8fa8a0;
+        --accent:#25d366;--accent2:#0e7a45;--home:#25d366;--draw:#f5b301;--away:#3b9dff}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#123227 0%,var(--bg) 60%);color:var(--text);
+       font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;min-height:100vh;padding:16px 12px 40px}
+  .wrap{max-width:640px;margin:0 auto}
+  header{text-align:center;margin-bottom:12px}
+  h1{margin:0;font-size:26px}
+  .sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+  .datebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 14px}
+  .datebar button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;
+       width:44px;height:44px;font-size:18px;cursor:pointer}
+  .datebar button:disabled{opacity:.3}
+  .datebar div{flex:1;text-align:center;font-size:17px;font-weight:700}
+  .datebar small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}
+  .notice{background:#1d2a1f;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;
+       color:var(--muted);margin-bottom:12px;text-align:center}
+  .lg{font-size:13px;color:var(--accent);margin:16px 4px 8px;font-weight:700}
+  .m{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+  .top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:8px}
+  .teams{font-size:19px;font-weight:700;line-height:1.5;text-align:center;direction:ltr}
+  .teams span{display:block}
+  .teams i{display:block;font-style:normal;color:var(--muted);font-size:12px;font-weight:400}
+  .bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:12px 0 8px;direction:ltr;background:#0c1512}
+  .bar b{display:block;height:100%}
+  .pc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;direction:ltr}
+  .pc div{background:var(--card2);border-radius:10px;padding:8px 2px}
+  .pc strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+  .pc small{display:block;font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  .pc .top1{outline:2px solid currentColor}
+  .res{margin-top:8px;text-align:center;font-size:13px;color:var(--muted)}
+  .res.hit{color:var(--accent)} .res.miss{color:#ff8b8b}
+  .dl{display:flex;gap:8px;margin-top:10px}
+  .dl a{flex:1;text-align:center;text-decoration:none;color:var(--text);background:transparent;
+       border:1px solid var(--line);border-radius:10px;padding:10px 4px;font-size:13px}
+  .dl a:active{background:var(--card2)}
+  .empty{text-align:center;color:var(--muted);padding:30px 0}
+  .links{text-align:center;margin-top:20px;font-size:14px}
+  .links a{color:var(--accent);text-decoration:none}
+  footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>⚽ توقعات النهاردة</h1>
+    <p class="sub">الشبكة | احتمال فوز كل فريق أو التعادل</p>
+  </header>
+  <div class="datebar">
+    <button id="pv" aria-label="اليوم السابق">›</button>
+    <div id="dt">…<small id="dsub"></small></div>
+    <button id="nx" aria-label="اليوم التالي">‹</button>
+  </div>
+  <div id="notice"></div>
+  <div id="list"><p class="empty">بيحمّل…</p></div>
+  <div class="links"><a href="/predict">احسب توقع لأي ماتش ←</a></div>
+  <footer>الأرقام احتمالات من موديل إحصائي، مش ضمان.<br>الأوقات زي ما هي مسجلة في السجل.</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmt(d){ const [y,m,dd] = d.split("-").map(Number); const w = new Date(Date.UTC(y,m-1,dd)).getUTCDay();
+  return DAYS[w] + " " + dd + " " + MONTHS[m-1] + " " + y; }
+async function load(date){
+  $("list").innerHTML = '<p class="empty">بيحمّل…</p>';
+  let j;
+  try{ const r = await fetch("/api/today" + (date ? "?date=" + date : "")); j = await r.json(); }
+  catch(e){ $("list").innerHTML = '<p class="empty">حصلت مشكلة في التحميل، جرّب تاني.</p>'; return; }
+  $("dt").firstChild.textContent = fmt(j.date);
+  $("dsub").textContent = j.matches.length ? j.matches.length + " ماتش" : "";
+  $("notice").innerHTML = j.fallback && !date
+    ? '<div class="notice">مفيش ماتشات النهاردة في الموديل، دي أقرب ماتشات جاية.</div>' : "";
+  $("pv").disabled = !j.prev; $("nx").disabled = !j.next;
+  $("pv").onclick = () => load(j.prev); $("nx").onclick = () => load(j.next);
+  if(!j.matches.length){ $("list").innerHTML = '<p class="empty">مفيش ماتشات متسجلة لليوم ده.</p>'; return; }
+  let html = "", last = "";
+  for(const m of j.matches){
+    if(m.competition !== last){ html += '<div class="lg">' + esc(m.competition) + '</div>'; last = m.competition; }
+    const pc = m.p.map(v => Math.round(v*100)); pc[pc.indexOf(Math.max(...pc))] += 100 - pc.reduce((a,b)=>a+b,0);
+    const mx = Math.max(...pc), cols = ["var(--home)","var(--draw)","var(--away)"];
+    const q = "home=" + encodeURIComponent(m.home) + "&away=" + encodeURIComponent(m.away) + "&date=" + m.date;
+    let res = "";
+    if(m.result){ const ok = m.result.res === m.pick;
+      res = '<div class="res ' + (ok ? "hit" : "miss") + '">النتيجة ' + m.result.hg + "-" + m.result.ag + (ok ? " ✓ التوقع صح" : " ✗ التوقع غلط") + '</div>'; }
+    html += '<div class="m"><div class="top"><span>' + esc(m.time) + '</span><span>' + esc(m.competition) + '</span></div>'
+      + '<div class="teams"><span>' + esc(m.home) + '</span><i>vs</i><span>' + esc(m.away) + '</span></div>'
+      + '<div class="bar">' + pc.map((v,i)=>'<b style="width:'+v+'%;background:'+cols[i]+'"></b>').join("") + '</div>'
+      + '<div class="pc">' + pc.map((v,i)=>'<div class="' + (v===mx?"top1":"") + '" style="color:' + cols[i] + '"><strong>' + v + '%</strong><small style="color:var(--muted)">'
+          + [esc(m.home), "تعادل", esc(m.away)][i] + '</small></div>').join("") + '</div>'
+      + res
+      + '<div class="dl"><a href="/api/card?' + q + '&format=story&download=1" download>⬇ ستوري</a>'
+      + '<a href="/api/card?' + q + '&format=square&download=1" download>⬇ مربع</a></div></div>';
+  }
+  $("list").innerHTML = html;
+}
+load(new URLSearchParams(location.search).get("date") || "");
+</script>
+</body>
+</html>

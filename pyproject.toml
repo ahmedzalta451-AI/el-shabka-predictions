@@ -7,6 +7,9 @@ dependencies = [
   "fastapi>=0.110",
   "numpy>=1.24",
   "pandas>=2.0",
+  "pillow>=10.0",
+  "arabic-reshaper>=3.0",
+  "python-bidi>=0.4",
 ]
 
 [tool.vercel]
