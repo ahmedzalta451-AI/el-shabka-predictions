@@ -107,7 +107,7 @@ function oddsRows(list, label){
 }
 function moveLine(m){
   const w = m.kind === "title" ? "حظوظ اللقب" : "حظوظ الهبوط";
-  return w + " " + T(m.team) + ": <em>" + f1(m.before) + "% ← " + f1(m.after) + "%</em>";
+  return w + " " + T(m.team) + '<br><span class="lat"><em>' + f1(m.before) + "% → " + f1(m.after) + "%</em></span>";
 }
 function ranking(D){
   const by = {}; D.scenarios.forEach(s => by[s.id] = s);
