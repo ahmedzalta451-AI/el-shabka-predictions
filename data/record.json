@@ -5,7 +5,7 @@
  "entries": [
   {
    "date": "2026-12-03",
-   "time": "20:00",
+   "time": "22:00",
    "competition": "الدوري الإنجليزي",
    "home": "Tottenham",
    "away": "Fulham",
@@ -22,8 +22,9 @@
     "res": "D"
    },
    "hit": false,
-   "kickoff_utc": null,
-   "verified": false
+   "kickoff_utc": "2026-12-03T20:00:00Z",
+   "verified": true,
+   "kickoff_source": "user confirmation: 22:00 Cairo on 3 December"
   },
   {
    "date": "2026-12-04",

@@ -6,9 +6,9 @@
    "date": "2026-12-03",
    "home": "Tottenham",
    "away": "Fulham",
-   "kickoff_utc": null,
-   "verified": false,
-   "source": "unconfirmed"
+   "kickoff_utc": "2026-12-03T20:00:00Z",
+   "verified": true,
+   "source": "user confirmation: 22:00 Cairo on 3 December"
   },
   {
    "date": "2026-12-04",
