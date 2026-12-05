@@ -162,29 +162,11 @@
   "was": "/faces/waldemar-anton-d52053.jpg",
   "source": "https://en.wikipedia.org/wiki/Waldemar_Anton"
  },
- "Karim Adeyemi": {
-  "name": "Karim Adeyemi",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/karim-adeyemi-03da08.jpg",
-  "source": "https://en.wikipedia.org/wiki/Karim_Adeyemi"
- },
  "Senny Mayulu": {
   "name": "Senny Mayulu",
   "why": "face is 3.2% of the original frame",
   "was": "/faces/senny-mayulu-b91f34.jpg",
   "source": "https://en.wikipedia.org/wiki/Senny_Mayulu"
- },
- "Lucas Beraldo": {
-  "name": "Lucas Beraldo",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/lucas-beraldo-81aad0.jpg",
-  "source": "https://en.wikipedia.org/wiki/Lucas_Beraldo"
- },
- "Phil Foden": {
-  "name": "Phil Foden",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/phil-foden-553f34.jpg",
-  "source": "https://en.wikipedia.org/wiki/Phil_Foden"
  },
  "Nikolas Nartey": {
   "name": "Nikolas Nartey",
@@ -192,29 +174,11 @@
   "was": "/faces/nikolas-nartey-2589d6.jpg",
   "source": "https://en.wikipedia.org/wiki/Nikolas_Nartey"
  },
- "Assan Ouédraogo": {
-  "name": "Assan Ouédraogo",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/assan-ouedraogo-e3df00.jpg",
-  "source": "https://en.wikipedia.org/wiki/Assan_Ou%C3%A9draogo"
- },
- "Ruben Loftus-Cheek": {
-  "name": "Ruben Loftus-Cheek",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/ruben-loftus-cheek-e58a50.jpg",
-  "source": "https://en.wikipedia.org/wiki/Ruben_Loftus-Cheek"
- },
  "Mohammed Salisu": {
   "name": "Mohammed Salisu",
   "why": "face is 0.6% of the original frame",
   "was": "/faces/mohammed-salisu-220400.jpg",
   "source": "https://en.wikipedia.org/wiki/Mohammed_Salisu"
- },
- "Mason Mount": {
-  "name": "Mason Mount",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/mason-mount-dd5234.jpg",
-  "source": "https://en.wikipedia.org/wiki/Mason_Mount"
  },
  "Fikayo Tomori": {
   "name": "Fikayo Tomori",
@@ -228,95 +192,17 @@
   "was": "/faces/wilfried-gnonto-743286.jpg",
   "source": "https://en.wikipedia.org/wiki/Wilfried_Gnonto"
  },
- "Chadi Riad": {
-  "name": "Chadi Riad",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/chadi-riad-9bfa13.jpg",
-  "source": "https://en.wikipedia.org/wiki/Chadi_Riad"
- },
  "Noussair Mazraoui": {
   "name": "Noussair Mazraoui",
   "why": "source face only 78 px - blurs at 56 px",
   "was": "/faces/noussair-mazraoui-762d49.jpg",
   "source": "https://en.wikipedia.org/wiki/Noussair_Mazraoui"
  },
- "Tiago Tomás": {
-  "name": "Tiago Tomás",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/tiago-tomas-859c3a.jpg",
-  "source": "https://en.wikipedia.org/wiki/Tiago_Tom%C3%A1s"
- },
- "Richarlison": {
-  "name": "Richarlison",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/richarlison-25fb43.jpg",
-  "source": "https://en.wikipedia.org/wiki/Richarlison"
- },
- "Konrad Laimer": {
-  "name": "Konrad Laimer",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/konrad-laimer-df78ea.jpg",
-  "source": "https://en.wikipedia.org/wiki/Konrad_Laimer"
- },
- "Folarin Balogun": {
-  "name": "Folarin Balogun",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/folarin-balogun-45595e.jpg",
-  "source": "https://en.wikipedia.org/wiki/Folarin_Balogun"
- },
- "Djed Spence": {
-  "name": "Djed Spence",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/djed-spence-ae5925.jpg",
-  "source": "https://en.wikipedia.org/wiki/Djed_Spence"
- },
- "Josha Vagnoman": {
-  "name": "Josha Vagnoman",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/josha-vagnoman-c4e3c6.jpg",
-  "source": "https://en.wikipedia.org/wiki/Josha_Vagnoman"
- },
- "Jamal Musiala": {
-  "name": "Jamal Musiala",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/jamal-musiala-0079d5.jpg",
-  "source": "https://en.wikipedia.org/wiki/Jamal_Musiala"
- },
  "Ridle Baku": {
   "name": "Ridle Baku",
   "why": "source face only 59 px - blurs at 56 px",
   "was": "/faces/ridle-baku-6e369e.jpg",
   "source": "https://en.wikipedia.org/wiki/Ridle_Baku"
- },
- "Fabián Ruiz": {
-  "name": "Fabián Ruiz",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/fabian-ruiz-2a7d14.jpg",
-  "source": "https://en.wikipedia.org/wiki/Fabi%C3%A1n_Ruiz"
- },
- "Rodri": {
-  "name": "Rodri",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/rodri-545c42.jpg",
-  "source": "https://en.wikipedia.org/wiki/Rodri"
- },
- "Matheus Nunes": {
-  "name": "Matheus Nunes",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/matheus-nunes-930aa4.jpg",
-  "source": "https://en.wikipedia.org/wiki/Matheus_Nunes"
- },
- "John Stones": {
-  "name": "John Stones",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/john-stones-5b3858.jpg",
-  "source": "https://en.wikipedia.org/wiki/John_Stones"
- },
- "Bruno Guimarães": {
-  "name": "Bruno Guimarães",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/bruno-guimaraes-3c7d84.jpg",
-  "source": "https://en.wikipedia.org/wiki/Bruno_Guimar%C3%A3es"
  },
  "Clément Akpa": {
   "name": "Clément Akpa",
@@ -336,29 +222,11 @@
   "was": "/faces/jacob-ramsey-3531a2.jpg",
   "source": "https://en.wikipedia.org/wiki/Jacob_Ramsey"
  },
- "Nico O'Reilly": {
-  "name": "Nico O'Reilly",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/nico-o-reilly-3d5ea5.jpg",
-  "source": "https://en.wikipedia.org/wiki/Nico_O%27Reilly"
- },
- "Cristian Romero": {
-  "name": "Cristian Romero",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/cristian-romero-b06d51.jpg",
-  "source": "https://en.wikipedia.org/wiki/Cristian_Romero"
- },
  "Lucas Bergvall": {
   "name": "Lucas Bergvall",
   "why": "source face only 82 px - blurs at 56 px",
   "was": "/faces/lucas-bergvall-6da77c.jpg",
   "source": "https://en.wikipedia.org/wiki/Lucas_Bergvall"
- },
- "Abdukodir Khusanov": {
-  "name": "Abdukodir Khusanov",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/abdukodir-khusanov-70835c.jpg",
-  "source": "https://en.wikipedia.org/wiki/Abdukodir_Khusanov"
  },
  "Arda Güler": {
   "name": "Arda Güler",
@@ -366,35 +234,17 @@
   "was": "/faces/arda-guler-a33bc6.jpg",
   "source": "https://en.wikipedia.org/wiki/Arda_G%C3%BCler"
  },
- "Achraf Hakimi": {
-  "name": "Achraf Hakimi",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/achraf-hakimi-e2e59b.jpg",
-  "source": "https://en.wikipedia.org/wiki/Achraf_Hakimi"
- },
  "Luka Vuskovic": {
   "name": "Luka Vuskovic",
   "why": "source face only 45 px - blurs at 56 px",
   "was": "/faces/luka-vuskovic-f50c3c.jpg",
   "source": "https://en.wikipedia.org/wiki/Luka_Vušković"
  },
- "Carl Rushworth": {
-  "name": "Carl Rushworth",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/carl-rushworth-8bff43.jpg",
-  "source": "https://www.ccfc.co.uk/teams/first-team"
- },
  "Douglas Luiz": {
   "name": "Douglas Luiz",
   "why": "source face only 60 px - blurs at 56 px",
   "was": "/faces/douglas-luiz-231161.jpg",
   "source": "https://en.wikipedia.org/wiki/Douglas_Luiz"
- },
- "Christopher Nkunku": {
-  "name": "Christopher Nkunku",
-  "why": "face box touches the top edge - head cut",
-  "was": "/faces/christopher-nkunku-e0119a.jpg",
-  "source": "https://en.wikipedia.org/wiki/Christopher_Nkunku"
  },
  "Felix Nmecha": {
   "name": "Felix Nmecha",
@@ -467,5 +317,59 @@
   "why": "face is 3.8% of the original frame",
   "was": "/faces/willian-pacho-44d8eb.jpg",
   "source": "https://en.wikipedia.org/wiki/Willian_Pacho"
+ },
+ "Jordan Teze": {
+  "name": "Jordan Teze",
+  "why": "no clear face in the crop",
+  "was": "/faces/jordan-teze-8fb68c.jpg",
+  "source": "https://en.wikipedia.org/wiki/Jordan_Teze"
+ },
+ "Sean Longstaff": {
+  "name": "Sean Longstaff",
+  "why": "face is 3.5% of the original frame",
+  "was": "/faces/sean-longstaff-56cf5f.jpg",
+  "source": "https://en.wikipedia.org/wiki/Sean_Longstaff"
+ },
+ "Lucas Hernández": {
+  "name": "Lucas Hernández",
+  "why": "no clear face in the crop",
+  "was": "/faces/lucas-hernandez-afbcbf.jpg",
+  "source": "https://en.wikipedia.org/wiki/Lucas_Hernandez"
+ },
+ "Issa Soumaré": {
+  "name": "Issa Soumaré",
+  "why": "face too small in the crop (60 px)",
+  "was": "/faces/issa-soumare-178f70.jpg",
+  "source": "https://en.wikipedia.org/wiki/Issa_Soumar%C3%A9"
+ },
+ "Ramon Hendriks": {
+  "name": "Ramon Hendriks",
+  "why": "face is 2.4% of the original frame",
+  "was": "/faces/ramon-hendriks-70dc0f.jpg",
+  "source": "https://en.wikipedia.org/wiki/Ramon_Hendriks"
+ },
+ "Archie Gray": {
+  "name": "Archie Gray",
+  "why": "face is 2.8% of the original frame",
+  "was": "/faces/archie-gray-e4b09d.jpg",
+  "source": "https://en.wikipedia.org/wiki/Archie_Gray"
+ },
+ "Junior Kroupi": {
+  "name": "Junior Kroupi",
+  "why": "face is 2.9% of the original frame",
+  "was": "/faces/junior-kroupi-eeb42f.jpg",
+  "source": "https://en.wikipedia.org/wiki/Eli_Junior_Kroupi"
+ },
+ "Adam Wharton": {
+  "name": "Adam Wharton",
+  "why": "second face in the crop (78 vs 114)",
+  "was": "/faces/adam-wharton-b7ef46.jpg",
+  "source": "https://en.wikipedia.org/wiki/Adam_Wharton"
+ },
+ "Denis Zakaria": {
+  "name": "Denis Zakaria",
+  "why": "no clear face in the crop",
+  "was": "/faces/denis-zakaria-565e2b.jpg",
+  "source": "https://en.wikipedia.org/wiki/Denis_Zakaria"
  }
 }

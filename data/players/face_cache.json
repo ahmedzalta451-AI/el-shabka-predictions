@@ -1,4 +1,28 @@
 {
+"Abdukodir Khusanov": {
+"at": 1796453399.7683003,
+"author": "olympic.uz",
+"img": "https://upload.wikimedia.org/wikipedia/commons/5/53/Abdukodir_Khusanov_%28cropped%29.jpg",
+"license": "CC BY-SA 4.0",
+"page": "Abdukodir Khusanov",
+"src": "/faces/abdukodir-khusanov-70835c.jpg"
+},
+"Achraf Hakimi": {
+"at": 1796453638.1490393,
+"author": "Bryan Berlin",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Achraf_Hakimi_Morocco_v_Norway_7_June_2026-32.jpg/250px-Achraf_Hakimi_Morocco_v_Norway_7_June_2026-32.jpg",
+"license": "CC BY-SA 4.0",
+"page": "Achraf Hakimi",
+"src": "/faces/achraf-hakimi-e2e59b.jpg"
+},
+"Adam Wharton": {
+"at": 1796453657.5591376,
+"author": "MichaelEmilio",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Fredrikstad_Fotballklubb_v_Crystal_Palace_FC%2C_28_August_2025_B06_%28cropped%29.jpg/250px-Fredrikstad_Fotballklubb_v_Crystal_Palace_FC%2C_28_August_2025_B06_%28cropped%29.jpg",
+"license": "CC BY 4.0",
+"page": "Adam Wharton",
+"src": "/faces/adam-wharton-b7ef46.jpg"
+},
 "Adrián Niño": {
 "at": 1796447849.0123172,
 "none": true,
@@ -31,6 +55,11 @@
 "page": "Alexis Claude-Maurice",
 "src": "/faces/alexis-claude-maurice-c57e7b.jpg"
 },
+"Alexis Saelemaekers": {
+"at": 1796453742.9596064,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Alexis_Saelemaekers_USMNT_v_Belgium_Mar_28_2026-13_%28cropped%29.jpg/250px-Alexis_Saelemaekers_USMNT_v_Belgium_Mar_28_2026-13_%28cropped%29.jpg",
+"page": "Alexis Saelemaekers"
+},
 "Alphonso Davies": {
 "at": 1796453164.2384577,
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Alphonso_Davies_Canada_v_Qatar_18_June_2026-007_%28cropped%29.jpg/250px-Alphonso_Davies_Canada_v_Qatar_18_June_2026-007_%28cropped%29.jpg",
@@ -40,6 +69,12 @@
 "at": 1796447850.1460183,
 "none": true,
 "page": "Amine El Ouazzani",
+"why": "article has no image"
+},
+"Ander Barrenetxea": {
+"at": 1796453870.2811072,
+"none": true,
+"page": "Ander Barrenetxea",
 "why": "article has no image"
 },
 "Andrija Maksimovic": {
@@ -52,13 +87,19 @@
 },
 "Angelo Stiller": {
 "at": 1796451114.7187414,
+"author": "Bryan Berlin",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Angelo_Stiller_Ecuador_v_Germany_25_June_2026-233_%28cropped%29.jpg/250px-Angelo_Stiller_Ecuador_v_Germany_25_June_2026-233_%28cropped%29.jpg",
-"page": "Angelo Stiller"
+"license": "CC BY-SA 4.0",
+"page": "Angelo Stiller",
+"src": "/faces/angelo-stiller-37c8c8.jpg"
 },
 "Ansgar Knauff": {
 "at": 1796450611.489432,
+"author": "Sven Mandel",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/2022128173650_2022-05-08_Fussball_Eintracht_Frankfurt_vs_Borussia_M%C3%B6nchengladbach_-_Sven_-_1D_X_MK_II_-_0682_-_AK8I7417_%28Ansgar_Knauff_cropped%29.jpg/250px-2022128173650_2022-05-08_Fussball_Eintracht_Frankfurt_vs_Borussia_M%C3%B6nchengladbach_-_Sven_-_1D_X_MK_II_-_0682_-_AK8I7417_%28Ansgar_Knauff_cropped%29.jpg",
-"page": "Ansgar Knauff"
+"license": "CC BY-SA 4.0",
+"page": "Ansgar Knauff",
+"src": "/faces/ansgar-knauff-269f42.jpg"
 },
 "Ansu Fati": {
 "at": 1796450480.2539463,
@@ -79,6 +120,11 @@
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Anton_Stach_13092025_%281%29.jpg/250px-Anton_Stach_13092025_%281%29.jpg",
 "page": "Anton Stach"
 },
+"Antonio Nusa": {
+"at": 1796453857.1716611,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Antonio_Nusa_Morocco_v_Norway_7_June_2026-110_%28cropped%29.jpg/250px-Antonio_Nusa_Morocco_v_Norway_7_June_2026-110_%28cropped%29.jpg",
+"page": "Antonio Nusa"
+},
 "Antonio Raimondo": {
 "at": 1796447850.7674992,
 "none": true,
@@ -95,13 +141,22 @@
 },
 "Archie Gray": {
 "at": 1796447851.3717358,
+"author": "Jim Easton",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Rangers_v_Tottenham_Hotspur_-_54202663229_%28Archie_Gray%29.jpg/250px-Rangers_v_Tottenham_Hotspur_-_54202663229_%28Archie_Gray%29.jpg",
-"page": "Archie Gray"
+"license": "CC0",
+"page": "Archie Gray",
+"src": "/faces/archie-gray-e4b09d.jpg"
 },
 "Ardon Jashari": {
 "at": 1796452918.0866635,
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Ardon_Jashari.jpg/250px-Ardon_Jashari.jpg",
 "page": "Ardon Jashari"
+},
+"Arouna Sangante": {
+"at": 1796453868.7409248,
+"none": true,
+"page": "Arouna Sangante",
+"why": "article has no image"
 },
 "Arsen Zakharyan": {
 "at": 1796450599.0418143,
@@ -263,6 +318,12 @@
 "page": "Chadi Riad",
 "src": "/faces/chadi-riad-9bfa13.jpg"
 },
+"Chema Andrés": {
+"at": 1796453868.8603494,
+"none": true,
+"page": "Chema Andrés",
+"why": "article has no image"
+},
 "Chris Führich": {
 "at": 1796453164.2307422,
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Chris_fuehrich.jpg/250px-Chris_fuehrich.jpg",
@@ -349,6 +410,12 @@
 "page": "Daniel Muñoz",
 "why": "article has no image"
 },
+"David Brooks": {
+"at": 1796453764.965841,
+"none": true,
+"page": "David Brooks",
+"why": "article has no image"
+},
 "David Raum": {
 "at": 1796452952.626916,
 "author": "Bryan Berlin",
@@ -362,6 +429,14 @@
 "none": true,
 "page": "Davide Bartesaghi",
 "why": "article has no image"
+},
+"Denis Zakaria": {
+"at": 1796453868.1229036,
+"author": "Paté kroute",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Zakaria_asse_asm_2425_%28cropped%29.png/250px-Zakaria_asse_asm_2425_%28cropped%29.png",
+"license": "CC0",
+"page": "Denis Zakaria",
+"src": "/faces/denis-zakaria-565e2b.jpg"
 },
 "Derry Scherhant": {
 "at": 1796448057.4466558,
@@ -408,6 +483,19 @@
 "license": "CC BY 2.0",
 "page": "Eduardo Camavinga",
 "src": "/faces/eduardo-camavinga-054690.jpg"
+},
+"Elliot Anderson": {
+"at": 1796453650.9329705,
+"author": "Bryan Berlin",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Elliot_Anderson_England_v_Ghana_23_June_2026-059_%28cropped%29.jpg/250px-Elliot_Anderson_England_v_Ghana_23_June_2026-059_%28cropped%29.jpg",
+"license": "CC BY-SA 4.0",
+"page": "Elliot Anderson",
+"src": "/faces/elliot-anderson-64d404.jpg"
+},
+"Emiliano Buendía": {
+"at": 1796453849.8788457,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Emilano_Buendia_April_2026_%28cropped%29.jpg/250px-Emilano_Buendia_April_2026_%28cropped%29.jpg",
+"page": "Emiliano Buendía"
 },
 "Endrick": {
 "at": 1796453060.3560693,
@@ -477,6 +565,14 @@
 "page": "Farès Chaïbi",
 "src": "/faces/fares-chaibi-a542e2.jpg"
 },
+"Federico Valverde": {
+"at": 1796453869.5578957,
+"author": "Real Madrid",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Federico_Valverde_2021_%28cropped%29.jpg/250px-Federico_Valverde_2021_%28cropped%29.jpg",
+"license": "CC BY 3.0",
+"page": "Federico Valverde",
+"src": "/faces/federico-valverde-841c8f.jpg"
+},
 "Felix Correia": {
 "none": true,
 "page": "Félix Correia",
@@ -545,6 +641,14 @@
 "page": "Gustavo Varela",
 "why": "article has no image"
 },
+"Harry Maguire": {
+"at": 1796453743.9606917,
+"author": "UK Prime Minister",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Harry_Maguire_2023_%28cropped%29.jpg/250px-Harry_Maguire_2023_%28cropped%29.jpg",
+"license": "CC BY 2.0",
+"page": "Harry Maguire",
+"src": "/faces/harry-maguire-4928a1.jpg"
+},
 "Harvey Barnes": {
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Harvey_Barnes_and_Rodrigo_Muniz_24052026_%281%29.jpg/250px-Harvey_Barnes_and_Rodrigo_Muniz_24052026_%281%29.jpg",
 "page": "Harvey Barnes",
@@ -575,8 +679,11 @@
 },
 "Issa Soumaré": {
 "at": 1796451235.780221,
+"author": "Supporterhéninois",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Lens_-_Orl%C3%A9ans_%2809-03-2020%29_46.jpg/250px-Lens_-_Orl%C3%A9ans_%2809-03-2020%29_46.jpg",
-"page": "Issa Soumaré"
+"license": "CC0",
+"page": "Issa Soumaré",
+"src": "/faces/issa-soumare-178f70.jpg"
 },
 "Ivan Provedel": {
 "none": true,
@@ -606,6 +713,11 @@
 "page": "Jacobo Ramón",
 "why": "article has no image"
 },
+"Jaka Bijol": {
+"at": 1796453845.7025244,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Jaka_Bijol_2021.jpg/250px-Jaka_Bijol_2021.jpg",
+"page": "Jaka Bijol"
+},
 "Jamal Musiala": {
 "at": 1796450858.0391088,
 "author": "Bryan Berlin",
@@ -631,13 +743,24 @@
 },
 "Jaydee Canvot": {
 "at": 1796451126.1531007,
+"author": "Paté kroute",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Canvot_asse_tfc_2425.png/250px-Canvot_asse_tfc_2425.png",
-"page": "Jaydee Canvot"
+"license": "CC0",
+"page": "Jaydee Canvot",
+"src": "/faces/jaydee-canvot-1be30f.jpg"
+},
+"Jayden Bogle": {
+"at": 1796453857.0678434,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Jayden_Bogle_13092025_%284%29.jpg/250px-Jayden_Bogle_13092025_%284%29.jpg",
+"page": "Jayden Bogle"
 },
 "Jean-Philippe Mateta": {
 "at": 1796450620.1611307,
+"author": "Bryan Berlin",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Jean-Philippe_Mateta_France_v_Senegal_16_June_2026-408_%28cropped%29.jpg/250px-Jean-Philippe_Mateta_France_v_Senegal_16_June_2026-408_%28cropped%29.jpg",
-"page": "Jean-Philippe Mateta"
+"license": "CC BY-SA 4.0",
+"page": "Jean-Philippe Mateta",
+"src": "/faces/jean-philippe-mateta-47bfdf.jpg"
 },
 "Jeff Chabot": {
 "at": 1796453059.709894,
@@ -649,6 +772,14 @@
 "none": true,
 "page": "Jens Castrop",
 "why": "article has no image"
+},
+"Jobe Bellingham": {
+"at": 1796453868.0911248,
+"author": "Struway2",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Jobe_Bellingham_Jan_2022.png/250px-Jobe_Bellingham_Jan_2022.png",
+"license": "CC BY-SA 4.0",
+"page": "Jobe Bellingham",
+"src": "/faces/jobe-bellingham-848df1.jpg"
 },
 "Joe Rodon": {
 "at": 1796450864.6694534,
@@ -671,8 +802,25 @@
 },
 "Joelinton": {
 "at": 1796450635.189597,
+"author": "Silesia711",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Joelinton_%28cropped%29.jpg/250px-Joelinton_%28cropped%29.jpg",
-"page": "Joelinton"
+"license": "CC BY-SA 4.0",
+"page": "Joelinton",
+"src": "/faces/joelinton-56ae24.jpg"
+},
+"Johan Manzambi": {
+"at": 1796453765.5769405,
+"none": true,
+"page": "Johan Manzambi",
+"why": "article has no image"
+},
+"John McGinn": {
+"at": 1796453743.9529767,
+"author": "Bryan Berlin",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/John_McGinn_Scotland_v_Bolivia_6_June_2026-2.jpg/250px-John_McGinn_Scotland_v_Bolivia_6_June_2026-2.jpg",
+"license": "CC BY-SA 4.0",
+"page": "John McGinn",
+"src": "/faces/john-mcginn-f515d7.jpg"
 },
 "John Stones": {
 "at": 1796450878.0473874,
@@ -688,10 +836,18 @@
 "page": "Jon Gorrotxategi",
 "why": "article has no image"
 },
+"Jonathan Tah": {
+"at": 1796453857.2268944,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Jonathan_Tah_Ecuador_v_Germany_25_June_2026-116.jpg/250px-Jonathan_Tah_Ecuador_v_Germany_25_June_2026-116.jpg",
+"page": "Jonathan Tah"
+},
 "Jordan Teze": {
 "at": 1796450865.2117167,
+"author": "Paté kroute",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Teze_asse_asm_2425.png/250px-Teze_asse_asm_2425.png",
-"page": "Jordan Teze"
+"license": "CC0",
+"page": "Jordan Teze",
+"src": "/faces/jordan-teze-8fb68c.jpg"
 },
 "Josha Vagnoman": {
 "at": 1796450842.7808785,
@@ -744,10 +900,21 @@
 "page": "Julian Ryerson",
 "src": "/faces/julian-ryerson-d3f3a5.jpg"
 },
+"Junior Kroupi": {
+"at": 1796453743.908499,
+"author": "Timmy96",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Eli_Junior_Kroupi.jpg/250px-Eli_Junior_Kroupi.jpg",
+"license": "CC BY-SA 4.0",
+"page": "Eli Junior Kroupi",
+"src": "/faces/junior-kroupi-eeb42f.jpg"
+},
 "Justin Kluivert": {
 "at": 1796451125.0288765,
+"author": "Timmy96",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Justin_Kluivert_09052026_%281%29.jpg/250px-Justin_Kluivert_09052026_%281%29.jpg",
-"page": "Justin Kluivert"
+"license": "CC0",
+"page": "Justin Kluivert",
+"src": "/faces/justin-kluivert-388f67.jpg"
 },
 "Jérémy Doku": {
 "at": 1796453059.905154,
@@ -770,6 +937,11 @@
 "page": "Karim Adeyemi",
 "src": "/faces/karim-adeyemi-03da08.jpg"
 },
+"Kevin Danso": {
+"at": 1796453845.79649,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Kevin_Danso.png/250px-Kevin_Danso.png",
+"page": "Kevin Danso"
+},
 "Konrad Laimer": {
 "at": 1796450637.1919699,
 "author": "Steffen Prößdorf",
@@ -783,6 +955,11 @@
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Kevin_Danois_%28cropped1%29.jpg/250px-Kevin_Danois_%28cropped1%29.jpg",
 "needs_box": true,
 "page": "Kévin Danois"
+},
+"Lamine Camara": {
+"at": 1796453857.0278482,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Lamine_Camara_France_v_Senegal_16_June_2026-445.jpg/250px-Lamine_Camara_France_v_Senegal_16_June_2026-445.jpg",
+"page": "Lamine Camara"
 },
 "Lennart Karl": {
 "at": 1796450855.6080194,
@@ -810,6 +987,12 @@
 "at": 1796450645.6014366,
 "none": true,
 "page": "Lewis Cook",
+"why": "article has no image"
+},
+"Lewis Hall": {
+"at": 1796453650.0961034,
+"none": true,
+"page": "Lewis Hall",
 "why": "article has no image"
 },
 "Lisandro Martínez": {
@@ -849,8 +1032,11 @@
 },
 "Lucas Hernández": {
 "at": 1796451224.5448434,
+"author": "Bryan Berlin",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lucas_Hernandez_France_v_Senegal_16_June_2026-281.jpg/250px-Lucas_Hernandez_France_v_Senegal_16_June_2026-281.jpg",
-"page": "Lucas Hernandez"
+"license": "CC BY-SA 4.0",
+"page": "Lucas Hernandez",
+"src": "/faces/lucas-hernandez-afbcbf.jpg"
 },
 "Luis Díaz": {
 "at": 1796448342.762608,
@@ -885,8 +1071,19 @@
 },
 "Maghnes Akliouche": {
 "at": 1796450853.7911708,
+"author": "Bryan Berlin",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Maghnes_Akliouche_France_v_Senegal_16_June_2026-512.jpg/250px-Maghnes_Akliouche_France_v_Senegal_16_June_2026-512.jpg",
-"page": "Maghnes Akliouche"
+"license": "CC BY-SA 4.0",
+"page": "Maghnes Akliouche",
+"src": "/faces/maghnes-akliouche-ca8b6d.jpg"
+},
+"Malick Thiaw": {
+"at": 1796453743.093263,
+"author": "Bryan Berlin",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Malick_Thiaw_Ecuador_v_Germany_25_June_2026-230_%28cropped%29.jpg/250px-Malick_Thiaw_Ecuador_v_Germany_25_June_2026-230_%28cropped%29.jpg",
+"license": "CC BY-SA 4.0",
+"page": "Malick Thiaw",
+"src": "/faces/malick-thiaw-9e18e4.jpg"
 },
 "Malick Yalcouyé": {
 "at": 1796450610.985491,
@@ -993,8 +1190,11 @@
 },
 "Maximilian Mittelstädt": {
 "at": 1796453164.100707,
+"author": "Jeollo von VfB-exklusiv.de",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Maxi_mittelstaedt.jpg/250px-Maxi_mittelstaedt.jpg",
-"page": "Maximilian Mittelstädt"
+"license": "CC BY 4.0",
+"page": "Maximilian Mittelstädt",
+"src": "/faces/maximilian-mittelstadt-51c221.jpg"
 },
 "Mert Kömür": {
 "at": 1796450588.5279155,
@@ -1118,8 +1318,11 @@
 },
 "Omari Hutchinson": {
 "at": 1796451125.0370152,
+"author": "James Cracknell",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Omari_Hutchinson%2C_Ipswich_Town.jpg/250px-Omari_Hutchinson%2C_Ipswich_Town.jpg",
-"page": "Omari Hutchinson"
+"license": "CC BY-SA 4.0",
+"page": "Omari Hutchinson",
+"src": "/faces/omari-hutchinson-16fba0.jpg"
 },
 "Ousmane Dembélé": {
 "at": 1796453059.8714533,
@@ -1133,6 +1336,12 @@
 "at": 1796452917.4876418,
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Pape_Matar_Sarr_France_v_Senegal_16_June_2026-227.jpg/250px-Pape_Matar_Sarr_France_v_Senegal_16_June_2026-227.jpg",
 "page": "Pape Matar Sarr"
+},
+"Patrick Dorgu": {
+"at": 1796453868.8186147,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Patrick_Dorgu_Como-Lecce_30_Dec_2024.jpg/250px-Patrick_Dorgu_Como-Lecce_30_Dec_2024.jpg",
+"needs_box": true,
+"page": "Patrick Dorgu"
 },
 "Patrick Osterhage": {
 "at": 1796450634.4544399,
@@ -1158,8 +1367,11 @@
 },
 "Ramon Hendriks": {
 "at": 1796451373.2750227,
+"author": "Werner100359",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/FC_Red_Bull_Salzburg_versus_Feyenoord_Rotterdam_%28Testspiel_12._Juli_2019%29_20_%28cropped%29.jpg/250px-FC_Red_Bull_Salzburg_versus_Feyenoord_Rotterdam_%28Testspiel_12._Juli_2019%29_20_%28cropped%29.jpg",
-"page": "Ramon Hendriks"
+"license": "CC BY-SA 4.0",
+"page": "Ramon Hendriks",
+"src": "/faces/ramon-hendriks-70dc0f.jpg"
 },
 "Rassoul Ndiaye": {
 "at": 1796450643.2094421,
@@ -1199,6 +1411,12 @@
 "page": "Ridle Baku",
 "src": "/faces/ridle-baku-6e369e.jpg"
 },
+"Rocco Reitz": {
+"at": 1796453756.3551223,
+"none": true,
+"page": "Rocco Reitz",
+"why": "article has no image"
+},
 "Rodri": {
 "at": 1796450865.8201382,
 "author": "Bryan Berlin",
@@ -1226,6 +1444,14 @@
 "page": "Rudy Matondo",
 "why": "article has no image"
 },
+"Ryan Christie": {
+"at": 1796453638.3549898,
+"author": "Bryan Berlin",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Ryan_Christie_Scotland_v_Bolivia_6_June_2026-33.jpg/250px-Ryan_Christie_Scotland_v_Bolivia_6_June_2026-33.jpg",
+"license": "CC BY-SA 4.0",
+"page": "Ryan Christie",
+"src": "/faces/ryan-christie-1526eb.jpg"
+},
 "Sacha Boey": {
 "at": 1796450589.1620417,
 "author": "Supporterhéninois",
@@ -1249,13 +1475,19 @@
 },
 "Samuele Ricci": {
 "at": 1796450841.6485102,
+"author": "Supporterhéninois",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Lens_-_Torino_FC_%2802-08-2023%29_35_%28cropped%29.jpg/250px-Lens_-_Torino_FC_%2802-08-2023%29_35_%28cropped%29.jpg",
-"page": "Samuele Ricci"
+"license": "CC0",
+"page": "Samuele Ricci",
+"src": "/faces/samuele-ricci-423d18.jpg"
 },
 "Sean Longstaff": {
 "at": 1796451224.5469394,
+"author": "Mattythewhite",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Sean_Longstaff_2021-08-07_1.jpg/250px-Sean_Longstaff_2021-08-07_1.jpg",
-"page": "Sean Longstaff"
+"license": "CC BY-SA 4.0",
+"page": "Sean Longstaff",
+"src": "/faces/sean-longstaff-56cf5f.jpg"
 },
 "Senny Mayulu": {
 "at": 1796450481.4708605,
@@ -1265,15 +1497,28 @@
 "page": "Senny Mayulu",
 "src": "/faces/senny-mayulu-b91f34.jpg"
 },
+"Serge Gnabry": {
+"at": 1796453634.6760154,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Serge_Gnabry_WC2022.jpg/250px-Serge_Gnabry_WC2022.jpg",
+"page": "Serge Gnabry"
+},
 "Stefano Marino": {
 "none": true,
 "page": "Stefano Marino",
 "why": "article has no image"
 },
+"Sven Botman": {
+"at": 1796453857.1411948,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Sven_Botman_24052026_%286%29_%28cropped%29.jpg/250px-Sven_Botman_24052026_%286%29_%28cropped%29.jpg",
+"page": "Sven Botman"
+},
 "Taiwo Awoniyi": {
 "at": 1796450614.123139,
+"author": "Steffen Prößdorf",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/2022-04-20_Fu%C3%9Fball%2C_M%C3%A4nner%2C_DFB-Pokal%2C_RB_Leipzig_-_1._FC_Union_Berlin_1DX_8274_by_Stepro.jpg/250px-2022-04-20_Fu%C3%9Fball%2C_M%C3%A4nner%2C_DFB-Pokal%2C_RB_Leipzig_-_1._FC_Union_Berlin_1DX_8274_by_Stepro.jpg",
-"page": "Taiwo Awoniyi"
+"license": "CC BY-SA 4.0",
+"page": "Taiwo Awoniyi",
+"src": "/faces/taiwo-awoniyi-daf13a.jpg"
 },
 "Takefusa Kubo": {
 "at": 1796452940.9601998,
@@ -1336,6 +1581,12 @@
 "page": "Tyrick Mitchell",
 "src": "/faces/tyrick-mitchell-0671a4.jpg"
 },
+"Vanderson": {
+"at": 1796453867.8894467,
+"none": true,
+"page": "Vanderson",
+"why": "article has no image"
+},
 "Wael Mohya": {
 "at": 1796450877.2940164,
 "none": true,
@@ -1365,8 +1616,11 @@
 },
 "Yasin Ayari": {
 "at": 1796450624.3972342,
+"author": "Mikael Hervestad",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Yasin_Ayari_-_Sweden_-_Greece20_%28cropped%29.jpg/250px-Yasin_Ayari_-_Sweden_-_Greece20_%28cropped%29.jpg",
-"page": "Yasin Ayari"
+"license": "CC BY-SA 4.0",
+"page": "Yasin Ayari",
+"src": "/faces/yasin-ayari-5c7217.jpg"
 },
 "Youri Tielemans": {
 "at": 1796453164.2671466,
@@ -1386,6 +1640,17 @@
 "license": "CC BY 4.0",
 "page": "Yunus Musah",
 "src": "/faces/yunus-musah-b99206.jpg"
+},
+"Álex Jiménez": {
+"at": 1796453755.802578,
+"none": true,
+"page": "Álex Jiménez",
+"why": "article has no image"
+},
+"Álvaro Carreras": {
+"at": 1796453845.797961,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/%C3%81lvaroCarreras.jpg/250px-%C3%81lvaroCarreras.jpg",
+"page": "Álvaro Carreras"
 },
 "Ángel Pérez": {
 "none": true,
