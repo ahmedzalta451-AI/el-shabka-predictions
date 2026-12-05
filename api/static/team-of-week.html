@@ -93,7 +93,9 @@
     .sc3{gap:10px}
     .sc3 div{padding:12px 8px}
     .sc3 b{font-size:24px}
-    #tablebox{height:100%}
+    #tablebox,#benchbox{grid-column:1/-1}
+    #benchbox .bench{display:block;columns:2;column-gap:26px}
+    #benchbox .br{break-inside:avoid}
     .wrap>#creditsbox{grid-column:1/-1 !important;width:auto;margin-top:0}
   }
   @media (min-width:1300px){
