@@ -918,6 +918,24 @@ def team_of_week_page():
     return _static_page("team-of-week.html")
 
 
+@app.get("/api/formations")
+def formations_data():
+    """أحسن ١١: تشكيلة الجولة الحالية وتشكيلة الموسم لكل دوري (data/players/formations.json)."""
+    d = _read_json("players/formations.json")
+    if d is None:
+        return JSONResponse({"leagues": [], "error": "data_unavailable"}, headers={"Cache-Control": "no-store"})
+    return JSONResponse(d, headers={"Cache-Control": "public, max-age=600"})
+
+
+@app.get("/api/faces")
+def faces_index():
+    """فهرس صور اللاعبين: الاسم -> ملف الصورة وترخيصها (data/players/faces.json)."""
+    d = _read_json("players/faces.json")
+    if d is None:
+        return JSONResponse({}, headers={"Cache-Control": "public, max-age=3600"})
+    return JSONResponse(d, headers={"Cache-Control": "public, max-age=3600"})
+
+
 @app.get("/api/team-of-week")
 def team_of_week_data():
     d = _read_json("players/team_of_week.json")

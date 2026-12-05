@@ -135,6 +135,22 @@
     .pl .sn{display:inline}
     .pl .cl{display:none}
   }
+
+  /* --- تبديل العرض: الجولة / الأسبوع --- */
+  .vtabs{display:flex;gap:8px;justify-content:center;margin:0 0 12px;grid-column:1/-1}
+  .vtabs button{flex:0 0 auto;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);color:#9db5ac;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .vtabs button.on{background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.45);color:#e8f5ee}
+  .lgchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 10px;grid-column:1/-1}
+  .lgchips button{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+    color:#9db5ac;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .lgchips button.on{background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.45);color:#e8f5ee}
+  .mdlab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    padding:2px 6px 10px;font-size:12px;color:#9db5ac;flex-wrap:wrap}
+  .mdlab b{color:#e8f5ee;font-size:13.5px;font-weight:800}
+  .mdlab span{white-space:nowrap}
+  #view-wk,#view-md{display:contents}
+  .off{display:none !important}
 </style>
 </head>
 <body>
@@ -144,6 +160,12 @@
     <p class="sub">أفضل ١١ لاعب في ماتشات الأسبوع، الدوريات الخمسة الكبرى</p>
   </header>
 
+  <nav class="vtabs" id="vtabs" aria-label="نوع التشكيلة">
+    <button type="button" data-v="md" class="on">الجولة</button>
+    <button type="button" data-v="wk">الأسبوع</button>
+  </nav>
+
+  <div id="view-wk" class="off">
   <div class="box" id="meta"><div class="empty">بنجهّز التشكيلة…</div></div>
 
   <div class="box pitchbox" id="pitchbox" style="display:none">
@@ -191,6 +213,42 @@
     <div class="bh"><h2>مصادر الصور</h2><span class="win">ويكيميديا كومنز</span></div>
     <p class="credits" id="credits"></p>
     <details class="credits"><summary>كل صورة وترخيصها</summary><div id="creditlist"></div></details>
+  </div>
+
+  </div><!-- /view-wk -->
+
+  <div id="view-md">
+    <div class="lgchips" id="mdchips"></div>
+    <div class="box pitchbox">
+      <div class="mdlab" id="mdlab"></div>
+      <div class="pitch" id="mdpitch">
+      <svg viewBox="0 0 100 132" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="rgba(255,255,255,.14)" stroke-width=".6">
+          <rect x="4" y="4" width="92" height="124" rx="1"/>
+          <line x1="4" y1="66" x2="96" y2="66"/>
+          <circle cx="50" cy="66" r="13"/>
+          <circle cx="50" cy="66" r="1.2" fill="rgba(255,255,255,.2)" stroke="none"/>
+          <rect x="26" y="4" width="48" height="17"/>
+          <rect x="38" y="4" width="24" height="7"/>
+          <rect x="26" y="107" width="48" height="17"/>
+          <rect x="38" y="121" width="24" height="7"/>
+        </g>
+      </svg>
+    </div>
+      <div class="detail" id="mddetail">
+        <div class="who"><b id="mdname">—</b><i id="mdclub"></i></div>
+        <div class="sc3" id="mdstats"></div>
+      </div>
+      <p class="hint">دوس على أي لاعب تشوف أرقامه</p>
+    </div>
+    <div class="box" id="mdtblbox">
+      <div class="bh"><h2>أرقام التشكيلة</h2><span class="win" id="mdwin"></span></div>
+      <table id="mdtbl"></table>
+    </div>
+    <div class="box" id="mdcreditbox">
+      <div class="bh"><h2>مصادر الصور</h2><span class="win">ويكيميديا كومنز</span></div>
+      <p class="credits" id="mdcredit"></p>
+    </div>
   </div>
 
   <footer>الشبكة — أرقام الماتش من ESPN، والاختيار معادلتنا.</footer>
@@ -329,6 +387,128 @@ function statCells(p, g) {
       return '<div>' + esc(p.name) + ' — ' + link + ' — ' + esc(m.license || "") + (m.artist ? ' — ' + esc(m.artist) : "") + '</div>';
     }).join("");
   }
+})();
+</script>
+
+<script>
+/* عرض الجولة: أحسن ١١ في آخر جولة كاملة لكل دوري من الخمسة الكبار. */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var MN = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var CLUB = {"Manchester City":"#6cc0ff","Liverpool":"#ff5b4a","Chelsea":"#3b9dff","Arsenal":"#ff6b6b",
+    "Real Madrid":"#e6e6e6","Barcelona":"#a24bd6","Atlético Madrid":"#ff4d4d","Athletic Club":"#e04b4b",
+    "Paris Saint-Germain":"#3f5fb0","Bayern Munich":"#e01b24","Bayer Leverkusen":"#ff3b3b",
+    "Borussia Dortmund":"#ffd23f","Internazionale":"#2b6cff","AC Milan":"#ff2d2d","AS Roma":"#f0a13a",
+    "Juventus":"#dcdcdc","Napoli":"#4fc3f7","Marseille":"#6ad1e3","Nice":"#d94a4a","Lens":"#ffd23f",
+    "FC Cologne":"#ff5b4a","FC Augsburg":"#3fbf6f","Frosinone":"#ffd23f","Sassuolo":"#3fbf6f"};
+  var ring = function(t){ return CLUB[t] || "#2c443b"; };
+  var initials = function(n){ return n.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){ return w[0]; }).join("").toUpperCase(); };
+  var surname = function(n){ return n.split(/\s+/).filter(Boolean).slice(-1)[0]; };
+  var ROWS = [{slot:"FW",y:15,xs:[22,50,78]},{slot:"MF",y:40,xs:[25,50,75]},
+              {slot:"DF",y:63,xs:[17,39,61,83]},{slot:"GK",y:88,xs:[50]}];
+  var DATA = null, FACES = {}, cur = null;
+
+  function day(x){ var b = String(x||"").split("-"); return Number(b[2]) + " " + MN[Number(b[1])-1]; }
+  function range(a,b){ return day(a) + " — " + day(b); }
+
+  function statCells(p){
+    return p.slot === "GK"
+      ? [["تصديات", p.saves], ["شبكة نظيفة", p.clean_sheets], ["نقاطنا", p.points]]
+      : [["أهداف", p.goals], ["صناعة", p.assists], ["نقاطنا", p.points]];
+  }
+
+  function render(slug){
+    var L = (DATA.leagues || []).filter(function(x){ return x.slug === slug; })[0];
+    if (!L || !L.windows || !L.windows.length) return;
+    cur = L.windows[0];
+    var xi = cur.xi || [];
+    var by = {};
+    xi.forEach(function(p){ (by[p.slot] = by[p.slot] || []).push(p); });
+    var h = "";
+    ROWS.forEach(function(row){
+      var list = by[row.slot] || [];
+      list.forEach(function(p, i){
+        var x = row.xs[i] !== undefined ? row.xs[i] : (100 / (list.length + 1)) * (i + 1);
+        var f = FACES[p.name];
+        var face = (f && f.src)
+          ? '<span class="av" style="--ring:' + ring(p.team) + '"><img src="' + esc(f.src) + '" alt="" loading="lazy"></span>'
+          : '<span class="av" style="--ring:' + ring(p.team) + '"><i>' + esc(initials(p.name)) + '</i></span>';
+        h += '<button class="pl" data-n="' + esc(p.name) + '" style="left:' + x + '%;top:' + row.y + '%">' + face
+          + '<span class="nm"><span class="fn">' + esc(p.name) + '</span><span class="sn">' + esc(surname(p.name)) + '</span></span>'
+          + '<span class="cl">' + esc(p.team) + '</span></button>';
+      });
+    });
+    $("mdpitch").querySelectorAll(".pl").forEach(function(b){ b.remove(); });
+    $("mdpitch").insertAdjacentHTML("beforeend", h);
+    $("mdlab").innerHTML = '<b>الجولة · ' + esc(L.name_ar) + '</b><span>' + range(cur.from, cur.to) + '</span>'
+      + '<span>' + cur.matches + ' ماتش</span>';
+    $("mdwin").textContent = L.name_ar;
+
+    var show = function(name){
+      var p = xi.filter(function(x){ return x.name === name; })[0];
+      if (!p) return;
+      $("mdname").textContent = p.name;
+      $("mdclub").textContent = p.team;
+      $("mdstats").innerHTML = statCells(p).map(function(c){
+        return '<div><b><span class="num">' + c[1] + '</span></b><span>' + c[0] + '</span></div>'; }).join("");
+      $("mdpitch").querySelectorAll(".pl").forEach(function(b){ b.classList.toggle("on", b.dataset.n === name); });
+    };
+    $("mdpitch").querySelectorAll(".pl").forEach(function(b){
+      b.addEventListener("click", function(){ show(b.dataset.n); });
+      b.addEventListener("mouseenter", function(){ show(b.dataset.n); });
+    });
+    if (xi.length) show(xi[xi.length - 1].name);
+
+    $("mdtbl").innerHTML = '<thead><tr><th>اللاعب</th><th class="n">أهداف</th><th class="n">صناعة</th>'
+      + '<th class="n">تصديات</th><th class="n">نقاطنا</th></tr></thead><tbody>'
+      + xi.map(function(p){
+          return '<tr><td dir="ltr">' + esc(p.name) + '</td><td class="n">' + p.goals + '</td><td class="n">' + p.assists
+            + '</td><td class="n">' + (p.slot === "GK" ? p.saves : "—") + '</td><td class="n">' + p.points + '</td></tr>';
+        }).join("") + '</tbody>';
+
+    var credited = xi.filter(function(p){ return FACES[p.name] && FACES[p.name].src; });
+    $("mdcredit").innerHTML = credited.length + ' صورة من ويكيميديا كومنز، ترخيص حر، والتعديل الوحيد إننا قصّيناها مربّع. '
+      + 'الباقي دواير مصمّمة بأسلوبنا.';
+  }
+
+  function chips(){
+    $("mdchips").innerHTML = (DATA.leagues || []).map(function(L, i){
+      return '<button type="button" data-s="' + esc(L.slug) + '"' + (i === 0 ? ' class="on"' : '') + '>' + esc(L.name_ar) + '</button>';
+    }).join("");
+    $("mdchips").querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click", function(){
+        $("mdchips").querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+        b.classList.add("on");
+        render(b.dataset.s);
+      });
+    });
+  }
+
+  function tab(v){
+    $("vtabs").querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.v === v); });
+    $("view-md").classList.toggle("off", v !== "md");
+    $("view-wk").classList.toggle("off", v !== "wk");
+  }
+
+  $("vtabs").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){ tab(b.dataset.v); });
+  });
+
+  (async function(){
+    try {
+      var res = await Promise.all([fetch("/api/formations"), fetch("/api/faces").catch(function(){ return {json: function(){ return {}; }}; })]);
+      DATA = await res[0].json();
+      FACES = (await res[1].json()) || {};
+    } catch (e) { DATA = null; }
+    if (!DATA || !DATA.leagues || !DATA.leagues.length) {
+      $("mdlab").innerHTML = '<b>الجولة</b><span>مش قادرين نحمّل التشكيلة دلوقتي.</span>';
+      return;
+    }
+    chips();
+    render(DATA.leagues[0].slug);
+  })();
 })();
 </script>
 <script src="/shell.js"></script>

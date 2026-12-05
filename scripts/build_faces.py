@@ -171,10 +171,18 @@ def main():
             return n, None
 
     done = 0
+
+    def flush():
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        OUT.write_text(json.dumps(idx, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+
     with ThreadPoolExecutor(max_workers=5) as ex:
         for n, res in ex.map(work, todo):
             idx[n] = res
             done += 1
+            # بنحفظ كل شوية: لو التشغيل اتقطع (كومنز بترد بالراحة أحيانًا) الشغل اللي خلص مبيضيعش.
+            if done % 4 == 0:
+                flush()
             if done % 20 == 0:
                 print("  %d/%d" % (done, len(todo)), flush=True)
     OUT.parent.mkdir(parents=True, exist_ok=True)

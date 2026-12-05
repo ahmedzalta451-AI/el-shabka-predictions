@@ -35,8 +35,9 @@ def main():
             continue
         wins = sd.windows(slug, ms)
         out = []
+        last = next((w for w in reversed(wins) if w["complete"]), None)
         for w in wins:
-            if not w["complete"]:
+            if not w["complete"] or w is not last:
                 continue
             rows = sd.aggregate(w["matches"])
             xi, short = sd.best_xi(rows)
@@ -44,6 +45,7 @@ def main():
                 continue
             out.append({"from": w["from"], "to": w["to"], "matches": len(w["matches"]),
                         "xi": [slim(r) for r in xi], "short": short})
+        # الصفحة بتعرض الجولة الحالية بس؛ تاريخ الجولات بيتحسب في بيانات الجوايز.
         season_rows = sd.aggregate(ms)
         sxi, sshort = sd.best_xi(season_rows)
         leagues.append({"slug": slug, "name_ar": ar,
