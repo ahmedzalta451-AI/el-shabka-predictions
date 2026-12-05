@@ -36,9 +36,15 @@ def sig(x):
 
 
 def months_left(d):
+    """شهور فاضلة في العقد. عقد تاريخه فات = حالة غير معروفة مش «بينتهي»:
+    اللقطة قديمة وممكن يكون جدّد، و«صفر شهر» أقوى إشارة في الموديل فمينفعش
+    تكون هي الإجابة على اللاعب اللي إحنا أقل واحد متأكدين منه."""
     if not d:
         return None
-    return max(0, (d.date() - TODAY).days) / 30.44
+    days = (d.date() - TODAY).days
+    if days <= 0:
+        return None
+    return days / 30.44
 
 
 def age_of(d):
@@ -113,6 +119,8 @@ def main():
                         "league_ar": AR[BIG5[comp]], "pos": g, "sub": sub, "age": round(age, 1) if age else None,
                         "starts": st, "team_games": games, "share": round(share, 3),
                         "contract": ced.date().isoformat() if ced else None,
+                        "contract_status": ("unknown_expired" if (ced and ced.date() <= TODAY)
+                                            else ("known" if ced else "unknown")),
                         "months_left": round(ml, 1) if ml is not None else None,
                         "mates": mates, "mv": mv, "p_leave": 0.0,
                         "_f": (f_minutes, f_contract, f_age, f_depth)})

@@ -15,7 +15,7 @@ RECORD = os.path.join(ROOT, "data", "record_transfer.json")
 
 SNAP_COLS = ["snapshot_id", "snapshot_date", "created_at", "model_version",
              "player", "club", "club_id", "league", "position", "sub_position", "age",
-             "starts", "team_games", "starts_share", "months_left", "contract_end",
+             "starts", "team_games", "starts_share", "months_left", "contract_end", "contract_status",
              "teammates_same_position", "market_value_eur",
              "p_leave", "p_stay_pct",
              "dest1_club", "dest1_pct", "dest2_club", "dest2_pct", "dest3_club", "dest3_pct"]
@@ -49,6 +49,7 @@ def snap_rows(snaps):
             r.update({k: p.get(k) for k in ("player", "club", "club_id", "league", "position",
                                             "sub_position", "age", "starts", "team_games",
                                             "starts_share", "months_left", "contract_end",
+                                            "contract_status",
                                             "teammates_same_position", "market_value_eur",
                                             "p_leave", "p_stay_pct")})
             for i in range(3):

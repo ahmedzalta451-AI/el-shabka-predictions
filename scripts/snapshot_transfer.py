@@ -35,6 +35,7 @@ def main():
             "age": p.get("age"),
             "starts": p.get("starts"), "team_games": p.get("team_games"), "starts_share": p.get("share"),
             "months_left": p.get("months_left"), "contract_end": p.get("contract"),
+            "contract_status": p.get("contract_status"),
             "teammates_same_position": p.get("mates"), "market_value_eur": p.get("mv"),
             "p_leave": p.get("p_leave"), "p_stay_pct": p.get("stay"),
             "destinations": [{"club": d["label"], "pct": d["pct"]} for d in dests],
