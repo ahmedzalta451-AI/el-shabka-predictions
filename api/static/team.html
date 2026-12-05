@@ -12,53 +12,53 @@
         --accent:#25d366;--accent2:#0e7a45;--home:#25d366;--draw:#f5b301;--away:#3b9dff}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#123227 0%,var(--bg) 60%);color:var(--text);
-       font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;min-height:100vh;padding:16px 12px 40px}
+       font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;min-height:100vh;padding:var(--s4) var(--gut) var(--s6)}
   .wrap{max-width:640px;margin:0 auto}
-  header{text-align:center;margin-bottom:14px}
-  h1{margin:0;font-size:24px;direction:ltr}
-  .sub{margin:6px 0 0;color:var(--muted);font-size:13px}
-  h2{font-size:15px;margin:18px 2px 8px;color:var(--accent);font-weight:700}
-  .m{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:9px}
-  .top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-bottom:6px}
-  .kl{font-style:normal;font-size:10px;color:#6f8a81;margin-inline-start:5px;white-space:nowrap}
+  header{text-align:center;margin-bottom:var(--s4)}
+  h1{margin:0;font-size:var(--t6);direction:ltr}
+  .sub{margin:var(--s2) 0 0;color:var(--muted);font-size:var(--t3)}
+  h2{font-size:var(--t4);margin:var(--s4) var(--s1) var(--s2);color:var(--accent);font-weight:700}
+  .m{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3);margin-bottom:9px}
+  .top{display:flex;justify-content:space-between;gap:var(--s2);color:var(--muted);font-size:var(--t2);margin-bottom:var(--s2)}
+  .kl{font-style:normal;font-size:var(--t1);color:#6f8a81;margin-inline-start:5px;white-space:nowrap}
   .kl.unv{color:#d9a93a}
-  .teams{font-size:17px;font-weight:700;line-height:1.45;text-align:center;direction:ltr;margin-bottom:8px}
-  .teams i{display:block;font-style:normal;color:var(--muted);font-size:11px;font-weight:400}
+  .teams{font-size:var(--t5);font-weight:700;line-height:1.45;text-align:center;direction:ltr;margin-bottom:var(--s2)}
+  .teams i{display:block;font-style:normal;color:var(--muted);font-size:var(--t1);font-weight:400}
   .teams b{color:var(--accent)}
-  .bar{display:flex;height:9px;border-radius:6px;overflow:hidden;margin:6px 0 7px;direction:ltr;background:#0c1512}
+  .bar{display:flex;height:9px;border-radius:6px;overflow:hidden;margin:var(--s2) 0 7px;direction:ltr;background:#0c1512}
   .bar b{display:block;height:100%}
   .pc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;text-align:center;direction:ltr}
-  .pc div{background:var(--card2);border-radius:9px;padding:6px 2px}
-  .pc strong{display:block;font-size:17px;font-variant-numeric:tabular-nums}
-  .pc small{display:block;font-size:10px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+  .pc div{background:var(--card2);border-radius:9px;padding:var(--s2) var(--s1)}
+  .pc strong{display:block;font-size:var(--t5);font-variant-numeric:tabular-nums}
+  .pc small{display:block;font-size:var(--t1);color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 var(--s1)}
   .pc .top1{outline:2px solid currentColor}
-  .more{display:block;text-align:center;margin-top:9px;padding:9px;border:1px solid var(--line);border-radius:10px;
-        color:var(--text);text-decoration:none;font-size:13px}
+  .more{display:block;text-align:center;margin-top:9px;padding:9px;border:1px solid var(--line);border-radius:var(--r1);
+        color:var(--text);text-decoration:none;font-size:var(--t3)}
   .more:active{background:var(--card2)}
-  .frm{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;
-       padding:9px 12px;margin-bottom:7px;font-size:13.5px}
-  .frm b{font-size:12.5px;font-weight:700;min-width:44px;text-align:center;border-radius:8px;padding:4px 6px;background:#0f1815}
+  .frm{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:var(--r1);
+       padding:9px var(--s3);margin-bottom:7px;font-size:var(--t3)}
+  .frm b{font-size:var(--t2);font-weight:700;min-width:44px;text-align:center;border-radius:var(--r1);padding:var(--s1) var(--s2);background:#0f1815}
   .frm b.W{color:var(--accent)} .frm b.D{color:var(--draw)} .frm b.L{color:#ff8b8b}
   .frm .sc{font-variant-numeric:tabular-nums;font-weight:700;direction:ltr;min-width:44px;text-align:center}
   .frm .op{flex:1;min-width:0;direction:ltr;text-align:right;color:var(--text)}
-  .frm .hm{color:var(--muted);font-size:11px;min-width:34px;text-align:left}
-  .rec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-  .rec div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-  .rec strong{display:block;font-size:20px}
-  .rec small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-  .row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
-       border-radius:12px;padding:10px 12px;margin-bottom:7px;font-size:13.5px}
+  .frm .hm{color:var(--muted);font-size:var(--t1);min-width:34px;text-align:left}
+  .rec{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-bottom:var(--s2)}
+  .rec div{background:var(--card);border:1px solid var(--line);border-radius:var(--r1);padding:var(--s3);text-align:center}
+  .rec strong{display:block;font-size:var(--t5)}
+  .rec small{display:block;color:var(--muted);font-size:var(--t1);margin-top:var(--s1)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);background:var(--card);border:1px solid var(--line);
+       border-radius:var(--r1);padding:var(--s3) var(--s3);margin-bottom:7px;font-size:var(--t3)}
   .row .n{flex:1;min-width:0;direction:ltr;text-align:right}
-  .row .n small{display:block;color:var(--muted);font-size:11px;direction:rtl;text-align:right;margin-top:2px}
+  .row .n small{display:block;color:var(--muted);font-size:var(--t1);direction:rtl;text-align:right;margin-top:var(--s1)}
   .row .sc{font-variant-numeric:tabular-nums;font-weight:700;direction:ltr}
-  .row .ok{color:var(--accent);font-size:12px}
-  .row .no{color:#ff8b8b;font-size:12px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .grid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
-  .grid strong{display:block;font-size:17px;font-variant-numeric:tabular-nums}
-  .grid small{display:block;color:var(--muted);font-size:11px;margin-top:3px;line-height:1.5}
-  .empty{text-align:center;color:var(--muted);padding:30px 0}
-  footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
+  .row .ok{color:var(--accent);font-size:var(--t2)}
+  .row .no{color:#ff8b8b;font-size:var(--t2)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+  .grid div{background:var(--card);border:1px solid var(--line);border-radius:var(--r1);padding:var(--s3)}
+  .grid strong{display:block;font-size:var(--t5);font-variant-numeric:tabular-nums}
+  .grid small{display:block;color:var(--muted);font-size:var(--t1);margin-top:var(--s1);line-height:1.5}
+  .empty{text-align:center;color:var(--muted);padding:var(--s6) 0}
+  footer{text-align:center;color:#5d7269;font-size:var(--t1);margin-top:var(--s4);line-height:1.7}
 </style>
 </head>
 <body>
@@ -83,7 +83,7 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
 function match(m, team){
   const pc = m.p.map(v => Math.round(v*100)); pc[pc.indexOf(Math.max(...pc))] += 100 - pc.reduce((a,b)=>a+b,0);
   const mx = Math.max(...pc), cols = ["var(--home)","var(--draw)","var(--away)"];
-  const when = (m.verified === false) ? '<i class="kl unv">الوقت غير مؤكد</i>' : esc(m.time) + '<i class="kl">موعد انطلاق المباراة</i>';
+  const when = (m.verified === false) ? '<i class="kl unv">الوقت غير مؤكد</i>' : esc(m.time) + '<i class="kl">وقت انطلاق الماتش</i>';
   const hl = m.home === team ? '<b>' + esc(m.home) + '</b>' : tl(m.home, m.home_slug);
   const al = m.away === team ? '<b>' + esc(m.away) + '</b>' : tl(m.away, m.away_slug);
   const home = hl, away = al;
@@ -105,7 +105,7 @@ function formRow(f){
   return '<div class="frm"><b class="' + f.r + '">' + (f.r === "W" ? "فوز" : f.r === "D" ? "تعادل" : "خسارة") + '</b>'
     + '<span class="sc">' + f.gf + '-' + f.ga + '</span>'
     + '<span class="op">' + tl(f.opp, f.opp_slug) + '</span>'
-    + '<span class="hm">' + (f.home ? "على أرضه" : "بره") + '</span></div>';
+    + '<span class="hm">' + (f.home ? "على أرضه" : "برا أرضه") + '</span></div>';
 }
 (async function(){
   const slug = location.pathname.replace(/^\/team\//, "").replace(/\/$/, "");

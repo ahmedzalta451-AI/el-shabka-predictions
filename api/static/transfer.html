@@ -173,10 +173,8 @@
         + '<s class="num">'+x.pct+'%</s>'
         + '<span class="pb"><i style="width:'+x.pct+'%"></i></span></div>';
     }).join("");
-    var meta = [p.pos === "GK" ? "حراسة" : p.pos === "DF" ? "دفاع" : p.pos === "MF" ? "وسط" : "هجوم"];
+    var meta = [p.pos === "GK" ? "حارس" : p.pos === "DF" ? "دفاع" : p.pos === "MF" ? "وسط" : "هجوم"];
     if (p.age) meta.push(Math.round(p.age) + " سنة");
-    if (p.months_left === null) meta.push("عقده غير معروف");
-    else if (p.months_left <= 12) meta.push("عقده بيخلص قريب");
     return '<article class="p" style="--c:'+colour(p.club)+'">'
       + '<div class="top">'
       +   '<div class="fc">'+face(p.name)+'</div>'

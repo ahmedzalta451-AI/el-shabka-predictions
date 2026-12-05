@@ -20,92 +20,92 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#123227 0%,var(--bg) 60%);
        color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
-       min-height:100vh;padding:18px 14px 40px}
+       min-height:100vh;padding:var(--s4) var(--gut) var(--s6)}
   .wrap{max-width:640px;margin:0 auto}
-  header{text-align:center;margin-bottom:18px}
+  header{text-align:center;margin-bottom:var(--s4)}
   .logo{font-size:34px;line-height:1}
-  h1{margin:6px 0 2px;font-size:26px;letter-spacing:.5px}
-  .sub{margin:0;color:var(--muted);font-size:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
-  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  h1{margin:var(--s2) 0 var(--s1);font-size:var(--t7);letter-spacing:.5px}
+  .sub{margin:0;color:var(--muted);font-size:var(--t4)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);margin-bottom:var(--s4)}
+  label{display:block;font-size:var(--t3);color:var(--muted);margin-bottom:var(--s2)}
   select,button{font-family:inherit}
   select{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--line);
-         border-radius:12px;padding:13px 12px;font-size:16px;appearance:none}
+         border-radius:var(--r1);padding:13px var(--s3);font-size:var(--t4);appearance:none}
   select:focus{outline:2px solid var(--accent2)}
-  .field{margin-bottom:12px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{margin-bottom:var(--s3)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
   @media(max-width:420px){.grid2{grid-template-columns:1fr}}
-  .btn{width:100%;margin-top:6px;background:linear-gradient(180deg,var(--accent),var(--accent2));
-       color:#04150c;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:14px;cursor:pointer}
+  .btn{width:100%;margin-top:var(--s2);background:linear-gradient(180deg,var(--accent),var(--accent2));
+       color:#04150c;font-weight:700;font-size:var(--t5);border:0;border-radius:var(--r1);padding:var(--s4);cursor:pointer}
   .btn:active{transform:scale(.99)}
-  .swap{width:100%;margin:2px 0 10px;background:transparent;color:var(--muted);border:1px dashed var(--line);
-        border-radius:10px;padding:8px;font-size:13px;cursor:pointer}
+  .swap{width:100%;margin:var(--s1) 0 var(--s3);background:transparent;color:var(--muted);border:1px dashed var(--line);
+        border-radius:var(--r1);padding:var(--s2);font-size:var(--t3);cursor:pointer}
   .hidden{display:none}
-  .pick{font-size:20px;font-weight:700;margin:0 0 12px;text-align:center}
+  .pick{font-size:var(--t5);font-weight:700;margin:0 0 var(--s3);text-align:center}
   .pick span{color:var(--accent)}
-  .bar-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-bottom:12px}
-  .bar-label{font-size:14px;color:var(--text)}
-  .bar-pct{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+  .bar-row{display:grid;grid-template-columns:1fr auto;gap:var(--s1) var(--s3);margin-bottom:var(--s3)}
+  .bar-label{font-size:var(--t4);color:var(--text)}
+  .bar-pct{font-size:var(--t4);font-weight:700;font-variant-numeric:tabular-nums}
   .bar{grid-column:1/3;height:10px;background:#0c1512;border-radius:6px;overflow:hidden}
   .bar i{display:block;height:100%;border-radius:6px;transition:width .45s ease}
-  .meta{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;
-        border-top:1px solid var(--line);color:var(--muted);font-size:12px;flex-wrap:wrap}
-  h2{font-size:16px;margin:0 0 12px;color:var(--text)}
-  .fx{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;
-      border-bottom:1px solid var(--line);font-size:14px}
+  .meta{display:flex;justify-content:space-between;gap:var(--s2);margin-top:var(--s3);padding-top:var(--s3);
+        border-top:1px solid var(--line);color:var(--muted);font-size:var(--t2);flex-wrap:wrap}
+  h2{font-size:var(--t4);margin:0 0 var(--s3);color:var(--text)}
+  .fx{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s3) 0;
+      border-bottom:1px solid var(--line);font-size:var(--t4)}
   .fx:last-child{border-bottom:0}
   .fx .t{flex:1;min-width:0}
-  .fx .t small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-  .mini{display:flex;gap:4px;align-items:center}
-  .mini b{font-size:11px;font-weight:700;padding:3px 6px;border-radius:6px;background:#0c1512}
-  .note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:8px}
-  footer{text-align:center;color:#5d7269;font-size:11px;margin-top:18px;line-height:1.7}
+  .fx .t small{display:block;color:var(--muted);font-size:var(--t1);margin-top:var(--s1)}
+  .mini{display:flex;gap:var(--s1);align-items:center}
+  .mini b{font-size:var(--t1);font-weight:700;padding:var(--s1) var(--s2);border-radius:6px;background:#0c1512}
+  .note{color:var(--muted);font-size:var(--t2);line-height:1.6;margin-top:var(--s2)}
+  footer{text-align:center;color:#5d7269;font-size:var(--t1);margin-top:var(--s4);line-height:1.7}
   .pill{display:inline-block;background:#0c1512;border:1px solid var(--line);color:var(--muted);
-        border-radius:999px;padding:3px 10px;font-size:11px;margin:0 0 10px}
-  .err{color:#ff8b8b;font-size:14px;text-align:center}
+        border-radius:999px;padding:var(--s1) var(--s3);font-size:var(--t1);margin:0 0 var(--s3)}
+  .err{color:#ff8b8b;font-size:var(--t4);text-align:center}
 
   /* ---- أقسام جديدة: فورم / xG / سجل ---- */
-  .nav{display:none !important;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 0 6px;scrollbar-width:none}
+  .nav{display:none !important;gap:var(--s2);overflow-x:auto;padding:var(--s1) 0 var(--s3);margin:0 0 var(--s2);scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
-  .nav a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:13px;background:var(--card);
-         border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+  .nav a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:var(--t3);background:var(--card);
+         border:1px solid var(--line);border-radius:999px;padding:7px var(--s4)}
   .nav a:active{color:var(--text)}
   .chips{display:flex;gap:5px;direction:rtl}
-  .chip{min-width:38px;text-align:center;font-size:12px;font-weight:700;padding:6px 4px;border-radius:8px;
+  .chip{min-width:38px;text-align:center;font-size:var(--t2);font-weight:700;padding:var(--s2) var(--s1);border-radius:var(--r1);
         font-variant-numeric:tabular-nums;direction:ltr;color:#04150c}
   .chip.W{background:var(--home)} .chip.D{background:var(--draw)} .chip.L{background:#ff6b6b}
-  .frow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .frow{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--line);font-size:var(--t4)}
   .frow:last-child{border-bottom:0}
   .frow .nm{flex:1;min-width:0}
-  .frow .nm small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-  .fl{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-  .fl .frow{padding:6px 0;border:0;font-size:13px;color:var(--text)}
-  .xc{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
-  .xc .hd{color:var(--muted);font-size:11px;margin-bottom:8px}
-  .xc .sc{display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:center}
-  .xc .sc div{flex:1;font-size:14px}
-  .xc .sc b{flex:0 0 auto;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:2px;direction:rtl}
-  .xr{display:grid;grid-template-columns:62px 1fr 38px;gap:8px;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
+  .frow .nm small{display:block;color:var(--muted);font-size:var(--t1);margin-top:var(--s1)}
+  .fl{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line);font-size:var(--t2);color:var(--muted)}
+  .fl .frow{padding:var(--s2) 0;border:0;font-size:var(--t3);color:var(--text)}
+  .xc{background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);margin-bottom:var(--s3)}
+  .xc .hd{color:var(--muted);font-size:var(--t1);margin-bottom:var(--s2)}
+  .xc .sc{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);text-align:center}
+  .xc .sc div{flex:1;font-size:var(--t4)}
+  .xc .sc b{flex:0 0 auto;font-size:var(--t6);font-variant-numeric:tabular-nums;letter-spacing:2px;direction:rtl}
+  .xr{display:grid;grid-template-columns:62px 1fr 38px;gap:var(--s2);align-items:center;margin-top:var(--s2);font-size:var(--t2);color:var(--muted)}
   .xr .bar{height:8px;grid-column:auto}
   .xr em{font-style:normal;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;text-align:left}
-  .xc .vd{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.7}
-  .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-  .stats3 div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
-  .stats3 b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
-  .stats3 span{font-size:11px;color:var(--muted)}
-  .rec{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .xc .vd{margin-top:var(--s3);font-size:var(--t2);color:var(--muted);line-height:1.7}
+  .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-bottom:var(--s3)}
+  .stats3 div{background:var(--card2);border:1px solid var(--line);border-radius:var(--r1);padding:var(--s3) var(--s2);text-align:center}
+  .stats3 b{display:block;font-size:var(--t5);font-variant-numeric:tabular-nums}
+  .stats3 span{font-size:var(--t1);color:var(--muted)}
+  .rec{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:9px 0;border-bottom:1px solid var(--line);font-size:var(--t3)}
   .rec:last-child{border-bottom:0}
-  .rec small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-  .tag{flex:0 0 auto;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#0c1512;border:1px solid var(--line);color:var(--muted)}
+  .rec small{display:block;color:var(--muted);font-size:var(--t1);margin-top:var(--s1)}
+  .tag{flex:0 0 auto;font-size:var(--t1);font-weight:700;padding:var(--s1) 9px;border-radius:999px;background:#0c1512;border:1px solid var(--line);color:var(--muted)}
   .tag.ok{color:var(--home);border-color:var(--accent2)} .tag.no{color:#ff8b8b;border-color:#6b2e2e}
-  details{border-bottom:1px solid var(--line);padding:10px 0}
+  details{border-bottom:1px solid var(--line);padding:var(--s3) 0}
   details:last-of-type{border-bottom:0}
-  summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none}
+  summary{cursor:pointer;font-weight:700;font-size:var(--t4);list-style:none}
   summary::-webkit-details-marker{display:none}
-  summary:before{content:"＋";color:var(--accent);margin-left:8px}
+  summary:before{content:"＋";color:var(--accent);margin-left:var(--s2)}
   details[open] summary:before{content:"－"}
-  details p{color:var(--muted);font-size:13px;line-height:1.9;margin:8px 0 0}
-  .ex{background:#0c1512;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.9;color:var(--text)}
+  details p{color:var(--muted);font-size:var(--t3);line-height:1.9;margin:var(--s2) 0 0}
+  .ex{background:#0c1512;border:1px solid var(--line);border-radius:var(--r1);padding:var(--s3) var(--s3);margin-top:var(--s3);font-size:var(--t3);line-height:1.9;color:var(--text)}
   section{scroll-margin-top:12px}
 
 </style>
@@ -157,7 +157,7 @@
     <h2>الفورم: آخر 5 ماتشات</h2>
     <div class="field"><select id="formLeague"></select></div>
     <div id="formList"><p class="note">بيحمّل…</p></div>
-    <p class="note">أخضر فوز، أصفر تعادل، أحمر خسارة، والرقم هو السكور (أهداف الفريق - أهداف المنافس). الأحدث على اليمين. النتايج حقيقية من آخر ماتشات الفريق.</p>
+    <p class="note">أخضر فوز، أصفر تعادل، أحمر خسارة، والرقم هو النتيجة (أهداف الفريق - أهداف المنافس). الأحدث على اليمين. النتايج حقيقية من آخر ماتشات الفريق.</p>
   </section>
 
   <section class="card" id="xgcards">
@@ -175,7 +175,7 @@
     <h2>يعني إيه xG؟</h2>
     <details open>
       <summary>الفكرة في 30 ثانية</summary>
-      <p>xG اختصار Expected Goals يعني الأهداف المتوقعة. كل تسديدة ليها رقم بين 0 و1 بيقول احتمال إنها تبقى جول، حسب مكانها وزاويتها ونوعها. ركلة الجزاء حوالي 0.76، وتسديدة من برا الماتش حوالي 0.03. لما تجمع أرقام كل تسديدات الفريق في ماتش بتطلع الـ xG بتاعته.</p>
+      <p>xG اختصار Expected Goals يعني الأهداف المتوقعة. كل تسديدة ليها رقم بين 0 و1 بيقول احتمال إنها تبقى جول، حسب مكانها وزاويتها ونوعها. ركلة الجزاء حوالي 0.76، وتسديدة من بره منطقة الجزاء حوالي 0.03. لما تجمع أرقام كل تسديدات الفريق في ماتش بتطلع الـ xG بتاعته.</p>
     </details>
     <details>
       <summary>إزاي أقرأ الرقم؟</summary>
@@ -196,7 +196,7 @@
   </section>
 
   <footer>
-    التوقعات من موديل إحصائي (Elo + فورمة + أرض الملعب)، مش ضمان.
+    التوقعات من موديل إحصائي، مش ضمان.
     <br><span id="stamp"></span>
   </footer>
 </div>
@@ -296,7 +296,7 @@ function pct(x){ return (x*100).toFixed(1).replace(".0","") + "%"; }
 async function show(homeName, awayName){
   const box = $("result");
   box.classList.remove("hidden");
-  box.innerHTML = '<p class="note" style="text-align:center">ب يحسب…</p>'.replace("ب ","");
+  box.innerHTML = '<p class="note" style="text-align:center">بيحسب…</p>';
   const r = await predict(homeName, awayName);
   if (!r || !r.probabilities){
     box.innerHTML = '<p class="err">مفيش بيانات كفاية عن الفريقين دول.</p>';
@@ -324,7 +324,7 @@ async function show(homeName, awayName){
       <span>آخر 5: ${h.form5_pts ?? "-"} / ${a.form5_pts ?? "-"} نقطة</span>
     </div>
     ${formBlock(r.home || homeName, r.away || awayName)}
-    <p class="note">الأرقام دي احتمالات، مش نتيجة مضمونة. الموديل بيغلط في حوالي 50٪ من الماتشات لما يختار الأقرب.</p>`;
+    <p class="note">الأرقام دي احتمالات، مش نتيجة مضمونة. الموديل بيغلط في حوالي 50% من الماتشات لما يختار الأقرب.</p>`;
 }
 
 /* ---------- ماتشات الأسبوع ---------- */
@@ -389,7 +389,7 @@ function chipsFor(team){
   const f = FORM && FORM.teams[team];
   if (!f) return null;
   return '<div class="chips">' + f.slice().reverse().map(m =>
-    `<span class="chip ${m.r}" title="${esc(nameOf(m.opp))} (${m.home ? "على أرضه" : "برا"})">${m.gf}-${m.ga}</span>`).join("") + '</div>';
+    `<span class="chip ${m.r}" title="${esc(nameOf(m.opp))} (${m.home ? "على أرضه" : "برا أرضه"})">${m.gf}-${m.ga}</span>`).join("") + '</div>';
 }
 function formSummary(team){
   const f = FORM && FORM.teams[team];
@@ -478,15 +478,15 @@ function renderRecord(d){
     ${sum}
     ${Object.keys(months).sort().reverse().map(k => {
       const L = months[k], dn = L.filter(e => e.result), h = dn.filter(e => e.hit).length;
-      return `<h2 style="margin-top:14px">${label(k)} <span class="note" style="font-weight:400">· ${dn.length ? `صح ${AR_DIG(h)} من ${AR_DIG(dn.length)}` : "لسه مفيش ماتش اتحسم"}${L.length-dn.length ? ` · ${AR_DIG(L.length-dn.length)} مستني` : ""}</span></h2>` +
+      return `<h2 style="margin-top:14px">${label(k)} <span class="note" style="font-weight:400">· ${dn.length ? `صح ${AR_DIG(h)} من ${AR_DIG(dn.length)}` : "لسه مفيش ماتش اتحسم"}${L.length-dn.length ? ` · ${AR_DIG(L.length-dn.length)} ماتش لسه مفتوح` : ""}</span></h2>` +
         L.map(e => `
         <div class="rec">
           <div>${tl(e.home)} × ${tl(e.away)}
             <small>${e.date} · ${e.competition} · توقعنا: ${PICK[e.pick]} (${Math.round(Math.max(...e.p)*100)}%)${e.result ? ` · النتيجة ${e.result.hg} مقابل ${e.result.ag}` : ""}</small></div>
-          <span class="tag ${e.result ? (e.hit ? "ok" : "no") : ""}">${e.result ? (e.hit ? "صح" : "غلط") : "مستني"}</span>
+          <span class="tag ${e.result ? (e.hit ? "ok" : "no") : ""}">${e.result ? (e.hit ? "صح" : "غلط") : "مفتوح"}</span>
         </div>`).join("");
     }).join("")}
-    <p class="note">للمقارنة: على 7٬840 ماتش اختبار الموديل اختار النتيجة الصح في حوالي 50٪ منها. ده تقييم على بيانات قديمة، مش جزء من السجل فوق.</p>`;
+    <p class="note">للمقارنة: على 7,840 ماتش اختبار الموديل اختار النتيجة الصح في حوالي 50% منها. ده تقييم على بيانات قديمة، مش جزء من السجل فوق.</p>`;
 }
 
 (async () => {

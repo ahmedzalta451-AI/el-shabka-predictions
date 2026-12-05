@@ -50,7 +50,7 @@
 <div class="wrap">
   <header>
     <h1>الترتيب المتوقع</h1>
-    <p class="sub">إسقاط من الموديل على باقي ماتشات الموسم، مش تأكيد ولا ضمان.<br>بنلعب كل ماتش باقي <span id="sims">…</span> مرة افتراضياً ونحسب متوسط النقاط واحتمالات اللقب والمربع والهبوط.</p>
+    <p class="sub">إسقاط من الموديل على باقي ماتشات الموسم، مش تأكيد ولا ضمان.</p>
   </header>
   <div class="note" id="howto">
     <b>تقرا الجدول إزاي:</b> «المتوقعة» هي متوسط النقاط في نهاية الموسم وتحتها المدى الشائع (من 10% لـ 90% من المحاكيات).
@@ -79,8 +79,8 @@ function row(t, i, hasRel){
 }
 function box(l){
   const hasRel = (l.relegation_spots || 0) > 0;
-  const head = '<tr><th>#</th><th class="tm">Team</th><th>نقاط<br>دلوقتي</th><th>المتوقعة<br>(المدى)</th><th class="tt">اللقب<br>٪</th><th>أول 4<br>٪</th>'
-    + (hasRel ? '<th class="rl">هبوط<br>٪</th>' : '') + '<th class="hd">صعوبة<br>الباقي</th></tr>';
+  const head = '<tr><th>#</th><th class="tm">الفريق</th><th>نقاط<br>دلوقتي</th><th>المتوقعة<br>(المدى)</th><th class="tt">اللقب<br>%</th><th>أول 4<br>%</th>'
+    + (hasRel ? '<th class="rl">هبوط<br>%</th>' : '') + '<th class="hd">صعوبة<br>الباقي</th></tr>';
   return '<div class="box"><div class="bh"><h2>' + esc(l.name) + '</h2>'
     + '<span class="meta">نتايج لحد ' + esc(l.results_through ? fmtD(l.results_through) : "") + '</span></div>'
     + '<table class="tb"><thead>' + head + '</thead><tbody>'
@@ -94,7 +94,6 @@ function box(l){
     if(!r.ok) throw new Error("http " + r.status);
     j = await r.json();
   }catch(e){ $("body").innerHTML = '<p class="empty">حصلت مشكلة في التحميل، جرّب تاني.</p>'; return; }
-  $("sims").textContent = j.sims || "1000";
   const lgs = j.leagues || [];
   $("body").innerHTML = lgs.length ? '<div class="cgrid">' + lgs.map(box).join("") + '</div>' : '<p class="empty">الإسقاط مش متاح دلوقتي.</p>';
   const np = j.not_projected || [];
