@@ -71,6 +71,7 @@
 </div>
 <script>
 const $ = id => document.getElementById(id);
+const lr = a => { const raw = a.map(v => v * 100), out = raw.map(Math.floor); let rest = 100 - out.reduce((x, y) => x + y, 0); raw.map((v, i) => [v - out[i], i]).sort((x, y) => y[0] - x[0] || x[1] - y[1]).slice(0, Math.max(0, rest)).forEach(p => out[p[1]]++); return out; };
 const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -86,7 +87,7 @@ function nameLink(m, side){
   return tl(n, sl);
 }
 function card(m, i){
-  const pc = m.p.map(v => Math.round(v*100)); pc[pc.indexOf(Math.max(...pc))] += 100 - pc.reduce((a,b)=>a+b,0);
+  const pc = lr(m.p);
   const mx = Math.max(...pc), cols = ["var(--home)","var(--draw)","var(--away)"];
   const when = (m.verified === false) ? '<i class="kl unv">الوقت غير مؤكد</i>' : esc(m.time) + '<i class="kl">وقت انطلاق الماتش</i>';
   return '<div class="w"><div class="rank">' + (i+1) + '</div><div>'

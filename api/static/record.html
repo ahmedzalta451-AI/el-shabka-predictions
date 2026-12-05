@@ -101,6 +101,7 @@
 </div>
 <script>
 const $ = id => document.getElementById(id);
+const lr = a => { const raw = a.map(v => v * 100), out = raw.map(Math.floor); let rest = 100 - out.reduce((x, y) => x + y, 0); raw.map((v, i) => [v - out[i], i]).sort((x, y) => y[0] - x[0] || x[1] - y[1]).slice(0, Math.max(0, rest)).forEach(p => out[p[1]]++); return out; };
 const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const esc = s => String(s).replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -127,7 +128,7 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
   let html = "", last = "";
   for(const e of done){
     if(e.date !== last){ html += '<div class="d">' + fmt(e.date) + '</div>'; last = e.date; }
-    const top = Math.round(Math.max(...e.p)*100);
+    const top = lr(e.p)[e.pick === "H" ? 0 : e.pick === "D" ? 1 : 2];
     const when = (e.verified === false) ? '<span title="الوقت غير مؤكد">—</span>' : esc(e.time);
     html += '<div class="r"><div class="t"><span>' + when + '</span><span>' + esc(e.competition) + '</span></div>'
       + '<div class="n">' + tl(e.home,e.home_slug) + '<i>vs</i>' + tl(e.away,e.away_slug) + '</div>'

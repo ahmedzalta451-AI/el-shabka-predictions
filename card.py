@@ -111,8 +111,12 @@ def render(home, away, league, date, time, p, fmt="story", conf_line=""):
     y += 70 if story else 62
 
     # الاحتمالات
-    pct = [round(v * 100) for v in p]
-    pct[pct.index(max(pct))] += 100 - sum(pct)       # مجموعهم 100
+    # أكبر باقي: كل رقم أقرب لحقيقته، والمجموع 100 بالظبط
+    raw = [v * 100 for v in p]
+    pct = [int(v) for v in raw]
+    rest = 100 - sum(pct)
+    for i in sorted(range(len(raw)), key=lambda i: (raw[i] - pct[i]), reverse=True)[:max(0, rest)]:
+        pct[i] += 1
     rows = [(home, pct[0], C_HOME), (None, pct[1], C_DRAW), (away, pct[2], C_AWAY)]
     rh = 190 if story else 128
     fs = 40 if story else 30

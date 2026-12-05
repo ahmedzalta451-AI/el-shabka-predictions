@@ -787,11 +787,8 @@ def card_image(home: str, away: str, date: str = "", format: str = "story", down
         e = cands[0]
         p, league, d, t, h, a = e["p"], e["competition"], e["date"], e["time"], e["home"], e["away"]
     else:
-        r = P.predict(home, away)
-        if not r.get("ok"):
-            raise HTTPException(status_code=404, detail=r.get("error", "فريق غير معروف"))
-        pr = r["probabilities"]
-        p, league, d, t, h, a = [pr["home_win"], pr["draw"], pr["away_win"]], r["league"], date, "", r["home"], r["away"]
+        # مفيش توقع مسجل للماتش ده: الكارت مبيعملش توقع جديد بنفسه
+        raise HTTPException(status_code=404, detail="مفيش توقع مسجل للماتش ده")
     line = CONF.short_line(_conf(h, a, p, league, d))
     png = card.render(h, a, league, d, t, p, format, line)
     headers = {"Cache-Control": "public, max-age=600"}

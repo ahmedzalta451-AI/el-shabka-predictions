@@ -213,6 +213,7 @@ const AR = DATA.arabic || {};
 const nameOf = t => AR[t] || t;
 
 const $ = id => document.getElementById(id);
+const lr = a => { const raw = a.map(v => v * 100), out = raw.map(Math.floor); let rest = 100 - out.reduce((x, y) => x + y, 0); raw.map((v, i) => [v - out[i], i]).sort((x, y) => y[0] - x[0] || x[1] - y[1]).slice(0, Math.max(0, rest)).forEach(p => out[p[1]]++); return out; };
 
 /* ---------- تعبئة القوائم ---------- */
 function fillLeagues(){
@@ -333,16 +334,19 @@ function renderFixtures(){
   if (!DATA.fixtures || !DATA.fixtures.length){
     box.innerHTML = '<p class="note">مفيش ماتشات مسجلة دلوقتي.</p>'; return;
   }
-  box.innerHTML = DATA.fixtures.map((f, i) => `
+  box.innerHTML = DATA.fixtures.map((f, i) => {
+    const q3 = lr(f.p);
+    return `
     <div class="fx" data-i="${i}" style="cursor:pointer">
       <div class="t">${tl(f.home)} × ${tl(f.away)}
         <small>${f.competition} · ${f.date} ${f.time || ""}</small></div>
       <div class="mini">
-        <b style="color:var(--home)">${Math.round(f.p[0]*100)}%</b>
-        <b style="color:var(--draw)">${Math.round(f.p[1]*100)}%</b>
-        <b style="color:var(--away)">${Math.round(f.p[2]*100)}%</b>
+        <b style="color:var(--home)">${q3[0]}%</b>
+        <b style="color:var(--draw)">${q3[1]}%</b>
+        <b style="color:var(--away)">${q3[2]}%</b>
       </div>
-    </div>`).join("");
+    </div>`;
+  }).join("");
   box.querySelectorAll(".fx").forEach(el => el.addEventListener("click", async (ev) => {
     if(ev.target.closest && ev.target.closest("a")) return;
     const f = DATA.fixtures[+el.dataset.i];
@@ -482,7 +486,7 @@ function renderRecord(d){
         L.map(e => `
         <div class="rec">
           <div>${tl(e.home)} × ${tl(e.away)}
-            <small>${e.date} · ${e.competition} · توقعنا: ${PICK[e.pick]} (${Math.round(Math.max(...e.p)*100)}%)${e.result ? ` · النتيجة ${e.result.hg} مقابل ${e.result.ag}` : ""}</small></div>
+            <small>${e.date} · ${e.competition} · توقعنا: ${PICK[e.pick]} (${lr(e.p)[e.pick === "H" ? 0 : e.pick === "D" ? 1 : 2]}%)${e.result ? ` · النتيجة ${e.result.hg} مقابل ${e.result.ag}` : ""}</small></div>
           <span class="tag ${e.result ? (e.hit ? "ok" : "no") : ""}">${e.result ? (e.hit ? "صح" : "غلط") : "مفتوح"}</span>
         </div>`).join("");
     }).join("")}
