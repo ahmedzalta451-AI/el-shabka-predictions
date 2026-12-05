@@ -88,7 +88,7 @@ function nameLink(m, side){
 function card(m, i){
   const pc = m.p.map(v => Math.round(v*100)); pc[pc.indexOf(Math.max(...pc))] += 100 - pc.reduce((a,b)=>a+b,0);
   const mx = Math.max(...pc), cols = ["var(--home)","var(--draw)","var(--away)"];
-  const when = (m.verified === false) ? '<i class="kl unv">الوقت غير مؤكد</i>' : esc(m.time) + '<i class="kl">موعد انطلاق المباراة</i>';
+  const when = (m.verified === false) ? '<i class="kl unv">الوقت غير مؤكد</i>' : esc(m.time) + '<i class="kl">وقت انطلاق الماتش</i>';
   return '<div class="w"><div class="rank">' + (i+1) + '</div><div>'
     + '<div class="top"><span>' + when + '</span><span>' + fmt(m.date) + ' · ' + cl(m) + '</span></div>'
     + '<div class="teams"><span>' + nameLink(m,"home") + '</span><i>vs</i><span>' + nameLink(m,"away") + '</span></div>'

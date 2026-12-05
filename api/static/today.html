@@ -135,7 +135,7 @@ function card(m){
   else if(st === "postponed") tag = '<em class="tg">مؤجلة</em>'; else if(st === "abandoned") tag = '<em class="tg">متوقفة</em>';
   else if(st === "canceled") tag = '<em class="tg">ملغية</em>';
   const unv = m.verified === false;
-  const when = (unv ? '' : esc(m.time)) + (unv ? '<i class="kl unv">الوقت غير مؤكد</i>' : '<i class="kl">موعد انطلاق المباراة</i>');
+  const when = (unv ? '' : esc(m.time)) + (unv ? '<i class="kl unv">الوقت غير مؤكد</i>' : '<i class="kl">وقت انطلاق الماتش</i>');
   const mid = "m-" + (m.home_slug || "") + "-" + (m.away_slug || "");
   const hn = tl(m.home, m.home_slug), an = tl(m.away, m.away_slug);
   return '<div class="m' + (st !== "upcoming" ? " done" : "") + '" id="' + mid + '"><div class="top"><span>' + when + tag + '</span><span>' + cl(m) + '</span></div>'
@@ -144,8 +144,7 @@ function card(m){
     + '<div class="pc">' + pc.map((v,i)=>'<div class="' + (v===mx?"top1":"") + '" style="color:' + cols[i] + '"><strong>' + v + '%</strong><small style="color:var(--muted)">'
         + [hn, "تعادل", an][i] + '</small></div>').join("") + '</div>'
     + res + conf(m.conf)
-    + '<div class="dl"><a href="/api/card?' + q + '&format=story&download=1" download>⬇ ستوري</a>'
-    + '<a href="/api/card?' + q + '&format=square&download=1" download>⬇ مربع</a></div></div>';
+    + '<div class="dl"><a href="/api/card?' + q + '&format=story&download=1" download>⬇ كارت الستوري</a></div></div>';
 }
 function wire(j){
   $("pv").disabled = !j.prev; $("nx").disabled = !j.next;

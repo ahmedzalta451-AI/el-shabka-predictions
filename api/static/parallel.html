@@ -150,7 +150,7 @@ function card(s){
   if(s.relegation_spots && (s.kind === "relegation" || s.d_rel >= 5)) h += '<h3>حظوظ الهبوط (أعلى 3)</h3>' + oddsRows(s.rel, "الفريق");
   h += '<p class="foot">باقي ' + s.remaining + ' ماتش · ' + s.sims + ' محاكاة</p>';
   const q = '/api/parallel-card?id=' + encodeURIComponent(s.id);
-  h += '<div class="sh"><a href="' + q + '&format=square" target="_blank" rel="noopener">كارت للمشاركة</a><a href="' + q + '&format=story" target="_blank" rel="noopener">نسخة ستوري</a></div></div>';
+  h += '<div class="sh"><a href="' + q + '&format=story" target="_blank" rel="noopener">كارت الستوري</a></div></div>';
   return h;
 }
 (async()=>{
