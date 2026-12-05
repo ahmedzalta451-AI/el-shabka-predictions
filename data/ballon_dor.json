@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T01:25:11+00:00",
+ "generated_at": "2026-12-05T01:26:19+00:00",
  "basis": "كل موسم بيتقيّم بالموسم اللي خلص في سنة الجايزة (جايزة 2016 = موسم 2015/16).",
  "window": "من 2016 لحد 2025، و2020 مستثناة لأنها اتلغت.",
  "min_minutes": 900,
@@ -539,7 +539,7 @@
      "team": "Real Madrid",
      "points": "745",
      "our_rank": 1,
-     "pos": null,
+     "pos": "Attack",
      "match_status": "name+club"
     },
     {
@@ -1032,7 +1032,7 @@
      "team": "Real Madrid",
      "points": "946",
      "our_rank": 1,
-     "pos": null,
+     "pos": "Attack",
      "match_status": "name+club"
     },
     {
@@ -1525,7 +1525,7 @@
      "team": "Real Madrid",
      "points": "753",
      "our_rank": null,
-     "pos": null,
+     "pos": "Midfield",
      "match_status": "name+club"
     },
     {
@@ -2018,7 +2018,7 @@
      "team": "Barcelona",
      "points": "686",
      "our_rank": 4,
-     "pos": null,
+     "pos": "Attack",
      "match_status": "name+club"
     },
     {
@@ -2511,7 +2511,7 @@
      "team": "Paris Saint-Germain",
      "points": "613",
      "our_rank": 1,
-     "pos": null,
+     "pos": "Attack",
      "match_status": "name+club"
     },
     {
@@ -3004,7 +3004,7 @@
      "team": "Real Madrid",
      "points": "549",
      "our_rank": 2,
-     "pos": null,
+     "pos": "Attack",
      "match_status": "name+club"
     },
     {
@@ -3497,7 +3497,7 @@
      "team": "Inter Miami",
      "points": "462",
      "our_rank": 1,
-     "pos": null,
+     "pos": "Attack",
      "match_status": "name_only"
     },
     {
@@ -3990,7 +3990,7 @@
      "team": "Manchester City",
      "points": "1170",
      "our_rank": null,
-     "pos": null,
+     "pos": "Defender",
      "match_status": "name+club"
     },
     {
@@ -4483,7 +4483,7 @@
      "team": "Paris Saint-Germain",
      "points": "1380",
      "our_rank": 4,
-     "pos": null,
+     "pos": "Attack",
      "match_status": "name+club"
     },
     {

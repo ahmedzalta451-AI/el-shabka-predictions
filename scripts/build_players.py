@@ -163,7 +163,7 @@ for season in SEASONS:
                     or norm(p['name']) in norm(b['player'])), None)
         real_out.append(dict(rank=b['rank'], player=b['player'], team=b['team'],
                              points=b['points'], our_rank=pos,
-                             pos=_POS.get(norm(b['player'])) if str(b['rank']) == '1' else None,
+                             pos=_POS.get(norm(b['player'])) if b is real[0] else None,
                              match_status=b['status']))
     seasons.append(dict(season=season, award_year=award,
                         top=rate[:12], volume=vol[:12], real=real_out))

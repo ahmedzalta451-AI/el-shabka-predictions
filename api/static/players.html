@@ -70,7 +70,7 @@
 <div class="wrap">
   <header>
     <h1>اللاعبين</h1>
-    <p class="sub">هدافي البريميرليج من ويكيبيديا، ومعادلة مفتوحة للكرة الذهبية جنب التصويت الحقيقي.</p>
+    <p class="sub">معادلتنا للكرة الذهبية، والتصويت الحقيقي جنبها موسم بموسم.</p>
   </header>
   <div id="body"><p class="empty">بيحمّل…</p></div>
   <p class="lic" id="lic"></p>
@@ -80,24 +80,6 @@
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-function scorersCard(d){
-  if (!d || !d.rows || !d.rows.length) return "";
-  const rows = d.rows.map(r => `<tr>
-      <td class="rk num">${esc(r.rank)}</td>
-      <td class="pl">${esc(r.player)}</td>
-      <td class="cl">${esc(r.club)}</td>
-      <td class="pt num">${esc(r.goals)}</td></tr>`).join("");
-  return `<div class="box">
-    <div class="bh"><h2>هدافي البريميرليج</h2><span class="season">2026/27</span></div>
-    <table class="tb">
-      <thead><tr><th>#</th><th style="text-align:right">اللاعب</th><th style="text-align:right">الفريق</th><th>أهداف</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
-    <p class="src">الجدول من <a href="${esc(d.source)}" target="_blank" rel="noopener">صفحة الموسم على ويكيبيديا</a>
-    (رخصة CC BY-SA)، ومنقولة زي ما هي. مش أرقامنا، ومش محدّثة لحظة بلحظة.</p>
-  </div>`;
-}
 
 let DATA = null, MODE = "rate";
 
@@ -124,6 +106,14 @@ function seasonCard(s){
       <div class="col"><h4>تصويت الكرة الذهبية الفعلي</h4>${real}</div>
     </div>
     <div class="gap">${gap}</div></div>`;
+}
+
+function awardsHead(d){
+  return `<div class="box">
+    <div class="bh"><h2>توقعنا لجايزة 2027</h2><span class="season">2027</span></div>
+    <p class="lead">مش جاهز لسه. محتاجين أرقام الموسم الحالي في الدوريات الخمسة عشان نطلّع اسم نقدر ندافع عنه.</p>
+    <p class="note">أول ما تتوفر، التوقع بيتنشر هنا بتاريخه، وبيفضل ظاهر حتى بعد ما يتعدّاه غيره، وبيتحسم بعد الحفل.</p>
+  </div>`;
 }
 
 function formulaBlock(d){
@@ -161,13 +151,13 @@ function setMode(m){
 
 (async function(){
   try{
-    const [p, s] = await Promise.all([
+    const [p] = await Promise.all([
       fetch("/api/players").then(r => r.json()),
-      fetch("/api/pl-scorers").then(r => r.json()).catch(() => null)
+      Promise.resolve(null)
     ]);
     DATA = p;
     $("lic").textContent = p.licence || "";
-    $("body").innerHTML = scorersCard(s) + formulaBlock(p);
+    $("body").innerHTML = awardsHead(p) + formulaBlock(p);
     setMode("rate");
   }catch(e){
     $("body").innerHTML = '<p class="empty">مش قادرين نحمّل البيانات دلوقتي.</p>';
