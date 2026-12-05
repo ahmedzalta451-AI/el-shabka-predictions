@@ -48,5 +48,24 @@
   "n_matches": 44569,
   "n_cross": 1501,
   "data_through": "2026-12-03"
+ },
+ {
+  "at": "2026-12-05T00:30:15Z",
+  "decision": "kept",
+  "reasons": [
+   "no new results since the last run, nothing to retrain"
+  ],
+  "domestic_state": {
+   "through": "2026-12-03",
+   "new_results_applied": 12,
+   "unknown_team_skipped": 0,
+   "elo_method": "approximation: the original Elo formula behind the stored ratings could not be reproduced, so new results are added to the stored Elo with K=20, home advantage 60, 1500 start (same constants as the global scale). Form, last-5, home/away-3, match counts and dates are recomputed exactly from the results.",
+   "status": "updated",
+   "teams_changed": 24,
+   "max_elo_move": 8.0
+  },
+  "n_matches": 44569,
+  "n_cross": 1501,
+  "data_through": "2026-12-03"
  }
 ]
