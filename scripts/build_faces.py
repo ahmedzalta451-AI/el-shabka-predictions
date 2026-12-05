@@ -205,6 +205,8 @@ def main():
             idx = json.loads(OUT.read_text(encoding="utf-8"))
         except Exception:                              # noqa: BLE001
             idx = {}
+    if "--openverse" in sys.argv:
+        COMMONS_DOWN[0] = True
     tp.MAX_CANDIDATES = 3
     names = wanted()
     todo = [n for n in names if n not in idx]
