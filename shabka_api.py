@@ -929,6 +929,20 @@ def face_file(name: str):
     return FileResponse(p, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=604800"})
 
 
+@app.get("/awards")
+def awards_page():
+    """الجوايز: أحسن لاعب في الجولة والشهر والموسم لكل دوري (data/players/player_awards.json)."""
+    return _static_page("awards.html")
+
+
+@app.get("/api/player-awards")
+def player_awards_data():
+    d = _read_json("players/player_awards.json")
+    if d is None:
+        return JSONResponse({"leagues": [], "error": "data_unavailable"}, headers={"Cache-Control": "no-store"})
+    return JSONResponse(d, headers={"Cache-Control": "public, max-age=600"})
+
+
 @app.get("/api/formations")
 def formations_data():
     """أحسن ١١: تشكيلة الجولة الحالية وتشكيلة الموسم لكل دوري (data/players/formations.json)."""
