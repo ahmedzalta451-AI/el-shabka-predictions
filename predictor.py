@@ -65,6 +65,18 @@ class Predictor:
         self.intercept = np.array(self.weights["intercept"], dtype=float)
         self.mean = np.array(self.weights["mean"], dtype=float)
         self.scale = np.array(self.weights["scale"], dtype=float)
+        # الموديل v2: مقياس تقييم واحد لكل الفرق، بيتستخدم بس لما الفريقين من دوريين مختلفين
+        self.cross = None
+        self.gelo = {}
+        try:
+            cw = json.loads((model_dir / "logreg_weights_cross.json").read_text(encoding="utf-8"))
+            ge = json.loads((data_dir / "global_elo.json").read_text(encoding="utf-8"))
+            self.cross = dict(coef=np.array(cw["coef"], dtype=float), intercept=np.array(cw["intercept"], dtype=float),
+                              mean=np.array(cw["mean"], dtype=float), scale=np.array(cw["scale"], dtype=float))
+            self.gelo = ge.get("ratings", {})
+            self.gelo_as_of = ge.get("as_of", "")
+        except Exception:  # noqa: BLE001 - من غير الملفات دي الموديل بيشتغل زي الأول
+            self.cross = None
 
     # ---------- معلومات عامة ----------
     @property
@@ -94,13 +106,14 @@ class Predictor:
         return match[0] if match else None
 
     # ---------- التنبؤ ----------
-    def features_for(self, home: str, away: str):
+    def features_for(self, home: str, away: str, elo=None):
         h = self.state.loc[home]
         a = self.state.loc[away]
+        eh, ea = elo if elo else (h["elo"], a["elo"])
         row = {
-            "elo_home": h["elo"], "elo_away": a["elo"],
-            "elo_diff": h["elo"] - a["elo"],
-            "elo_exp_home": elo_expected(h["elo"], a["elo"]),
+            "elo_home": eh, "elo_away": ea,
+            "elo_diff": eh - ea,
+            "elo_exp_home": elo_expected(eh, ea),
             "form5_pts_home": h["form5_pts"], "form5_gf_home": h["form5_gf"], "form5_ga_home": h["form5_ga"],
             "form5_pts_away": a["form5_pts"], "form5_gf_away": a["form5_gf"], "form5_ga_away": a["form5_ga"],
             "home3_pts_home": h["home3_pts"], "away3_pts_away": a["away3_pts"],
@@ -111,17 +124,30 @@ class Predictor:
             row[f"lg_{lg}"] = 1.0 if h["league"] == lg else 0.0
         return np.array([row[f] for f in self.features], dtype=float)
 
-    def proba(self, x):
-        z = self.intercept + ((x - self.mean) / self.scale) @ self.coef.T
+    def proba(self, x, cross=False):
+        m = self.cross if cross else None
+        if m is None:
+            z = self.intercept + ((x - self.mean) / self.scale) @ self.coef.T
+        else:
+            z = m["intercept"] + ((x - m["mean"]) / m["scale"]) @ m["coef"].T
         return softmax(z)
+
+    def is_cross(self, home, away):
+        return (self.cross is not None and self.state.loc[home, "league"] != self.state.loc[away, "league"])
 
     def predict(self, home_name: str, away_name: str):
         home, away = self.resolve(home_name), self.resolve(away_name)
         if home is None or away is None:
             missing = [n for n, v in [(home_name, home), (away_name, away)] if v is None]
-            return {"ok": False, "error": "بيانات غير كافية عن: " + ", ".join(missing)}
+            return {"ok": False, "not_covered": True,
+                    "error": "مش مغطّاة: " + ", ".join(missing) + " (دوري مش في بياناتنا، فمفيش احتمال بنقدّمه)"}
 
-        p = dict(zip(CLASSES, [float(round(v, 4)) for v in self.proba(self.features_for(home, away))]))
+        cross = self.is_cross(home, away)
+        if cross and (home not in self.gelo or away not in self.gelo):
+            return {"ok": False, "not_covered": True,
+                    "error": "مش مغطّاة: مفيش تقييم عالمي لـ " + ", ".join(n for n in (home, away) if n not in self.gelo)}
+        x = self.features_for(home, away, (self.gelo[home], self.gelo[away])) if cross else self.features_for(home, away)
+        p = dict(zip(CLASSES, [float(round(v, 4)) for v in self.proba(x, cross)]))
         h, a = self.state.loc[home], self.state.loc[away]
         return {
             "ok": True, "home": home, "away": away,
@@ -129,5 +155,6 @@ class Predictor:
             "probabilities": {"home_win": p["H"], "draw": p["D"], "away_win": p["A"]},
             "elo": {"home": float(h["elo"]), "away": float(a["elo"])},
             "form": {"home": float(h["form5_pts"]), "away": float(a["form5_pts"])},
+            "model": "v2-global" if cross else "v1",
             "pick": {"H": f"فوز {home}", "D": "تعادل", "A": f"فوز {away}"}[max(p, key=p.get)],
         }

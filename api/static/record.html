@@ -38,6 +38,7 @@
   .cal table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}
   .cal th{color:var(--muted);font-weight:400;padding:6px 2px;border-bottom:1px solid var(--line)}
   .cal td{padding:8px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .mc{border:1px solid var(--line);border-right:3px solid #25d366;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.8;color:var(--text)}
   .calnote{color:var(--muted);font-size:12px;line-height:1.7;margin:8px 0}
   .empty{text-align:center;color:var(--muted);padding:26px 0}
   footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
@@ -49,6 +50,7 @@
   <header>
     <h1>📊 سجل التوقعات</h1>
     <p class="sub" id="note">بيحمّل…</p>
+    <div id="mc"></div>
   </header>
   <div class="stats" id="stats"></div>
   <details class="cal"><summary>جدول الثقة (إزاي بنحسبها)</summary><div id="cal"><p class="empty">بيحمّل…</p></div>
@@ -73,6 +75,7 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
   let j; try{ j = await (await fetch("/api/record")).json(); }catch(e){ $("note").textContent=""; $("list").innerHTML='<p class="empty">حصلت مشكلة في التحميل.</p>'; return; }
   if(!j || j.error || !Array.isArray(j.entries)){ $("note").textContent = ""; $("list").innerHTML='<p class="empty">السجل مش متاح دلوقتي، جرّب كمان شوية.</p>'; return; }
   $("note").textContent = "كل توقع بيتسجل قبل الماتش، وبعدين نكتب النتيجة ونقول التوقع صح ولا غلط. بدأنا من " + (j.started ? fmt(j.started) : "-");
+  $("mc").innerHTML = (j.model_changes || []).map(m => '<div class="mc"><b>تغيير في الموديل · ' + esc(fmt(m.date)) + '</b><br>' + esc(m.text) + '</div>').join("");
   const done = j.entries.filter(e => e.result), hits = done.filter(e => e.hit).length;
   $("stats").innerHTML = '<div><strong>' + done.length + '</strong><small>ماتش اتحسم</small></div>'
     + '<div><strong>' + hits + '</strong><small>توقع صح</small></div>'

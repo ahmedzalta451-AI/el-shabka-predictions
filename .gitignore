@@ -4,3 +4,5 @@ __pycache__/
 data/raw/
 output/
 .env
+data/raw_cl/
+data/raw_extra2/

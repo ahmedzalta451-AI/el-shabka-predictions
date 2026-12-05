@@ -163,16 +163,16 @@ def _gh_headers(token):
             "User-Agent": "el-shabka-auto-results"}
 
 
-def _gh_get_file(token):
-    url = "https://api.github.com/repos/%s/contents/%s?ref=%s" % (CRON_REPO, CRON_PATH, CRON_BRANCH)
+def _gh_get_file(token, path=CRON_PATH):
+    url = "https://api.github.com/repos/%s/contents/%s?ref=%s" % (CRON_REPO, path, CRON_BRANCH)
     req = urllib.request.Request(url, headers=_gh_headers(token))
     with urllib.request.urlopen(req, timeout=20) as r:
         data = json.loads(r.read().decode("utf-8"))
     return base64.b64decode(data["content"]).decode("utf-8"), data["sha"]
 
 
-def _gh_put_file(token, text, sha, message):
-    url = "https://api.github.com/repos/%s/contents/%s" % (CRON_REPO, CRON_PATH)
+def _gh_put_file(token, text, sha, message, path=CRON_PATH):
+    url = "https://api.github.com/repos/%s/contents/%s" % (CRON_REPO, path)
     body = json.dumps({"message": message, "branch": CRON_BRANCH, "sha": sha,
                        "content": base64.b64encode(text.encode("utf-8")).decode("ascii")}).encode("utf-8")
     req = urllib.request.Request(url, data=body, method="PUT",
@@ -215,7 +215,24 @@ def cron_results(request: Request):
         except Exception as exc:  # noqa: BLE001
             return JSONResponse({"ok": False, "changed": True, "commit": None,
                                  "error": str(exc)[:300], "log": log}, status_code=502)
-    return {"ok": True, "changed": changed, "commit": commit, "log": log, "meta": meta}
+    return {"ok": True, "changed": changed, "commit": commit, "log": log, "meta": meta,
+            "global_elo": _refresh_global_elo(token)}
+
+
+def _refresh_global_elo(token):
+    """بيحدّث مقياس التقييم العالمي من نتايج الدوريات والأبطال/اليوروبا. أي فشل: مفيش كتابة وبنحاول بعد 15 دقيقة."""
+    try:
+        import global_elo
+        text, sha = _gh_get_file(token, "data/global_elo.json")
+        new, glog = global_elo.refresh(json.loads(text), P.resolve, lambda t: P.state.loc[t, "league"])
+        if new is None:
+            return {"changed": False, "log": glog[-5:]}
+        c = _gh_put_file(token, json.dumps(new, ensure_ascii=False), sha,
+                         "Global Elo: %d new match(es), as of %s" % (len([l for l in glog if l.startswith("applied")]), new["as_of"]),
+                         "data/global_elo.json")
+        return {"changed": True, "commit": c, "log": glog[-8:]}
+    except Exception as exc:  # noqa: BLE001
+        return {"changed": False, "error": str(exc)[:200]}
 
 
 COMP_ORDER = {"دوري أبطال أوروبا": 0, "الدوري الإنجليزي": 1, "الدوري الإسباني": 2}
