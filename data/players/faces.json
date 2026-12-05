@@ -231,6 +231,22 @@
 "source": "https://en.wikipedia.org/wiki/Bruno_Fernandes",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/bruno-fernandes-df8f3f.jpg"
 },
+"Carlos Augusto": {
+"author": "",
+"box": [
+163,
+206,
+547
+],
+"credit": "https://www.inter.it/en/teams/first-team",
+"face_px": 547,
+"file": "Carlos_2x?quality=100&io=transform:fill,width:2304,height:2766&format=webp",
+"from": "club",
+"license": "",
+"number": "30",
+"source": "https://www.inter.it/en/teams/first-team",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/carlos-augusto-148002.jpg"
+},
 "Casper Tengstedt": {
 "box": [
 266,
@@ -462,6 +478,22 @@
 "source": "https://en.wikipedia.org/wiki/Erling_Haaland",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/erling-haaland-acaf2f.jpg"
 },
+"Fabian Rieder": {
+"author": "",
+"box": [
+67,
+24,
+179
+],
+"credit": "https://www.fcaugsburg.de/team/",
+"face_px": 179,
+"file": "thumb_125280_kicker_small.jpeg",
+"from": "club",
+"license": "",
+"number": "32",
+"source": "https://www.fcaugsburg.de/team/",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/fabian-rieder-772b66.jpg"
+},
 "Felix Nmecha": {
 "credit": "https://en.wikipedia.org/wiki/Felix_Nmecha",
 "face_px": 62,
@@ -588,6 +620,22 @@
 "source": "https://en.wikipedia.org/wiki/Isco",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/isco-97c986.jpg"
 },
+"Ivan Provedel": {
+"author": "",
+"box": [
+99,
+110,
+623
+],
+"credit": "https://www.inter.it/en/teams/first-team",
+"face_px": 623,
+"file": "Provedel_2x?quality=100&io=transform:fill,width:2304,height:2766&format=webp",
+"from": "club",
+"license": "",
+"number": "49",
+"source": "https://www.inter.it/en/teams/first-team",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/ivan-provedel-183524.jpg"
+},
 "Jack Hinshelwood": {
 "credit": "https://en.wikipedia.org/wiki/Jack_Hinshelwood",
 "face_px": 64,
@@ -605,6 +653,22 @@
 "license": "CC BY-SA 3.0",
 "source": "https://en.wikipedia.org/wiki/Jan_Oblak",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/jan-oblak-c2718f.jpg"
+},
+"Joel Schmied": {
+"author": "",
+"box": [
+321,
+97,
+455
+],
+"credit": "https://fc.de/mannschaften/maenner/kader",
+"face_px": 455,
+"file": "9e42942c-ebbd-45cb-9b39-2228be3e916b.jpg?fm=webp&w=1080&q=75",
+"from": "club",
+"license": "",
+"number": "2",
+"source": "https://fc.de/mannschaften/maenner/kader",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/joel-schmied-79fd36.jpg"
 },
 "Jonathan Clauss": {
 "credit": "https://en.wikipedia.org/wiki/Jonathan_Clauss",
@@ -783,6 +847,22 @@
 "source": "https://en.wikipedia.org/wiki/Mario_Hermoso",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/mario-hermoso-572260.jpg"
 },
+"Marius Bulter": {
+"author": "",
+"box": [
+311,
+94,
+473
+],
+"credit": "https://fc.de/mannschaften/maenner/kader",
+"face_px": 473,
+"file": "5d245926-94b9-4c9a-9f49-bc082a342bc8.jpg?fm=webp&w=1080&q=75",
+"from": "club",
+"license": "",
+"number": "30",
+"source": "https://fc.de/mannschaften/maenner/kader",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/marius-bulter-52dd82.jpg"
+},
 "Marvin Schwäbe": {
 "credit": "https://en.wikipedia.org/wiki/Marvin_Schwäbe",
 "face_px": 59,
@@ -926,6 +1006,22 @@
 "source": "https://en.wikipedia.org/wiki/Riccardo_Calafiori",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/riccardo-calafiori-71a23a.jpg"
 },
+"Said El Mala": {
+"author": "",
+"box": [
+294,
+89,
+476
+],
+"credit": "https://fc.de/mannschaften/maenner/kader",
+"face_px": 476,
+"file": "b404de98-c8e0-4576-b109-50258428fb9b.jpg?fm=webp&w=1080&q=75",
+"from": "club",
+"license": "",
+"number": "10",
+"source": "https://fc.de/mannschaften/maenner/kader",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/said-el-mala-dca76c.jpg"
+},
 "Samir El Mourabet": {
 "credit": "https://en.wikipedia.org/wiki/Samir_El_Mourabet",
 "face_px": 59,
@@ -970,6 +1066,22 @@
 "license": "Attribution",
 "source": "https://en.wikipedia.org/wiki/Willi_Orbán",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/willi-orban-bbdef1.jpg"
+},
+"Yannik Keitel": {
+"author": "",
+"box": [
+71,
+22,
+170
+],
+"credit": "https://www.fcaugsburg.de/team/",
+"face_px": 170,
+"file": "thumb_125278_kicker_small.jpeg",
+"from": "club",
+"license": "",
+"number": "14",
+"source": "https://www.fcaugsburg.de/team/",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/yannik-keitel-398aa8.jpg"
 },
 "Youssouf Ndayishimiye": {
 "box": [
