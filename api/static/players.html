@@ -26,6 +26,18 @@
   .lead b{color:var(--accent)}
   .see{font-size:12.5px;line-height:1.9;color:var(--muted);margin:0 2px 10px}
   .see b{color:var(--text);font-weight:700}
+  .sc3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0 4px}
+  .sc3 div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+  .sc3 b{display:block;font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
+  .sc3 span{font-size:11px;color:var(--muted)}
+  .hero{text-align:center;margin:6px 0 10px}
+  .hero b{display:block;font-size:24px}
+  .hero i{display:block;font-style:normal;color:var(--muted);font-size:12.5px;direction:ltr;margin-top:2px}
+  .sc3.big b{font-size:26px}
+  .ptable .prow{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px}
+  .pn{display:flex;align-items:baseline;gap:8px;font-size:14px}
+  .pn .r{color:var(--muted);font-size:12px}
+  .pn i{font-style:normal;color:var(--muted);font-size:11.5px;direction:ltr;margin-inline-start:auto}
   .why{color:#7f968e;font-size:11.5px;line-height:1.7;display:inline-block;margin-top:4px}
   .weights{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12px;
            line-height:1.9;color:var(--muted);margin-bottom:8px}
@@ -109,22 +121,31 @@ function seasonCard(s){
     <div class="gap">${gap}</div></div>`;
 }
 
+function statCells(x, cls){
+  return `<div class="sc3 ${cls||""}">
+    <div><b class="num">${x.goals}</b><span>أهداف</span></div>
+    <div><b class="num">${x.assists}</b><span>صناعة</span></div>
+    <div><b class="num">${x.mins}</b><span>دقايق</span></div>
+  </div>`;
+}
+
 function awardsHead(d){
   const p = d.pick_2027;
   if (!p || !p.top || !p.top.length) {
     return `<div class="box"><div class="bh"><h2>توقعنا لجايزة 2027</h2><span class="season">2027</span></div>
       <p class="lead">مش جاهز لسه.</p></div>`;
   }
-  const rows = p.top.slice(0,3).map((x,i) => `<div class="row${i===0?' win':''}">
-      <span class="r">${i+1}</span><span class="n">${esc(x.player)}</span>
-      <span class="gv num">${x.goals}/${x.assists}</span></div>`).join("");
   const t1 = p.top[0];
+  const rows = p.top.slice(0,3).map((x,i) => `<div class="prow">
+      <div class="pn"><span class="r">${i+1}</span><b>${esc(x.player)}</b><i>${esc(x.team)}</i></div>
+      ${statCells(x)}
+    </div>`).join("");
   return `<div class="box">
     <div class="bh"><h2>توقعنا لجايزة 2027</h2><span class="season">2027</span></div>
-    <p class="lead">توقعنا دلوقتي: <b>${esc(t1.player)}</b> — ${t1.goals} هدف و${t1.assists} صناعة في ${t1.mins} دقيقة.</p>
-    <div class="cols"><div class="col"><h4>أول 3 عندنا</h4>${rows}</div></div>
+    <div class="hero"><b>${esc(t1.player)}</b><i>${esc(t1.team)}</i>${statCells(t1,"big")}</div>
     <p class="note">الأساس: أهداف وصناعة لكل 90 دقيقة ووزن الدقايق، على الدوريات الخمسة في الموسم الجاري (${p.players_in_pool} لاعب فوق ${p.cutoff_minutes} دقيقة).</p>
-    <p class="note">المعادلة مش شايفة عمل دفاعي ولا بطولات ولا أوروبا ولا منتخبات، لأن الأرقام دي مش متاحة للموسم الجاري. والتلاتة اللي فوق كلهم مهاجمين، وده نفسه بيقول إن المعادلة مش شايفة لاعب الوسط المدافع.</p>
+    <p class="note">المعادلة مش شايفة عمل دفاعي ولا بطولات ولا أوروبا ولا منتخبات، لأن الأرقام دي مش متاحة للموسم الجاري. والتلاتة اللي تحت كلهم مهاجمين، وده نفسه بيقول إن المعادلة مش شايفة لاعب الوسط المدافع.</p>
+    <div class="ptable">${rows}</div>
     <p class="note">التوقع ده مسجّل بتاريخه في السجل، ومش بيتعدل. لو اتعدّاه حد بعدين، الاتنين بيفضلوا ظاهرين.</p>
   </div>`;
 }
