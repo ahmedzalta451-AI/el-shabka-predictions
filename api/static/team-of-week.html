@@ -12,7 +12,7 @@
         --accent:#25d366;--accent2:#0e7a45;--warn:#f0cf7a;--pitch1:#0f2419;--pitch2:#0a1811}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#123227 0%,var(--bg) 60%);color:var(--text);
-       font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;min-height:100vh;padding:16px 12px 40px}
+       font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;min-height:100vh;padding:16px 12px 110px}
   .wrap{max-width:640px;margin:0 auto}
   header{text-align:center;margin-bottom:14px}
   h1{margin:0;font-size:27px;letter-spacing:-.2px}
@@ -23,6 +23,7 @@
   .bh h2{font-size:16px;margin:0;font-weight:700}
   .bh .win{color:var(--muted);font-size:11px;white-space:nowrap}
   .sc3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  #meta .sc3{max-width:680px;margin-inline:auto}
   .sc3 div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center}
   .sc3 b{display:block;font-size:19px;color:var(--accent);font-variant-numeric:tabular-nums;direction:ltr}
   .sc3 span{font-size:10.5px;color:var(--muted);display:block;margin-top:2px}
@@ -37,7 +38,7 @@
   .pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;
       gap:4px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;width:66px}
   .av{width:52px;height:52px;border-radius:50%;overflow:hidden;display:grid;place-items:center;
-      background:#1b2b25;border:2px solid var(--ring,#2c443b);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+      background:#1b2b25;border:2px solid #3a5a4f;box-shadow:0 4px 14px rgba(0,0,0,.45)}
   .av img{width:100%;height:100%;object-fit:cover;display:block}
   .av i{font-style:normal;font-size:15px;font-weight:700;color:#cfe6da;letter-spacing:.5px}
   .pl .nm{font-size:10px;line-height:1.25;font-weight:700;text-align:center;direction:ltr;
@@ -84,7 +85,8 @@
     .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
     .wrap>*{margin-bottom:0}
     header,#meta,.pitchbox,#creditsbox,footer{grid-column:1/-1}
-    .pitch{max-width:680px}
+    .pitch{max-width:700px}
+    #meta .sc3,.detail{max-width:700px;margin-inline:auto}
     .pitchbox{padding:18px 18px 14px}
     .detail{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:center;margin-top:14px}
     .detail .who{font-size:15px;border:0;padding:0;margin:0}
@@ -92,6 +94,11 @@
     .sc3 div{padding:12px 8px}
     .sc3 b{font-size:24px}
     #tablebox{height:100%}
+    .wrap>#creditsbox{grid-column:1/-1 !important;width:auto;margin-top:0}
+  }
+  @media (min-width:1300px){
+    .pitch{max-width:780px}
+    #meta .sc3,.detail{max-width:780px}
   }
   @media (min-width:1200px){
     .av{width:80px;height:80px}
@@ -100,6 +107,7 @@
   }
   @media (max-width:520px){
     header{padding-inline:42px}
+    .sub{font-size:12px}
     .pl .fn{display:none}
     .pl .sn{display:inline}
     .pl .cl{display:none}
@@ -110,7 +118,7 @@
 <div class="wrap">
   <header>
     <h1>تشكيلة الأسبوع</h1>
-    <p class="sub">أفضل ١١ لاعب في الدوريات الخمسة الكبرى، من ماتشات آخر ٧ أيام</p>
+    <p class="sub">أفضل ١١ لاعب في الدوريات الخمسة الكبرى</p>
   </header>
 
   <div class="box" id="meta"><div class="empty">بنجهّز التشكيلة…</div></div>
