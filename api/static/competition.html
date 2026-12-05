@@ -119,7 +119,7 @@ function settledRow(m){
     + '<div class="' + (ok ? "ok" : "no") + '">' + (ok ? "✓ صح" : "✗ غلط") + '</div></div>';
 }
 function table(rows){
-  const head = '<tr><th>#</th><th class="tm">Team</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th>+/-</th><th>نقاط</th></tr>';
+  const head = '<tr><th>#</th><th class="tm">Team</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th dir="ltr">+/-</th><th>نقاط</th></tr>';
   const gd = v => v > 0 ? "+" + v : String(v);
   return '<div class="tw"><table class="tb"><thead>' + head + '</thead><tbody>' + rows.map(r =>
     '<tr><td class="rk">' + r.rank + '</td><td class="tm">' + tl(r.team, r.slug) + '</td><td>' + r.gp + '</td><td>' + r.w + '</td><td>' + r.d
@@ -135,7 +135,7 @@ function table(rows){
   }catch(e){ $("body").innerHTML = '<p class="empty">حصلت مشكلة في التحميل، جرّب تاني.</p>'; return; }
   document.title = "الشبكة | " + j.name;
   $("name").textContent = j.name;
-  $("lg").textContent = "موسم " + j.season;
+  $("lg").innerHTML = 'موسم <span dir="ltr">' + esc(j.season) + '</span>';
   let html = "";
   const u = j.updated ? fmt(j.updated.date) + " الساعة " + j.updated.time : "";
   if(j.from_snapshot){
