@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "event_id": "401879213",
+ "competition": "الدوري الإنجليزي",
+ "competition_slug": "premier-league",
+ "espn_comp": "eng.1",
+ "home": "Chelsea",
+ "away": "Liverpool",
+ "espn_home": "Chelsea",
+ "espn_away": "Liverpool",
+ "kickoff_utc": "2026-12-05T12:30:00Z",
+ "espn_kickoff_utc": "2026-12-05T12:30Z",
+ "captures": [
+  {
+   "fetched_at": "2026-12-05T11:28:07Z",
+   "type": "pre",
+   "status": "STATUS_SCHEDULED",
+   "minutes_to_kickoff": 61.9,
+   "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879213",
+   "lineups_present": false,
+   "lineup_hash": null,
+   "injuries": {
+    "summary_has_injuries_field": false,
+    "entries": 0
+   },
+   "teams": null,
+   "key_events": null
+  }
+ ],
+ "complete": false
+}
