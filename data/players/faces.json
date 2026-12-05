@@ -424,7 +424,23 @@
 "source": "https://commons.wikimedia.org/w/index.php?curid=147938140",
 "src": "/faces/david-hancko-1041e9.jpg"
 },
-"Egil Selvik": null,
+"Egil Selvik": {
+"box": [
+0,
+0,
+502
+],
+"credit": "https://share.google/CMJDZsZORWkEc9hk3",
+"face_px": 262,
+"file": "image-e310d449.jpg",
+"from": "supplied",
+"size": [
+502,
+610
+],
+"source": "https://share.google/CMJDZsZORWkEc9hk3",
+"src": "/faces/egil-selvik-62cb32.jpg"
+},
 "Eljif Elmas": null,
 "Elye Wahi": null,
 "Emersonn": {

@@ -481,8 +481,20 @@ function statCells(p, g) {
         }).join("") + '</tbody>';
 
     var credited = xi.filter(function(p){ return FACES[p.name] && FACES[p.name].src; });
-    $("mdcredit").innerHTML = credited.length + ' صورة من ويكيميديا كومنز، ترخيص حر، والتعديل الوحيد إننا قصّيناها مربّع. '
-      + 'الباقي دواير مصمّمة بأسلوبنا.';
+    var commons = credited.filter(function(p){ return (FACES[p.name].from || "Wikimedia Commons") === "Wikimedia Commons"; }).length;
+    var other = credited.length - commons;
+    $("mdcredit").innerHTML = credited.length + ' صورة لاعبين'
+      + (commons ? '، منها ' + commons + ' من ويكيميديا كومنز بترخيص حر' : '')
+      + (other ? '، و' + other + ' مصدرها مكتوب تحت' : '')
+      + '. التعديل الوحيد إننا قصّيناها مربّع. الباقي دواير مصمّمة بأسلوبنا.'
+      + (credited.length ? '<details class="credits"><summary>كل صورة ومصدرها</summary><div>'
+          + credited.map(function(p){
+              var m = FACES[p.name];
+              var link = m.source ? '<a href="' + esc(m.source) + '" rel="nofollow noopener" target="_blank">'
+                + esc((m.file || p.name).replace(/^File:/, "")) + '</a>' : esc(m.file || p.name);
+              var extra = [m.license, m.author].filter(Boolean).join(" — ");
+              return '<div>' + esc(p.name) + ' — ' + link + (extra ? ' — ' + esc(extra) : '') + '</div>';
+            }).join("") + '</div></details>' : '');
   }
 
   function chips(){
