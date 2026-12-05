@@ -31,21 +31,10 @@
   "club_page": false
  },
  {
-  "name": "Bobby Thomas",
-  "why": "article image is a full-body or side shot; automatic face crop cannot read it",
-  "page": "Bobby Thomas"
- },
- {
   "name": "Bremer",
   "team": "Juventus",
   "why": "article has no image",
   "page": "Bremer"
- },
- {
-  "name": "Carl Rushworth",
-  "team": "Coventry City",
-  "why": "article has no image",
-  "page": "Carl Rushworth"
  },
  {
   "name": "Daniel Maldini",

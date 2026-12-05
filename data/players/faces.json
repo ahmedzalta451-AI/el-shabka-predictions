@@ -178,6 +178,22 @@
 "source": "https://en.wikipedia.org/wiki/Bart_Verbruggen",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/bart-verbruggen-41c32f.jpg"
 },
+"Bobby Thomas": {
+"author": "",
+"box": [
+176,
+0,
+416
+],
+"credit": "https://www.ccfc.co.uk/teams/first-team",
+"face_px": 416,
+"file": "99d85de0-a19c-11f1-ae49-2b1e8f62392b.webp",
+"from": "club",
+"license": "",
+"number": "4",
+"source": "https://www.ccfc.co.uk/teams/first-team",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/bobby-thomas-573558.jpg"
+},
 "Borna Sosa": {
 "credit": "https://en.wikipedia.org/wiki/Borna_Sosa",
 "face_px": 69,
@@ -230,6 +246,22 @@
 ],
 "source": "https://en.wikipedia.org/wiki/Bruno_Fernandes",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/bruno-fernandes-df8f3f.jpg"
+},
+"Carl Rushworth": {
+"author": "",
+"box": [
+190,
+0,
+305
+],
+"credit": "https://www.ccfc.co.uk/teams/first-team",
+"face_px": 305,
+"file": "fad3bfa0-a19b-11f1-ae49-2b1e8f62392b.webp",
+"from": "club",
+"license": "",
+"number": "19",
+"source": "https://www.ccfc.co.uk/teams/first-team",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/carl-rushworth-8bff43.jpg"
 },
 "Carlos Augusto": {
 "author": "",
