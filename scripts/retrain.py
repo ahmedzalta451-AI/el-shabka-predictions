@@ -438,7 +438,18 @@ def finish(entry, push, dry):
                 entry["simulation"] = "failed: " + (s.stderr or s.stdout or "")[-200:]
         except Exception as exc:  # noqa: BLE001
             entry["simulation"] = "failed: " + str(exc)[:200]
-        files = ["data/retrain_log.json"] + sim_files + (["data/team_state.csv", "data/team_state_meta.json"] if (entry.get("domestic_state") or {}).get("status") == "updated" else []) + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
+        # سجل الإسقاطات: بيتنشر مرة واحدة في الشهر لكل دوري، والسكربت نفسه بيمنع التكرار.
+        led_files = []
+        try:
+            lg = run(sys.executable, str(ROOT / "scripts" / "record_ledger.py"), "publish-projection")
+            if lg.returncode == 0:
+                led_files = ["data/record_projection.json"]
+                entry["ledger"] = (lg.stdout or "").strip().splitlines()
+            else:
+                entry["ledger"] = "failed: " + (lg.stderr or lg.stdout or "")[-200:]
+        except Exception as exc:  # noqa: BLE001
+            entry["ledger"] = "failed: " + str(exc)[:200]
+        files = ["data/retrain_log.json"] + sim_files + led_files + (["data/team_state.csv", "data/team_state_meta.json"] if (entry.get("domestic_state") or {}).get("status") == "updated" else []) + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
         run("git", "add", *files)
         msg = "Retrain: %s (%s matches)%s" % (entry["decision"], entry.get("n_matches", "-"), "" if entry["decision"] == "swapped" else "")
         c = run("git", "commit", "-m", msg)

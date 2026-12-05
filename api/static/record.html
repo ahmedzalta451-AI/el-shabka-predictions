@@ -40,6 +40,11 @@
   .cal td{padding:8px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
   .calnote{color:var(--muted);font-size:12px;line-height:1.7;margin:8px 0}
   .empty{text-align:center;color:var(--muted);padding:26px 0}
+  .r .ln{font-size:13.5px;line-height:1.9}
+  .r .ln .num{font-variant-numeric:tabular-nums}
+  .badge.wait{background:#2a2412;color:#e8cf6a}
+  .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  .sub2{color:var(--muted);font-size:12.5px;line-height:1.8;margin:2px 4px 10px}
   footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
 
 </style>
@@ -54,6 +59,9 @@
   <details class="cal"><summary>جدول الثقة (إزاي بنحسبها)</summary><div id="cal"><p class="empty">بيحمّل…</p></div>
     <p class="calnote">النسب دي اتقاست على الدوريات المحلية بس. دوري الأبطال لسه ما اتقاسش، فالمستوى هناك بيبقى "غير مقاس" ومفيش معنى للنسب دي عليه.</p></details>
   <div id="list"><p class="empty">بيحمّل…</p></div>
+  <div class="d">توقعات لسه مفتوحة</div>
+  <p class="sub2" id="lgnote">إسقاط الترتيب ومعادلة الكرة الذهبية بيتسجلوا قبل ما نعرف النتيجة، وبيتحسموا بعدين. مبنعدلهمش في أي حال.</p>
+  <div id="ledger"><p class="empty">بيحمّل…</p></div>
   <footer>التوقع = أعلى احتمال. بيتسجل قبل الماتش ومبيتعدلش بعد كده.</footer>
 </div>
 <script>
@@ -90,6 +98,35 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
       + '<div class="pk"><span>توقعنا: ' + PK[e.pick] + " (" + top + '%)</span><span class="badge ' + (e.hit ? "hit" : "miss") + '">' + (e.hit ? "✓ صح" : "✗ غلط") + '</span></div></div>';
   }
   $("list").innerHTML = html;
+})();
+
+(async()=>{
+  const num = v => '<span class="num">' + v + '</span>';
+  try{
+    const j = await (await fetch("/api/ledger")).json();
+    const K = j.kinds || {};
+    let h = "";
+    for(const e of (K.projection || []).filter(e => e.status === "pending")){
+      const c = e.claims || {}, L = c.leader || {};
+      h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتسجل ' + num(e.publish_date) + '</span></div>'
+        + '<div class="ln"><b>' + esc(L.team || "-") + '</b> أول عندنا بـ' + num(L.exp_pts) + ' نقطة، وفرصة اللقب ' + num(L.title_pct + "%") + '</div>'
+        + '<div class="pk"><span>' + esc(e.settle_note || "") + '</span><span class="badge wait">مستنية</span></div></div>';
+    }
+    for(const e of (K.awards || []).filter(e => e.status === "pending")){
+      const c = e.claims || {}, w = c.weights || {}, r = c.record_before || {};
+      h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتسجل ' + num(e.publish_date) + '</span></div>'
+        + '<div class="ln">الأوزان المجمّدة: أهداف/90 ' + num(w.goals) + ' · صناعة/90 ' + num(w.assists) + ' · دقايق ' + num(w.minutes)
+        + ' · الدوري ' + num(w.league) + ' · أبطال أوروبا ' + num(w.champions_league) + ' · الكأس ' + num(w.domestic_cup) + ' · منتخبات ' + num(w.international) + '</div>'
+        + '<div class="ln">سجلها قبل كده: ' + num(r.winner) + ' من ' + num(r.of) + ' مواسم</div>'
+        + '<div class="pk"><span>' + esc(e.settle_note || "") + '</span><span class="badge wait">مستنية</span></div></div>';
+    }
+    for(const e of (K.awards || []).filter(e => e.status === "settled")){
+      const r = e.result || {};
+      h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتحسم</span></div>'
+        + '<div class="ln">الفايز صح في ' + num(r.winner_hits) + ' من ' + num(r.seasons) + '، وفي أول 3 في ' + num(r.top3_hits) + '، وفي أول 5 في ' + num(r.top5_hits) + '</div></div>';
+    }
+    $("ledger").innerHTML = h || '<p class="empty">لسه مفيش توقعات مفتوحة.</p>';
+  }catch(e){ $("ledger").innerHTML = '<p class="empty">مش قادرين نحمّل التوقعات دلوقتي.</p>'; }
 })();
 </script>
 <script src="/shell.js"></script>

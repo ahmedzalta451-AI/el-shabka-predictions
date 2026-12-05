@@ -1,0 +1,767 @@
+{
+ "kind": "projection",
+ "schema": 1,
+ "note": "إسقاط الترتيب النهائي للدوريات الخمسة الكبرى، مرة كل شهر لكل دوري. التوقع بيتقفل يوم النشر ومبيتعدلش.",
+ "entries": [
+  {
+   "id": "projection|E0-2026/27|2026-12-05",
+   "kind": "projection",
+   "subject": "الدوري الإنجليزي 2026/27",
+   "subject_key": "E0-2026/27",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T03:17:53+02:00",
+   "claims": {
+    "leader": {
+     "team": "Arsenal",
+     "exp_pts": 83.7,
+     "title_pct": 77.7
+    },
+    "order": [
+     {
+      "team": "Arsenal",
+      "exp_rank": 1.3,
+      "exp_pts": 83.7
+     },
+     {
+      "team": "Man City",
+      "exp_rank": 2.5,
+      "exp_pts": 75.2
+     },
+     {
+      "team": "Liverpool",
+      "exp_rank": 3.5,
+      "exp_pts": 70.3
+     },
+     {
+      "team": "Brighton",
+      "exp_rank": 5.4,
+      "exp_pts": 63.3
+     },
+     {
+      "team": "Bournemouth",
+      "exp_rank": 5.7,
+      "exp_pts": 62.7
+     },
+     {
+      "team": "Brentford",
+      "exp_rank": 5.8,
+      "exp_pts": 61.9
+     },
+     {
+      "team": "Leeds",
+      "exp_rank": 7.0,
+      "exp_pts": 58.8
+     },
+     {
+      "team": "Aston Villa",
+      "exp_rank": 8.7,
+      "exp_pts": 54.9
+     },
+     {
+      "team": "Newcastle",
+      "exp_rank": 9.6,
+      "exp_pts": 53.0
+     },
+     {
+      "team": "Chelsea",
+      "exp_rank": 10.7,
+      "exp_pts": 50.6
+     },
+     {
+      "team": "Tottenham",
+      "exp_rank": 11.5,
+      "exp_pts": 48.6
+     },
+     {
+      "team": "Everton",
+      "exp_rank": 12.4,
+      "exp_pts": 47.0
+     },
+     {
+      "team": "Nott'm Forest",
+      "exp_rank": 13.2,
+      "exp_pts": 45.3
+     },
+     {
+      "team": "Hull",
+      "exp_rank": 14.1,
+      "exp_pts": 43.2
+     },
+     {
+      "team": "Coventry",
+      "exp_rank": 14.2,
+      "exp_pts": 43.5
+     },
+     {
+      "team": "Fulham",
+      "exp_rank": 14.6,
+      "exp_pts": 42.1
+     },
+     {
+      "team": "Man United",
+      "exp_rank": 16.5,
+      "exp_pts": 38.1
+     },
+     {
+      "team": "Ipswich",
+      "exp_rank": 17.0,
+      "exp_pts": 36.8
+     },
+     {
+      "team": "Sunderland",
+      "exp_rank": 17.4,
+      "exp_pts": 35.4
+     },
+     {
+      "team": "Crystal Palace",
+      "exp_rank": 19.2,
+      "exp_pts": 29.7
+     }
+    ],
+    "relegation_pick": [
+     "Crystal Palace",
+     "Sunderland",
+     "Ipswich"
+    ],
+    "points_now": {
+     "Arsenal": 30,
+     "Man City": 26,
+     "Liverpool": 25,
+     "Brighton": 23,
+     "Bournemouth": 22,
+     "Brentford": 21,
+     "Leeds": 20,
+     "Aston Villa": 18,
+     "Newcastle": 19,
+     "Chelsea": 19,
+     "Tottenham": 19,
+     "Everton": 17,
+     "Nott'm Forest": 13,
+     "Hull": 18,
+     "Coventry": 15,
+     "Fulham": 12,
+     "Man United": 8,
+     "Ipswich": 12,
+     "Sunderland": 9,
+     "Crystal Palace": 7
+    }
+   },
+   "settle_rule": "بنقارن الإسقاط بالترتيب النهائي الفعلي بعد آخر جولة: الفريق اللي طلع الأول عندنا، وترتيب البطل في إسقاطنا، ومتوسط فرق الترتيب لكل الفرق.",
+   "settle_note": "بعد آخر جولة في الموسم",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "evidence": {
+    "source": "data/simulation.json",
+    "generated": "2026-12-05",
+    "sims": 1000,
+    "results_through": "2026-12-03",
+    "remaining_matches": 250
+   },
+   "corrects": null
+  },
+  {
+   "id": "projection|SP1-2026/27|2026-12-05",
+   "kind": "projection",
+   "subject": "الدوري الإسباني 2026/27",
+   "subject_key": "SP1-2026/27",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T03:17:53+02:00",
+   "claims": {
+    "leader": {
+     "team": "Barcelona",
+     "exp_pts": 98.4,
+     "title_pct": 92.4
+    },
+    "order": [
+     {
+      "team": "Barcelona",
+      "exp_rank": 1.1,
+      "exp_pts": 98.4
+     },
+     {
+      "team": "Real Madrid",
+      "exp_rank": 2.1,
+      "exp_pts": 88.3
+     },
+     {
+      "team": "Ath Madrid",
+      "exp_rank": 2.9,
+      "exp_pts": 80.4
+     },
+     {
+      "team": "Betis",
+      "exp_rank": 4.4,
+      "exp_pts": 65.9
+     },
+     {
+      "team": "Villarreal",
+      "exp_rank": 6.0,
+      "exp_pts": 58.1
+     },
+     {
+      "team": "Sevilla",
+      "exp_rank": 7.9,
+      "exp_pts": 53.2
+     },
+     {
+      "team": "Ath Bilbao",
+      "exp_rank": 8.4,
+      "exp_pts": 51.9
+     },
+     {
+      "team": "Sociedad",
+      "exp_rank": 9.7,
+      "exp_pts": 49.6
+     },
+     {
+      "team": "Santander",
+      "exp_rank": 9.9,
+      "exp_pts": 49.3
+     },
+     {
+      "team": "Alaves",
+      "exp_rank": 10.1,
+      "exp_pts": 48.5
+     },
+     {
+      "team": "Vallecano",
+      "exp_rank": 11.0,
+      "exp_pts": 47.2
+     },
+     {
+      "team": "Espanol",
+      "exp_rank": 13.5,
+      "exp_pts": 42.7
+     },
+     {
+      "team": "Valencia",
+      "exp_rank": 13.7,
+      "exp_pts": 42.7
+     },
+     {
+      "team": "La Coruna",
+      "exp_rank": 13.8,
+      "exp_pts": 42.3
+     },
+     {
+      "team": "Celta",
+      "exp_rank": 14.4,
+      "exp_pts": 40.9
+     },
+     {
+      "team": "Osasuna",
+      "exp_rank": 14.6,
+      "exp_pts": 41.1
+     },
+     {
+      "team": "Elche",
+      "exp_rank": 15.4,
+      "exp_pts": 39.1
+     },
+     {
+      "team": "Getafe",
+      "exp_rank": 15.8,
+      "exp_pts": 39.1
+     },
+     {
+      "team": "Levante",
+      "exp_rank": 15.9,
+      "exp_pts": 38.3
+     },
+     {
+      "team": "Malaga",
+      "exp_rank": 19.3,
+      "exp_pts": 28.4
+     }
+    ],
+    "relegation_pick": [
+     "Malaga",
+     "Levante",
+     "Elche"
+    ],
+    "points_now": {
+     "Barcelona": 42,
+     "Real Madrid": 36,
+     "Ath Madrid": 34,
+     "Betis": 27,
+     "Villarreal": 18,
+     "Sevilla": 22,
+     "Ath Bilbao": 19,
+     "Sociedad": 22,
+     "Santander": 20,
+     "Alaves": 19,
+     "Vallecano": 15,
+     "Espanol": 16,
+     "Valencia": 13,
+     "La Coruna": 15,
+     "Celta": 13,
+     "Osasuna": 16,
+     "Elche": 11,
+     "Getafe": 13,
+     "Levante": 12,
+     "Malaga": 5
+    }
+   },
+   "settle_rule": "بنقارن الإسقاط بالترتيب النهائي الفعلي بعد آخر جولة: الفريق اللي طلع الأول عندنا، وترتيب البطل في إسقاطنا، ومتوسط فرق الترتيب لكل الفرق.",
+   "settle_note": "بعد آخر جولة في الموسم",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "evidence": {
+    "source": "data/simulation.json",
+    "generated": "2026-12-05",
+    "sims": 1000,
+    "results_through": "2026-12-02",
+    "remaining_matches": 239
+   },
+   "corrects": null
+  },
+  {
+   "id": "projection|D1-2026/27|2026-12-05",
+   "kind": "projection",
+   "subject": "الدوري الألماني 2026/27",
+   "subject_key": "D1-2026/27",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T03:17:53+02:00",
+   "claims": {
+    "leader": {
+     "team": "Bayern Munich",
+     "exp_pts": 76.6,
+     "title_pct": 77.6
+    },
+    "order": [
+     {
+      "team": "Bayern Munich",
+      "exp_rank": 1.3,
+      "exp_pts": 76.6
+     },
+     {
+      "team": "Dortmund",
+      "exp_rank": 2.6,
+      "exp_pts": 69.2
+     },
+     {
+      "team": "RB Leipzig",
+      "exp_rank": 3.3,
+      "exp_pts": 65.1
+     },
+     {
+      "team": "Leverkusen",
+      "exp_rank": 3.8,
+      "exp_pts": 63.5
+     },
+     {
+      "team": "Freiburg",
+      "exp_rank": 5.2,
+      "exp_pts": 57.7
+     },
+     {
+      "team": "Stuttgart",
+      "exp_rank": 6.9,
+      "exp_pts": 52.3
+     },
+     {
+      "team": "Werder Bremen",
+      "exp_rank": 8.0,
+      "exp_pts": 49.0
+     },
+     {
+      "team": "Ein Frankfurt",
+      "exp_rank": 8.4,
+      "exp_pts": 48.2
+     },
+     {
+      "team": "Augsburg",
+      "exp_rank": 9.0,
+      "exp_pts": 46.2
+     },
+     {
+      "team": "Paderborn",
+      "exp_rank": 10.9,
+      "exp_pts": 41.9
+     },
+     {
+      "team": "Mainz",
+      "exp_rank": 12.0,
+      "exp_pts": 39.4
+     },
+     {
+      "team": "Hoffenheim",
+      "exp_rank": 12.0,
+      "exp_pts": 39.8
+     },
+     {
+      "team": "Hamburg",
+      "exp_rank": 12.5,
+      "exp_pts": 38.8
+     },
+     {
+      "team": "Elversberg",
+      "exp_rank": 12.6,
+      "exp_pts": 38.5
+     },
+     {
+      "team": "FC Koln",
+      "exp_rank": 13.0,
+      "exp_pts": 37.1
+     },
+     {
+      "team": "Union Berlin",
+      "exp_rank": 16.3,
+      "exp_pts": 28.6
+     },
+     {
+      "team": "M'gladbach",
+      "exp_rank": 16.4,
+      "exp_pts": 27.8
+     },
+     {
+      "team": "Schalke 04",
+      "exp_rank": 16.8,
+      "exp_pts": 26.3
+     }
+    ],
+    "relegation_pick": [
+     "Schalke 04",
+     "M'gladbach"
+    ],
+    "points_now": {
+     "Bayern Munich": 23,
+     "Dortmund": 24,
+     "RB Leipzig": 22,
+     "Leverkusen": 22,
+     "Freiburg": 23,
+     "Stuttgart": 14,
+     "Werder Bremen": 19,
+     "Ein Frankfurt": 16,
+     "Augsburg": 15,
+     "Paderborn": 13,
+     "Mainz": 13,
+     "Hoffenheim": 12,
+     "Hamburg": 13,
+     "Elversberg": 13,
+     "FC Koln": 13,
+     "Union Berlin": 7,
+     "M'gladbach": 5,
+     "Schalke 04": 7
+    }
+   },
+   "settle_rule": "بنقارن الإسقاط بالترتيب النهائي الفعلي بعد آخر جولة: الفريق اللي طلع الأول عندنا، وترتيب البطل في إسقاطنا، ومتوسط فرق الترتيب لكل الفرق.",
+   "settle_note": "بعد آخر جولة في الموسم",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "evidence": {
+    "source": "data/simulation.json",
+    "generated": "2026-12-05",
+    "sims": 1000,
+    "results_through": "2026-11-29",
+    "remaining_matches": 207
+   },
+   "corrects": null
+  },
+  {
+   "id": "projection|I1-2026/27|2026-12-05",
+   "kind": "projection",
+   "subject": "الدوري الإيطالي 2026/27",
+   "subject_key": "I1-2026/27",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T03:17:53+02:00",
+   "claims": {
+    "leader": {
+     "team": "Inter",
+     "exp_pts": 88.7,
+     "title_pct": 57.9
+    },
+    "order": [
+     {
+      "team": "Inter",
+      "exp_rank": 1.6,
+      "exp_pts": 88.7
+     },
+     {
+      "team": "Roma",
+      "exp_rank": 2.1,
+      "exp_pts": 85.8
+     },
+     {
+      "team": "Lazio",
+      "exp_rank": 3.5,
+      "exp_pts": 78.9
+     },
+     {
+      "team": "Como",
+      "exp_rank": 4.1,
+      "exp_pts": 76.4
+     },
+     {
+      "team": "Milan",
+      "exp_rank": 4.2,
+      "exp_pts": 75.7
+     },
+     {
+      "team": "Napoli",
+      "exp_rank": 6.7,
+      "exp_pts": 63.6
+     },
+     {
+      "team": "Juventus",
+      "exp_rank": 7.0,
+      "exp_pts": 62.7
+     },
+     {
+      "team": "Bologna",
+      "exp_rank": 9.0,
+      "exp_pts": 54.6
+     },
+     {
+      "team": "Frosinone",
+      "exp_rank": 9.1,
+      "exp_pts": 54.2
+     },
+     {
+      "team": "Atalanta",
+      "exp_rank": 9.2,
+      "exp_pts": 54.4
+     },
+     {
+      "team": "Genoa",
+      "exp_rank": 11.5,
+      "exp_pts": 46.6
+     },
+     {
+      "team": "Cagliari",
+      "exp_rank": 12.6,
+      "exp_pts": 43.6
+     },
+     {
+      "team": "Torino",
+      "exp_rank": 13.1,
+      "exp_pts": 41.8
+     },
+     {
+      "team": "Fiorentina",
+      "exp_rank": 14.3,
+      "exp_pts": 38.6
+     },
+     {
+      "team": "Udinese",
+      "exp_rank": 15.6,
+      "exp_pts": 35.4
+     },
+     {
+      "team": "Parma",
+      "exp_rank": 16.4,
+      "exp_pts": 33.5
+     },
+     {
+      "team": "Sassuolo",
+      "exp_rank": 16.5,
+      "exp_pts": 33.3
+     },
+     {
+      "team": "Lecce",
+      "exp_rank": 17.1,
+      "exp_pts": 31.7
+     },
+     {
+      "team": "Monza",
+      "exp_rank": 17.9,
+      "exp_pts": 29.2
+     },
+     {
+      "team": "Venezia",
+      "exp_rank": 18.7,
+      "exp_pts": 26.8
+     }
+    ],
+    "relegation_pick": [
+     "Venezia",
+     "Monza",
+     "Lecce"
+    ],
+    "points_now": {
+     "Inter": 32,
+     "Roma": 33,
+     "Lazio": 35,
+     "Como": 29,
+     "Milan": 30,
+     "Napoli": 19,
+     "Juventus": 21,
+     "Bologna": 19,
+     "Frosinone": 23,
+     "Atalanta": 18,
+     "Genoa": 16,
+     "Cagliari": 16,
+     "Torino": 14,
+     "Fiorentina": 9,
+     "Udinese": 9,
+     "Parma": 8,
+     "Sassuolo": 9,
+     "Lecce": 10,
+     "Monza": 10,
+     "Venezia": 7
+    }
+   },
+   "settle_rule": "بنقارن الإسقاط بالترتيب النهائي الفعلي بعد آخر جولة: الفريق اللي طلع الأول عندنا، وترتيب البطل في إسقاطنا، ومتوسط فرق الترتيب لكل الفرق.",
+   "settle_note": "بعد آخر جولة في الموسم",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "evidence": {
+    "source": "data/simulation.json",
+    "generated": "2026-12-05",
+    "sims": 1000,
+    "results_through": "2026-11-30",
+    "remaining_matches": 250
+   },
+   "corrects": null
+  },
+  {
+   "id": "projection|F1-2026/27|2026-12-05",
+   "kind": "projection",
+   "subject": "الدوري الفرنسي 2026/27",
+   "subject_key": "F1-2026/27",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T03:17:53+02:00",
+   "claims": {
+    "leader": {
+     "team": "Paris SG",
+     "exp_pts": 80.2,
+     "title_pct": 99.3
+    },
+    "order": [
+     {
+      "team": "Paris SG",
+      "exp_rank": 1.0,
+      "exp_pts": 80.2
+     },
+     {
+      "team": "Monaco",
+      "exp_rank": 5.2,
+      "exp_pts": 57.3
+     },
+     {
+      "team": "Marseille",
+      "exp_rank": 5.2,
+      "exp_pts": 57.1
+     },
+     {
+      "team": "Lille",
+      "exp_rank": 5.2,
+      "exp_pts": 57.4
+     },
+     {
+      "team": "Paris FC",
+      "exp_rank": 5.3,
+      "exp_pts": 57.1
+     },
+     {
+      "team": "Lyon",
+      "exp_rank": 6.3,
+      "exp_pts": 55.0
+     },
+     {
+      "team": "Lens",
+      "exp_rank": 6.9,
+      "exp_pts": 53.5
+     },
+     {
+      "team": "Brest",
+      "exp_rank": 8.0,
+      "exp_pts": 51.4
+     },
+     {
+      "team": "Rennes",
+      "exp_rank": 8.4,
+      "exp_pts": 50.8
+     },
+     {
+      "team": "Nice",
+      "exp_rank": 8.5,
+      "exp_pts": 50.4
+     },
+     {
+      "team": "Toulouse",
+      "exp_rank": 9.8,
+      "exp_pts": 48.0
+     },
+     {
+      "team": "Strasbourg",
+      "exp_rank": 11.1,
+      "exp_pts": 45.0
+     },
+     {
+      "team": "Lorient",
+      "exp_rank": 12.0,
+      "exp_pts": 42.8
+     },
+     {
+      "team": "Le Mans",
+      "exp_rank": 12.7,
+      "exp_pts": 41.1
+     },
+     {
+      "team": "Auxerre",
+      "exp_rank": 14.9,
+      "exp_pts": 33.3
+     },
+     {
+      "team": "Troyes",
+      "exp_rank": 16.0,
+      "exp_pts": 27.8
+     },
+     {
+      "team": "Angers",
+      "exp_rank": 16.9,
+      "exp_pts": 23.2
+     },
+     {
+      "team": "Le Havre",
+      "exp_rank": 17.7,
+      "exp_pts": 17.7
+     }
+    ],
+    "relegation_pick": [
+     "Le Havre",
+     "Angers"
+    ],
+    "points_now": {
+     "Paris SG": 29,
+     "Monaco": 20,
+     "Marseille": 21,
+     "Lille": 21,
+     "Paris FC": 23,
+     "Lyon": 20,
+     "Lens": 17,
+     "Brest": 21,
+     "Rennes": 17,
+     "Nice": 20,
+     "Toulouse": 17,
+     "Strasbourg": 13,
+     "Lorient": 16,
+     "Le Mans": 14,
+     "Auxerre": 11,
+     "Troyes": 11,
+     "Angers": 8,
+     "Le Havre": 2
+    }
+   },
+   "settle_rule": "بنقارن الإسقاط بالترتيب النهائي الفعلي بعد آخر جولة: الفريق اللي طلع الأول عندنا، وترتيب البطل في إسقاطنا، ومتوسط فرق الترتيب لكل الفرق.",
+   "settle_note": "بعد آخر جولة في الموسم",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "evidence": {
+    "source": "data/simulation.json",
+    "generated": "2026-12-05",
+    "sims": 1000,
+    "results_through": "2026-11-29",
+    "remaining_matches": 198
+   },
+   "corrects": null
+  }
+ ],
+ "updated": "2026-12-05"
+}

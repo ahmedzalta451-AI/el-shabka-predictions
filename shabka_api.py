@@ -238,6 +238,31 @@ def record():
     return JSONResponse(data, headers={"Cache-Control": "public, max-age=600"})
 
 
+_LEDGER_FILES = {"projection": "record_projection.json",
+                 "scorers": "record_scorers.json",
+                 "awards": "record_awards.json"}
+
+
+@app.get("/api/ledger")
+def ledger():
+    """السجل الطويل: إسقاط الترتيب ومعادلة الكرة الذهبية. بيتسجل قبل الحسم ومبيتعدلش بعده."""
+    kinds, notes = {}, {}
+    for kind, fn in _LEDGER_FILES.items():
+        d = _read_json(fn) or {"entries": []}
+        notes[kind] = d.get("note", "")
+        slim = []
+        for e in d.get("entries", []):
+            c = dict(e.get("claims") or {})
+            if "order" in c:
+                c["order_size"] = len(c.pop("order"))
+            row = {k: e.get(k) for k in ("id", "subject", "publish_date", "settle_rule",
+                                         "settle_note", "status", "result", "settled_at", "corrects")}
+            row["claims"] = c
+            slim.append(row)
+        kinds[kind] = slim
+    return JSONResponse({"kinds": kinds, "notes": notes}, headers={"Cache-Control": "public, max-age=600"})
+
+
 # ---------------------------------------------------------------- auto-recorded results
 # تشغيل تلقائي: Vercel بينادي الراوت ده كل ١٥ دقيقة، بيسجّل نتيجة أي ماتش خلص،
 # وبعدين بيعمل كوميت لملف data/record.json على جيتهاب (التوكن في GH_COMMIT_TOKEN).

@@ -1,0 +1,91 @@
+{
+ "kind": "awards",
+ "schema": 1,
+ "note": "معادلة الكرة الذهبية: الأوزان المجمّدة اللي بنحسب بيها، ونتيجتها على كل جايزة جاية.",
+ "entries": [
+  {
+   "id": "awards|ballon-dor-2027|2026-12-05",
+   "kind": "awards",
+   "subject": "معادلة الكرة الذهبية — جايزة 2027",
+   "subject_key": "ballon-dor-2027",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T03:18:03+02:00",
+   "claims": {
+    "weights": {
+     "goals": 0.4,
+     "assists": 0.2,
+     "minutes": 0.15,
+     "league": 0.1,
+     "champions_league": 0.1,
+     "domestic_cup": 0.05,
+     "international": 0.1
+    },
+    "min_minutes": 900,
+    "window": "من 2016 لحد 2025، و2020 مستثناة لأنها اتلغت.",
+    "basis": "كل موسم بيتقيّم بالموسم اللي خلص في سنة الجايزة (جايزة 2016 = موسم 2015/16).",
+    "record_before": {
+     "winner": 4,
+     "top3": 5,
+     "top5": 7,
+     "of": 9
+    },
+    "pick": null,
+    "pick_note": "الاسم الأول بيتحسب بأوزان المعادلة دي على موسم 2026/27 أول ما تتوفر بياناته، وبعدين بيتقارن بالفايز."
+   },
+   "settle_rule": "بنحسب ترتيب الموسم بأوزان المعادلة المجمّدة، ونقارن أول اسم عندنا بالفايز اللي اتعلن.",
+   "settle_note": "بعد إعلان جايزة 2027",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "evidence": {
+    "source": "data/ballon_dor.json",
+    "generated_at": "2026-12-05T01:15:15+00:00"
+   },
+   "corrects": null
+  },
+  {
+   "id": "awards|ballon-dor-backtest-2016-2025|2026-12-05",
+   "kind": "awards",
+   "subject": "معادلة الكرة الذهبية على 9 مواسم (2016–2025)",
+   "subject_key": "ballon-dor-backtest-2016-2025",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T03:18:03+02:00",
+   "claims": {
+    "winner": 4,
+    "top3": 5,
+    "top5": 7,
+    "of": 9
+   },
+   "settle_rule": "اتحسم: التصويت الفعلي لكل موسم اتقارن بترتيب المعادلة.",
+   "settle_note": "اتحسم",
+   "status": "settled",
+   "result": {
+    "winner_hits": 4,
+    "top3_hits": 5,
+    "top5_hits": 7,
+    "seasons": 9
+   },
+   "settled_at": "2026-12-05T03:18:03+02:00",
+   "evidence": {
+    "source": "https://en.wikipedia.org/wiki/Ballon_d%27Or (CC BY-SA) + Transfermarkt aggregates"
+   },
+   "corrects": null,
+   "settle_evidence": {
+    "vote": "https://en.wikipedia.org/wiki/Ballon_d%27Or",
+    "license": "CC BY-SA",
+    "seasons": [
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ]
+   }
+  }
+ ],
+ "updated": "2026-12-05"
+}
