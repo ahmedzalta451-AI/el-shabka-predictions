@@ -25,6 +25,356 @@
    },
    "teams": null,
    "key_events": null
+  },
+  {
+   "fetched_at": "2026-12-05T11:41:26Z",
+   "type": "pre",
+   "status": "STATUS_SCHEDULED",
+   "minutes_to_kickoff": 48.6,
+   "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879213",
+   "lineups_present": true,
+   "lineup_hash": "e5ba08569c91",
+   "injuries": {
+    "summary_has_injuries_field": false,
+    "entries": 0
+   },
+   "teams": {
+    "home": {
+     "team": "Chelsea",
+     "espn_team_id": "363",
+     "formation": "4-2-3-1",
+     "starters": [
+      {
+       "id": "158626",
+       "name": "Emiliano Martínez",
+       "jersey": "1",
+       "pos": "G",
+       "place": "1"
+      },
+      {
+       "id": "368317",
+       "name": "Josh Acheampong",
+       "jersey": "34",
+       "pos": "D",
+       "place": "5"
+      },
+      {
+       "id": "300331",
+       "name": "Pep Chavarría",
+       "jersey": "29",
+       "pos": "D",
+       "place": "3"
+      },
+      {
+       "id": "362486",
+       "name": "Marco Palestra",
+       "jersey": "2",
+       "pos": "D",
+       "place": "2"
+      },
+      {
+       "id": "296410",
+       "name": "Levi Colwill",
+       "jersey": "6",
+       "pos": "D",
+       "place": "6"
+      },
+      {
+       "id": "308217",
+       "name": "Romeo Lavia",
+       "jersey": "45",
+       "pos": "M",
+       "place": "8"
+      },
+      {
+       "id": "265653",
+       "name": "Morgan Rogers",
+       "jersey": "17",
+       "pos": "M",
+       "place": "11"
+      },
+      {
+       "id": "256115",
+       "name": "Pedro Neto",
+       "jersey": "7",
+       "pos": "M",
+       "place": "7"
+      },
+      {
+       "id": "296395",
+       "name": "Cole Palmer",
+       "jersey": "10",
+       "pos": "M",
+       "place": "10"
+      },
+      {
+       "id": "289877",
+       "name": "Moisés Caicedo",
+       "jersey": "25",
+       "pos": "M",
+       "place": "4"
+      },
+      {
+       "id": "115271",
+       "name": "Danny Welbeck",
+       "jersey": "18",
+       "pos": "F",
+       "place": "9"
+      }
+     ],
+     "bench": [
+      {
+       "id": "320760",
+       "name": "Valentín Barco",
+       "jersey": "4",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "332343",
+       "name": "Mike Penders",
+       "jersey": "39",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "339879",
+       "name": "Jamie Gittens",
+       "jersey": "11",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "304871",
+       "name": "Emmanuel Emegha",
+       "jersey": "22",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "376481",
+       "name": "Estêvão",
+       "jersey": "41",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "127262",
+       "name": "Jordan Henderson",
+       "jersey": "14",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "376274",
+       "name": "Geovany Quenda",
+       "jersey": "23",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "308947",
+       "name": "Malo Gusto",
+       "jersey": "27",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "270190",
+       "name": "Wesley Fofana",
+       "jersey": "3",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      }
+     ]
+    },
+    "away": {
+     "team": "Liverpool",
+     "espn_team_id": "364",
+     "formation": "4-2-3-1",
+     "starters": [
+      {
+       "id": "196876",
+       "name": "Alisson Becker",
+       "jersey": "1",
+       "pos": "G",
+       "place": "1"
+      },
+      {
+       "id": "157892",
+       "name": "Virgil van Dijk",
+       "jersey": "4",
+       "pos": "D",
+       "place": "6"
+      },
+      {
+       "id": "323110",
+       "name": "Milos Kerkez",
+       "jersey": "6",
+       "pos": "D",
+       "place": "3"
+      },
+      {
+       "id": "355980",
+       "name": "Jérémy Jacquet",
+       "jersey": "5",
+       "pos": "D",
+       "place": "5"
+      },
+      {
+       "id": "270821",
+       "name": "Ronald Araujo",
+       "jersey": "33",
+       "pos": "D",
+       "place": "2"
+      },
+      {
+       "id": "303748",
+       "name": "Florian Wirtz",
+       "jersey": "7",
+       "pos": "M",
+       "place": "10"
+      },
+      {
+       "id": "397545",
+       "name": "Víctor Muñoz",
+       "jersey": "23",
+       "pos": "M",
+       "place": "7"
+      },
+      {
+       "id": "257206",
+       "name": "Dominik Szoboszlai",
+       "jersey": "8",
+       "pos": "M",
+       "place": "8"
+      },
+      {
+       "id": "328238",
+       "name": "Bradley Barcola",
+       "jersey": "29",
+       "pos": "M",
+       "place": "11"
+      },
+      {
+       "id": "249299",
+       "name": "Alexis Mac Allister",
+       "jersey": "10",
+       "pos": "M",
+       "place": "4"
+      },
+      {
+       "id": "235662",
+       "name": "Alexander Isak",
+       "jersey": "9",
+       "pos": "F",
+       "place": "9"
+      }
+     ],
+     "bench": [
+      {
+       "id": "356075",
+       "name": "Trey Nyoni",
+       "jersey": "42",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "226177",
+       "name": "Kostas Tsimikas",
+       "jersey": "21",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "379588",
+       "name": "Rio Ngumoha",
+       "jersey": "73",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "326230",
+       "name": "James McConnell",
+       "jersey": "53",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "274742",
+       "name": "Giorgi Mamardashvili",
+       "jersey": "25",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "234306",
+       "name": "Federico Chiesa",
+       "jersey": "14",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "350661",
+       "name": "Lewis Koumas",
+       "jersey": "67",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "102053",
+       "name": "Joe Gomez",
+       "jersey": "2",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "32572",
+       "name": "Luke Chambers",
+       "jersey": "44",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      }
+     ]
+    }
+   },
+   "key_events": null
   }
  ],
  "complete": false
