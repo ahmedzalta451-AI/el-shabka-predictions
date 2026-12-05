@@ -42,6 +42,8 @@
   .stay{text-align:center;min-width:62px}
   .stay b{display:block;font-size:24px;line-height:1.15;font-weight:800;color:var(--stay);font-variant-numeric:tabular-nums}
   .stay b .num{font-size:24px;font-weight:800;color:var(--stay)}
+  .stay small.sub span{display:inline;font-size:inherit;margin:0}
+  .stay small.sub{white-space:nowrap;display:block;font-size:10px;color:var(--muted);margin-top:var(--s1)}
   .stay span{display:block;font-size:10px;color:var(--muted);margin-top:1px}
 
   .rows{margin-top:var(--s3);display:grid;gap:var(--s2)}
@@ -151,7 +153,11 @@
   }
 
   function card(p){
-    var rows = p.pct.filter(function(x){ return x.label !== "stay"; }).map(function(x){
+    var leaveN = Math.round(p.p_leave * 100), stayN = 100 - leaveN;
+    var dests = p.pct.filter(function(x){ return x.label !== "stay"; }).map(function(x){ return {label:x.label, pct:x.pct}; });
+    var dsum = dests.reduce(function(a,x){ return a + x.pct; }, 0);
+    if (dests.length && dsum !== leaveN) dests[0].pct += leaveN - dsum;
+    var rows = dests.map(function(x){
       var c = colour(x.label);
       return '<div class="row" style="--c:'+c+'">'
         + '<span class="nm"><span class="dot"></span><b>'+esc(x.label)+'</b></span>'
@@ -166,7 +172,7 @@
       + '<div class="top">'
       +   '<div class="fc">'+face(p.name)+'</div>'
       +   '<div class="who"><b>'+esc(p.name)+'</b><small>'+esc(p.club)+'</small><em>'+esc(meta.join(" · "))+'</em></div>'
-      +   '<div class="stay"><b><span class="num">'+p.stay+'%</span></b><span>يفضل</span></div>'
+      +   '<div class="stay"><b><span class="num">'+leaveN+'%</span></b><span>رحيل</span><small class="sub">يفضل <span class="num">'+stayN+'%</span></small></div>'
       + '</div>'
       + '<div class="rows">'+rows+'</div>'
       + '<p class="why"><b>ليه:</b> '+esc(p.why)+'</p>'
