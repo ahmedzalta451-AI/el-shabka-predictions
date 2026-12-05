@@ -115,15 +115,16 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
     for(const e of (K.awards || []).filter(e => e.status === "pending")){
       const c = e.claims || {}, w = c.weights || {}, r = c.record_before || {};
       h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتسجل ' + num(e.publish_date) + '</span></div>'
-        + '<div class="ln">الأوزان المجمّدة: أهداف/90 ' + num(w.goals) + ' · صناعة/90 ' + num(w.assists) + ' · دقايق ' + num(w.minutes)
-        + ' · الدوري ' + num(w.league) + ' · أبطال أوروبا ' + num(w.champions_league) + ' · الكأس ' + num(w.domestic_cup) + ' · منتخبات ' + num(w.international) + '</div>'
-        + '<div class="ln">سجلها قبل كده: ' + num(r.winner) + ' من ' + num(r.of) + ' مواسم</div>'
+        + '<div class="ln">الأوزان المجمّدة: أهداف/90 ' + num(w.goals) + '، وصناعة/90 ' + num(w.assists) + '، ودقايق ' + num(w.minutes)
+        + '، والدوري ' + num(w.league) + '، وأبطال أوروبا ' + num(w.champions_league) + '، والكأس ' + num(w.domestic_cup) + '، ومنتخبات ' + num(w.international) + '</div>'
+        + '<div class="ln">سجلها قبل كده: الفايز صح في ' + num(r.winner) + ' من ' + num(r.of) + ' مواسم</div>'
         + '<div class="pk"><span>' + esc(e.settle_note || "") + '</span><span class="badge wait">مستنية</span></div></div>';
     }
     for(const e of (K.awards || []).filter(e => e.status === "settled")){
       const r = e.result || {};
       h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتحسم</span></div>'
-        + '<div class="ln">الفايز صح في ' + num(r.winner_hits) + ' من ' + num(r.seasons) + '، وفي أول 3 في ' + num(r.top3_hits) + '، وفي أول 5 في ' + num(r.top5_hits) + '</div></div>';
+        + '<div class="ln">الفايز صح في ' + num(r.winner_hits) + ' من ' + num(r.seasons) + ' مواسم</div>'
+        + '<div class="ln">وفي أول 3: ' + num(r.top3_hits) + ' من ' + num(r.seasons) + ' · وفي أول 5: ' + num(r.top5_hits) + ' من ' + num(r.seasons) + '</div></div>';
     }
     $("ledger").innerHTML = h || '<p class="empty">لسه مفيش توقعات مفتوحة.</p>';
   }catch(e){ $("ledger").innerHTML = '<p class="empty">مش قادرين نحمّل التوقعات دلوقتي.</p>'; }
