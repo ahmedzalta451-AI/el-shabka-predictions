@@ -788,6 +788,21 @@
 "source": "https://en.wikipedia.org/wiki/Jan_Oblak",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/jan-oblak-c2718f.jpg"
 },
+"Jano Horst": {
+"author": "",
+"box": [
+26,
+0,
+354
+],
+"credit": "Paderborn club portrait supplied by the user",
+"face_px": 354,
+"file": "image-11ec3f13.jpg",
+"from": "press",
+"license": "",
+"source": "Paderborn club portrait supplied by the user",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/jano-horst-0622e2.jpg"
+},
 "Joel Schmied": {
 "author": "",
 "box": [
