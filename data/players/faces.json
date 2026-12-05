@@ -430,15 +430,16 @@
 0,
 502
 ],
-"credit": "https://share.google/CMJDZsZORWkEc9hk3",
+"credit": "FOX Sports — صورة صحفية، بلا ترخيص حر",
 "face_px": 262,
 "file": "image-e310d449.jpg",
 "from": "supplied",
+"page": "https://www.foxsports.com/soccer/egil-selvik-player",
 "size": [
 502,
 610
 ],
-"source": "https://share.google/CMJDZsZORWkEc9hk3",
+"source": "https://b.fssta.com/uploads/application/soccer/headshots/102610.png",
 "src": "/faces/egil-selvik-62cb32.jpg"
 },
 "Eljif Elmas": null,
@@ -902,7 +903,24 @@
 "source": "https://commons.wikimedia.org/w/index.php?curid=160650289",
 "src": "/faces/levi-colwill-8f312a.jpg"
 },
-"Luc Zogbe": null,
+"Luc Zogbe": {
+"box": [
+504,
+0,
+791
+],
+"credit": "صورة صحفية، المصدر غير محدد",
+"face_px": 344,
+"file": "image-816be1e9.jpg",
+"from": "supplied",
+"page": "https://www.google.com/search?q=Zogbe",
+"size": [
+1600,
+1066
+],
+"source": "",
+"src": "/faces/luc-zogbe-fbc630.jpg"
+},
 "Lucas Boyé": {
 "author": "Argentina.gob.ar",
 "box": [

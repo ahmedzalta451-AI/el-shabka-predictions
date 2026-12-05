@@ -152,6 +152,16 @@
   .mdlab b{color:#e8f5ee;font-size:13.5px;font-weight:800}
   .mdlab span{white-space:nowrap}
   #view-wk,#view-md{display:contents}
+  .lnrow{margin-bottom:14px}
+  .lnrow h3{margin:0 0 8px;font-size:13.5px;color:#e8f5ee}
+  .lnrow h3 span{color:#8fa8a0;font-weight:600;font-size:11px;margin-inline-start:6px}
+  .lnrow ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .lnrow li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;
+    background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px}
+  .lnrow li b{font-weight:700;direction:ltr;text-align:right}
+  .lnrow li em{font-style:normal;color:#8fa8a0;font-size:11px;direction:ltr;margin-inline-start:6px}
+  .lnrow li s{text-decoration:none;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+  .lnnote{margin:6px 0 0;color:#8fa8a0;font-size:11.5px;line-height:1.9;max-width:65ch}
   .sc3.two{grid-template-columns:repeat(2,1fr)}
   body{padding-bottom:calc(104px + env(safe-area-inset-bottom)) !important}
   .off{display:none !important}
@@ -167,6 +177,8 @@
   <nav class="vtabs" id="vtabs" aria-label="نوع التشكيلة">
     <button type="button" data-v="md" class="on">الجولة</button>
     <button type="button" data-v="wk">الأسبوع</button>
+    <button type="button" data-v="se">الموسم</button>
+    <button type="button" data-v="ln">الخطوط</button>
   </nav>
 
   <div id="view-wk" class="off">
@@ -214,7 +226,7 @@
   </div>
 
   <div class="box" id="creditsbox" style="display:none">
-    <div class="bh"><h2>مصادر الصور</h2><span class="win">ويكيميديا كومنز</span></div>
+    <div class="bh"><h2>مصادر الصور</h2><span class="win">لكل صورة مصدرها</span></div>
     <p class="credits" id="credits"></p>
     <details class="credits"><summary>كل صورة وترخيصها</summary><div id="creditlist"></div></details>
   </div>
@@ -250,8 +262,13 @@
       <div class="bh"><h2>أرقام التشكيلة</h2><span class="win" id="mdwin"></span></div>
       <table id="mdtbl"></table>
     </div>
+    <div class="box" id="linesbox" style="display:none">
+      <div class="mdlab" id="lnlab"></div>
+      <div class="lnlist" id="lnlist"></div>
+      <p class="lnnote" id="lnnote"></p>
+    </div>
     <div class="box" id="mdcreditbox">
-      <div class="bh"><h2>مصادر الصور</h2><span class="win">ويكيميديا كومنز</span></div>
+      <div class="bh"><h2>مصادر الصور</h2><span class="win">لكل صورة مصدرها</span></div>
       <p class="credits" id="mdcredit"></p>
     </div>
   </div>
@@ -417,7 +434,7 @@ function statCells(p, g) {
   var surname = function(n){ return n.split(/\s+/).filter(Boolean).slice(-1)[0]; };
   var ROWS = [{slot:"FW",y:15,xs:[22,50,78]},{slot:"MF",y:40,xs:[25,50,75]},
               {slot:"DF",y:63,xs:[17,39,61,83]},{slot:"GK",y:88,xs:[50]}];
-  var DATA = null, FACES = {}, cur = null;
+  var DATA = null, FACES = {}, cur = null, view = "md";
 
   var MON = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   var arNum = function(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
@@ -432,9 +449,12 @@ function statCells(p, g) {
 
   function render(slug){
     var L = (DATA.leagues || []).filter(function(x){ return x.slug === slug; })[0];
-    if (!L || !L.windows || !L.windows.length) return;
-    cur = L.windows[0];
-    var xi = cur.xi || [];
+    if (!L) return;
+    var season = view === "se";
+    cur = (L.windows || [])[0] || null;
+    if (!season && !cur) return;
+    var xi = season ? ((L.season || {}).xi || []) : (cur.xi || []);
+    if (!xi.length) return;
     var by = {};
     xi.forEach(function(p){ (by[p.slot] = by[p.slot] || []).push(p); });
     var h = "";
@@ -453,8 +473,11 @@ function statCells(p, g) {
     });
     $("mdpitch").querySelectorAll(".pl").forEach(function(b){ b.remove(); });
     $("mdpitch").insertAdjacentHTML("beforeend", h);
-    $("mdlab").innerHTML = '<b>الجولة · ' + esc(L.name_ar) + '</b><span>' + arRange(cur.from, cur.to) + '</span>';
-    $("mdmeta").innerHTML = '<div><b><span class="num">' + arNum(cur.matches) + '</span></b><span>ماتش</span></div>'
+    $("mdlab").innerHTML = season
+      ? '<b>الموسم · ' + esc(L.name_ar) + '</b><span>' + arRange((L.season || {}).from, (L.season || {}).to) + '</span>'
+      : '<b>الجولة · ' + esc(L.name_ar) + '</b><span>' + arRange(cur.from, cur.to) + '</span>';
+    var nM = season ? (L.season || {}).matches : cur.matches;
+    $("mdmeta").innerHTML = '<div><b><span class="num">' + arNum(nM) + '</span></b><span>ماتش</span></div>'
       + '<div><b><span class="num">' + arNum(xi.length) + '</span></b><span>في التشكيلة</span></div>';
     $("mdwin").textContent = L.name_ar;
 
@@ -481,15 +504,16 @@ function statCells(p, g) {
         }).join("") + '</tbody>';
 
     var credited = xi.filter(function(p){ return FACES[p.name] && FACES[p.name].src; });
-    var commons = credited.filter(function(p){ return (FACES[p.name].from || "Wikimedia Commons") === "Wikimedia Commons"; }).length;
-    var other = credited.length - commons;
+    var free = credited.filter(function(p){ return !!FACES[p.name].license; }).length;
+    var press = credited.length - free;
     $("mdcredit").innerHTML = credited.length + ' صورة لاعبين'
-      + (commons ? '، منها ' + commons + ' من ويكيميديا كومنز بترخيص حر' : '')
-      + (other ? '، و' + other + ' مصدرها مكتوب تحت' : '')
-      + '. التعديل الوحيد إننا قصّيناها مربّع. الباقي دواير مصمّمة بأسلوبنا.'
+      + (free ? '، منها ' + free + ' بترخيص حر من ويكيميديا كومنز وأوبنفيرس' : '')
+      + (press ? '، و' + press + ' صورة صحفية بلا ترخيص حر، باسم المصدر تحت' : '')
+      + '. القصّ مربّع على الوش، والباقي دواير بأسلوبنا.'
       + (credited.length ? '<details class="credits"><summary>كل صورة ومصدرها</summary><div>'
           + credited.map(function(p){
               var m = FACES[p.name];
+              if (!m.license) return '<div>' + esc(p.name) + ' — ' + esc(m.credit || "صورة صحفية، المصدر غير محدد") + '</div>';
               var link = m.source ? '<a href="' + esc(m.source) + '" rel="nofollow noopener" target="_blank">'
                 + esc((m.file || p.name).replace(/^File:/, "")) + '</a>' : esc(m.file || p.name);
               var extra = [m.license, m.author].filter(Boolean).join(" — ");
@@ -505,15 +529,47 @@ function statCells(p, g) {
       b.addEventListener("click", function(){
         $("mdchips").querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
         b.classList.add("on");
-        render(b.dataset.s);
+        if (view === "ln") lines(b.dataset.s); else render(b.dataset.s);
       });
     });
   }
 
+  function lines(slug){
+    var L = (DATA.leagues || []).filter(function(x){ return x.slug === slug; })[0];
+    if (!L) return;
+    var xi = (L.season || {}).xi || [];
+    var groups = [["DF", "أحسن خط دفاع", "أحسن ٤ مدافعين، كل واحد لوحده"],
+                  ["MF", "أحسن خط وسط", "أحسن ٣ في الوسط، كل واحد لوحده"],
+                  ["FW", "أحسن خط هجوم", "أحسن ٣ في الهجوم، كل واحد لوحده"]];
+    $("lnlab").innerHTML = '<b>الخطوط · ' + esc(L.name_ar) + '</b><span>'
+      + arRange((L.season || {}).from, (L.season || {}).to) + '</span>';
+    $("lnlist").innerHTML = groups.map(function(g){
+      var list = xi.filter(function(p){ return p.slot === g[0]; });
+      if (!list.length) return "";
+      return '<div class="lnrow"><h3>' + g[1] + '<span>' + g[2] + '</span></h3><ol>'
+        + list.map(function(p){
+            return '<li><span><b>' + esc(p.name) + '</b><em>' + esc(p.team) + '</em></span>'
+              + '<s class="num">' + p.points + '</s></li>';
+          }).join("") + '</ol></div>';
+    }).join("");
+    $("lnnote").textContent = "أحسن خط دفاع يعني أحسن ٤ مدافعين كل واحد لوحده على نقاطه في الموسم، "
+      + "مش رباعي لعب مع بعض. نفس التقييم اللي في صفحة الجوايز، والاختيار اختيارنا من أرقام الماتشات مش تشكيلة رسمية.";
+  }
+
   function tab(v){
+    view = v;
     $("vtabs").querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.v === v); });
-    $("view-md").classList.toggle("off", v !== "md");
+    var isLines = v === "ln";
+    $("view-md").classList.toggle("off", v === "wk");
     $("view-wk").classList.toggle("off", v !== "wk");
+    document.querySelectorAll("#view-md > .pitchbox, #view-md > #mdtblbox").forEach(function(el){
+      el.style.display = isLines ? "none" : "";
+    });
+    $("linesbox").style.display = isLines ? "" : "none";
+    if (DATA) {
+      var slug = ($("mdchips").querySelector("button.on") || {dataset: {}}).dataset.s || DATA.leagues[0].slug;
+      if (isLines) lines(slug); else render(slug);
+    }
   }
 
   $("vtabs").querySelectorAll("button").forEach(function(b){
@@ -532,6 +588,8 @@ function statCells(p, g) {
     }
     chips();
     render(DATA.leagues[0].slug);
+    var qv = (location.search.match(/[?&]v=(md|wk|se|ln)\b/) || [])[1];
+    if (qv && qv !== "md") tab(qv);
   })();
 })();
 </script>
