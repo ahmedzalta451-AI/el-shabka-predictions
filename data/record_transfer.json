@@ -18862,6 +18862,220 @@
    "settle_after": "2027-09-02",
    "settled": false,
    "corrects": "transfer|2026-12-05|corr-090932"
+  },
+  {
+   "id": "transfer|2026-12-05|fit-0922",
+   "kind": "transfer",
+   "subject": "الانتقالات — 323 لاعب (موديل متدرّب)",
+   "subject_key": "transfer-2026-12-05",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T09:19:14+02:00",
+   "contract_snapshot": "2025-07-01",
+   "claims": {
+    "players": [
+     {
+      "player": "Junior Kroupi",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 20.5,
+      "stay_pct": 46,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 38
+       },
+       {
+        "club": "Manchester United",
+        "pct": 16
+       }
+      ],
+      "p_leave": 0.5428,
+      "model_features": {
+       "minutes_share": 0.154,
+       "age": 20.5,
+       "mates": 1,
+       "mv_change_12m": 1.5404,
+       "minutes_trend": 0.1389,
+       "level_vs_club": 1.3889
+      }
+     },
+     {
+      "player": "Endrick",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "FW",
+      "age": 20.4,
+      "stay_pct": 46,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 22
+       },
+       {
+        "club": "Manchester United",
+        "pct": 16
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 16
+       }
+      ],
+      "p_leave": 0.5397,
+      "model_features": {
+       "minutes_share": 0.067,
+       "age": 20.4,
+       "mates": 1,
+       "mv_change_12m": 0.1335,
+       "minutes_trend": -0.0139,
+       "level_vs_club": 0.0141
+      }
+     },
+     {
+      "player": "Maghnes Akliouche",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "FW",
+      "age": 24.8,
+      "stay_pct": 52,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 18
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 16
+       },
+       {
+        "club": "Newcastle United",
+        "pct": 14
+       }
+      ],
+      "p_leave": 0.4815,
+      "model_features": {
+       "minutes_share": 0.167,
+       "age": 24.8,
+       "mates": 2,
+       "mv_change_12m": 0.1054,
+       "minutes_trend": -0.0271,
+       "level_vs_club": 1.2586
+      }
+     }
+    ],
+    "model": {
+     "version": "fit9w-2026-12-05",
+     "features": [
+      "minutes_share",
+      "age",
+      "mates",
+      "mv_change_12m",
+      "minutes_trend",
+      "level_vs_club"
+     ],
+     "train_rows": 7212,
+     "test_rows": 1043,
+     "train_rate": 0.297,
+     "test_rate": 0.371,
+     "holdout_window": 2025,
+     "auc": 0.6431,
+     "brier": 0.2201,
+     "baseline_brier": 0.2389,
+     "accuracy_at_50": 0.6395,
+     "top_decile_precision": 0.5577,
+     "top_decile_lift": 1.5,
+     "base_rate_shift_logit": 0.2794,
+     "intercept": -0.9093,
+     "recalibrated_intercept": -0.6299
+    },
+    "calibration": [
+     {
+      "decile": 1,
+      "n": 105,
+      "predicted": 0.1985,
+      "actual": 0.219
+     },
+     {
+      "decile": 2,
+      "n": 104,
+      "predicted": 0.2506,
+      "actual": 0.1538
+     },
+     {
+      "decile": 3,
+      "n": 104,
+      "predicted": 0.2836,
+      "actual": 0.3654
+     },
+     {
+      "decile": 4,
+      "n": 104,
+      "predicted": 0.3128,
+      "actual": 0.3077
+     },
+     {
+      "decile": 5,
+      "n": 105,
+      "predicted": 0.3438,
+      "actual": 0.3143
+     },
+     {
+      "decile": 6,
+      "n": 104,
+      "predicted": 0.3729,
+      "actual": 0.3942
+     },
+     {
+      "decile": 7,
+      "n": 104,
+      "predicted": 0.4038,
+      "actual": 0.375
+     },
+     {
+      "decile": 8,
+      "n": 104,
+      "predicted": 0.4432,
+      "actual": 0.4808
+     },
+     {
+      "decile": 9,
+      "n": 104,
+      "predicted": 0.4948,
+      "actual": 0.5385
+     },
+     {
+      "decile": 10,
+      "n": 105,
+      "predicted": 0.5733,
+      "actual": 0.5619
+     }
+    ],
+    "calibration_basis": "shipped model (intercept shifted by the holdout base-rate difference)",
+    "contract": {
+     "in_score": false,
+     "window": 2025,
+     "n": 1003,
+     "moved_rate": 0.3749,
+     "coef_per_month": 0.0292,
+     "se": 0.0051,
+     "z": 5.72,
+     "p": 0.0,
+     "pseudo_r2_without": 0.0522,
+     "pseudo_r2_with": 0.0821
+    },
+    "mates": {
+     "coef": -0.1115,
+     "se": 0.0213,
+     "z": -5.24,
+     "club_strength_coef": -0.2766,
+     "n": 8255
+    }
+   },
+   "settle_rule": "بيتسوى بعد ما يقفل ميركاتو صيف ٢٠٢٧ (٢٠٢٧-٠٩-٠٢). بناخد النادي اللي اللاعب انتقل ليه فعلاً من Transfermarkt، أو بقاءه لو مازال في نفس النادي. بنحسب مجموع مربعات الخطأ على الخانات اللي نشرناها (البقاء + كل نادي مسمّى). لو انتقل لنادي مش من اللي سميناهم، كل الخانات بتتحسب غلط والنادي ده مبيتحسبش في أي خانة. السطر بيتكتب مرة واحدة ومبيتعدلش.",
+   "settle_note": "بيتسوى بعد ما يقفل ميركاتو صيف ٢٠٢٧ (٢٠٢٧-٠٩-٠٢)",
+   "settle_after": "2027-09-02",
+   "settled": false,
+   "corrects": "transfer|2026-12-05|fit-0921"
   }
  ]
 }

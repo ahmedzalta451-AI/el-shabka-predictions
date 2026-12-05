@@ -100,5 +100,70 @@
   }
  ],
  "base_rate_shift_logit": 0.2794,
- "recalibrated_intercept": -0.6299
+ "recalibrated_intercept": -0.6299,
+ "calibration_test_recalibrated": [
+  {
+   "decile": 1,
+   "n": 105,
+   "predicted": 0.1985,
+   "actual": 0.219
+  },
+  {
+   "decile": 2,
+   "n": 104,
+   "predicted": 0.2506,
+   "actual": 0.1538
+  },
+  {
+   "decile": 3,
+   "n": 104,
+   "predicted": 0.2836,
+   "actual": 0.3654
+  },
+  {
+   "decile": 4,
+   "n": 104,
+   "predicted": 0.3128,
+   "actual": 0.3077
+  },
+  {
+   "decile": 5,
+   "n": 105,
+   "predicted": 0.3438,
+   "actual": 0.3143
+  },
+  {
+   "decile": 6,
+   "n": 104,
+   "predicted": 0.3729,
+   "actual": 0.3942
+  },
+  {
+   "decile": 7,
+   "n": 104,
+   "predicted": 0.4038,
+   "actual": 0.375
+  },
+  {
+   "decile": 8,
+   "n": 104,
+   "predicted": 0.4432,
+   "actual": 0.4808
+  },
+  {
+   "decile": 9,
+   "n": 104,
+   "predicted": 0.4948,
+   "actual": 0.5385
+  },
+  {
+   "decile": 10,
+   "n": 105,
+   "predicted": 0.5733,
+   "actual": 0.5619
+  }
+ ],
+ "test_mean_pred_recalibrated": 0.3677,
+ "test_brier_recalibrated": 0.2201,
+ "test_auc_recalibrated": 0.6431
 }

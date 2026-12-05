@@ -74,64 +74,66 @@
    {
     "decile": 1,
     "n": 105,
-    "predicted": 0.1579,
+    "predicted": 0.1985,
     "actual": 0.219
    },
    {
     "decile": 2,
     "n": 104,
-    "predicted": 0.2019,
+    "predicted": 0.2506,
     "actual": 0.1538
    },
    {
     "decile": 3,
     "n": 104,
-    "predicted": 0.2304,
+    "predicted": 0.2836,
     "actual": 0.3654
    },
    {
     "decile": 4,
     "n": 104,
-    "predicted": 0.2561,
+    "predicted": 0.3128,
     "actual": 0.3077
    },
    {
     "decile": 5,
     "n": 105,
-    "predicted": 0.2838,
+    "predicted": 0.3438,
     "actual": 0.3143
    },
    {
     "decile": 6,
     "n": 104,
-    "predicted": 0.3102,
+    "predicted": 0.3729,
     "actual": 0.3942
    },
    {
     "decile": 7,
     "n": 104,
-    "predicted": 0.3387,
+    "predicted": 0.4038,
     "actual": 0.375
    },
    {
     "decile": 8,
     "n": 104,
-    "predicted": 0.3758,
+    "predicted": 0.4432,
     "actual": 0.4808
    },
    {
     "decile": 9,
     "n": 104,
-    "predicted": 0.4256,
+    "predicted": 0.4948,
     "actual": 0.5385
    },
    {
     "decile": 10,
     "n": 105,
-    "predicted": 0.5045,
+    "predicted": 0.5733,
     "actual": 0.5619
    }
-  ]
+  ],
+  "brier_shipped": 0.2201,
+  "mean_pred_holdout": 0.3677
  },
  "players": [
   {

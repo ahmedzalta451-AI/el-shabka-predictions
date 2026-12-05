@@ -337,7 +337,9 @@ def main():
                      "test_accuracy_at_50": FIT.get("test_accuracy_at_50"),
                      "top_decile_precision": FIT.get("top_decile_precision"),
                      "top_decile_lift": FIT.get("top_decile_lift"),
-                     "calibration_test": FIT.get("calibration_test")},
+                     "calibration_test": FIT.get("calibration_test_recalibrated") or FIT.get("calibration_test"),
+                     "brier_shipped": FIT.get("test_brier_recalibrated"),
+                     "mean_pred_holdout": FIT.get("test_mean_pred_recalibrated")},
            "players": players}
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

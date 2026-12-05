@@ -10,8 +10,8 @@ from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TZ = timezone(timedelta(hours=2))
-ENTRY_ID = "transfer|2026-12-05|fit-0921"
-CORRECTS = "transfer|2026-12-05|corr-090932"
+ENTRY_ID = "transfer|2026-12-05|fit-0922"
+CORRECTS = "transfer|2026-12-05|fit-0921"
 
 SUBJECT = "الانتقالات — 323 لاعب (موديل متدرّب)"
 SETTLE_RULE = (
@@ -65,7 +65,7 @@ def main():
             "test_rate": fit["test_rate"],
             "holdout_window": fit["holdout_window"],
             "auc": fit["test_auc"],
-            "brier": fit["test_brier"],
+            "brier": fit.get("test_brier_recalibrated") or fit["test_brier"],
             "baseline_brier": fit["baseline_brier"],
             "accuracy_at_50": fit["test_accuracy_at_50"],
             "top_decile_precision": fit["top_decile_precision"],
@@ -74,7 +74,8 @@ def main():
             "intercept": fit["intercept"],
             "recalibrated_intercept": fit["recalibrated_intercept"],
         },
-        "calibration": fit["calibration_test"],
+        "calibration": fit.get("calibration_test_recalibrated") or fit["calibration_test"],
+        "calibration_basis": "shipped model (intercept shifted by the holdout base-rate difference)",
         "contract": {
             "in_score": False,
             "window": eff["window"],

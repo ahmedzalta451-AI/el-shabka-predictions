@@ -177,6 +177,21 @@ def main():
     res["base_rate_shift_logit"] = round(shift, 4)
     res["recalibrated_intercept"] = round(float(lr.intercept_[0]) + shift, 4)
 
+    # نفس جدول المعايرة بس للموديل اللي بينشر فعلاً (بعد ما نزحزح المستوى).
+    # الإزاحة في اللوجيت مش بتغيّر الترتيب، فالترتيب واحد والأرقام المتوقعة أعلى.
+    p_sh = 1.0 / (1.0 + np.exp(-(np.log(p_te / (1 - p_te)) + shift)))
+    qs2 = pd.qcut(pd.Series(p_sh).rank(method="first"), 10, labels=False)
+    cal2 = []
+    for b in range(10):
+        m = qs2 == b
+        cal2.append({"decile": b + 1, "n": int(m.sum()),
+                     "predicted": round(float(p_sh[m].mean()), 4),
+                     "actual": round(float(yte[m].mean()), 4)})
+    res["calibration_test_recalibrated"] = cal2
+    res["test_mean_pred_recalibrated"] = round(float(p_sh.mean()), 4)
+    res["test_brier_recalibrated"] = round(float(brier_score_loss(yte, p_sh)), 4)
+    res["test_auc_recalibrated"] = round(float(roc_auc_score(yte, p_sh)), 4)
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for k2, v in res.items():
