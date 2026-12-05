@@ -170,7 +170,7 @@
  },
  "Senny Mayulu": {
   "name": "Senny Mayulu",
-  "why": "face box touches the top edge - head cut",
+  "why": "face is 3.2% of the original frame",
   "was": "/faces/senny-mayulu-b91f34.jpg",
   "source": "https://en.wikipedia.org/wiki/Senny_Mayulu"
  },
@@ -188,7 +188,7 @@
  },
  "Nikolas Nartey": {
   "name": "Nikolas Nartey",
-  "why": "source face only 85 px - blurs at 56 px",
+  "why": "no clear face in the crop",
   "was": "/faces/nikolas-nartey-2589d6.jpg",
   "source": "https://en.wikipedia.org/wiki/Nikolas_Nartey"
  },
@@ -206,7 +206,7 @@
  },
  "Mohammed Salisu": {
   "name": "Mohammed Salisu",
-  "why": "source face only 60 px - blurs at 56 px",
+  "why": "face is 0.6% of the original frame",
   "was": "/faces/mohammed-salisu-220400.jpg",
   "source": "https://en.wikipedia.org/wiki/Mohammed_Salisu"
  },
@@ -218,7 +218,7 @@
  },
  "Fikayo Tomori": {
   "name": "Fikayo Tomori",
-  "why": "source face only 54 px - blurs at 56 px",
+  "why": "face is 2.6% of the original frame",
   "was": "/faces/fikayo-tomori-02f395.jpg",
   "source": "https://en.wikipedia.org/wiki/Fikayo_Tomori"
  },
@@ -425,5 +425,47 @@
   "why": "source face only 58 px - blurs at 56 px",
   "was": "/faces/gregor-kobel-a599e4.jpg",
   "source": "https://en.wikipedia.org/wiki/Gregor_Kobel"
+ },
+ "Sacha Boey": {
+  "name": "Sacha Boey",
+  "why": "face is 0.3% of the original frame",
+  "was": "/faces/sacha-boey-0851d7.jpg",
+  "source": "https://en.wikipedia.org/wiki/Sacha_Boey"
+ },
+ "Tino Livramento": {
+  "name": "Tino Livramento",
+  "why": "face is 3.1% of the original frame",
+  "was": "/faces/tino-livramento-4eb3d0.jpg",
+  "source": "https://en.wikipedia.org/wiki/Tino_Livramento"
+ },
+ "Andrija Maksimovic": {
+  "name": "Andrija Maksimovic",
+  "why": "face is 3.3% of the original frame",
+  "was": "/faces/andrija-maksimovic-b4bcf6.jpg",
+  "source": "https://en.wikipedia.org/wiki/Andrija_Maksimovi%C4%87"
+ },
+ "Rico Lewis": {
+  "name": "Rico Lewis",
+  "why": "face is 3.4% of the original frame",
+  "was": "/faces/rico-lewis-6f435b.jpg",
+  "source": "https://en.wikipedia.org/wiki/Rico_Lewis"
+ },
+ "Eduardo Camavinga": {
+  "name": "Eduardo Camavinga",
+  "why": "face is 3.6% of the original frame",
+  "was": "/faces/eduardo-camavinga-054690.jpg",
+  "source": "https://en.wikipedia.org/wiki/Eduardo_Camavinga"
+ },
+ "Joe Willock": {
+  "name": "Joe Willock",
+  "why": "face is 2.8% of the original frame",
+  "was": "/faces/joe-willock-5b8961.jpg",
+  "source": "https://en.wikipedia.org/wiki/Joe_Willock"
+ },
+ "Willian Pacho": {
+  "name": "Willian Pacho",
+  "why": "face is 3.8% of the original frame",
+  "was": "/faces/willian-pacho-44d8eb.jpg",
+  "source": "https://en.wikipedia.org/wiki/Willian_Pacho"
  }
 }

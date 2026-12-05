@@ -79,25 +79,13 @@
 "credit": "https://en.wikipedia.org/wiki/Alexis_Claude-Maurice",
 "face_px": 339,
 "file": "Lens_-_Reims_(12-05-2023)_36_(cropped).jpg",
+"frame_share": 0.0677,
 "from": "article",
 "license": "CC0",
 "source": "https://en.wikipedia.org/wiki/Alexis_Claude-Maurice",
-"src": "/faces/alexis-claude-maurice-c57e7b.jpg"
-},
-"Andrija Maksimovic": {
-"author": "Вячеслав Евдокимов",
-"box": [
-223,
-80,
-273
-],
-"credit": "https://en.wikipedia.org/wiki/Andrija_Maksimovi%C4%87",
-"face_px": 119,
-"file": "FC_Zenit_Saint_Petersburg_v_Red_Star_Belgrade,_8_July_2024_11_(cropped).jpg",
-"from": "article",
-"license": "CC BY-SA 3.0",
-"source": "https://en.wikipedia.org/wiki/Andrija_Maksimovi%C4%87",
-"src": "/faces/andrija-maksimovic-b4bcf6.jpg"
+"src": "/faces/alexis-claude-maurice-c57e7b.jpg",
+"src_h": 1553,
+"src_w": 1093
 },
 "Antonio Rüdiger": {
 "author": "Bryan Berlin",
@@ -118,20 +106,23 @@
 "source": "https://en.wikipedia.org/wiki/Antonio_R%C3%BCdiger",
 "src": "/faces/antonio-rudiger-bced3c.jpg"
 },
-"Arsen Zakharyan": {
-"author": "Анна Нэсси",
+"Ao Tanaka": {
+"author": "Timmy96",
 "box": [
-120,
-0,
-119
+117,
+85,
+133
 ],
-"credit": "https://en.wikipedia.org/wiki/Arsen_Zakharyan",
-"face_px": 52,
-"file": "Arsen_Zakharyan_2021_v_Zenit.jpg",
+"credit": "https://en.wikipedia.org/wiki/Ao_Tanaka",
+"face_px": 58,
+"file": "Ao_Tanaka_13092025_(1)_(cropped).jpg",
+"frame_share": 0.0414,
 "from": "article",
-"license": "CC BY-SA 3.0",
-"source": "https://en.wikipedia.org/wiki/Arsen_Zakharyan",
-"src": "/faces/arsen-zakharyan-c3cbd2.jpg"
+"license": "CC0",
+"source": "https://en.wikipedia.org/wiki/Ao_Tanaka",
+"src": "/faces/ao-tanaka-e16e57.jpg",
+"src_h": 325,
+"src_w": 250
 },
 "Assan Ouédraogo": {
 "author": "Bryan Berlin",
@@ -143,10 +134,13 @@
 "credit": "https://en.wikipedia.org/wiki/Assan_Ou%C3%A9draogo",
 "face_px": 117,
 "file": "Assan_Ouedraogo_Ecuador_v_Germany_25_June_2026-155_(cropped).jpg",
+"frame_share": 0.14602,
 "from": "article",
 "license": "CC BY-SA 4.0",
 "source": "https://en.wikipedia.org/wiki/Assan_Ou%C3%A9draogo",
-"src": "/faces/assan-ouedraogo-e3df00.jpg"
+"src": "/faces/assan-ouedraogo-e3df00.jpg",
+"src_h": 375,
+"src_w": 250
 },
 "Aurélien Tchouaméni": {
 "author": "Bryan Berlin",
@@ -158,10 +152,13 @@
 "credit": "https://en.wikipedia.org/wiki/Aur%C3%A9lien_Tchouam%C3%A9ni",
 "face_px": 97,
 "file": "Aurelien_Tchouameni_France_v_Senegal_16_June_2026-447_(cropped).jpg",
+"frame_share": 0.10036,
 "from": "article",
 "license": "CC BY-SA 4.0",
 "source": "https://en.wikipedia.org/wiki/Aur%C3%A9lien_Tchouam%C3%A9ni",
-"src": "/faces/aurelien-tchouameni-0796cb.jpg"
+"src": "/faces/aurelien-tchouameni-0796cb.jpg",
+"src_h": 375,
+"src_w": 250
 },
 "Ayden Heaven": {
 "author": "AFC Bournemouth",
@@ -173,10 +170,31 @@
 "credit": "https://en.wikipedia.org/wiki/Ayden_Heaven",
 "face_px": 64,
 "file": "Ayden_Heaven_2025.png",
+"frame_share": 0.09754,
 "from": "article",
 "license": "CC BY 4.0",
 "source": "https://en.wikipedia.org/wiki/Ayden_Heaven",
-"src": "/faces/ayden-heaven-a7babd.jpg"
+"src": "/faces/ayden-heaven-a7babd.jpg",
+"src_h": 227,
+"src_w": 185
+},
+"Bernardo Silva": {
+"author": "Bryan Berlin",
+"box": [
+34,
+0,
+179
+],
+"credit": "https://en.wikipedia.org/wiki/Bernardo_Silva",
+"face_px": 78,
+"file": "Bernardo_Silva_Croatia_v_Portugal_2_July_2026-238.jpg",
+"frame_share": 0.0649,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Bernardo_Silva",
+"src": "/faces/bernardo-silva-1d9d19.jpg",
+"src_h": 375,
+"src_w": 250
 },
 "Bobby Thomas": {
 "author": "",
@@ -211,24 +229,41 @@
 "source": "https://www.fotmob.com/players/1285784/bradley-locko",
 "src": "/faces/bradley-locko-a088e8.jpg"
 },
+"Brahim Díaz": {
+"author": "Bryan Berlin",
+"box": [
+0,
+0,
+250
+],
+"credit": "https://en.wikipedia.org/wiki/Brahim_D%C3%ADaz",
+"face_px": 167,
+"file": "Brahim_Diaz_Morocco_v_Norway_7_June_2026-36_(cropped_3-4).jpg",
+"frame_share": 0.335,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Brahim_D%C3%ADaz",
+"src": "/faces/brahim-diaz-183f75.jpg",
+"src_h": 333,
+"src_w": 250
+},
 "Bruno Fernandes": {
 "author": "Bryan Berlin",
 "box": [
 0,
-3,
-500
+0,
+250
 ],
 "credit": "https://en.wikipedia.org/wiki/Bruno_Fernandes",
-"face_px": 223,
+"face_px": 112,
 "file": "Bruno_Fernandes_USMNT_v_Portugal_Mar_31_2026-27_(cropped).jpg",
+"frame_share": 0.1338,
 "from": "article",
 "license": "CC BY-SA 4.0",
-"size": [
-500,
-750
-],
 "source": "https://en.wikipedia.org/wiki/Bruno_Fernandes",
-"src": "/faces/bruno-fernandes-df8f3f.jpg"
+"src": "/faces/bruno-fernandes-df8f3f.jpg",
+"src_h": 375,
+"src_w": 250
 },
 "Carlos Augusto": {
 "author": "",
@@ -263,6 +298,24 @@
 "source": "https://www.toulousefc.com/equipes/equipe-professionnelle/casper-tengstedt",
 "src": "/faces/casper-tengstedt-fa68f9.jpg"
 },
+"Castello Lukeba": {
+"author": "ESTAC Troyes",
+"box": [
+78,
+0,
+154
+],
+"credit": "https://en.wikipedia.org/wiki/Castello_Lukeba",
+"face_px": 67,
+"file": "Castello_Lukeba_in_2022.png",
+"frame_share": 0.04155,
+"from": "article",
+"license": "CC BY-SA 3.0",
+"source": "https://en.wikipedia.org/wiki/Castello_Lukeba",
+"src": "/faces/castello-lukeba-f95b61.jpg",
+"src_h": 422,
+"src_w": 256
+},
 "Chadi Riad": {
 "author": "Bryan Berlin",
 "box": [
@@ -273,10 +326,31 @@
 "credit": "https://en.wikipedia.org/wiki/Chadi_Riad",
 "face_px": 138,
 "file": "Chadi_Riad_France_v_Morocco_9_July_2026-079.jpg",
+"frame_share": 0.20314,
 "from": "article",
 "license": "CC BY-SA 4.0",
 "source": "https://en.wikipedia.org/wiki/Chadi_Riad",
-"src": "/faces/chadi-riad-9bfa13.jpg"
+"src": "/faces/chadi-riad-9bfa13.jpg",
+"src_h": 375,
+"src_w": 250
+},
+"Christian Pulisic": {
+"author": "Bryan Berlin",
+"box": [
+0,
+0,
+250
+],
+"credit": "https://en.wikipedia.org/wiki/Christian_Pulisic",
+"face_px": 112,
+"file": "Christian_Pulisic_USMNT_v_Belgium_Mar_28_2026-73_(cropped).jpg",
+"frame_share": 0.15068,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Christian_Pulisic",
+"src": "/faces/christian-pulisic-17157d.jpg",
+"src_h": 333,
+"src_w": 250
 },
 "Christoph Baumgartner": {
 "author": "Steindy ( talk ) 18:48, 13 October 2019 (UTC)",
@@ -288,10 +362,13 @@
 "credit": "https://en.wikipedia.org/wiki/Christoph_Baumgartner",
 "face_px": 90,
 "file": "Austria_national_under-21_football_team_-_Teamcamp_October_2019_(61)_(cropped).jpg",
+"frame_share": 0.10519,
 "from": "article",
 "license": "CC BY-SA 4.0",
 "source": "https://en.wikipedia.org/wiki/Christoph_Baumgartner",
-"src": "/faces/christoph-baumgartner-b9be1a.jpg"
+"src": "/faces/christoph-baumgartner-b9be1a.jpg",
+"src_h": 308,
+"src_w": 250
 },
 "Christos Mandas": {
 "author": "Timmy96",
@@ -336,6 +413,24 @@
 ],
 "source": "https://en.wikipedia.org/wiki/Dani_Olmo",
 "src": "/faces/dani-olmo-a9042a.jpg"
+},
+"David Raum": {
+"author": "Bryan Berlin",
+"box": [
+21,
+5,
+220
+],
+"credit": "https://en.wikipedia.org/wiki/David_Raum",
+"face_px": 96,
+"file": "David_Raum_Ecuador_v_Germany_25_June_2026-117.jpg",
+"frame_share": 0.0983,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/David_Raum",
+"src": "/faces/david-raum-58b54e.jpg",
+"src_h": 375,
+"src_w": 250
 },
 "Diego Coppola": {
 "author": "MichaelEmilio",
@@ -385,6 +480,24 @@
 "source": "https://en.wikipedia.org/wiki/Dávid_Hancko",
 "src": "/faces/david-hancko-1041e9.jpg"
 },
+"Eddie Nketiah": {
+"author": "Chensiyuan",
+"box": [
+55,
+0,
+167
+],
+"credit": "https://en.wikipedia.org/wiki/Eddie_Nketiah",
+"face_px": 73,
+"file": "1_Eddie_Nketiah_2018.jpg",
+"frame_share": 0.05004,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Eddie_Nketiah",
+"src": "/faces/eddie-nketiah-c2e57b.jpg",
+"src_h": 426,
+"src_w": 250
+},
 "Egil Selvik": {
 "box": [
 0,
@@ -432,6 +545,24 @@
 "license": "CC BY 3.0",
 "source": "https://en.wikipedia.org/wiki/Emil_Audero",
 "src": "/faces/emil-audero-59e903.jpg"
+},
+"Endrick": {
+"author": "YantsImages",
+"box": [
+61,
+11,
+140
+],
+"credit": "https://en.wikipedia.org/wiki/Endrick",
+"face_px": 61,
+"file": "Team_Brazil_at_2026_FIFA_World_Cup_by_YantsImages_(Endrick).jpg",
+"frame_share": 0.04443,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Endrick",
+"src": "/faces/endrick-d04b27.jpg",
+"src_h": 335,
+"src_w": 250
 },
 "Enzo Fernández": {
 "author": "Bryan Berlin",
@@ -493,6 +624,24 @@
 "source": "https://www.fotmob.com/players/711357",
 "src": "/faces/ethan-pinnock-b752df.jpg"
 },
+"Ezri Konsa": {
+"author": "Bryan Berlin",
+"box": [
+37,
+0,
+213
+],
+"credit": "https://en.wikipedia.org/wiki/Ezri_Konsa",
+"face_px": 93,
+"file": "Ezri_Konsa_England_v_Panama_27_June_26-259_(cropped).jpg",
+"frame_share": 0.09941,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Ezri_Konsa",
+"src": "/faces/ezri-konsa-2f7300.jpg",
+"src_h": 348,
+"src_w": 250
+},
 "Fabian Rieder": {
 "author": "",
 "box": [
@@ -533,21 +682,6 @@
 "license": "CC BY 4.0",
 "source": "https://en.wikipedia.org/wiki/Fermín_López",
 "src": "/faces/fermin-lopez-d87709.jpg"
-},
-"Fikayo Tomori": {
-"author": "Werner100359",
-"box": [
-126,
-138,
-124
-],
-"credit": "https://en.wikipedia.org/wiki/Fikayo_Tomori",
-"face_px": 54,
-"file": "FC_Salzburg_vs._AC_Mailand_(UEFA_Championsleague_2022-09-06)_42.jpg",
-"from": "article",
-"license": "CC BY-SA 4.0",
-"source": "https://en.wikipedia.org/wiki/Fikayo_Tomori",
-"src": "/faces/fikayo-tomori-02f395.jpg"
 },
 "Florian Thauvin": {
 "author": "Антон Зайцев",
@@ -723,6 +857,42 @@
 "source": "https://en.wikipedia.org/wiki/Jordan_Henderson",
 "src": "/faces/jordan-henderson-cb8a94.jpg"
 },
+"Joshua Zirkzee": {
+"author": "Sven Mandel",
+"box": [
+53,
+1,
+188
+],
+"credit": "https://en.wikipedia.org/wiki/Joshua_Zirkzee",
+"face_px": 82,
+"file": "Joshua_Zirkzee_2019.jpg",
+"frame_share": 0.07172,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Joshua_Zirkzee",
+"src": "/faces/joshua-zirkzee-f03947.jpg",
+"src_h": 375,
+"src_w": 250
+},
+"Josip Stanisic": {
+"author": "Bryan Berlin",
+"box": [
+27,
+6,
+195
+],
+"credit": "https://en.wikipedia.org/wiki/Josip_Stani%C5%A1i%C4%87",
+"face_px": 85,
+"file": "Josip_Stanisic_Croatia_v_Portugal_2_July_2026-022.jpg",
+"frame_share": 0.07707,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Josip_Stani%C5%A1i%C4%87",
+"src": "/faces/josip-stanisic-f2cf87.jpg",
+"src_h": 375,
+"src_w": 250
+},
 "Jude Bellingham": {
 "author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Jude_Bellingham",
@@ -733,6 +903,24 @@
 "source": "https://en.wikipedia.org/wiki/Jude_Bellingham",
 "src": "/faces/jude-bellingham-a69e49.jpg"
 },
+"Julian Ryerson": {
+"author": "Bryan Berlin",
+"box": [
+13,
+0,
+223
+],
+"credit": "https://en.wikipedia.org/wiki/Julian_Ryerson",
+"face_px": 97,
+"file": "Julian_Ryerson_Morocco_v_Norway_7_June_2026-200_(cropped).jpg",
+"frame_share": 0.11302,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Julian_Ryerson",
+"src": "/faces/julian-ryerson-d3f3a5.jpg",
+"src_h": 333,
+"src_w": 250
+},
 "Juma Bah": {
 "author": "Paté kroute",
 "credit": "https://en.wikipedia.org/wiki/Juma_Bah",
@@ -742,6 +930,42 @@
 "license": "CC0",
 "source": "https://en.wikipedia.org/wiki/Juma_Bah",
 "src": "/faces/juma-bah-a26dd9.jpg"
+},
+"Jérémy Doku": {
+"author": "Bryan Berlin",
+"box": [
+0,
+0,
+250
+],
+"credit": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%A9my_Doku",
+"face_px": 126,
+"file": "Jérémy_Doku_USMNT_v_Belgium_Mar_28_2026-27_(cropped).jpg",
+"frame_share": 0.1907,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%A9my_Doku",
+"src": "/faces/jeremy-doku-2ef1b2.jpg",
+"src_h": 333,
+"src_w": 250
+},
+"Karim Adeyemi": {
+"author": "Werner100359",
+"box": [
+28,
+0,
+197
+],
+"credit": "https://en.wikipedia.org/wiki/Karim_Adeyemi",
+"face_px": 86,
+"file": "FC_Salzburg_gegen_FC_Bayern_München_(Championsleague_Achtelfinale_Hinspiel_16._Februar_2022)_63.jpg",
+"frame_share": 0.0831,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Karim_Adeyemi",
+"src": "/faces/karim-adeyemi-03da08.jpg",
+"src_h": 356,
+"src_w": 250
 },
 "Keane Lewis-Potter": {
 "author": "Timmy96",
@@ -763,10 +987,13 @@
 "credit": "https://en.wikipedia.org/wiki/Konrad_Laimer",
 "face_px": 110,
 "file": "2022-07-21_Fußball,_Männer,Freundschaftsspiel,_RB_Leipzig_-_FC_Liverpool_1DX_2137_by_Stepro_(cropped).jpg",
+"frame_share": 0.14847,
 "from": "article",
 "license": "CC BY-SA 4.0",
 "source": "https://en.wikipedia.org/wiki/Konrad_Laimer",
-"src": "/faces/konrad-laimer-df78ea.jpg"
+"src": "/faces/konrad-laimer-df78ea.jpg",
+"src_h": 326,
+"src_w": 250
 },
 "Kristoffer Ajer": {
 "author": "Bryan Berlin",
@@ -797,6 +1024,42 @@
 "license": "CC BY-SA 4.0",
 "source": "https://en.wikipedia.org/wiki/Lamine_Yamal",
 "src": "/faces/lamine-yamal-d17632.jpg"
+},
+"Leny Yoro": {
+"author": "Supporterhéninois",
+"box": [
+69,
+0,
+147
+],
+"credit": "https://en.wikipedia.org/wiki/Leny_Yoro",
+"face_px": 64,
+"file": "RC_Lens_-_Lille_OSC_(08-10-2023)_12_(cropped1).jpg",
+"frame_share": 0.04564,
+"from": "article",
+"license": "CC0",
+"source": "https://en.wikipedia.org/wiki/Leny_Yoro",
+"src": "/faces/leny-yoro-4e69c9.jpg",
+"src_h": 359,
+"src_w": 250
+},
+"Leon Goretzka": {
+"author": "Bryan Berlin",
+"box": [
+91,
+219,
+156
+],
+"credit": "https://en.wikipedia.org/wiki/Leon_Goretzka",
+"face_px": 68,
+"file": "Leon_Goretzka_Ecuador_v_Germany_25_June_2026-159.jpg",
+"frame_share": 0.04932,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Leon_Goretzka",
+"src": "/faces/leon-goretzka-96fdcd.jpg",
+"src_h": 375,
+"src_w": 250
 },
 "Levi Colwill": {
 "author": "The White House",
@@ -845,10 +1108,13 @@
 "credit": "https://en.wikipedia.org/wiki/Lucas_Beraldo",
 "face_px": 142,
 "file": "Beraldo_asse_psg_2425.png",
+"frame_share": 0.05043,
 "from": "article",
 "license": "CC0",
 "source": "https://en.wikipedia.org/wiki/Lucas_Beraldo",
-"src": "/faces/lucas-beraldo-81aad0.jpg"
+"src": "/faces/lucas-beraldo-81aad0.jpg",
+"src_h": 687,
+"src_w": 582
 },
 "Lucas Boyé": {
 "author": "Argentina.gob.ar",
@@ -870,21 +1136,6 @@
 "source": "https://en.wikipedia.org/wiki/Ludovic_Ajorque",
 "src": "/faces/ludovic-ajorque-4b26e1.jpg"
 },
-"Lukas Nmecha": {
-"author": "Werner100359",
-"box": [
-11,
-161,
-128
-],
-"credit": "https://en.wikipedia.org/wiki/Lukas_Nmecha",
-"face_px": 56,
-"file": "Youth_League_FC_Salzburg_gegen_Manchester_City_FC_(8._Februar_2017)_01.jpg",
-"from": "article",
-"license": "CC BY-SA 4.0",
-"source": "https://en.wikipedia.org/wiki/Lukas_Nmecha",
-"src": "/faces/lukas-nmecha-56f4a8.jpg"
-},
 "Lukás Hornícek": {
 "box": [
 95,
@@ -899,6 +1150,42 @@
 "number": "21",
 "source": "https://www.newcastleunited.com/en/teams/mens-team",
 "src": "/faces/lukas-hornicek-ac40d2.jpg"
+},
+"Manuel Akanji": {
+"author": "Steffen Prößdorf",
+"box": [
+45,
+0,
+174
+],
+"credit": "https://en.wikipedia.org/wiki/Manuel_Akanji",
+"face_px": 76,
+"file": "2023-10-04_Fußball,_Männer,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2792_(Manuel_Akanji).jpg",
+"frame_share": 0.07526,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Manuel_Akanji",
+"src": "/faces/manuel-akanji-fb15a2.jpg",
+"src_h": 307,
+"src_w": 250
+},
+"Marcelino Núñez": {
+"author": "MilesaMFC",
+"box": [
+0,
+0,
+250
+],
+"credit": "https://en.wikipedia.org/wiki/Marcelino_N%C3%BA%C3%B1ez",
+"face_px": 160,
+"file": "Marcelino_Nunez.png",
+"frame_share": 0.23594,
+"from": "article",
+"license": "CC0",
+"source": "https://en.wikipedia.org/wiki/Marcelino_N%C3%BA%C3%B1ez",
+"src": "/faces/marcelino-nunez-89fa53.jpg",
+"src_h": 434,
+"src_w": 250
 },
 "Marcus Thuram": {
 "author": "Bryan Berlin",
@@ -936,6 +1223,24 @@
 "source": "https://fc.de/mannschaften/maenner/kader",
 "src": "/faces/marius-bulter-52dd82.jpg"
 },
+"Marquinhos": {
+"author": "Bryan Berlin",
+"box": [
+0,
+0,
+248
+],
+"credit": "https://en.wikipedia.org/wiki/Marquinhos",
+"face_px": 108,
+"file": "Marquinhos_Brazil_V_Morocco_13_June_2026-153_(cropped).jpg",
+"frame_share": 0.12442,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Marquinhos",
+"src": "/faces/marquinhos-265953.jpg",
+"src_h": 375,
+"src_w": 250
+},
 "Marvin Schwäbe": {
 "author": "Sandro Halank , Wikimedia Commons",
 "credit": "https://en.wikipedia.org/wiki/Marvin_Schwäbe",
@@ -956,25 +1261,13 @@
 "credit": "https://en.wikipedia.org/wiki/Mason_Mount",
 "face_px": 399,
 "file": "Mason_Mount_-_2021-12-08_-_FC_Zenit_Saint_Petersburg_v_Chelsea_F.C.jpg",
+"frame_share": 0.08527,
 "from": "article",
 "license": "CC BY-SA 4.0",
 "source": "https://en.wikipedia.org/wiki/Mason_Mount",
-"src": "/faces/mason-mount-dd5234.jpg"
-},
-"Mateo Kovacic": {
-"author": "Bryan Berlin",
-"box": [
-30,
-0,
-209
-],
-"credit": "https://en.wikipedia.org/wiki/Mateo_Kova%C4%8Di%C4%87",
-"face_px": 91,
-"file": "Mateo_Kovacic_Croatia_v_Portugal_2_July_2026-132.jpg",
-"from": "article",
-"license": "CC BY-SA 4.0",
-"source": "https://en.wikipedia.org/wiki/Mateo_Kova%C4%8Di%C4%87",
-"src": "/faces/mateo-kovacic-8c8dd0.jpg"
+"src": "/faces/mason-mount-dd5234.jpg",
+"src_h": 1569,
+"src_w": 1190
 },
 "Matthias Ginter": {
 "author": "Steffen Prößdorf",
@@ -1010,21 +1303,6 @@
 "license": "",
 "source": "https://www.fotmob.com/players/1280082",
 "src": "/faces/matias-soule-3b30c9.jpg"
-},
-"Mohammed Salisu": {
-"author": "Paté kroute",
-"box": [
-459,
-85,
-138
-],
-"credit": "https://en.wikipedia.org/wiki/Mohammed_Salisu",
-"face_px": 60,
-"file": "Salisu_asse_asm_2425.png",
-"from": "article",
-"license": "CC0",
-"source": "https://en.wikipedia.org/wiki/Mohammed_Salisu",
-"src": "/faces/mohammed-salisu-220400.jpg"
 },
 "Niclas Füllkrug": {
 "author": "Silesia711",
@@ -1071,6 +1349,24 @@
 "source": "https://www.fotmob.com/players/1053714",
 "src": "/faces/nicola-zalewski-ddb61a.jpg"
 },
+"Nicolas Seiwald": {
+"author": "Werner100359",
+"box": [
+0,
+2,
+220
+],
+"credit": "https://en.wikipedia.org/wiki/Nicolas_Seiwald",
+"face_px": 96,
+"file": "Meistertellerübergabe_Saison_2021-22_(2022-05-21)_49.jpg",
+"frame_share": 0.12454,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Nicolas_Seiwald",
+"src": "/faces/nicolas-seiwald-311091.jpg",
+"src_h": 296,
+"src_w": 250
+},
 "Niels Nkounkou": {
 "box": [
 418,
@@ -1098,35 +1394,23 @@
 "source": "https://en.wikipedia.org/wiki/Nikola_Krstović",
 "src": "/faces/nikola-krstovic-9890cd.jpg"
 },
-"Nikolas Nartey": {
-"author": "Jeollo",
+"Ola Aina": {
+"author": "@cfcunofficial (Chelsea Debs) London",
 "box": [
-55,
+56,
 0,
-195
+172
 ],
-"credit": "https://en.wikipedia.org/wiki/Nikolas_Nartey",
-"face_px": 85,
-"file": "Nikolas_Nartey.jpg",
+"credit": "https://en.wikipedia.org/wiki/Ola_Aina",
+"face_px": 75,
+"file": "Ola_Aina_2016.jpg",
+"frame_share": 0.07812,
 "from": "article",
-"license": "CC BY 3.0",
-"source": "https://en.wikipedia.org/wiki/Nikolas_Nartey",
-"src": "/faces/nikolas-nartey-2589d6.jpg"
-},
-"Noussair Mazraoui": {
-"author": "Bryan Berlin",
-"box": [
-49,
-0,
-179
-],
-"credit": "https://en.wikipedia.org/wiki/Noussair_Mazraoui",
-"face_px": 78,
-"file": "Noussair_Mazraoui_France_v_Morocco_9_July_2026-125_(cropped).jpg",
-"from": "article",
-"license": "CC BY-SA 4.0",
-"source": "https://en.wikipedia.org/wiki/Noussair_Mazraoui",
-"src": "/faces/noussair-mazraoui-762d49.jpg"
+"license": "CC BY-SA 2.0",
+"source": "https://en.wikipedia.org/wiki/Ola_Aina",
+"src": "/faces/ola-aina-75c3d7.jpg",
+"src_h": 288,
+"src_w": 250
 },
 "Oliver McBurnie": {
 "author": "Timmy96",
@@ -1163,6 +1447,24 @@
 "source": "https://en.wikipedia.org/wiki/Omar_El_Hilali",
 "src": "/faces/omar-el-hilali-99d7d4.jpg"
 },
+"Ousmane Dembélé": {
+"author": "Bryan Berlin",
+"box": [
+65,
+0,
+184
+],
+"credit": "https://en.wikipedia.org/wiki/Ousmane_Demb%C3%A9l%C3%A9",
+"face_px": 80,
+"file": "Ousmane_Dembele_France_v_Senegal_16_June_2026-341_(cropped)_2.jpg",
+"frame_share": 0.06863,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Ousmane_Demb%C3%A9l%C3%A9",
+"src": "/faces/ousmane-dembele-888daf.jpg",
+"src_h": 373,
+"src_w": 250
+},
 "Pascal Gross": {
 "author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Pascal_Groß",
@@ -1183,6 +1485,24 @@
 "source": "https://en.wikipedia.org/wiki/Patrik_Schick",
 "src": "/faces/patrik-schick-00f430.jpg"
 },
+"Pau Torres": {
+"author": "MintyGel",
+"box": [
+45,
+0,
+163
+],
+"credit": "https://en.wikipedia.org/wiki/Pau_Torres",
+"face_px": 71,
+"file": "Pau_Torres_April_2026_(cropped).jpg",
+"frame_share": 0.05494,
+"from": "article",
+"license": "CC0",
+"source": "https://en.wikipedia.org/wiki/Pau_Torres",
+"src": "/faces/pau-torres-0e568e.jpg",
+"src_h": 367,
+"src_w": 250
+},
 "Phil Foden": {
 "author": "Steffen Prößdorf",
 "box": [
@@ -1193,10 +1513,13 @@
 "credit": "https://en.wikipedia.org/wiki/Phil_Foden",
 "face_px": 94,
 "file": "2023-10-04_Fußball,_Männer,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2613,_Phil_Foden.jpg",
+"frame_share": 0.10875,
 "from": "article",
 "license": "CC BY-SA 4.0",
 "source": "https://en.wikipedia.org/wiki/Phil_Foden",
-"src": "/faces/phil-foden-553f34.jpg"
+"src": "/faces/phil-foden-553f34.jpg",
+"src_h": 325,
+"src_w": 250
 },
 "Raphinha": {
 "author": "Bryan Berlin",
@@ -1207,6 +1530,24 @@
 "license": "CC BY-SA 4.0",
 "source": "https://en.wikipedia.org/wiki/Raphinha",
 "src": "/faces/raphinha-61ccce.jpg"
+},
+"Rayan Cherki": {
+"author": "Bryan Berlin",
+"box": [
+0,
+0,
+3333
+],
+"credit": "https://en.wikipedia.org/wiki/Rayan_Cherki",
+"face_px": 1528,
+"file": "Rayan_Cherki_France_v_Norway_26_June_26-114.jpg",
+"frame_share": 0.1401,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Rayan_Cherki",
+"src": "/faces/rayan-cherki-171931.jpg",
+"src_h": 5000,
+"src_w": 3333
 },
 "Riccardo Calafiori": {
 "author": "Chensiyuan",
@@ -1228,25 +1569,13 @@
 "credit": "https://en.wikipedia.org/wiki/Richarlison",
 "face_px": 198,
 "file": "Richarlison_é_homenageado_na_ALES_(10.July.2019)_08_(cropped).jpg",
+"frame_share": 0.16668,
 "from": "article",
 "license": "CC BY 2.0",
 "source": "https://en.wikipedia.org/wiki/Richarlison",
-"src": "/faces/richarlison-25fb43.jpg"
-},
-"Rico Lewis": {
-"author": "Hameltion",
-"box": [
-355,
-11,
-673
-],
-"credit": "https://en.wikipedia.org/wiki/Rico_Lewis",
-"face_px": 293,
-"file": "ManCity20240722-027.jpg",
-"from": "article",
-"license": "CC BY-SA 4.0",
-"source": "https://en.wikipedia.org/wiki/Rico_Lewis",
-"src": "/faces/rico-lewis-6f435b.jpg"
+"src": "/faces/richarlison-25fb43.jpg",
+"src_h": 560,
+"src_w": 420
 },
 "Ruben Loftus-Cheek": {
 "author": "Кирилл Венедиктов",
@@ -1258,25 +1587,13 @@
 "credit": "https://en.wikipedia.org/wiki/Ruben_Loftus-Cheek",
 "face_px": 254,
 "file": "Ruben_Loftus-Cheek_2018-06-13_1.jpg",
+"frame_share": 0.24451,
 "from": "article",
 "license": "CC BY-SA 3.0",
 "source": "https://en.wikipedia.org/wiki/Ruben_Loftus-Cheek",
-"src": "/faces/ruben-loftus-cheek-e58a50.jpg"
-},
-"Sacha Boey": {
-"author": "Supporterhéninois",
-"box": [
-1351,
-515,
-342
-],
-"credit": "https://en.wikipedia.org/wiki/Sacha_Boey",
-"face_px": 149,
-"file": "Lens_-_Dijon_(21-02-2021)_28.jpg",
-"from": "article",
-"license": "CC0",
-"source": "https://en.wikipedia.org/wiki/Sacha_Boey",
-"src": "/faces/sacha-boey-0851d7.jpg"
+"src": "/faces/ruben-loftus-cheek-e58a50.jpg",
+"src_h": 565,
+"src_w": 467
 },
 "Said El Mala": {
 "author": "",
@@ -1304,21 +1621,6 @@
 "source": "https://en.wikipedia.org/wiki/Samir_El_Mourabet",
 "src": "/faces/samir-el-mourabet-ad42b6.jpg"
 },
-"Senny Mayulu": {
-"author": "SonoGrazy",
-"box": [
-73,
-0,
-128
-],
-"credit": "https://en.wikipedia.org/wiki/Senny_Mayulu",
-"face_px": 56,
-"file": "Match_Football_Paris_SG_x_AS_Saint_Étienne_Stade_Parc_Princes_-_Paris_XVI_(FR75)_-_2025-01-12_-_65.jpg",
-"from": "article",
-"license": "CC BY-SA 4.0",
-"source": "https://en.wikipedia.org/wiki/Senny_Mayulu",
-"src": "/faces/senny-mayulu-b91f34.jpg"
-},
 "Sheraldo Becker": {
 "author": "Richard Mulder",
 "credit": "https://en.wikipedia.org/wiki/Sheraldo_Becker",
@@ -1344,6 +1646,24 @@
 "source": "https://www.fotmob.com/players/1321553",
 "src": "/faces/stefano-marino-ca9728.jpg"
 },
+"Takumi Minamino": {
+"author": "Paté kroute",
+"box": [
+8,
+0,
+174
+],
+"credit": "https://en.wikipedia.org/wiki/Takumi_Minamino",
+"face_px": 76,
+"file": "Minamino_asse_asm_2425.png",
+"frame_share": 0.07575,
+"from": "article",
+"license": "CC0",
+"source": "https://en.wikipedia.org/wiki/Takumi_Minamino",
+"src": "/faces/takumi-minamino-6fbb0f.jpg",
+"src_h": 305,
+"src_w": 250
+},
 "Tiago Santos": {
 "author": "Supporterhéninois",
 "credit": "https://en.wikipedia.org/wiki/Tiago_Santos",
@@ -1353,36 +1673,6 @@
 "license": "CC0",
 "source": "https://en.wikipedia.org/wiki/Tiago_Santos",
 "src": "/faces/tiago-santos-9e7e94.jpg"
-},
-"Tiago Tomás": {
-"author": "Jeollo von VfB-exklusiv.de",
-"box": [
-21,
-0,
-229
-],
-"credit": "https://en.wikipedia.org/wiki/Tiago_Tom%C3%A1s",
-"face_px": 100,
-"file": "Tiago_tomas.jpg",
-"from": "article",
-"license": "CC BY 3.0",
-"source": "https://en.wikipedia.org/wiki/Tiago_Tom%C3%A1s",
-"src": "/faces/tiago-tomas-859c3a.jpg"
-},
-"Tino Livramento": {
-"author": "Timmy96",
-"box": [
-464,
-9,
-991
-],
-"credit": "https://en.wikipedia.org/wiki/Tino_Livramento",
-"face_px": 431,
-"file": "Tino_Livramento_07112026_(5).jpg",
-"from": "article",
-"license": "CC0",
-"source": "https://en.wikipedia.org/wiki/Tino_Livramento",
-"src": "/faces/tino-livramento-4eb3d0.jpg"
 },
 "Tomas Bobcek": {
 "author": "",
@@ -1399,6 +1689,24 @@
 "source": "https://www.fotmob.com/players/1024946",
 "src": "/faces/tomas-bobcek-f76599.jpg"
 },
+"Tyler Adams": {
+"author": "Bryan Berlin",
+"box": [
+8,
+0,
+225
+],
+"credit": "https://en.wikipedia.org/wiki/Tyler_Adams",
+"face_px": 98,
+"file": "Tyler_Adams_Belgium_v_USA_6_July_2026-202.jpg",
+"frame_share": 0.10244,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Tyler_Adams",
+"src": "/faces/tyler-adams-1b3372.jpg",
+"src_h": 375,
+"src_w": 250
+},
 "Wilfried Gnonto": {
 "author": "Timmy96",
 "box": [
@@ -1409,10 +1717,13 @@
 "credit": "https://en.wikipedia.org/wiki/Wilfried_Gnonto",
 "face_px": 60,
 "file": "Wilfried_Gnonto_and_Ao_Tanaka_13092025_(1)_(Wilfried_Gnonto_cropped).jpg",
+"frame_share": 0.04444,
 "from": "article",
 "license": "CC0",
 "source": "https://en.wikipedia.org/wiki/Wilfried_Gnonto",
-"src": "/faces/wilfried-gnonto-743286.jpg"
+"src": "/faces/wilfried-gnonto-743286.jpg",
+"src_h": 324,
+"src_w": 250
 },
 "Willi Orbán": {
 "author": "mlsz.hu – the official website of the Hungarian Football Federation",
@@ -1456,6 +1767,24 @@
 ],
 "source": "https://www.ogcnice.com/en/fiche/4409/youssouf-ndayishimiye.html",
 "src": "/faces/youssouf-ndayishimiye-d8118d.jpg"
+},
+"Yunus Musah": {
+"author": "حسین ظهروند",
+"box": [
+50,
+3,
+200
+],
+"credit": "https://en.wikipedia.org/wiki/Yunus_Musah",
+"face_px": 87,
+"file": "2022_FIFA_World_Cup_United_States_1–1_Wales_-_(13)_(cropped).jpg",
+"frame_share": 0.06541,
+"from": "article",
+"license": "CC BY 4.0",
+"source": "https://en.wikipedia.org/wiki/Yunus_Musah",
+"src": "/faces/yunus-musah-b99206.jpg",
+"src_h": 387,
+"src_w": 299
 },
 "Ángel Pérez": {
 "author": "",

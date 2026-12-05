@@ -15,7 +15,7 @@ import face_pipeline as F  # noqa: E402
 ROOT = F.FACES.parents[2]
 SECOND_RATIO = 0.55
 MIN_CROP_FACE = 70
-MIN_FRAME_SHARE = 0.03   # مساحة الوش من كادر الصورة الأصلية
+MIN_FRAME_SHARE = 0.04   # مساحة الوش من كادر الصورة الأصلية
 
 
 def main():
@@ -43,12 +43,9 @@ def main():
             why = "no clear face in the crop"
         elif fs[0][2] < MIN_CROP_FACE:
             why = "face too small in the crop (%d px)" % fs[0][2]
-        sw, sh = rec.get("src_w"), rec.get("src_h")
-        fp = rec.get("face_px") or 0
-        if why is None and sw and sh and fp:
-            share = (fp * fp) / float(sw * sh)
-            if share < MIN_FRAME_SHARE:
-                why = "face is %.1f%% of the original frame" % (share * 100)
+        share = rec.get("frame_share")
+        if why is None and share is not None and share < MIN_FRAME_SHARE:
+            why = "face is %.1f%% of the original frame" % (share * 100)
         if why:
             quar[n] = {"name": n, "why": why, "was": rec.get("src"), "source": rec.get("credit")}
             faces.pop(n, None)

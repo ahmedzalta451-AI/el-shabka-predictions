@@ -77,7 +77,10 @@ def one(name, team, faces=None, cache=None):
         fr = {"src": "/faces/" + out.name, "credit": article, "source": article,
               "from": "article", "file": fname, "license": li["license"], "author": li["author"],
               "face_px": int(face[2]), "box": box,
-              "src_w": img.width, "src_h": img.height}
+              "src_w": img.width, "src_h": img.height,
+              # نسبة مساحة الوش من كادر الصورة الأصلية: الوش ممكن يكون الوحيد في القص
+              # وبرضه مش بيبان في دايرة ٥٦ بكسل لو كان صغير جوه صورة كبيرة
+              "frame_share": round((face[2] * face[3]) / float(img.width * img.height), 5)}
         rec["src"] = fr["src"]
         rec["license"] = li["license"]
         rec["author"] = li["author"]
@@ -102,9 +105,18 @@ def main():
         except Exception:
             residue = {}
 
+    # اللي اتشال في تمريرة الجودة مبيترجعش تلقائي بنفس الصورة
+    rej = {}
+    qf = F.DATA / "faces_rejected.json"
+    if qf.exists():
+        try:
+            rej = json.loads(qf.read_text(encoding="utf-8"))
+        except Exception:
+            rej = {}
     names = F.names_on_site()
-    todo = [(n, names.get(n, "")) for n in F.transfer_order()
-            if not (faces.get(n) or {}).get("src") and not (cache.get(n) or {}).get("none")]
+    todo = [(n, names.get(n, "")) for n in F.transfer_order() if n not in rej
+            if not (faces.get(n) or {}).get("src") and not (cache.get(n) or {}).get("none")
+            and n not in rej]
     if args.limit:
         todo = todo[:args.limit]
     print("todo", len(todo), flush=True)
