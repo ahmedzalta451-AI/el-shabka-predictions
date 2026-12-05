@@ -1301,7 +1301,23 @@
 "source": "https://commons.wikimedia.org/w/index.php?curid=190748096",
 "src": "/faces/yassir-zabiri-4e34d9.jpg"
 },
-"Youssouf Ndayishimiye": null,
+"Youssouf Ndayishimiye": {
+"box": [
+237,
+0,
+1080
+],
+"credit": "OGC Nice — صورة صحفية بلا ترخيص حر",
+"face_px": 517,
+"file": "yn-off-m-1.jpg",
+"from": "supplied",
+"size": [
+1920,
+1080
+],
+"source": "https://www.ogcnice.com/en/fiche/4409/youssouf-ndayishimiye.html",
+"src": "/faces/youssouf-ndayishimiye-d8118d.jpg"
+},
 "Zachary Athekame": null,
 "Álex Berenguer": null,
 "Ángel Pérez": {
