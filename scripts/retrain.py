@@ -51,6 +51,55 @@ def write_log(entry):
     LOG_PATH.write_text(json.dumps(log[-400:], ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+
+# ------------------------------------------------------------------ 0. clean-checkout bootstrap
+OF_URL = "https://raw.githubusercontent.com/openfootball/europe-champions-league/master/%s/%s.txt"   # CC0
+
+
+def ensure_history():
+    """On a fresh clone data/raw and data/raw_cl do not exist (they are not committed). Download what is missing."""
+    RAW.mkdir(parents=True, exist_ok=True); (ROOT / "data" / "raw_cl").mkdir(parents=True, exist_ok=True)
+    jobs = []
+    for lg in G.MAIN:
+        for s in SEASONS:
+            jobs.append((RAW / ("%s_%s.csv" % (lg, s)), "https://football-data.co.uk/mmz4281/%s/%s.csv" % (s, lg), True))
+    for c in G.EXTRA:
+        jobs.append((RAW / ("new_%s.csv" % c), "https://football-data.co.uk/new/%s.csv" % c, True))
+    for y in range(2015, 2026):
+        season = "%d-%02d" % (y, (y + 1) % 100)
+        for comp in ("cl", "el"):
+            jobs.append((ROOT / "data" / "raw_cl" / ("%s_%s.txt" % (comp, season)), OF_URL % (season, comp), False))
+    missing = [j for j in jobs if not j[0].exists() or j[0].stat().st_size < 500]
+    problems = []
+    with ThreadPoolExecutor(8) as ex:
+        futs = [(dest, must, ex.submit(G._get, url)) for dest, url, must in missing]
+        for dest, must, f in futs:
+            try:
+                txt = f.result()
+            except Exception as exc:  # noqa: BLE001
+                if must or "404" not in str(exc):
+                    problems.append("%s: %s" % (dest.name, str(exc)[:80]))
+                continue                                  # a missing openfootball season (404) is normal (e.g. el before 2020)
+            if len(txt) < 500:
+                problems.append("%s: too short" % dest.name); continue
+            dest.write_text(txt, encoding="utf-8")
+    return problems
+
+
+def git_env():
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    if "GIT_ASKPASS" not in env:
+        tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+        if not tok:
+            cands = sorted(glob.glob(os.path.expanduser("~/.vault/github-*/password")))
+            tok = Path(cands[0]).read_text().strip() if cands else ""
+        if tok:
+            ap = Path(tempfile.gettempdir()) / "shabka_askpass.sh"
+            ap.write_text("#!/bin/sh\ncase \"$1\" in Username*) echo x-access-token;; *) echo '%s';; esac\n" % tok)
+            ap.chmod(0o700); env["GIT_ASKPASS"] = str(ap)
+    return env
+
+
 # ------------------------------------------------------------------ 1. inputs
 def refresh_inputs():
     """Download the current-season CSVs and the extra-league files. All-or-nothing: returns (ok, problems)."""
@@ -197,6 +246,10 @@ def main(push=False, dry=False):
         gj = json.loads((ROOT / "data" / "global_elo.json").read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         gj = {}
+    problems = ensure_history()
+    if problems:
+        entry["reasons"] = ["could not download the history files, kept the current model"] + problems[:6]
+        return finish(entry, push, dry)
     ok, problems = refresh_inputs()
     if not ok:
         entry["reasons"] = ["input fetch failed, kept the current model"] + problems[:6]
@@ -287,7 +340,7 @@ def finish(entry, push, dry):
         return entry
     write_log(entry)
     if push:
-        env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+        env = git_env()
         run = lambda *a: subprocess.run(a, cwd=str(ROOT), env=env, capture_output=True, text=True)
         files = ["data/retrain_log.json"] + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
         run("git", "add", *files)
@@ -297,6 +350,9 @@ def finish(entry, push, dry):
         p = run("git", "push", "origin", "HEAD:main")
         entry["pushed"] = p.returncode == 0
         print("git:", c.returncode, r.returncode, p.returncode, (p.stderr or "")[-200:])
+        if not entry["pushed"]:
+            print("PUSH FAILED: the log/weights are only local. Needs a GitHub token with repo scope (env GH_TOKEN, or ~/.vault/github-*/password).")
+            sys.exit(2)
     return entry
 
 
