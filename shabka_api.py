@@ -18,7 +18,9 @@ import json
 import os
 import re
 import sys
+import time
 import unicodedata
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -69,10 +71,90 @@ class Match(BaseModel):
     away: str
 
 
+RAW_BASE = "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/data/"
+RAW_TTL = 90            # ثواني بين كل فحص للنسخة الحية على جيتهاب
+_RAW_CACHE = {}         # name -> {"ts", "etag", "data"}
+
+
 def _read_json(name: str):
-    """بيقرا ملف بيانات للقراءة بس. لو مش موجود أو بايظ بيرجع None بدل ما يوقع الصفحة."""
+    """بيقرا ملف بيانات للقراءة بس. الأول أحدث نسخة من جيتهاب (الكرون بيكتب هناك على طول،
+    من غير ما نستنى إعادة نشر)، وبعدين أي نسخة متخزنة، وفي الآخر النسخة المبندلة مع البيلد.
+    أي فشل في جيتهاب ما يوقعش الصفحة أبد: بنرجع للنسخة الأقدم."""
+    now = time.time()
+    ent = _RAW_CACHE.get(name)
+    if ent and now - ent["ts"] < RAW_TTL:
+        return ent["data"]
+    try:
+        req = urllib.request.Request(RAW_BASE + name, headers={"User-Agent": "el-shabka-raw"})
+        if ent and ent.get("etag"):
+            req.add_header("If-None-Match", ent["etag"])
+        with urllib.request.urlopen(req, timeout=4) as r:
+            data = json.loads(r.read().decode("utf-8"))
+            etag = r.headers.get("ETag")
+        if data:  # من cacheاش حمولة فاضية
+            _RAW_CACHE[name] = {"ts": now, "etag": etag, "data": data}
+            return data
+    except urllib.error.HTTPError as exc:
+        if exc.code == 304 and ent:
+            ent["ts"] = now
+            return ent["data"]
+    except Exception:  # noqa: BLE001 - جيتهاب بطيء/مش متاح: مكملين بالنسخة الاحتياطية
+        pass
+    if ent:
+        return ent["data"]
     try:
         return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _maybe_reload_elo():
+    """لو التقييم العالمي أو حالة الفرق المحلية اتجددوا على جيتهاب (الكرون/الرتريين)، حمّلهم في الموديل الحي.
+    كده التوقعات على الموقع بتتبع آخر نتايج من غير إعادة نشر. أي فشل: نفضل على الموجود."""
+    try:
+        ge = _read_json("global_elo.json")
+        if ge and (ge.get("as_of") != P.gelo_as_of or ge.get("n_matches") != P.gelo_meta.get("n_matches")):
+            P.refresh_global_elo(ge)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        meta = _read_json("team_state_meta.json")
+        marker = (meta or {}).get("base"), (meta or {}).get("through")
+        if meta and marker != getattr(P, "state_marker", None):
+            raw = _read_raw("team_state.csv")
+            if raw:
+                P.refresh_state(raw, marker)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _read_raw(name: str):
+    """نص خام من جيتهاب (للـ CSV)، بنفس منطق _read_json."""
+    now = time.time()
+    key = "raw:" + name
+    ent = _RAW_CACHE.get(key)
+    if ent and now - ent["ts"] < RAW_TTL:
+        return ent["data"]
+    try:
+        req = urllib.request.Request(RAW_BASE + name, headers={"User-Agent": "el-shabka-raw"})
+        if ent and ent.get("etag"):
+            req.add_header("If-None-Match", ent["etag"])
+        with urllib.request.urlopen(req, timeout=4) as r:
+            text = r.read().decode("utf-8")
+            etag = r.headers.get("ETag")
+        if text.strip():
+            _RAW_CACHE[key] = {"ts": now, "etag": etag, "data": text}
+            return text
+    except urllib.error.HTTPError as exc:
+        if exc.code == 304 and ent:
+            ent["ts"] = now
+            return ent["data"]
+    except Exception:  # noqa: BLE001
+        pass
+    if ent:
+        return ent["data"]
+    try:
+        return (ROOT / "data" / name).read_text(encoding="utf-8")
     except Exception:  # noqa: BLE001
         return None
 
@@ -116,6 +198,7 @@ def teams():
 
 @app.post("/api/predict")
 def predict(m: Match):
+    _maybe_reload_elo()
     r = P.predict(m.home, m.away)
     if not r.get("ok"):
         raise HTTPException(status_code=404, detail=r.get("error", "فريق غير معروف"))

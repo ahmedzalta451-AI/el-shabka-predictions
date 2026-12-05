@@ -79,6 +79,22 @@ class Predictor:
             self.gelo_meta = {"as_of": ge.get("as_of", ""), "n_matches": ge.get("n_matches", 0), "n_cross": ge.get("n_cross", 0)}
         except Exception:  # noqa: BLE001 - من غير الملفات دي الموديل بيشتغل زي الأول
             self.cross = None
+        self.state_marker = None
+
+    def refresh_global_elo(self, ge: dict):
+        """تحديث التقييم العالمي في الذاكرة من نسخة أحدث (الكرون بيكتبها على جيتهاب كل ربع ساعة)."""
+        self.gelo = ge.get("ratings", {})
+        self.gelo_as_of = ge.get("as_of", "")
+        self.gelo_meta = {"as_of": ge.get("as_of", ""), "n_matches": ge.get("n_matches", 0), "n_cross": ge.get("n_cross", 0)}
+
+    def refresh_state(self, csv_text: str, marker=None):
+        """تحديث حالة الفرق المحلية (Elo/فورما) في الذاكرة من CSV أحدث. بيرفض ملف بايظ بدل ما يكسر الموديل."""
+        import io as _io
+        df = pd.read_csv(_io.StringIO(csv_text))
+        if "team" not in df.columns or df.empty or len(df) < 50:
+            raise ValueError("team_state csv مش سليم")
+        self.state = df.set_index("team")
+        self.state_marker = marker
 
     # ---------- معلومات عامة ----------
     @property

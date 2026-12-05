@@ -35,6 +35,9 @@
   .tb td.xp small{display:block;font-weight:400;color:var(--muted);font-size:9.5px;direction:ltr}
   .tb td.tt{color:var(--accent);font-weight:700}
   .tb td.rl{color:var(--danger)}
+  .tb th.tt{color:var(--accent)}
+  .tb th.rl{color:var(--danger)}
+  .tb td.tt,.tb th.tt,.tb td.hd,.tb th.hd{border-inline-start:1px solid var(--line)}
   .tb a{color:var(--text);text-decoration:none;font-weight:600}
   .tb a:active{color:var(--accent)}
   .hard{display:inline-block;min-width:34px;border-radius:8px;padding:2px 4px;font-size:11px;background:var(--card2)}
@@ -72,12 +75,12 @@ function row(t, i, hasRel){
     + '<td class="tt">' + pct(t.title) + '</td>'
     + '<td class="num">' + pct(t.top4) + '</td>'
     + (hasRel ? '<td class="rl">' + pct(t.rel) + '</td>' : '')
-    + '<td class="num">' + (t.rem_hard != null ? '<span class="hard">' + Math.round(t.rem_hard) + '</span>' : '') + '</td></tr>';
+    + '<td class="num hd">' + (t.rem_hard != null ? '<span class="hard">' + Math.round(t.rem_hard) + '</span>' : '') + '</td></tr>';
 }
 function box(l){
   const hasRel = (l.relegation_spots || 0) > 0;
-  const head = '<tr><th>#</th><th class="tm">Team</th><th>نقاط<br>دلوقتي</th><th>المتوقعة<br>(المدى)</th><th>اللقب<br>٪</th><th>أول 4<br>٪</th>'
-    + (hasRel ? '<th>هبوط<br>٪</th>' : '') + '<th>صعوبة<br>الباقي</th></tr>';
+  const head = '<tr><th>#</th><th class="tm">Team</th><th>نقاط<br>دلوقتي</th><th>المتوقعة<br>(المدى)</th><th class="tt">اللقب<br>٪</th><th>أول 4<br>٪</th>'
+    + (hasRel ? '<th class="rl">هبوط<br>٪</th>' : '') + '<th class="hd">صعوبة<br>الباقي</th></tr>';
   return '<div class="box"><div class="bh"><h2>' + esc(l.name) + '</h2>'
     + '<span class="meta">نتايج لحد ' + esc(l.results_through ? fmtD(l.results_through) : "") + '</span></div>'
     + '<table class="tb"><thead>' + head + '</thead><tbody>'
