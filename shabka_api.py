@@ -736,6 +736,11 @@ def week_page():
     return _static_page("week.html")
 
 
+@app.get("/standings")
+def standings_page():
+    return _static_page("standings.html")
+
+
 @app.get("/team/{slug}")
 def team_page(slug: str):
     _teams_index()
@@ -773,6 +778,40 @@ def competitions():
                         headers={"Cache-Control": "public, max-age=300"})
 
 
+@app.get("/api/standings")
+def standings_all():
+    """كل الجداول في رد واحد لصفحة الترتيب، متجمعة: الدوري المصري، الكبار الخمسة، أوروبا.
+    اللي مفيهوش جدول صالح ولا لقطة محفوظة بيتقال إنه مش متاح بدل ما نعرض حاجة غلط."""
+    tabs, S = _tables()
+    _teams_index()
+    groups = []
+    for gname in S.GROUP_ORDER:
+        boxes = []
+        for slug, c in S.COMPETITIONS.items():
+            if c["group"] != gname:
+                continue
+            t = tabs.get(slug)
+            box = {"slug": slug, "name": c["ar"], "covered": bool(c["covered"]), "available": False,
+                   "season": None, "source": None, "updated": None, "from_snapshot": False, "rows": []}
+            if t and t.get("rows"):
+                rows = []
+                for r in t["rows"]:
+                    res = P.resolve(r["team"]) if c["covered"] else None
+                    shown = res or r["team"]
+                    rows.append({"rank": r["rank"], "team": shown, "slug": _team_slug(shown) if res else None,
+                                 "gp": r["gp"], "gf": r["gf"], "ga": r["ga"], "pts": r["pts"]})
+                try:
+                    fa = datetime.strptime(t["fetched_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(_cairo_zone())
+                    upd = {"date": fa.date().isoformat(), "time": fa.strftime("%H:%M")}
+                except Exception:  # noqa: BLE001
+                    upd = None
+                box.update(available=True, season=t.get("season"), source=t.get("source", "ESPN"),
+                           updated=upd, from_snapshot=bool(t.get("from_snapshot")), rows=rows)
+            boxes.append(box)
+        groups.append({"group": gname, "boxes": boxes})
+    return JSONResponse({"groups": groups}, headers={"Cache-Control": "public, max-age=120"})
+
+
 @app.get("/api/competition")
 def competition(slug: str):
     tabs, S = _tables()
@@ -804,7 +843,9 @@ def competition(slug: str):
     except Exception:  # noqa: BLE001
         upd = None
     gps = [r["gp"] for r in rows]
-    return JSONResponse({"slug": slug, "name": name, "season": t.get("season"), "source": t.get("source", "ESPN"),
+    covered = bool(S.COMPETITIONS.get(slug, {}).get("covered"))
+    return JSONResponse({"slug": slug, "name": name, "covered": covered, "season": t.get("season"),
+                         "source": t.get("source", "ESPN"),
                          "updated": upd, "from_snapshot": bool(t.get("from_snapshot")),
                          "gp_min": min(gps), "gp_max": max(gps), "rows": rows, "upcoming": up, "settled": settled},
                         headers={"Cache-Control": "public, max-age=120"})
@@ -825,7 +866,7 @@ def og_image():
 
 
 _SITE = "https://el-shabka-predictions-api.vercel.app"
-_PAGES = ["/", "/predict", "/record", "/week", "/simulation", "/parallel", "/privacy", "/terms", "/contact"]
+_PAGES = ["/", "/predict", "/record", "/week", "/simulation", "/parallel", "/standings", "/privacy", "/terms", "/contact"]
 
 
 @app.get("/robots.txt")

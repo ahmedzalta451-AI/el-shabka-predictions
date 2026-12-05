@@ -141,13 +141,16 @@ function table(rows){
   if(j.from_snapshot){
     html += '<div class="warn">مش قادرين نجيب الجدول الحي دلوقتي، فده آخر جدول محفوظ' + (u ? ' (بتاريخ ' + u + ')' : '') + '. ممكن يكون ناقص ماتشات اتلعبت بعده.</div>';
   }
+  if(j.covered === false){
+    html += '<div class="warn">بنعرض جدول المسابقة دي من المصدر بس - مفيش توقعات من الموديل لماتشاتها.</div>';
+  }
   const played = j.gp_min === j.gp_max ? "كل فريق لعب " + j.gp_max + " ماتش" : "الفرق لعبت من " + j.gp_min + " لـ " + j.gp_max + " ماتش (فيه ماتشات مؤجلة أو لسه متلعبتش)";
   html += '<h2>الترتيب</h2>' + table(j.rows)
     + '<p class="stamp">موسم ' + esc(j.season) + ' · ' + played + '<br>آخر تحديث: ' + u + ' (بتوقيت القاهرة) · المصدر: ' + esc(j.source) + '</p>';
-  if(j.upcoming && j.upcoming.length){
+  if(j.covered !== false && j.upcoming && j.upcoming.length){
     html += '<h2>ماتشات الجولة الجاية</h2>' + j.upcoming.map(match).join("");
   }
-  if(j.settled && j.settled.length){
+  if(j.covered !== false && j.settled && j.settled.length){
     html += '<h2>آخر النتايج وتوقعاتنا</h2>' + j.settled.map(settledRow).join("");
   }
   $("body").innerHTML = html;
