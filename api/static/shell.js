@@ -27,7 +27,17 @@
      icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg>'}
     // ضيف هنا: {href:"/xxx", label:"الاسم", icon:'<svg viewBox="0 0 24 24">...</svg>'},
   ];
-  var css = '.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;direction:rtl;background:rgba(14,22,19,.96);border-top:1px solid #22322c;padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px)}'
+  /* ===== سلّم التصميم: مسافات وأنواع وأنصاف أقطار واحدة لكل الصفحات =====
+     المسافات: 4 / 8 / 12 / 16 / 24 / 32 / 48
+     الأنواع: 11.5 / 12.5 / 13.5 / 15 / 18 / 22 / 27 / 30
+     الأنصاف: 10 / 14 / 18
+     الهامش الجانبي: 12 موبايل، 24 تابلت، 32 ديسكتوب */
+  var TOKENS = ':root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;'
+    + '--r1:10px;--r2:14px;--r3:18px;'
+    + '--t1:11.5px;--t2:12.5px;--t3:13.5px;--t4:15px;--t5:18px;--t6:22px;--t7:27px;--t8:30px;'
+    + '--gut:12px}';
+
+  var css = TOKENS + '.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;direction:rtl;background:rgba(14,22,19,.96);border-top:1px solid #22322c;padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px)}'
   + '.tabbar a{flex:1;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8fa8a0;text-decoration:none;font-size:12px;position:relative;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif}'
   + '.tabbar a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
   + '.tabbar a.on{color:#25d366;font-weight:700}.tabbar a.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:#25d366}'
@@ -46,6 +56,7 @@
   /* ===== طبقة الديسكتوب والتابلت: الموبايل زي ما هو، والكروت بتتفرش على أكتر من عمود ===== */
   var RESP = '@media (min-width:768px){'
     + 'body{padding-left:24px;padding-right:24px}'
+    + ':root{--gut:24px}'
     + '.wrap{max-width:880px}'
     + '}'
     + '@media (min-width:768px){'
