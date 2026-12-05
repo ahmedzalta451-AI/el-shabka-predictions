@@ -918,6 +918,17 @@ def team_of_week_page():
     return _static_page("team-of-week.html")
 
 
+@app.get("/faces/{name}")
+def face_file(name: str):
+    """صور اللاعبين (api/static/faces). الصور صغيرة وبتتحمّل مرة واحدة، فكاش أسبوع."""
+    if "/" in name or not name.endswith(".jpg"):
+        raise HTTPException(status_code=404, detail="not found")
+    p = ROOT / "api" / "static" / "faces" / name
+    if not p.is_file():
+        raise HTTPException(status_code=404, detail="not found")
+    return FileResponse(p, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=604800"})
+
+
 @app.get("/api/formations")
 def formations_data():
     """أحسن ١١: تشكيلة الجولة الحالية وتشكيلة الموسم لكل دوري (data/players/formations.json)."""

@@ -38,9 +38,11 @@
   .pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;
       gap:4px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;width:66px}
   .av{width:52px;height:52px;border-radius:50%;overflow:hidden;display:grid;place-items:center;
-      background:#1b2b25;border:2px solid #3a5a4f;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+      background:linear-gradient(160deg,#335445,#1a2c25);border:2px solid var(--ring,#5d8a78);
+      box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10)}
   .av img{width:100%;height:100%;object-fit:cover;display:block}
-  .av i{font-style:normal;font-size:15px;font-weight:700;color:#cfe6da;letter-spacing:.5px}
+  .av i{font-style:normal;font-size:16px;font-weight:800;color:#f2fbf6;letter-spacing:.6px;
+        text-shadow:0 1px 2px rgba(0,0,0,.55)}
   .pl .nm{font-size:10px;line-height:1.25;font-weight:700;text-align:center;direction:ltr;
           text-shadow:0 1px 3px rgba(0,0,0,.8);max-width:66px;overflow-wrap:anywhere}
   .pl .sn{display:none}
@@ -306,7 +308,7 @@ function statCells(p, g) {
       const x = row.xs[i] !== undefined ? row.xs[i] : (100 / (list.length + 1)) * (i + 1);
       const photo = (ph[p.name] || {}).img;
       const face = photo
-        ? '<span class="av" style="--ring:' + ring(p.team) + '"><img src="' + photo + '" alt="" loading="lazy"></span>'
+        ? '<span class="av" style="--ring:' + ring(p.team) + '"><img src="' + photo + '" alt=""></span>'
         : '<span class="av" style="--ring:' + ring(p.team) + '"><i>' + esc(initials(p.name)) + '</i></span>';
       h += '<button class="pl" data-i="' + esc(p.name) + '" style="left:' + x + '%;top:' + row.y + '%">'
         + face
@@ -433,7 +435,7 @@ function statCells(p, g) {
         var x = row.xs[i] !== undefined ? row.xs[i] : (100 / (list.length + 1)) * (i + 1);
         var f = FACES[p.name];
         var face = (f && f.src)
-          ? '<span class="av" style="--ring:' + ring(p.team) + '"><img src="' + esc(f.src) + '" alt="" loading="lazy"></span>'
+          ? '<span class="av" style="--ring:' + ring(p.team) + '"><img src="' + esc(f.src) + '" alt=""></span>'
           : '<span class="av" style="--ring:' + ring(p.team) + '"><i>' + esc(initials(p.name)) + '</i></span>';
         h += '<button class="pl" data-n="' + esc(p.name) + '" style="left:' + x + '%;top:' + row.y + '%">' + face
           + '<span class="nm"><span class="fn">' + esc(p.name) + '</span><span class="sn">' + esc(surname(p.name)) + '</span></span>'
