@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الشبكة | صاحب البلندور</title>
-<meta name="description" content="هدافي البريميرليج من ويكيبيديا، ومعادلة مفتوحة للكرة الذهبية جنب التصويت الحقيقي، بكل مدخلاتها.">
+<meta name="description" content="توقع صاحب الكرة الذهبية لخمس سنين قدام: 2027 لحد 2031، بيتحسب من أرقام اللاعبين.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a0f0d">
 <style>
@@ -77,125 +77,49 @@
   .lic{font-size:11px;color:#5d7269;line-height:1.9;margin:14px 2px 0;text-align:center}
   .empty{text-align:center;color:var(--muted);padding:30px 0}
   footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
+  .yr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+  .yr .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .yr .top h2{margin:0;font-size:19px;font-weight:800;direction:ltr;unicode-bidi:isolate;color:var(--accent)}
+  .yr .top span{font-size:12px;color:var(--muted)}
+  .yr .who{text-align:center;margin:2px 0 8px}
+  .yr .who b{display:block;font-size:22px;direction:ltr;unicode-bidi:isolate}
+  .yr .who i{font-style:normal;color:var(--muted);font-size:12.5px;direction:ltr;unicode-bidi:isolate}
+  .yr .sc4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin:8px 0 2px}
+  .yr .sc4 div{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 2px;text-align:center}
+  .yr .sc4 b{display:block;font-size:17px;color:var(--accent);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+  .yr .sc4 span{font-size:10.5px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>صاحب البلندور</h1>
-    <p class="sub">معادلتنا للكرة الذهبية، والتصويت الحقيقي جنبها موسم بموسم.</p>
+    <p class="sub">توقعنا لخمس سنين قدام، وكل سنة بتتحسب من أرقام اللاعبين</p>
   </header>
   <div id="body"><p class="empty">بيحمّل…</p></div>
-  <p class="lic" id="lic"></p>
-  <footer>الأرقام كلها من مصادرها المكتوبة فوق كل جدول.<br>الأرقام اللي من عندنا مكتوب جنبها إنها من عندنا.</footer>
 </div>
 <script src="/static/shell.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-let DATA = null, MODE = "rate";
-
-function seasonCard(s){
-  const list = MODE === "rate" ? s.top : s.volume;
-  const ours = list.slice(0,3).map((p,i) => `<div class="row${i===0?' win':''}">
-      <span class="r">${i+1}</span><span class="n">${esc(p.name)}</span></div>`).join("");
-  const real = s.real.slice(0,3).map((r,i) => `<div class="row${i===0?' win':''}">
-      <span class="r">${esc(String(r.rank).replace(/\D/g,""))}</span><span class="n">${esc(r.player)}</span></div>`).join("");
-  const w1 = s.real[0] ? s.real[0].player : "—";
-  const o1 = list[0] ? list[0].name : "—";
-  const hit = o1 === w1;
-  const wi = list.findIndex(p => p.name === w1);
-  const where = wi >= 0 ? `وحطّيناه في المركز <span class="num">${wi+1}</span>`
-                        : `ومكانش في أول <span class="num">${list.length}</span> عندنا`;
-  const mid = (s.real[0] && s.real[0].pos === "Midfield");
-  const why = (!hit && mid) ? '<br><span class="why">المعادلة بتحسب أهداف وصناعة بس، فلاعب الوسط المدافع مش بيطلع فيها.</span>' : "";
-  const gap = hit ? "توقعنا جاب الفايز هنا" : `الفايز الحقيقي كان <b>${esc(w1)}</b>، ${where}.${why}`;
-  return `<div class="seasoncard">
-    <div class="sc-h"><h3>موسم <span class="num">${esc(s.season)}/${String(Number(s.season)+1).slice(2)}</span></h3>
-      <span class="yw">جايزة <span class="num">${esc(s.award_year)}</span></span></div>
-    <div class="cols">
-      <div class="col"><h4>توقعنا</h4>${ours}</div>
-      <div class="col"><h4>تصويت الكرة الذهبية الفعلي</h4>${real}</div>
-    </div>
-    <div class="gap">${gap}</div></div>`;
-}
-
-function statCells(x, cls){
-  return `<div class="sc3 ${cls||""}">
-    <div><b class="num">${x.goals}</b><span>أهداف</span></div>
-    <div><b class="num">${x.assists}</b><span>صناعة</span></div>
-    <div><b class="num">${x.mins}</b><span>دقايق</span></div>
-  </div>`;
-}
-
-function awardsHead(d){
-  const p = d.pick_2027;
-  if (!p || !p.top || !p.top.length) {
-    return `<div class="box"><div class="bh"><h2>توقعنا لجايزة 2027</h2><span class="season">2027</span></div>
-      <p class="lead">مش جاهز لسه.</p></div>`;
-  }
-  const t1 = p.top[0];
-  const rows = p.top.slice(0,3).map((x,i) => `<div class="prow">
-      <div class="pn"><span class="r">${i+1}</span><b>${esc(x.player)}</b><i>${esc(x.team)}</i></div>
-      ${statCells(x)}
-    </div>`).join("");
-  return `<div class="box">
-    <div class="bh"><h2>توقعنا لجايزة 2027</h2><span class="season">2027</span></div>
-    <div class="hero"><b>${esc(t1.player)}</b><i>${esc(t1.team)}</i>${statCells(t1,"big")}</div>
-    <p class="note">الأساس: أهداف وصناعة لكل 90 دقيقة ووزن الدقايق، على الدوريات الخمسة في الموسم الجاري (${p.players_in_pool} لاعب فوق ${p.cutoff_minutes} دقيقة).</p>
-    <p class="note">المعادلة مش شايفة عمل دفاعي ولا بطولات ولا أوروبا ولا منتخبات، لأن الأرقام دي مش متاحة للموسم الجاري. والتلاتة اللي تحت كلهم مهاجمين، وده نفسه بيقول إن المعادلة مش شايفة لاعب الوسط المدافع.</p>
-    <div class="ptable">${rows}</div>
-    <p class="note">التوقع ده مسجّل بتاريخه في السجل، ومش بيتعدل. لو اتعدّاه حد بعدين، الاتنين بيفضلوا ظاهرين.</p>
-  </div>`;
-}
-
-function formulaBlock(d){
-  const s = d.summary;
-
-  const sweep = (d.sweep || []).map(x => `${x.mult}×: ${x.hits}/${x.of}`).join(" · ");
-  return `<div class="box">
-    <div class="bh"><h2>الكرة الذهبية: معادلتنا مقابل التصويت</h2><span class="season">2016–2025</span></div>
-    <p class="lead">المعادلة جابت الفايز الحقيقي في <b>${s.winner} من ${s.of}</b> مواسم،
-      وفي أول 3 في <b>${s.top3} من ${s.of}</b>، وفي أول 5 في <b>${s.top5} من ${s.of}</b>.</p>
-    <p class="see">المعادلة دي بتاعتنا: من أرقام اللاعبين والبطولات اللي فازوا بيها، ومش عندنا أي معلومة من جوّه التصويت.</p>
-    <div class="toggle">
-      <button id="b-rate" class="on" onclick="setMode('rate')">بالمعدل</button>
-      <button id="b-vol" onclick="setMode('vol')">بالإجمالي</button>
-    </div>
-    <p class="tgl-line" id="tgl"></p>
-    <div id="seasons"></div>
-    <p class="src">التصويت الحقيقي من <a href="https://en.wikipedia.org/wiki/Ballon_d%27Or" target="_blank" rel="noopener">صفحة الكرة الذهبية على ويكيبيديا</a>
-      (CC BY-SA). أرقام اللاعبين من Transfermarkt، وحسابات الموسم من عندنا.</p>
-  </div>`;
-}
-
-const LINES = {
-  rate: "بالمعدل: كل لاعب بيتقاس بأهدافه وصناعته لكل 90 دقيقة، واللي لعب أقل من 900 دقيقة (10 ماتشات كاملة) مش داخل الحساب.",
-  vol: "بالإجمالي: كل لاعب بيتقاس بعدد الأهداف والصناعة اللي عملها في الموسم كله، فاللي لعب أكتر بياخد أكتر."
-};
-
-function setMode(m){
-  MODE = m;
-  $("b-rate").className = m === "rate" ? "on" : "";
-  $("b-vol").className = m === "vol" ? "on" : "";
-  $("tgl").textContent = LINES[m];
-  $("seasons").innerHTML = DATA.seasons.map(seasonCard).join("");
-}
-
-(async function(){
-  try{
-    const [p] = await Promise.all([
-      fetch("/api/players").then(r => r.json()),
-      Promise.resolve(null)
-    ]);
-    DATA = p;
-    $("lic").textContent = p.licence || "";
-    $("body").innerHTML = awardsHead(p) + formulaBlock(p);
-    setMode("rate");
-  }catch(e){
-    $("body").innerHTML = '<p class="empty">مش قادرين نحمّل البيانات دلوقتي.</p>';
-  }
+const num = v => '<span class="num">' + v + '</span>';
+(async () => {
+  let d;
+  try { d = await (await fetch("/api/award-picks")).json(); }
+  catch (e) { $("body").innerHTML = '<p class="empty">مش قادرين نحمّل التوقعات دلوقتي.</p>'; return; }
+  const ys = (d && d.years) || [];
+  if (!ys.length) { $("body").innerHTML = '<p class="empty">لسه مفيش توقعات.</p>'; return; }
+  $("body").innerHTML = ys.map(y => {
+    const p = y.pick || {};
+    return '<div class="yr"><div class="top"><h2>' + num(y.year) + '</h2><span>أرقام الموسم الجاري</span></div>'
+      + '<div class="who"><b>' + esc(p.player) + '</b><i>' + esc(p.team) + '</i></div>'
+      + '<div class="sc4">'
+      + '<div><b>' + num(p.goals) + '</b><span>أهداف</span></div>'
+      + '<div><b>' + num(p.assists) + '</b><span>صناعة</span></div>'
+      + '<div><b>' + num(p.mins) + '</b><span>دقايق</span></div>'
+      + '<div><b>' + num(Math.round(p.age_at)) + '</b><span>عمره</span></div>'
+      + '</div></div>';
+  }).join("");
 })();
 </script>
 </body>

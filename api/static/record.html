@@ -121,20 +121,26 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
     }
     for(const e of (K.awards || []).filter(e => e.status === "pending")){
       const c = e.claims || {}, w = c.weights || {}, r = c.record_before || {};
+      const pk = c.pick && c.pick.player ? c.pick : null;
+      const t3 = Array.isArray(c.top3) ? c.top3 : null;
       let body = "";
-      if(Array.isArray(c.top3)){
-        body = '<div class="cells">' + c.top3.slice(0,3).map((x,i) =>
+      if (pk) {
+        body = '<div class="cells"><div class="c"><div class="who"><b>' + esc(pk.player) + '</b> <i>' + esc(pk.team || "") + '</i></div>'
+          + '<div class="row3">'
+          + '<div><strong>' + num(pk.goals) + '</strong><small>أهداف</small></div>'
+          + '<div><strong>' + num(pk.assists) + '</strong><small>صناعة</small></div>'
+          + '<div><strong>' + num(pk.mins) + '</strong><small>دقايق</small></div>'
+          + '</div></div></div>';
+      } else if (t3 && t3.length && t3[0].goals != null) {
+        body = '<div class="cells">' + t3.slice(0,3).map((x,i) =>
             '<div class="c"><div class="who">' + num(i+1) + ' <b>' + esc(x.player) + '</b> <i>' + esc(x.team || "") + '</i></div>'
             + '<div class="row3">'
             + '<div><strong>' + num(x.goals) + '</strong><small>أهداف</small></div>'
             + '<div><strong>' + num(x.assists) + '</strong><small>صناعة</small></div>'
             + '<div><strong>' + num(x.mins) + '</strong><small>دقايق</small></div>'
-            + '</div></div>').join("") + '</div>'
-          + '<div class="ln">' + esc(c.basis || "") + '</div>';
+            + '</div></div>').join("") + '</div>';
       } else {
-        body = '<div class="ln">الأوزان المجمّدة: أهداف/90 ' + num(w.goals) + '، وصناعة/90 ' + num(w.assists) + '، ودقايق ' + num(w.minutes)
-          + '، والدوري ' + num(w.league) + '، وأبطال أوروبا ' + num(w.champions_league) + '، والكأس ' + num(w.domestic_cup) + '، ومنتخبات ' + num(w.international) + '</div>'
-          + '<div class="ln">سجلها قبل كده: الفايز صح في ' + num(r.winner) + ' من ' + num(r.of) + ' مواسم</div>';
+        continue;   /* إدخال أوزان/منهج من غير اسم: مكانه في البيانات مش على الصفحة */
       }
       h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتسجل ' + num(e.publish_date) + '</span></div>'
         + body

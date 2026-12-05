@@ -863,6 +863,15 @@ def players_data():
     return JSONResponse(data, headers={"Cache-Control": "public, max-age=600"})
 
 
+@app.get("/api/award-picks")
+def award_picks_data():
+    """توقعات صاحب الكرة الذهبية 2027-2031 (data/players/picks_2027_2031.json)."""
+    d = _read_json("players/picks_2027_2031.json")
+    if d is None:
+        return JSONResponse({"years": [], "error": "data_unavailable"}, headers={"Cache-Control": "no-store"})
+    return JSONResponse(d, headers={"Cache-Control": "public, max-age=600"})
+
+
 @app.get("/team-of-week")
 def team_of_week_page():
     """تشكيلة الأسبوع: أفضل ١١ من ماتشات آخر ٧ أيام (data/players/team_of_week.json)."""

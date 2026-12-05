@@ -138,6 +138,210 @@
     "season": "2026/27"
    },
    "corrects": null
+  },
+  {
+   "id": "awards|ballon-dor-pick-2028|2026-12-05",
+   "kind": "awards",
+   "subject": "صاحب الكرة الذهبية 2028 — توقعنا",
+   "subject_key": "ballon-dor-pick-2028",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T04:19:37+02:00",
+   "claims": {
+    "year": 2028,
+    "pick": {
+     "player": "Lamine Yamal",
+     "team": "Barcelona",
+     "league": "La-Liga",
+     "goals": 12,
+     "assists": 11,
+     "mins": 1232,
+     "rating_now": 49.6,
+     "projected": 53.2,
+     "age_at": 20.5
+    },
+    "top3": [
+     {
+      "player": "Lamine Yamal",
+      "team": "Barcelona",
+      "projected": 53.2
+     },
+     {
+      "player": "Raphinha",
+      "team": "Barcelona",
+      "projected": 52.0
+     },
+     {
+      "player": "Kylian Mbappé",
+      "team": "Real Madrid",
+      "projected": 41.5
+     }
+    ],
+    "confidence": "medium",
+    "rests_on": "current season + trajectory + the measured age curve"
+   },
+   "settle_rule": "بنقارن الاسم الأول عندنا بالفايز اللي اتعلن بعد الجايزة، وبنسجّل كمان إذا كان الفايز في أول 3 أو أول 5 عندنا.",
+   "settle_note": "بعد إعلان جايزة 2028",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "evidence": {
+    "source": "data/players/picks_2027_2031.json",
+    "generated_at": "2026-12-05"
+   },
+   "corrects": null
+  },
+  {
+   "id": "awards|ballon-dor-pick-2029|2026-12-05",
+   "kind": "awards",
+   "subject": "صاحب الكرة الذهبية 2029 — توقعنا",
+   "subject_key": "ballon-dor-pick-2029",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T04:19:37+02:00",
+   "claims": {
+    "year": 2029,
+    "pick": {
+     "player": "Lamine Yamal",
+     "team": "Barcelona",
+     "league": "La-Liga",
+     "goals": 12,
+     "assists": 11,
+     "mins": 1232,
+     "rating_now": 49.6,
+     "projected": 53.4,
+     "age_at": 21.5
+    },
+    "top3": [
+     {
+      "player": "Lamine Yamal",
+      "team": "Barcelona",
+      "projected": 53.4
+     },
+     {
+      "player": "Raphinha",
+      "team": "Barcelona",
+      "projected": 47.3
+     },
+     {
+      "player": "Kylian Mbappé",
+      "team": "Real Madrid",
+      "projected": 37.1
+     }
+    ],
+    "confidence": "low",
+    "rests_on": "trajectory and the age curve carry most of it; current season fades"
+   },
+   "settle_rule": "بنقارن الاسم الأول عندنا بالفايز اللي اتعلن بعد الجايزة، وبنسجّل كمان إذا كان الفايز في أول 3 أو أول 5 عندنا.",
+   "settle_note": "بعد إعلان جايزة 2029",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "evidence": {
+    "source": "data/players/picks_2027_2031.json",
+    "generated_at": "2026-12-05"
+   },
+   "corrects": null
+  },
+  {
+   "id": "awards|ballon-dor-pick-2030|2026-12-05",
+   "kind": "awards",
+   "subject": "صاحب الكرة الذهبية 2030 — توقعنا",
+   "subject_key": "ballon-dor-pick-2030",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T04:19:37+02:00",
+   "claims": {
+    "year": 2030,
+    "pick": {
+     "player": "Lamine Yamal",
+     "team": "Barcelona",
+     "league": "La-Liga",
+     "goals": 12,
+     "assists": 11,
+     "mins": 1232,
+     "rating_now": 49.6,
+     "projected": 51.6,
+     "age_at": 22.5
+    },
+    "top3": [
+     {
+      "player": "Lamine Yamal",
+      "team": "Barcelona",
+      "projected": 51.6
+     },
+     {
+      "player": "Raphinha",
+      "team": "Barcelona",
+      "projected": 42.6
+     },
+     {
+      "player": "Lassine Sinayoko",
+      "team": "Paris FC",
+      "projected": 34.8
+     }
+    ],
+    "confidence": "very low",
+    "rests_on": "almost entirely the age curve and trajectory; current form contributes little"
+   },
+   "settle_rule": "بنقارن الاسم الأول عندنا بالفايز اللي اتعلن بعد الجايزة، وبنسجّل كمان إذا كان الفايز في أول 3 أو أول 5 عندنا.",
+   "settle_note": "بعد إعلان جايزة 2030",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "evidence": {
+    "source": "data/players/picks_2027_2031.json",
+    "generated_at": "2026-12-05"
+   },
+   "corrects": null
+  },
+  {
+   "id": "awards|ballon-dor-pick-2031|2026-12-05",
+   "kind": "awards",
+   "subject": "صاحب الكرة الذهبية 2031 — توقعنا",
+   "subject_key": "ballon-dor-pick-2031",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T04:19:37+02:00",
+   "claims": {
+    "year": 2031,
+    "pick": {
+     "player": "Lamine Yamal",
+     "team": "Barcelona",
+     "league": "La-Liga",
+     "goals": 12,
+     "assists": 11,
+     "mins": 1232,
+     "rating_now": 49.6,
+     "projected": 50.4,
+     "age_at": 23.5
+    },
+    "top3": [
+     {
+      "player": "Lamine Yamal",
+      "team": "Barcelona",
+      "projected": 50.4
+     },
+     {
+      "player": "Raphinha",
+      "team": "Barcelona",
+      "projected": 37.9
+     },
+     {
+      "player": "Lassine Sinayoko",
+      "team": "Paris FC",
+      "projected": 33.6
+     }
+    ],
+    "confidence": "very low",
+    "rests_on": "age curve and trajectory only; this is a shape, not a forecast"
+   },
+   "settle_rule": "بنقارن الاسم الأول عندنا بالفايز اللي اتعلن بعد الجايزة، وبنسجّل كمان إذا كان الفايز في أول 3 أو أول 5 عندنا.",
+   "settle_note": "بعد إعلان جايزة 2031",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "evidence": {
+    "source": "data/players/picks_2027_2031.json",
+    "generated_at": "2026-12-05"
+   },
+   "corrects": null
   }
  ],
  "updated": "2026-12-05"

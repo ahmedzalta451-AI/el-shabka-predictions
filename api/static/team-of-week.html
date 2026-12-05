@@ -59,12 +59,6 @@
     <div class="bh"><h2>أقرب سبعة</h2><span class="win">مش في التشكيلة</span></div>
     <div class="bench" id="bench"></div>
   </div>
-  <div class="box" id="basisbox" style="display:none">
-    <div class="bh"><h2>إزاي اخترناهم</h2></div>
-    <p class="note" id="scorenote"></p>
-    <p class="note" id="minutesnote"></p>
-    <p class="note" id="blindnote"></p>
-  </div>
   <p class="src">الأرقام من ملخصات ماتشات ESPN لكل ماتش انتهى في الفترة المكتوبة فوق. مفيش أرقام من عندنا.</p>
   <footer>الشبكة — أرقام الماتش من ESPN، والاختيار معادلتنا المكتوبة على الصفحة.</footer>
 </div>
@@ -110,12 +104,6 @@ const LINES = [["GK","حراسة المرمى"],["DF","دفاع"],["MF","وسط"
     $("benchbox").style.display = "";
     $("bench").innerHTML = d.bench.map(p =>
       '<div class="br"><b>' + esc(p.name) + '</b><i>' + esc(p.team) + '</i><span>' + num(p.score) + '</span></div>').join("");
-  }
-  if (d.score_note) {
-    $("basisbox").style.display = "";
-    $("scorenote").innerHTML = esc(d.score_note);
-    $("minutesnote").innerHTML = esc(d.minutes_note || "");
-    $("blindnote").innerHTML = esc(d.blind_note || "");
   }
 })();
 </script>
