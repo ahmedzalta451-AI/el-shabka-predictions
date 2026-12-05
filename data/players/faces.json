@@ -1192,6 +1192,24 @@
 "src_h": 385,
 "src_w": 250
 },
+"James Maddison": {
+"author": "KrispyKrumpets",
+"box": [
+0,
+170,
+913
+],
+"credit": "https://commons.wikimedia.org/wiki/File%3AJames_Maddison_pre-match_training.jpg",
+"face_px": 397,
+"file": "James Maddison pre-match training.jpg",
+"frame_share": 0.08957,
+"from": "commons",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File%3AJames_Maddison_pre-match_training.jpg",
+"src": "/faces/james-maddison-000614.jpg",
+"src_h": 1833,
+"src_w": 960
+},
 "Jan Oblak": {
 "author": "Анна Нэсси",
 "credit": "https://en.wikipedia.org/wiki/Jan_Oblak",

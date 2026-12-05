@@ -1,0 +1,102 @@
+{
+ "train_rows": 7212,
+ "test_rows": 1043,
+ "train_rate": 0.297,
+ "test_rate": 0.371,
+ "holdout_window": 2025,
+ "coefficients_standardized": {
+  "minutes_share": -0.3457,
+  "age": -0.1804,
+  "mates": -0.1994,
+  "mv_change_12m": -0.0852,
+  "minutes_trend": -0.0174,
+  "level_vs_club": 0.2118
+ },
+ "intercept": -0.9093,
+ "means": {
+  "minutes_share": 0.568,
+  "age": 25.9752,
+  "mates": 1.5944,
+  "mv_change_12m": 0.2598,
+  "minutes_trend": 0.0031,
+  "level_vs_club": 1.3085
+ },
+ "scales": {
+  "minutes_share": 0.2538,
+  "age": 3.365,
+  "mates": 1.2537,
+  "mv_change_12m": 0.7429,
+  "minutes_trend": 0.1054,
+  "level_vs_club": 0.9021
+ },
+ "train_auc": 0.6393,
+ "test_auc": 0.6431,
+ "train_brier": 0.1985,
+ "test_brier": 0.2242,
+ "baseline_brier": 0.2389,
+ "test_accuracy_at_50": 0.6395,
+ "top_decile_precision": 0.5577,
+ "top_decile_lift": 1.5,
+ "calibration_test": [
+  {
+   "decile": 1,
+   "n": 105,
+   "predicted": 0.1579,
+   "actual": 0.219
+  },
+  {
+   "decile": 2,
+   "n": 104,
+   "predicted": 0.2019,
+   "actual": 0.1538
+  },
+  {
+   "decile": 3,
+   "n": 104,
+   "predicted": 0.2304,
+   "actual": 0.3654
+  },
+  {
+   "decile": 4,
+   "n": 104,
+   "predicted": 0.2561,
+   "actual": 0.3077
+  },
+  {
+   "decile": 5,
+   "n": 105,
+   "predicted": 0.2838,
+   "actual": 0.3143
+  },
+  {
+   "decile": 6,
+   "n": 104,
+   "predicted": 0.3102,
+   "actual": 0.3942
+  },
+  {
+   "decile": 7,
+   "n": 104,
+   "predicted": 0.3387,
+   "actual": 0.375
+  },
+  {
+   "decile": 8,
+   "n": 104,
+   "predicted": 0.3758,
+   "actual": 0.4808
+  },
+  {
+   "decile": 9,
+   "n": 104,
+   "predicted": 0.4256,
+   "actual": 0.5385
+  },
+  {
+   "decile": 10,
+   "n": 105,
+   "predicted": 0.5045,
+   "actual": 0.5619
+  }
+ ]
+}
