@@ -111,11 +111,22 @@ def file_info(title):
 
 
 def largest_face(img):
+    """أكبر وش في الصورة. المحاولة الأولى متحفّظة، وبعدها بنخفّف الشروط شوية —
+    صور المقالات كتير منها وش كبير مائل، والمتحفّظ بيرفضها وهي سليمة.
+    في المحاولات المخفّفة بنطلب إن الوش نفسه ياخد ١٢٪ من عرض الصورة على الأقل،
+    عشان ما نمسكش وش واحد من الجنب في صورة جماعية."""
     g = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2GRAY)
-    faces = CASCADE.detectMultiScale(g, 1.08, 5, minSize=(MIN_FACE_PX, MIN_FACE_PX))
-    if len(faces) == 0:
-        return None
-    return max(faces, key=lambda f: f[2] * f[3])
+    w0 = g.shape[1]
+    for scale, neigh, minpx, min_share in ((1.08, 5, MIN_FACE_PX, 0.0),
+                                           (1.05, 4, min(MIN_FACE_PX, 60), 0.12),
+                                           (1.03, 3, 50, 0.15)):
+        faces = CASCADE.detectMultiScale(g, scale, neigh, minSize=(minpx, minpx))
+        if len(faces) == 0:
+            continue
+        best = max(faces, key=lambda f: f[2] * f[3])
+        if best[2] >= min_share * w0:
+            return best
+    return None
 
 
 def crop_face(img, face):

@@ -32,9 +32,8 @@
  },
  {
   "name": "Bobby Thomas",
-  "team": "Coventry City",
-  "why": "no readable face in the article image",
-  "page": "Bobby Thomas (footballer)"
+  "why": "article image is a full-body or side shot; automatic face crop cannot read it",
+  "page": "Bobby Thomas"
  },
  {
   "name": "Bremer",
@@ -74,10 +73,8 @@
  },
  {
   "name": "Ethan Pinnock",
-  "team": "Coventry City",
-  "why": "download blocked",
-  "page": "Ethan Pinnock",
-  "club_page": true
+  "why": "article image is a full-body or side shot; automatic face crop cannot read it",
+  "page": "Ethan Pinnock"
  },
  {
   "name": "Franco Mastantuono",
@@ -124,10 +121,8 @@
  },
  {
   "name": "Matìas Soulè",
-  "team": "AS Roma",
-  "why": "download blocked",
-  "page": "Matías Soulé",
-  "club_page": false
+  "why": "article image is a full-body or side shot; automatic face crop cannot read it",
+  "page": "Matìas Soulè"
  },
  {
   "name": "Miguel Gutiérrez",
@@ -144,10 +139,8 @@
  },
  {
   "name": "Nicola Zalewski",
-  "team": "Atalanta",
-  "why": "download blocked",
-  "page": "Nicola Zalewski",
-  "club_page": false
+  "why": "article image is a full-body or side shot; automatic face crop cannot read it",
+  "page": "Nicola Zalewski"
  },
  {
   "name": "Nicolas Jackson",
