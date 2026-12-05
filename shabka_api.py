@@ -599,6 +599,12 @@ def _expected_goals(home, away):
 WEEK_DAYS = 7
 
 
+@app.get("/api/tow-photos")
+def tow_photos():
+    """صور تشكيلة الأسبوع (مخزّنة في الريبو، مش لينك خارجي) مع الترخيص والمصدر."""
+    return _json_file("players/tow_photos.json", {})
+
+
 @app.get("/api/week")
 def week():
     """أهم ماتشات الأسبوع: ترتيب على قد إيه النسب قريبة + قد إيه الأهداف متوقعة."""
