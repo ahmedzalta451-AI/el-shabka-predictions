@@ -4,9 +4,26 @@
  "Internazionale": "https://www.inter.it/en/teams/first-team",
  "FC Cologne": "https://fc.de/mannschaften/maenner/kader",
  "FC Augsburg": "https://www.fcaugsburg.de/team/",
- "Lazio": "https://www.sslazio.it/it/team/lazio/squadra",
- "Málaga": "https://www.malagacf.com/malaga-club-de-futbol",
- "Sevilla": "https://sevillafc.es/en/sevillafc/primer-equipo",
- "Alavés": "https://deportivoalaves.com/equipos/equipo-masculino",
- "Coventry City": "https://www.ccfc.co.uk/teams/first-team"
+ "_disabled": {
+  "Coventry City": {
+   "url": "https://www.ccfc.co.uk/teams/first-team",
+   "why": "squad is rendered in the browser; the HTML has no player card or only a placeholder image"
+  },
+  "Lazio": {
+   "url": "https://www.sslazio.it/it/team/lazio/squadra",
+   "why": "squad is rendered in the browser; the HTML has no player card or only a placeholder image"
+  },
+  "Alavés": {
+   "url": "https://deportivoalaves.com/equipos/equipo-masculino",
+   "why": "squad is rendered in the browser; the HTML has no player card or only a placeholder image"
+  },
+  "Sevilla": {
+   "url": "https://sevillafc.es/en/sevillafc/primer-equipo",
+   "why": "squad is rendered in the browser; the HTML has no player card or only a placeholder image"
+  },
+  "Málaga": {
+   "url": "https://www.malagacf.com/malaga-club-de-futbol",
+   "why": "squad is rendered in the browser; the HTML has no player card or only a placeholder image"
+  }
+ }
 }
