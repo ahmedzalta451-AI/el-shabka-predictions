@@ -460,6 +460,21 @@ def finish(entry, push, dry):
                 entry["team_of_week"] = "failed: " + (tw.stderr or tw.stdout or "")[-200:]
         except Exception as exc:  # noqa: BLE001
             entry["team_of_week"] = "failed: " + str(exc)[:200]
+        # صور اللاعبين: كل اسم جديد على الموقع (تشكيلة جولة، أسبوع، موسم، جوايز) بيحاول يجيب صورته
+        # من مقاله على ويكيبيديا. سقف لكل تشغيل عشان ليلة بطيئة ما توقفش الريترين، والباقي بيتكمّل بكرة.
+        face_files = []
+        try:
+            fp = run(sys.executable, str(ROOT / "scripts" / "face_pipeline.py"),
+                      "--max-new", os.environ.get("FACE_MAX_NEW", "30"),
+                      "--max-seconds", os.environ.get("FACE_MAX_SECONDS", "240"))
+            if fp.returncode == 0:
+                face_files = ["data/players/faces.json", "data/players/face_cache.json",
+                               "data/players/faces_residue.json"]
+                entry["faces"] = (fp.stdout or "").strip().splitlines()[-1:]
+            else:
+                entry["faces"] = "failed: " + (fp.stderr or fp.stdout or "")[-200:]
+        except Exception as exc:  # noqa: BLE001
+            entry["faces"] = "failed: " + str(exc)[:200]
         # صور التشكيلة: لو التشكيلة اتغيرت لازم صور اللاعبين الجدد تتجاب أوتوماتيك، وإلا هيقعدوا initials.
         ph_files = []
         try:
@@ -506,7 +521,7 @@ def finish(entry, push, dry):
                 entry["fixtures"] = "failed: " + (fx.stderr or fx.stdout or "")[-200:]
         except Exception as exc:  # noqa: BLE001
             entry["fixtures"] = "failed: " + str(exc)[:200]
-        files = ["data/retrain_log.json"] + sim_files + led_files + tw_file + ph_files + aw_files + awp_files + fx_files + (["data/team_state.csv", "data/team_state_meta.json"] if (entry.get("domestic_state") or {}).get("status") == "updated" else []) + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
+        files = ["data/retrain_log.json"] + sim_files + led_files + tw_file + face_files + ph_files + aw_files + awp_files + fx_files + (["data/team_state.csv", "data/team_state_meta.json"] if (entry.get("domestic_state") or {}).get("status") == "updated" else []) + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
         run("git", "add", *files)
         msg = "Retrain: %s (%s matches)%s" % (entry["decision"], entry.get("n_matches", "-"), "" if entry["decision"] == "swapped" else "")
         c = run("git", "commit", "-m", msg)
