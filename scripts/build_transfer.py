@@ -235,6 +235,13 @@ def main():
            "features": ["minutes", "contract", "age", "depth"],
            "weights": W, "players": players}
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    # لقطة append-only في كل بناء: الأرقام بتتحفظ بتاريخها وبنسخة الموديل
+    try:
+        import snapshot_transfer
+        snapshot_transfer.main()
+    except Exception as exc:      # اللقطة مش بتوقف بناء الصفحة
+        print("snapshot failed:", exc)
     print("players", len(players))
     top = sorted(players, key=lambda p: -p["p_leave"])[:5]
     for p in top:
