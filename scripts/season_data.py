@@ -40,7 +40,7 @@ CACHE_FILE = os.path.join(ROOT, "data", "players", "season_matches.json")
 SUMMARY_DIR = "/tmp/season_cache"
 TABLES = os.path.join(ROOT, "data", "tables.json")
 
-W_GOAL, W_ASSIST, W_WIN, W_DRAW, W_CS, W_SAVE = 2.0, 1.5, 1.0, 0.5, 2.0, 0.25
+W_GOAL, W_ASSIST, W_WIN, W_DRAW, W_CS, W_SAVE = 2.0, 1.5, 1.0, 0.5, 2.0, 0.10
 SLOTS = [("GK", 1), ("DF", 4), ("MF", 3), ("FW", 3)]
 FORMATION = "4-3-3"
 

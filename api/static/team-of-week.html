@@ -152,6 +152,8 @@
   .mdlab b{color:#e8f5ee;font-size:13.5px;font-weight:800}
   .mdlab span{white-space:nowrap}
   #view-wk,#view-md{display:contents}
+  .sc3.two{grid-template-columns:repeat(2,1fr)}
+  body{padding-bottom:calc(104px + env(safe-area-inset-bottom)) !important}
   .off{display:none !important}
 </style>
 </head>
@@ -223,6 +225,7 @@
     <div class="lgchips" id="mdchips"></div>
     <div class="box pitchbox">
       <div class="mdlab" id="mdlab"></div>
+      <div class="sc3 two" id="mdmeta" style="margin:0 0 10px"></div>
       <div class="pitch" id="mdpitch">
       <svg viewBox="0 0 100 132" preserveAspectRatio="none" aria-hidden="true">
         <g fill="none" stroke="rgba(255,255,255,.14)" stroke-width=".6">
@@ -267,6 +270,11 @@ const CLUB = {
 const ring = t => CLUB[t] || "#2c443b";
 const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const surname = n => n.split(/\s+/).filter(Boolean).slice(-1)[0];
+const MON = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const arNum = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const arDay = iso => { const b = String(iso || "").split("-"); return b.length === 3 ? arNum(Number(b[2])) + " " + MON[Number(b[1]) - 1] : ""; };
+const arRange = (a, b) => '<span dir="rtl">' + arDay(a) + ' — ' + arDay(b) + '</span>';
+
 
 // ترتيب الصفوف على الملعب: الهجوم فوق، الحارس لوحده تحت.
 const ROWS = [
@@ -293,9 +301,8 @@ function statCells(p, g) {
 
   const w = d.window || {};
   $("meta").innerHTML = '<div class="bh"><h2>' + esc(d.formation || "4-3-3") + '</h2>'
-    + '<span class="win">' + num(w.from || "") + ' — ' + num(w.to || "") + '</span></div>'
-    + '<div class="sc3"><div><b>' + num(d.matches_counted || 0) + '</b><span>ماتش</span></div>'
-    + '<div><b>' + num(d.players_considered || 0) + '</b><span>لاعب أساسي</span></div>'
+    + '<span class="win">' + arRange(w.from, w.to) + '</span></div>'
+    + '<div class="sc3 two"><div><b>' + num(d.matches_counted || 0) + '</b><span>ماتش</span></div>'
     + '<div><b>' + num((d.xi || []).length) + '</b><span>في التشكيلة</span></div></div>';
 
   const bySlot = {};
@@ -412,8 +419,10 @@ function statCells(p, g) {
               {slot:"DF",y:63,xs:[17,39,61,83]},{slot:"GK",y:88,xs:[50]}];
   var DATA = null, FACES = {}, cur = null;
 
-  function day(x){ var b = String(x||"").split("-"); return Number(b[2]) + " " + MN[Number(b[1])-1]; }
-  function range(a,b){ return day(a) + " — " + day(b); }
+  var MON = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var arNum = function(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+  var arDay = function(iso){ var b = String(iso||"").split("-"); return b.length === 3 ? arNum(Number(b[2])) + " " + MON[Number(b[1])-1] : ""; };
+  var arRange = function(a,b){ return '<span dir="rtl">' + arDay(a) + " — " + arDay(b) + '</span>'; };
 
   function statCells(p){
     return p.slot === "GK"
@@ -444,8 +453,9 @@ function statCells(p, g) {
     });
     $("mdpitch").querySelectorAll(".pl").forEach(function(b){ b.remove(); });
     $("mdpitch").insertAdjacentHTML("beforeend", h);
-    $("mdlab").innerHTML = '<b>الجولة · ' + esc(L.name_ar) + '</b><span>' + range(cur.from, cur.to) + '</span>'
-      + '<span>' + cur.matches + ' ماتش</span>';
+    $("mdlab").innerHTML = '<b>الجولة · ' + esc(L.name_ar) + '</b><span>' + arRange(cur.from, cur.to) + '</span>';
+    $("mdmeta").innerHTML = '<div><b><span class="num">' + arNum(cur.matches) + '</span></b><span>ماتش</span></div>'
+      + '<div><b><span class="num">' + arNum(xi.length) + '</span></b><span>في التشكيلة</span></div>';
     $("mdwin").textContent = L.name_ar;
 
     var show = function(name){

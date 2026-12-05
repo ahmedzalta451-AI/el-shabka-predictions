@@ -3,7 +3,7 @@
 
 Measure, one line, printed on the page (same measure for all three tiers):
     نقطة لكل ماتش بدأ فيه + ٠.٥ لو دخل بديل + ٢ لكل هدف + ١.٥ لكل صناعة + نقطة للفوز + ٠.٥ للتعادل
-    + ٢ للشبكة النظيفة للمدافع والحارس اللي بدأ + ٠.٢٥ لكل تصدية للحارس
+    + ٢ للشبكة النظيفة للمدافع والحارس اللي بدأ + ٠.١ لكل تصدية للحارس
 
 Threshold: he has to have started at least half of his club's matches in the window (a round, a month, the
 season so far). Matchdays are date windows, never numbered rounds - ESPN publishes no round numbers and La
@@ -22,7 +22,7 @@ import season_data as sd  # noqa: E402
 
 OUT = os.path.join(sd.ROOT, "data", "players", "player_awards.json")
 MEASURE = ("نقطة لكل ماتش بدأ فيه + ٠.٥ لو دخل بديل + ٢ لكل هدف + ١.٥ لكل صناعة + نقطة لفوز الفريق "
-           "+ ٠.٥ للتعادل + ٢ للشبكة النظيفة للمدافع والحارس + ٠.٢٥ لكل تصدية للحارس")
+           "+ ٠.٥ للتعادل + ٢ للشبكة النظيفة للمدافع والحارس + ٠.١ لكل تصدية للحارس")
 CONDITION = "شرط الاختيار: بدأ نص ماتشات فريقه في الفترة على الأقل"
 NOTE = ("ده اختيارنا إحنا من أرقام الماتشات، مش جائزة رسمية من الدوري، ومش تقييم الموسم اللي في صفحة اللاعب")
 MN = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
