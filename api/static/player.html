@@ -35,6 +35,12 @@
   td.season{direction:ltr}
   .src{color:#5d7269;font-size:11px;line-height:1.8;margin:14px 4px 0;text-align:center}
   .empty{text-align:center;color:var(--muted);padding:30px 0}
+
+@media (min-width:768px){
+  h2{text-align:center}
+  #tbl{max-width:700px;margin:14px auto;width:100%}
+  .bars{max-width:700px;margin-inline:auto}
+}
 </style>
 </head>
 <body>
@@ -70,7 +76,7 @@ const pid = (location.pathname.split("/").pop() || "").replace(/\D/g,"");
       + '<div><strong>' + last.rating.toFixed(1) + '</strong><small>تقييمنا</small></div>';
     $("cardlink").href = "/api/player-card/" + pid + ".png";
     const max = Math.max(...d.seasons.map(s => s.rating), 1);
-    $("bars").innerHTML = d.seasons.map(s =>
+    $("bars").innerHTML = d.seasons.slice().reverse().map(s =>
       '<div class="bar" style="height:' + Math.max(3, Math.round(s.rating/max*88)) + '%" title="' + seasonLabel(s.season) + ': ' + s.rating + '"><span>' + seasonLabel(s.season).slice(2) + '</span></div>').join("");
     $("tbl").innerHTML = '<tr><th>الموسم</th><th>فريقه</th><th>ماتشات</th><th>أهداف</th><th>صناعة</th><th>دقايق</th><th>تقييمنا</th><th>ترتيبه في الدوري</th></tr>'
       + d.seasons.slice().reverse().map(s => '<tr><td class="season num">' + seasonLabel(s.season) + '</td><td>' + esc(s.club) + '</td><td>' + s.apps + '</td><td>' + s.goals + '</td><td>' + s.assists + '</td><td>' + s.mins + '</td><td>' + s.rating.toFixed(1) + '</td><td>' + s.rank + '</td></tr>').join("");

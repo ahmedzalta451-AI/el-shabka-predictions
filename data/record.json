@@ -1069,6 +1069,1326 @@
    "hit": null,
    "kickoff_utc": "2026-12-14T20:00:00Z",
    "verified": true
+  },
+  {
+   "date": "2026-12-05",
+   "time": "16:30",
+   "competition": "الدوري الألماني (بوندسليغا)",
+   "home": "Augsburg",
+   "away": "FC Koln",
+   "p": [
+    0.5274,
+    0.2572,
+    0.2154
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T14:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "16:30",
+   "competition": "الدوري الألماني (بوندسليغا)",
+   "home": "Freiburg",
+   "away": "Hoffenheim",
+   "p": [
+    0.5316,
+    0.2544,
+    0.214
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T14:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "16:30",
+   "competition": "الدوري الألماني (بوندسليغا)",
+   "home": "Leverkusen",
+   "away": "M'gladbach",
+   "p": [
+    0.7243,
+    0.1746,
+    0.1011
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T14:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "16:30",
+   "competition": "الدوري الألماني (بوندسليغا)",
+   "home": "RB Leipzig",
+   "away": "Mainz",
+   "p": [
+    0.7038,
+    0.1844,
+    0.1118
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T14:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "16:30",
+   "competition": "الدوري الألماني (بوندسليغا)",
+   "home": "Union Berlin",
+   "away": "Hamburg",
+   "p": [
+    0.3815,
+    0.2772,
+    0.3413
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T14:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "19:30",
+   "competition": "الدوري الألماني (بوندسليغا)",
+   "home": "Ein Frankfurt",
+   "away": "Werder Bremen",
+   "p": [
+    0.4799,
+    0.2689,
+    0.2512
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T17:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "16:30",
+   "competition": "الدوري الألماني (بوندسليغا)",
+   "home": "Schalke 04",
+   "away": "Dortmund",
+   "p": [
+    0.1102,
+    0.2148,
+    0.675
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T14:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "18:30",
+   "competition": "الدوري الألماني (بوندسليغا)",
+   "home": "Elversberg",
+   "away": "Stuttgart",
+   "p": [
+    0.2654,
+    0.2545,
+    0.4802
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T16:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "14:30",
+   "competition": "دوري البطولة الإنجليزي (تشامبيونشيب)",
+   "home": "Bolton",
+   "away": "Blackburn",
+   "p": [
+    0.4266,
+    0.2777,
+    0.2957
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T12:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "14:30",
+   "competition": "دوري البطولة الإنجليزي (تشامبيونشيب)",
+   "home": "Bristol City",
+   "away": "Swansea",
+   "p": [
+    0.3062,
+    0.2578,
+    0.436
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T12:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "14:30",
+   "competition": "دوري البطولة الإنجليزي (تشامبيونشيب)",
+   "home": "Middlesbrough",
+   "away": "Derby",
+   "p": [
+    0.6585,
+    0.2149,
+    0.1266
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T12:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "14:30",
+   "competition": "دوري البطولة الإنجليزي (تشامبيونشيب)",
+   "home": "Watford",
+   "away": "Millwall",
+   "p": [
+    0.3062,
+    0.2804,
+    0.4133
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T12:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "17:00",
+   "competition": "دوري البطولة الإنجليزي (تشامبيونشيب)",
+   "home": "Cardiff",
+   "away": "Lincoln",
+   "p": [
+    0.3684,
+    0.2806,
+    0.3511
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "17:00",
+   "competition": "دوري البطولة الإنجليزي (تشامبيونشيب)",
+   "home": "Charlton",
+   "away": "Birmingham",
+   "p": [
+    0.3039,
+    0.2755,
+    0.4207
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "17:00",
+   "competition": "دوري البطولة الإنجليزي (تشامبيونشيب)",
+   "home": "Norwich",
+   "away": "Wrexham",
+   "p": [
+    0.4756,
+    0.2767,
+    0.2477
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "17:00",
+   "competition": "دوري البطولة الإنجليزي (تشامبيونشيب)",
+   "home": "Portsmouth",
+   "away": "West Brom",
+   "p": [
+    0.3586,
+    0.2779,
+    0.3636
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "17:00",
+   "competition": "دوري البطولة الإنجليزي (تشامبيونشيب)",
+   "home": "Stoke",
+   "away": "QPR",
+   "p": [
+    0.4094,
+    0.2972,
+    0.2934
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "17:00",
+   "competition": "دوري البطولة الإنجليزي (تشامبيونشيب)",
+   "home": "Wolves",
+   "away": "Southampton",
+   "p": [
+    0.3397,
+    0.2784,
+    0.3819
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "14:00",
+   "competition": "دوري البطولة الإنجليزي (تشامبيونشيب)",
+   "home": "Burnley",
+   "away": "Preston",
+   "p": [
+    0.4645,
+    0.2747,
+    0.2608
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T12:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "18:15",
+   "competition": "الدوري الفرنسي (ليغ 1)",
+   "home": "Lille",
+   "away": "Auxerre",
+   "p": [
+    0.653,
+    0.2028,
+    0.1442
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T16:15:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "21:45",
+   "competition": "الدوري الفرنسي (ليغ 1)",
+   "home": "Lens",
+   "away": "Le Havre",
+   "p": [
+    0.7831,
+    0.1393,
+    0.0776
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T19:45:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "21:45",
+   "competition": "الدوري الفرنسي (ليغ 1)",
+   "home": "Monaco",
+   "away": "Angers",
+   "p": [
+    0.7564,
+    0.1566,
+    0.0869
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T19:45:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "21:45",
+   "competition": "الدوري الفرنسي (ليغ 1)",
+   "home": "Paris FC",
+   "away": "Le Mans",
+   "p": [
+    0.5672,
+    0.243,
+    0.1898
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T19:45:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "21:45",
+   "competition": "الدوري الفرنسي (ليغ 1)",
+   "home": "Strasbourg",
+   "away": "Lorient",
+   "p": [
+    0.4871,
+    0.2554,
+    0.2575
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T19:45:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "16:00",
+   "competition": "الدوري الفرنسي (ليغ 1)",
+   "home": "Troyes",
+   "away": "Lyon",
+   "p": [
+    0.1785,
+    0.2521,
+    0.5694
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T14:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "18:15",
+   "competition": "الدوري الفرنسي (ليغ 1)",
+   "home": "Rennes",
+   "away": "Brest",
+   "p": [
+    0.4647,
+    0.2605,
+    0.2748
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T16:15:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "21:45",
+   "competition": "الدوري الفرنسي (ليغ 1)",
+   "home": "Marseille",
+   "away": "Nice",
+   "p": [
+    0.5376,
+    0.2397,
+    0.2227
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T19:45:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "15:00",
+   "competition": "الدوري اليوناني",
+   "home": "Kalamata",
+   "away": "Levadeiakos",
+   "p": [
+    0.3896,
+    0.2893,
+    0.321
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T13:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "16:00",
+   "competition": "الدوري اليوناني",
+   "home": "Asteras Tripolis",
+   "away": "Kifisia",
+   "p": [
+    0.3925,
+    0.2823,
+    0.3253
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T14:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "17:30",
+   "competition": "الدوري اليوناني",
+   "home": "Panathinaikos",
+   "away": "Aris",
+   "p": [
+    0.6472,
+    0.2179,
+    0.1348
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T15:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "18:00",
+   "competition": "الدوري اليوناني",
+   "home": "OFI Crete",
+   "away": "Iraklis",
+   "p": [
+    0.4333,
+    0.2827,
+    0.284
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T16:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "19:30",
+   "competition": "الدوري اليوناني",
+   "home": "PAOK",
+   "away": "Volos NFC",
+   "p": [
+    0.8518,
+    0.1067,
+    0.0415
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T17:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-07",
+   "time": "19:00",
+   "competition": "الدوري اليوناني",
+   "home": "Panetolikos",
+   "away": "Atromitos",
+   "p": [
+    0.3122,
+    0.294,
+    0.3938
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-07T17:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "16:00",
+   "competition": "الدوري الإيطالي (سيري آ)",
+   "home": "Monza",
+   "away": "Como",
+   "p": [
+    0.0884,
+    0.2278,
+    0.6838
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T14:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "19:00",
+   "competition": "الدوري الإيطالي (سيري آ)",
+   "home": "Frosinone",
+   "away": "Inter",
+   "p": [
+    0.1355,
+    0.2288,
+    0.6356
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T17:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "21:45",
+   "competition": "الدوري الإيطالي (سيري آ)",
+   "home": "Napoli",
+   "away": "Lecce",
+   "p": [
+    0.7297,
+    0.1782,
+    0.0921
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T19:45:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "13:30",
+   "competition": "الدوري الإيطالي (سيري آ)",
+   "home": "Genoa",
+   "away": "Torino",
+   "p": [
+    0.4209,
+    0.2963,
+    0.2828
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T11:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "16:00",
+   "competition": "الدوري الإيطالي (سيري آ)",
+   "home": "Lazio",
+   "away": "Atalanta",
+   "p": [
+    0.5484,
+    0.2521,
+    0.1995
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T14:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "19:00",
+   "competition": "الدوري الإيطالي (سيري آ)",
+   "home": "Juventus",
+   "away": "Udinese",
+   "p": [
+    0.631,
+    0.2281,
+    0.1408
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T17:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "21:45",
+   "competition": "الدوري الإيطالي (سيري آ)",
+   "home": "Milan",
+   "away": "Parma",
+   "p": [
+    0.7265,
+    0.1815,
+    0.092
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T19:45:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-07",
+   "time": "19:30",
+   "competition": "الدوري الإيطالي (سيري آ)",
+   "home": "Venezia",
+   "away": "Sassuolo",
+   "p": [
+    0.3288,
+    0.3011,
+    0.3701
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-07T17:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-07",
+   "time": "21:45",
+   "competition": "الدوري الإيطالي (سيري آ)",
+   "home": "Fiorentina",
+   "away": "Cagliari",
+   "p": [
+    0.4469,
+    0.2857,
+    0.2673
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-07T19:45:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "17:30",
+   "competition": "الدوري الهولندي",
+   "home": "Willem II",
+   "away": "Feyenoord",
+   "p": [
+    0.0657,
+    0.1857,
+    0.7486
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "19:45",
+   "competition": "الدوري الهولندي",
+   "home": "Sparta Rotterdam",
+   "away": "Nijmegen",
+   "p": [
+    0.3081,
+    0.2622,
+    0.4297
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T17:45:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "21:00",
+   "competition": "الدوري الهولندي",
+   "home": "AZ Alkmaar",
+   "away": "PSV Eindhoven",
+   "p": [
+    0.1843,
+    0.2051,
+    0.6107
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T19:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "22:00",
+   "competition": "الدوري الهولندي",
+   "home": "For Sittard",
+   "away": "Zwolle",
+   "p": [
+    0.4278,
+    0.2913,
+    0.2809
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T20:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "13:15",
+   "competition": "الدوري الهولندي",
+   "home": "Heerenveen",
+   "away": "Cambuur",
+   "p": [
+    0.6637,
+    0.2076,
+    0.1286
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T11:15:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "15:30",
+   "competition": "الدوري الهولندي",
+   "home": "Ajax",
+   "away": "Utrecht",
+   "p": [
+    0.6529,
+    0.198,
+    0.1491
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T13:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "15:30",
+   "competition": "الدوري الهولندي",
+   "home": "Go Ahead Eagles",
+   "away": "Twente",
+   "p": [
+    0.1549,
+    0.2278,
+    0.6173
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T13:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "17:45",
+   "competition": "الدوري الهولندي",
+   "home": "Den Haag",
+   "away": "Excelsior",
+   "p": [
+    0.4658,
+    0.2699,
+    0.2643
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T15:45:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "17:30",
+   "competition": "الدوري البرتغالي",
+   "home": "Nacional",
+   "away": "Benfica",
+   "p": [
+    0.0714,
+    0.2041,
+    0.7245
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T15:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "20:00",
+   "competition": "الدوري البرتغالي",
+   "home": "Santa Clara",
+   "away": "Porto",
+   "p": [
+    0.1271,
+    0.2128,
+    0.6601
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T18:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "22:30",
+   "competition": "الدوري البرتغالي",
+   "home": "Sp Braga",
+   "away": "Arouca",
+   "p": [
+    0.5424,
+    0.2567,
+    0.2009
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T20:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "17:30",
+   "competition": "الدوري البرتغالي",
+   "home": "Estrela",
+   "away": "Gil Vicente",
+   "p": [
+    0.2533,
+    0.2646,
+    0.482
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T15:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "17:30",
+   "competition": "الدوري البرتغالي",
+   "home": "Rio Ave",
+   "away": "Casa Pia",
+   "p": [
+    0.3894,
+    0.2926,
+    0.318
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T15:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "20:00",
+   "competition": "الدوري البرتغالي",
+   "home": "Estoril",
+   "away": "Guimaraes",
+   "p": [
+    0.2986,
+    0.2709,
+    0.4304
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T18:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "22:30",
+   "competition": "الدوري البرتغالي",
+   "home": "Famalicao",
+   "away": "Academico Viseu",
+   "p": [
+    0.4602,
+    0.2692,
+    0.2706
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T20:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-07",
+   "time": "22:15",
+   "competition": "الدوري البرتغالي",
+   "home": "Alverca",
+   "away": "Moreirense",
+   "p": [
+    0.4701,
+    0.2744,
+    0.2555
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-07T20:15:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "12:30",
+   "competition": "الدوري التركي",
+   "home": "Konyaspor",
+   "away": "Gaziantep",
+   "p": [
+    0.542,
+    0.2499,
+    0.2081
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T10:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "15:00",
+   "competition": "الدوري التركي",
+   "home": "Amedspor",
+   "away": "Alanyaspor",
+   "p": [
+    0.6144,
+    0.2199,
+    0.1657
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T13:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "18:00",
+   "competition": "الدوري التركي",
+   "home": "Buyuksehyr",
+   "away": "Fenerbahce",
+   "p": [
+    0.346,
+    0.2312,
+    0.4229
+   ],
+   "pick": "A",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-05T16:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "12:30",
+   "competition": "الدوري التركي",
+   "home": "Erzurumspor",
+   "away": "Kocaelispor",
+   "p": [
+    0.368,
+    0.2726,
+    0.3593
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T10:30:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "15:00",
+   "competition": "الدوري التركي",
+   "home": "Besiktas",
+   "away": "Samsunspor",
+   "p": [
+    0.6966,
+    0.1857,
+    0.1177
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T13:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "15:00",
+   "competition": "الدوري التركي",
+   "home": "Genclerbirligi",
+   "away": "Eyupspor",
+   "p": [
+    0.5998,
+    0.2345,
+    0.1656
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T13:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "18:00",
+   "competition": "الدوري التركي",
+   "home": "Trabzonspor",
+   "away": "Corum",
+   "p": [
+    0.7406,
+    0.1664,
+    0.0931
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-06T16:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
+  },
+  {
+   "date": "2026-12-07",
+   "time": "19:00",
+   "competition": "الدوري التركي",
+   "home": "Kasimpasa",
+   "away": "Goztep",
+   "p": [
+    0.4263,
+    0.2707,
+    0.303
+   ],
+   "pick": "H",
+   "recorded_at": "2026-12-05",
+   "result": null,
+   "hit": null,
+   "kickoff_utc": "2026-12-07T17:00:00Z",
+   "verified": false,
+   "model": "v1",
+   "source": "football-data.co.uk fixtures"
   }
  ],
  "model_changes": [
