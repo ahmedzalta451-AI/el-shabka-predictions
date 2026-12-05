@@ -209,7 +209,12 @@ def main():
         COMMONS_DOWN[0] = True
     tp.MAX_CANDIDATES = 3
     names = wanted()
-    todo = [n for n in names if n not in idx]
+    if "--only-misses" in sys.argv:
+        todo = [n for n in names if not idx.get(n)]
+        if limit:
+            todo = todo[:limit]
+        print("retrying %d names that came back empty" % len(todo), flush=True)
+    todo = [n for n in names if n not in idx] if "--only-misses" not in sys.argv else todo
     if limit:
         todo = todo[:limit]
     print("names=%d have=%d todo=%d" % (len(names), len(names) - len(todo), len(todo)), flush=True)
