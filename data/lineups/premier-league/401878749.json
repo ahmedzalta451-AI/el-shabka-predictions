@@ -1,0 +1,597 @@
+{
+ "schema": 1,
+ "event_id": "401878749",
+ "competition": "الدوري الإنجليزي",
+ "competition_slug": "premier-league",
+ "espn_comp": "eng.1",
+ "home": "Tottenham",
+ "away": "Fulham",
+ "espn_home": "Tottenham Hotspur",
+ "espn_away": "Fulham",
+ "kickoff_utc": "2026-12-03T20:00:00Z",
+ "espn_kickoff_utc": "2026-12-03T20:00Z",
+ "captures": [
+  {
+   "fetched_at": "2026-12-05T00:31:46Z",
+   "type": "post_late",
+   "status": "STATUS_FULL_TIME",
+   "minutes_to_kickoff": -1711.8,
+   "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878749",
+   "lineups_present": true,
+   "lineup_hash": "129fe8f86e7a",
+   "injuries": {
+    "summary_has_injuries_field": false,
+    "entries": 0
+   },
+   "teams": {
+    "home": {
+     "team": "Tottenham Hotspur",
+     "espn_team_id": "367",
+     "formation": "4-3-3",
+     "starters": [
+      {
+       "id": "324393",
+       "name": "Antonín Kinsky",
+       "jersey": "31",
+       "pos": "G",
+       "place": "1"
+      },
+      {
+       "id": "296512",
+       "name": "Micky van de Ven",
+       "jersey": "37",
+       "pos": "CD-L",
+       "place": "6"
+      },
+      {
+       "id": "282583",
+       "name": "Jan Paul van Hecke",
+       "jersey": "6",
+       "pos": "CD-R",
+       "place": "5"
+      },
+      {
+       "id": "290076",
+       "name": "Destiny Udogie",
+       "jersey": "13",
+       "pos": "LB",
+       "place": "3"
+      },
+      {
+       "id": "328050",
+       "name": "Archie Gray",
+       "jersey": "14",
+       "pos": "RB",
+       "place": "2"
+      },
+      {
+       "id": "346820",
+       "name": "Mateus Fernandes",
+       "jersey": "18",
+       "pos": "CM",
+       "place": "4"
+      },
+      {
+       "id": "266696",
+       "name": "Conor Gallagher",
+       "jersey": "8",
+       "pos": "LM",
+       "place": "8"
+      },
+      {
+       "id": "261047",
+       "name": "Sandro Tonali",
+       "jersey": "16",
+       "pos": "RM",
+       "place": "7"
+      },
+      {
+       "id": "303745",
+       "name": "Omar Marmoush",
+       "jersey": "22",
+       "pos": "F",
+       "place": "9"
+      },
+      {
+       "id": "395939",
+       "name": "Luca Williams-Barnett",
+       "jersey": "68",
+       "pos": "LF",
+       "place": "11"
+      },
+      {
+       "id": "268533",
+       "name": "Pedro Porro",
+       "jersey": "23",
+       "pos": "RF",
+       "place": "10"
+      }
+     ],
+     "bench": [
+      {
+       "id": "126703",
+       "name": "Martin Dúbravka",
+       "jersey": "39",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "233945",
+       "name": "Marcos Senesi",
+       "jersey": "5",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Jan Paul van Hecke"
+      },
+      {
+       "id": "231198",
+       "name": "Tosin Adarabioyo",
+       "jersey": "4",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "194115",
+       "name": "Dominic Solanke",
+       "jersey": "19",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "272695",
+       "name": "Dejan Kulusevski",
+       "jersey": "21",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Omar Marmoush"
+      },
+      {
+       "id": "266599",
+       "name": "Mohammed Kudus",
+       "jersey": "20",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Pedro Porro"
+      },
+      {
+       "id": "215772",
+       "name": "Rodrigo Bentancur",
+       "jersey": "30",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "104943",
+       "name": "Andy Robertson",
+       "jersey": "3",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Destiny Udogie"
+      },
+      {
+       "id": "356379",
+       "name": "Lucas Bergvall",
+       "jersey": "15",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Conor Gallagher"
+      }
+     ]
+    },
+    "away": {
+     "team": "Fulham",
+     "espn_team_id": "370",
+     "formation": "4-2-3-1",
+     "starters": [
+      {
+       "id": "153765",
+       "name": "Bernd Leno",
+       "jersey": "1",
+       "pos": "G",
+       "place": "1"
+      },
+      {
+       "id": "263110",
+       "name": "Calvin Bassey",
+       "jersey": "3",
+       "pos": "CD-L",
+       "place": "6"
+      },
+      {
+       "id": "313230",
+       "name": "David Affengruber",
+       "jersey": "22",
+       "pos": "CD-R",
+       "place": "5"
+      },
+      {
+       "id": "222396",
+       "name": "Antonee Robinson",
+       "jersey": "33",
+       "pos": "LB",
+       "place": "3"
+      },
+      {
+       "id": "190974",
+       "name": "Kenny Tete",
+       "jersey": "2",
+       "pos": "RB",
+       "place": "2"
+      },
+      {
+       "id": "409541",
+       "name": "Josh King",
+       "jersey": "24",
+       "pos": "AM",
+       "place": "10"
+      },
+      {
+       "id": "324164",
+       "name": "Shea Charles",
+       "jersey": "19",
+       "pos": "LM",
+       "place": "4"
+      },
+      {
+       "id": "218998",
+       "name": "Sander Berge",
+       "jersey": "16",
+       "pos": "RM",
+       "place": "8"
+      },
+      {
+       "id": "301525",
+       "name": "Rodrigo Muniz",
+       "jersey": "9",
+       "pos": "F",
+       "place": "9"
+      },
+      {
+       "id": "175063",
+       "name": "Alex Iwobi",
+       "jersey": "17",
+       "pos": "AM-L",
+       "place": "11"
+      },
+      {
+       "id": "241328",
+       "name": "Ryan Sessegnon",
+       "jersey": "30",
+       "pos": "AM-R",
+       "place": "7"
+      }
+     ],
+     "bench": [
+      {
+       "id": "197163",
+       "name": "Timothy Castagne",
+       "jersey": "21",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "87297",
+       "name": "Gonzalo García",
+       "jersey": "7",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Rodrigo Muniz"
+      },
+      {
+       "id": "379392",
+       "name": "Dino Kaiser",
+       "jersey": "37",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "364812",
+       "name": "Manuel Ángel",
+       "jersey": "20",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "140033",
+       "name": "Tom Cairney",
+       "jersey": "10",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Ryan Sessegnon"
+      },
+      {
+       "id": "392697",
+       "name": "Macauley Zepa",
+       "jersey": "35",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "252031",
+       "name": "Jorge Cuenca",
+       "jersey": "4",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "336460",
+       "name": "Hugo Larsson",
+       "jersey": "15",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Josh King"
+      },
+      {
+       "id": "12172",
+       "name": "César Palacios",
+       "jersey": "8",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Alex Iwobi"
+      }
+     ]
+    }
+   },
+   "key_events": [
+    {
+     "id": "56021644",
+     "type": "kickoff",
+     "text": "First Half begins.",
+     "clock": "",
+     "period": 1,
+     "team": null,
+     "scoring": false,
+     "wallclock": "2026-12-03T20:00:17Z"
+    },
+    {
+     "id": "56022036",
+     "type": "start-delay",
+     "text": "Delay in match (Tottenham Hotspur).",
+     "clock": "6'",
+     "period": 1,
+     "team": "Tottenham Hotspur",
+     "scoring": false,
+     "wallclock": "2026-12-03T20:05:50Z"
+    },
+    {
+     "id": "56022037",
+     "type": "start-delay",
+     "text": null,
+     "clock": "6'",
+     "period": 1,
+     "team": "Fulham",
+     "scoring": false,
+     "wallclock": "2026-12-03T20:05:50Z"
+    },
+    {
+     "id": "56022038",
+     "type": "end-delay",
+     "text": "Delay over. They are ready to continue.",
+     "clock": "6'",
+     "period": 1,
+     "team": "Tottenham Hotspur",
+     "scoring": false,
+     "wallclock": "2026-12-03T20:05:53Z"
+    },
+    {
+     "id": "56022039",
+     "type": "end-delay",
+     "text": null,
+     "clock": "6'",
+     "period": 1,
+     "team": "Fulham",
+     "scoring": false,
+     "wallclock": "2026-12-03T20:05:54Z"
+    },
+    {
+     "id": "56022409",
+     "type": "yellow-card",
+     "text": "Jan Paul van Hecke (Tottenham Hotspur) is shown the yellow card for a bad foul.",
+     "clock": "10'",
+     "period": 1,
+     "team": "Tottenham Hotspur",
+     "scoring": false,
+     "wallclock": "2026-12-03T20:09:58Z"
+    },
+    {
+     "id": "56023191",
+     "type": "goal",
+     "text": "Goal! Tottenham Hotspur 0, Fulham 1. Rodrigo Muniz (Fulham) right footed shot from the centre of the box to the centre of the goal. Assisted by Antonee Robinson.",
+     "clock": "21'",
+     "period": 1,
+     "team": "Fulham",
+     "scoring": true,
+     "wallclock": "2026-12-03T20:20:34Z"
+    },
+    {
+     "id": "56024092",
+     "type": "yellow-card",
+     "text": "David Affengruber (Fulham) is shown the yellow card for a bad foul.",
+     "clock": "32'",
+     "period": 1,
+     "team": "Fulham",
+     "scoring": false,
+     "wallclock": "2026-12-03T20:31:28Z"
+    },
+    {
+     "id": "56025072",
+     "type": "halftime",
+     "text": null,
+     "clock": "45'+2'",
+     "period": 1,
+     "team": null,
+     "scoring": false,
+     "wallclock": "2026-12-03T20:47:18Z"
+    },
+    {
+     "id": "56025242",
+     "type": "substitution",
+     "text": "Substitution, Tottenham Hotspur. Marcos Senesi replaces Jan Paul van Hecke.",
+     "clock": "45'",
+     "period": 2,
+     "team": "Tottenham Hotspur",
+     "scoring": false,
+     "wallclock": "2026-12-03T21:02:45Z"
+    },
+    {
+     "id": "56025245",
+     "type": "substitution",
+     "text": "Substitution, Tottenham Hotspur. Lucas Bergvall replaces Conor Gallagher.",
+     "clock": "45'",
+     "period": 2,
+     "team": "Tottenham Hotspur",
+     "scoring": false,
+     "wallclock": "2026-12-03T21:02:45Z"
+    },
+    {
+     "id": "56025246",
+     "type": "substitution",
+     "text": "Substitution, Tottenham Hotspur. Mohammed Kudus replaces Pedro Porro.",
+     "clock": "45'",
+     "period": 2,
+     "team": "Tottenham Hotspur",
+     "scoring": false,
+     "wallclock": "2026-12-03T21:02:45Z"
+    },
+    {
+     "id": "56025244",
+     "type": "start-2nd-half",
+     "text": "Second Half begins Tottenham Hotspur 0, Fulham 1.",
+     "clock": "45'",
+     "period": 2,
+     "team": null,
+     "scoring": false,
+     "wallclock": "2026-12-03T21:03:23Z"
+    },
+    {
+     "id": "56026327",
+     "type": "goal",
+     "text": "Goal! Tottenham Hotspur 1, Fulham 1. Lucas Bergvall (Tottenham Hotspur) right footed shot from outside the box to the bottom right corner. Assisted by Omar Marmoush.",
+     "clock": "60'",
+     "period": 2,
+     "team": "Tottenham Hotspur",
+     "scoring": true,
+     "wallclock": "2026-12-03T21:17:59Z"
+    },
+    {
+     "id": "56026530",
+     "type": "substitution",
+     "text": "Substitution, Fulham. César Palacios replaces Alex Iwobi.",
+     "clock": "64'",
+     "period": 2,
+     "team": "Fulham",
+     "scoring": false,
+     "wallclock": "2026-12-03T21:21:28Z"
+    },
+    {
+     "id": "56027088",
+     "type": "substitution",
+     "text": "Substitution, Fulham. Hugo Larsson replaces Josh King.",
+     "clock": "71'",
+     "period": 2,
+     "team": "Fulham",
+     "scoring": false,
+     "wallclock": "2026-12-03T21:29:11Z"
+    },
+    {
+     "id": "56027143",
+     "type": "substitution",
+     "text": "Substitution, Fulham. Gonzalo García replaces Rodrigo Muniz.",
+     "clock": "71'",
+     "period": 2,
+     "team": "Fulham",
+     "scoring": false,
+     "wallclock": "2026-12-03T21:29:24Z"
+    },
+    {
+     "id": "56027202",
+     "type": "substitution",
+     "text": "Substitution, Tottenham Hotspur. Andy Robertson replaces Destiny Udogie.",
+     "clock": "73'",
+     "period": 2,
+     "team": "Tottenham Hotspur",
+     "scoring": false,
+     "wallclock": "2026-12-03T21:31:04Z"
+    },
+    {
+     "id": "56028156",
+     "type": "substitution",
+     "text": "Substitution, Tottenham Hotspur. Dejan Kulusevski replaces Omar Marmoush.",
+     "clock": "84'",
+     "period": 2,
+     "team": "Tottenham Hotspur",
+     "scoring": false,
+     "wallclock": "2026-12-03T21:42:02Z"
+    },
+    {
+     "id": "56028157",
+     "type": "substitution",
+     "text": "Substitution, Fulham. Tom Cairney replaces Ryan Sessegnon.",
+     "clock": "84'",
+     "period": 2,
+     "team": "Fulham",
+     "scoring": false,
+     "wallclock": "2026-12-03T21:42:09Z"
+    },
+    {
+     "id": "56028858",
+     "type": "yellow-card",
+     "text": "Bernd Leno (Fulham) is shown the yellow card.",
+     "clock": "90'+3'",
+     "period": 2,
+     "team": "Fulham",
+     "scoring": false,
+     "wallclock": "2026-12-03T21:51:12Z"
+    },
+    {
+     "id": "56028859",
+     "type": "end-regular-time",
+     "text": null,
+     "clock": "90'+5'",
+     "period": 2,
+     "team": null,
+     "scoring": false,
+     "wallclock": "2026-12-03T21:53:15Z"
+    }
+   ],
+   "note": "fetched 29 hours after kickoff, not a shortly-after capture"
+  }
+ ],
+ "complete": true
+}

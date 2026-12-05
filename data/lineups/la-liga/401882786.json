@@ -1,0 +1,851 @@
+{
+ "schema": 1,
+ "event_id": "401882786",
+ "competition": "الدوري الإسباني",
+ "competition_slug": "la-liga",
+ "espn_comp": "esp.1",
+ "home": "Alaves",
+ "away": "Espanol",
+ "espn_home": "Alavés",
+ "espn_away": "Espanyol",
+ "kickoff_utc": "2026-12-04T20:00:00Z",
+ "espn_kickoff_utc": "2026-12-04T20:00Z",
+ "captures": [
+  {
+   "fetched_at": "2026-12-05T00:31:48Z",
+   "type": "post_late",
+   "status": "STATUS_FULL_TIME",
+   "minutes_to_kickoff": -271.8,
+   "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882786",
+   "lineups_present": true,
+   "lineup_hash": "4338988623c8",
+   "injuries": {
+    "summary_has_injuries_field": false,
+    "entries": 0
+   },
+   "teams": {
+    "home": {
+     "team": "Alavés",
+     "espn_team_id": "96",
+     "formation": "3-5-2",
+     "starters": [
+      {
+       "id": "200910",
+       "name": "Antonio Sivera",
+       "jersey": "1",
+       "pos": "G",
+       "place": "1"
+      },
+      {
+       "id": "149306",
+       "name": "Ville Koski",
+       "jersey": "16",
+       "pos": "CD",
+       "place": "5"
+      },
+      {
+       "id": "176312",
+       "name": "Jonny",
+       "jersey": "17",
+       "pos": "CD-L",
+       "place": "4"
+      },
+      {
+       "id": "262491",
+       "name": "Nahuel Tenaglia",
+       "jersey": "14",
+       "pos": "CD-R",
+       "place": "6"
+      },
+      {
+       "id": "163068",
+       "name": "Denis Suárez",
+       "jersey": "4",
+       "pos": "CM-L",
+       "place": "8"
+      },
+      {
+       "id": "106326",
+       "name": "Pablo Ibáñez",
+       "jersey": "19",
+       "pos": "CM-R",
+       "place": "7"
+      },
+      {
+       "id": "265997",
+       "name": "Antonio Blanco",
+       "jersey": "8",
+       "pos": "AM",
+       "place": "11"
+      },
+      {
+       "id": "345991",
+       "name": "Abde Rebbach",
+       "jersey": "21",
+       "pos": "LM",
+       "place": "3"
+      },
+      {
+       "id": "374621",
+       "name": "Ángel Pérez",
+       "jersey": "7",
+       "pos": "RM",
+       "place": "2"
+      },
+      {
+       "id": "207236",
+       "name": "Lucas Boyé",
+       "jersey": "15",
+       "pos": "CF-L",
+       "place": "9"
+      },
+      {
+       "id": "181757",
+       "name": "Toni Martínez",
+       "jersey": "11",
+       "pos": "CF-R",
+       "place": "10"
+      }
+     ],
+     "bench": [
+      {
+       "id": "415276",
+       "name": "Xanet Oláiz",
+       "jersey": "27",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "367996",
+       "name": "Selu Diallo",
+       "jersey": "24",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "198832",
+       "name": "Mariano Díaz",
+       "jersey": "9",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Lucas Boyé"
+      },
+      {
+       "id": "379231",
+       "name": "Aitor Mañas",
+       "jersey": "20",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "150374",
+       "name": "Adrián Rodríguez",
+       "jersey": "13",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "318084",
+       "name": "Nicolás Valentini",
+       "jersey": "2",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "83494",
+       "name": "Miguel Rodríguez",
+       "jersey": "22",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Antonio Blanco"
+      },
+      {
+       "id": "382532",
+       "name": "Youssef Lekhedim",
+       "jersey": "3",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Abde Rebbach"
+      },
+      {
+       "id": "376070",
+       "name": "Carlos Ballestero",
+       "jersey": "30",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "260256",
+       "name": "Ander Guevara",
+       "jersey": "6",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Pablo Ibáñez"
+      },
+      {
+       "id": "253754",
+       "name": "Carlos Protesoni",
+       "jersey": "23",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "233802",
+       "name": "Carles Aleñá",
+       "jersey": "10",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      }
+     ]
+    },
+    "away": {
+     "team": "Espanyol",
+     "espn_team_id": "88",
+     "formation": "3-5-2",
+     "starters": [
+      {
+       "id": "307419",
+       "name": "Ángel Fortuño",
+       "jersey": "1",
+       "pos": "G",
+       "place": "1"
+      },
+      {
+       "id": "277314",
+       "name": "Vanja Drkusic",
+       "jersey": "16",
+       "pos": "CD",
+       "place": "5"
+      },
+      {
+       "id": "310682",
+       "name": "Omar El Hilali",
+       "jersey": "23",
+       "pos": "CD-L",
+       "place": "4"
+      },
+      {
+       "id": "323737",
+       "name": "Clemens Riedel",
+       "jersey": "5",
+       "pos": "CD-R",
+       "place": "6"
+      },
+      {
+       "id": "255272",
+       "name": "Edu Expósito",
+       "jersey": "8",
+       "pos": "CM-L",
+       "place": "8"
+      },
+      {
+       "id": "367946",
+       "name": "Javi Hernandez",
+       "jersey": "28",
+       "pos": "CM-R",
+       "place": "7"
+      },
+      {
+       "id": "361468",
+       "name": "Gabriel Moscardo",
+       "jersey": "20",
+       "pos": "AM",
+       "place": "11"
+      },
+      {
+       "id": "306520",
+       "name": "Tyrhys Dolan",
+       "jersey": "24",
+       "pos": "LM",
+       "place": "3"
+      },
+      {
+       "id": "3111255",
+       "name": "Alejandro Santiago",
+       "jersey": "36",
+       "pos": "RM",
+       "place": "2"
+      },
+      {
+       "id": "318773",
+       "name": "Roberto Fernández",
+       "jersey": "9",
+       "pos": "CF-L",
+       "place": "9"
+      },
+      {
+       "id": "196914",
+       "name": "Pere Milla",
+       "jersey": "11",
+       "pos": "CF-R",
+       "place": "10"
+      }
+     ],
+     "bench": [
+      {
+       "id": "179211",
+       "name": "Marko Dmitrovic",
+       "jersey": "13",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "260243",
+       "name": "Javier Puado",
+       "jersey": "7",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "311571",
+       "name": "Bryan Zaragoza",
+       "jersey": "15",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "5334016",
+       "name": "Makar Kotovshchikov",
+       "jersey": "34",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "383900",
+       "name": "Rafael Bauza",
+       "jersey": "26",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Alejandro Santiago"
+      },
+      {
+       "id": "260902",
+       "name": "Unai Núñez",
+       "jersey": "14",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "307270",
+       "name": "Jofre Carreras",
+       "jersey": "17",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Pere Milla"
+      },
+      {
+       "id": "133259",
+       "name": "Leandro Cabrera",
+       "jersey": "6",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      },
+      {
+       "id": "354621",
+       "name": "Marcos Fernández",
+       "jersey": "18",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Tyrhys Dolan"
+      },
+      {
+       "id": "346210",
+       "name": "Quilindschy Hartman",
+       "jersey": "3",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Roberto Fernández"
+      },
+      {
+       "id": "260242",
+       "name": "Pol Lozano",
+       "jersey": "10",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": false,
+       "in_for": "Gabriel Moscardo"
+      },
+      {
+       "id": "245839",
+       "name": "Andoni Gorosabel",
+       "jersey": "2",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": false,
+       "subbed_out": false
+      }
+     ]
+    }
+   },
+   "key_events": [
+    {
+     "id": "56034442",
+     "type": "kickoff",
+     "text": "First Half begins.",
+     "clock": "",
+     "period": 1,
+     "team": null,
+     "scoring": false,
+     "wallclock": "2026-12-04T20:00:49Z"
+    },
+    {
+     "id": "56035672",
+     "type": "start-delay",
+     "text": null,
+     "clock": "9'",
+     "period": 1,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T20:09:32Z"
+    },
+    {
+     "id": "56035674",
+     "type": "end-delay",
+     "text": null,
+     "clock": "10'",
+     "period": 1,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T20:10:49Z"
+    },
+    {
+     "id": "56035746",
+     "type": "penalty---scored",
+     "text": "Goal! Alaves 1, Espanyol 0. Lucas Boyé (Alaves) converts the penalty with a right footed shot to the centre of the goal.",
+     "clock": "11'",
+     "period": 1,
+     "team": "Alavés",
+     "scoring": true,
+     "wallclock": "2026-12-04T20:11:42Z"
+    },
+    {
+     "id": "56036907",
+     "type": "substitution",
+     "text": "Substitution, Alaves. Mariano Díaz replaces Lucas Boyé because of an injury.",
+     "clock": "20'",
+     "period": 1,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T20:20:11Z"
+    },
+    {
+     "id": "56037925",
+     "type": "start-delay",
+     "text": "Delay in match because of an injury Gabriel Moscardo (Espanyol).",
+     "clock": "30'",
+     "period": 1,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T20:29:57Z"
+    },
+    {
+     "id": "56037926",
+     "type": "start-delay",
+     "text": null,
+     "clock": "30'",
+     "period": 1,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T20:29:58Z"
+    },
+    {
+     "id": "56038083",
+     "type": "end-delay",
+     "text": "Delay over. They are ready to continue.",
+     "clock": "31'",
+     "period": 1,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T20:31:34Z"
+    },
+    {
+     "id": "56038084",
+     "type": "end-delay",
+     "text": null,
+     "clock": "31'",
+     "period": 1,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T20:31:34Z"
+    },
+    {
+     "id": "56038369",
+     "type": "substitution",
+     "text": "Substitution, Espanyol. Pol Lozano replaces Gabriel Moscardo because of an injury.",
+     "clock": "33'",
+     "period": 1,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T20:33:32Z"
+    },
+    {
+     "id": "56039507",
+     "type": "goal---header",
+     "text": "Goal! Alaves 1, Espanyol 1. Clemens Riedel (Espanyol) header from very close range to the bottom right corner. Assisted by Pere Milla with a headed pass following a corner.",
+     "clock": "43'",
+     "period": 1,
+     "team": "Espanyol",
+     "scoring": true,
+     "wallclock": "2026-12-04T20:43:49Z"
+    },
+    {
+     "id": "56039790",
+     "type": "start-delay",
+     "text": null,
+     "clock": "45'+2'",
+     "period": 1,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T20:47:17Z"
+    },
+    {
+     "id": "56039824",
+     "type": "end-delay",
+     "text": null,
+     "clock": "45'+2'",
+     "period": 1,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T20:47:43Z"
+    },
+    {
+     "id": "56040313",
+     "type": "halftime",
+     "text": null,
+     "clock": "45'+7'",
+     "period": 1,
+     "team": null,
+     "scoring": false,
+     "wallclock": "2026-12-04T20:51:52Z"
+    },
+    {
+     "id": "56041658",
+     "type": "start-2nd-half",
+     "text": null,
+     "clock": "45'",
+     "period": 2,
+     "team": null,
+     "scoring": false,
+     "wallclock": "2026-12-04T21:09:11Z"
+    },
+    {
+     "id": "56044240",
+     "type": "substitution",
+     "text": "Substitution, Alaves. Youssef Enriquez replaces Abde Rebbach.",
+     "clock": "67'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:30:40Z"
+    },
+    {
+     "id": "56044241",
+     "type": "substitution",
+     "text": "Substitution, Alaves. Ander Guevara replaces Pablo Ibáñez.",
+     "clock": "67'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:30:47Z"
+    },
+    {
+     "id": "56044384",
+     "type": "yellow-card",
+     "text": "Ángel Pérez (Alaves) is shown the yellow card for a bad foul.",
+     "clock": "69'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:33:02Z"
+    },
+    {
+     "id": "56044417",
+     "type": "substitution",
+     "text": "Substitution, Espanyol. Marcos Fernández replaces Tyrhys Dolan.",
+     "clock": "70'",
+     "period": 2,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:33:39Z"
+    },
+    {
+     "id": "56044418",
+     "type": "substitution",
+     "text": "Substitution, Espanyol. Jofre Carreras replaces Pere Milla.",
+     "clock": "70'",
+     "period": 2,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:33:50Z"
+    },
+    {
+     "id": "56044601",
+     "type": "start-delay",
+     "text": "Delay in match because of an injury Ángel Fortuño (Espanyol).",
+     "clock": "72'",
+     "period": 2,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:35:31Z"
+    },
+    {
+     "id": "56044602",
+     "type": "start-delay",
+     "text": null,
+     "clock": "72'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:35:31Z"
+    },
+    {
+     "id": "56044603",
+     "type": "end-delay",
+     "text": "Delay over. They are ready to continue.",
+     "clock": "73'",
+     "period": 2,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:36:19Z"
+    },
+    {
+     "id": "56044604",
+     "type": "end-delay",
+     "text": null,
+     "clock": "73'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:36:19Z"
+    },
+    {
+     "id": "56044896",
+     "type": "goal",
+     "text": "Goal! Alaves 1, Espanyol 2. Roberto Fernández (Espanyol) left footed shot from very close range to the bottom left corner. Assisted by Javi Hernández with a cross.",
+     "clock": "76'",
+     "period": 2,
+     "team": "Espanyol",
+     "scoring": true,
+     "wallclock": "2026-12-04T21:40:02Z"
+    },
+    {
+     "id": "56045038",
+     "type": "start-delay",
+     "text": "Delay in match because of an injury Roberto Fernández (Espanyol).",
+     "clock": "79'",
+     "period": 2,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:42:24Z"
+    },
+    {
+     "id": "56045037",
+     "type": "start-delay",
+     "text": null,
+     "clock": "79'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:42:25Z"
+    },
+    {
+     "id": "56045039",
+     "type": "end-delay",
+     "text": "Delay over. They are ready to continue.",
+     "clock": "80'",
+     "period": 2,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:43:27Z"
+    },
+    {
+     "id": "56045130",
+     "type": "end-delay",
+     "text": null,
+     "clock": "80'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:43:27Z"
+    },
+    {
+     "id": "56045263",
+     "type": "yellow-card",
+     "text": "Ander Guevara (Alaves) is shown the yellow card for a bad foul.",
+     "clock": "81'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:45:05Z"
+    },
+    {
+     "id": "56045400",
+     "type": "substitution",
+     "text": "Substitution, Espanyol. Rafel Bauzà replaces Alejandro Santiago.",
+     "clock": "83'",
+     "period": 2,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:47:00Z"
+    },
+    {
+     "id": "56045401",
+     "type": "substitution",
+     "text": "Substitution, Espanyol. Quilindschy Hartman replaces Roberto Fernández because of an injury.",
+     "clock": "83'",
+     "period": 2,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:47:05Z"
+    },
+    {
+     "id": "56045611",
+     "type": "substitution",
+     "text": "Substitution, Alaves. Miguel Rodríguez replaces Antonio Blanco.",
+     "clock": "86'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:49:13Z"
+    },
+    {
+     "id": "56045834",
+     "type": "yellow-card",
+     "text": "Quilindschy Hartman (Espanyol) is shown the yellow card for a bad foul.",
+     "clock": "90'+1'",
+     "period": 2,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:55:10Z"
+    },
+    {
+     "id": "56045881",
+     "type": "red-card",
+     "text": "Omar El Hilali (Espanyol) is shown the red card.",
+     "clock": "90'+3'",
+     "period": 2,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:56:41Z"
+    },
+    {
+     "id": "56045925",
+     "type": "yellow-card",
+     "text": "Edu Expósito (Espanyol) is shown the yellow card.",
+     "clock": "90'+3'",
+     "period": 2,
+     "team": "Espanyol",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:56:50Z"
+    },
+    {
+     "id": "56045926",
+     "type": "yellow-card",
+     "text": "Miguel Rodríguez (Alaves) is shown the yellow card.",
+     "clock": "90'+3'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T21:56:50Z"
+    },
+    {
+     "id": "56045882",
+     "type": "penalty---scored",
+     "text": "Goal! Alaves 2, Espanyol 2. Toni Martínez (Alaves) converts the penalty with a right footed shot to the bottom right corner.",
+     "clock": "90'+4'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": true,
+     "wallclock": "2026-12-04T21:58:07Z"
+    },
+    {
+     "id": "56045996",
+     "type": "start-delay",
+     "text": null,
+     "clock": "90'+8'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T22:02:02Z"
+    },
+    {
+     "id": "56046011",
+     "type": "end-delay",
+     "text": null,
+     "clock": "90'+9'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T22:02:51Z"
+    },
+    {
+     "id": "56046066",
+     "type": "yellow-card",
+     "text": "Mariano Díaz (Alaves) is shown the yellow card for a bad foul.",
+     "clock": "90'+9'",
+     "period": 2,
+     "team": "Alavés",
+     "scoring": false,
+     "wallclock": "2026-12-04T22:03:06Z"
+    },
+    {
+     "id": "56046194",
+     "type": "end-regular-time",
+     "text": "Second Half ends, Alaves 2, Espanyol 2.",
+     "clock": "90'+12'",
+     "period": 2,
+     "team": null,
+     "scoring": false,
+     "wallclock": "2026-12-04T22:05:49Z"
+    }
+   ],
+   "note": "fetched 5 hours after kickoff, not a shortly-after capture"
+  }
+ ],
+ "complete": true
+}
