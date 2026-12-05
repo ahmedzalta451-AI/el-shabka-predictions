@@ -31,6 +31,9 @@ BASE = -0.35
 SCALE = 2.2   # الأوزان نسبية؛ بنقسم على رقم ثابت عشان التوزيع يفضل معقول مش متحشر على ٠ أو ١
 
 
+MODEL_VERSION = "fit9w-2026-12-05"
+
+
 def sig(x):
     return 1.0 / (1.0 + math.exp(-x))
 
@@ -65,6 +68,68 @@ def main():
     """, [season]).fetchall()
     clubs = {r[0]: {"name": r[1], "comp": r[2], "squad": r[3], "value": r[4] or 0}
              for r in con.execute("select club_id, name, domestic_competition_id, squad_size, total_market_value from clubs").fetchall()}
+
+    # الموديل المركّب على تاريخ الانتقالات (scripts/fit_transfer_model.py)
+    fit_path = os.path.join(ROOT, "data", "transfer_model_fit.json")
+    FIT = json.load(open(fit_path, encoding="utf-8")) if os.path.exists(fit_path) else None
+    if FIT:
+        COEF = FIT["coefficients_standardized"]
+        MU, SD = FIT["means"], FIT["scales"]
+        B0 = FIT["recalibrated_intercept"]          # معدّل على نسبة النافذة الأخيرة
+
+    # دقايق اللاعبين في الموسم الحالي من TM (نفس تعريف الموديل)
+    tm_min = {}
+    tm_games = {}
+    try:
+        q = """
+        select a.player_id, sum(a.minutes_played) as mins, count(*) as games,
+               avg(a.minutes_played) as avg_min
+        from appearances a
+        where a.date >= '2025-07-01' and a.date <= '%s'
+          and a.competition_id in ('GB1','ES1','IT1','L1','FR1')
+        group by 1
+        """ % TODAY.isoformat()
+        for pid, mins, games, avg_min in con.execute(q).fetchall():
+            tm_min[pid] = {"mins": mins or 0, "games": games or 0, "avg": avg_min or 0.0}
+        q2 = """
+        select club_id, count(*) from (
+            select home_club_id as club_id, game_id from games
+            where date >= '2025-07-01' and date <= '%s' and competition_id in ('GB1','ES1','IT1','L1','FR1')
+            union all
+            select away_club_id, game_id from games
+            where date >= '2025-07-01' and date <= '%s' and competition_id in ('GB1','ES1','IT1','L1','FR1')
+        ) group by 1
+        """ % (TODAY.isoformat(), TODAY.isoformat())
+        for cid, n in con.execute(q2).fetchall():
+            tm_games[cid] = n
+    except Exception as exc:
+        print("tm minutes unavailable:", exc)
+
+    # متوسط دقايق آخر ١٠ ماتشات لكل لاعب
+    tm_last10 = {}
+    try:
+        q3 = """
+        select player_id, avg(minutes_played) from (
+            select a.player_id, a.minutes_played,
+                   row_number() over (partition by a.player_id order by a.date desc) as rn
+            from appearances a
+            where a.date <= '%s' and a.competition_id in ('GB1','ES1','IT1','L1','FR1')
+        ) t where rn <= 10 group by 1
+        """ % TODAY.isoformat()
+        tm_last10 = {pid: v for pid, v in con.execute(q3).fetchall()}
+    except Exception:
+        pass
+
+    # القيمة السوقية قبل ١٢ شهر
+    mv12 = {}
+    try:
+        q4 = """
+        select distinct on (player_id) player_id, market_value_in_eur from player_valuations
+        where date <= ('%s'::date - interval 12 month) order by player_id, date desc
+        """ % TODAY.isoformat()
+        mv12 = {pid: v for pid, v in con.execute(q4).fetchall()}
+    except Exception:
+        pass
 
     # ماتشاتنا: بدايات كل لاعب وعدد ماتشات فريقه
     sm = json.load(open(os.path.join(ROOT, "data", "players", "season_matches.json"), encoding="utf-8"))
@@ -115,7 +180,7 @@ def main():
         f_contract = (18.0 - ml) / 12.0 if ml is not None else None
         f_age = (27.5 - age) / 5.0 if age is not None else 0.0
         f_depth = min(mates, 4) - 1.4
-        players.append({"name": name, "club": cname, "club_id": cid, "league": BIG5[comp],
+        players.append({"pid": pid, "name": name, "club": cname, "club_id": cid, "league": BIG5[comp],
                         "league_ar": AR[BIG5[comp]], "pos": g, "sub": sub, "age": round(age, 1) if age else None,
                         "starts": st, "team_games": games, "share": round(share, 3),
                         "contract": ced.date().isoformat() if ced else None,
@@ -136,18 +201,32 @@ def main():
             f[1] = med_c
         pl["_f"] = tuple(f)
 
-    KEYS = ("minutes", "contract", "age", "depth")
-    for i, key in enumerate(KEYS):
-        vals = [pl["_f"][i] for pl in players]
-        m = sum(vals) / len(vals)
-        sd = (sum((v - m) ** 2 for v in vals) / len(vals)) ** 0.5 or 1.0
-        for pl in players:
-            pl.setdefault("_z", [0.0, 0.0, 0.0, 0.0])[i] = (pl["_f"][i] - m) / sd
+    # النتيجة من الموديل المركّب: كل ميزة متوحّدة بوسطها وانحرافها من التدريب،
+    # والإنترسبت معدّل على نسبة النافذة الأخيرة. مفيش أرضية بترفع نسبة.
     for pl in players:
-        z = BASE + sum(W[k] * pl["_z"][i] for i, k in enumerate(KEYS)) / SCALE
-        pl["p_leave"] = min(0.95, max(0.02, sig(z)))
+        f = pl["_f"]
+        mins = tm_min.get(pl["pid"]) or {}
+        club_games = tm_games.get(pl["club_id"]) or 0
+        share_min = (mins.get("mins", 0) / (club_games * 90.0)) if club_games else None
+        if share_min is None:
+            share_min = pl["share"]
+        avg10 = tm_last10.get(pl["pid"])
+        trend = ((avg10 - mins.get("avg", 0)) / 90.0) if (avg10 is not None and mins) else 0.0
+        mv_now = pl["mv"] or 0
+        mv_old = mv12.get(pl["pid"])
+        mv_chg = math.log(mv_now / max(mv_old, 1)) if mv_old else 0.0
+        lvl = math.log(mv_now / max(club_avg_all.get(pl["club_id"]) or mv_now, 1))
+        feats = {"minutes_share": min(share_min, 1.2), "age": pl["age"] or 26.0,
+                 "mates": pl["mates"], "mv_change_12m": mv_chg,
+                 "minutes_trend": trend, "level_vs_club": lvl}
+        pl["model_features"] = {k: round(v, 4) for k, v in feats.items()}
+        if FIT:
+            z = B0 + sum(COEF[k] * (feats[k] - MU[k]) / SD[k] for k in COEF)
+            pl["p_leave"] = min(0.95, max(0.02, sig(z)))
+            pl["model_version"] = MODEL_VERSION
+        else:
+            pl["p_leave"] = min(0.95, max(0.02, sig(-0.35)))
         pl.pop("_f", None)
-        pl.pop("_z", None)
 
     # فراغ كل نادي في كل مركز: متوسط (١ - نصيب البدايات) لأصحاب المركز
     need = {}
@@ -227,12 +306,14 @@ def main():
             bits.append("عقده بيخلص قريب")
         else:
             bits.append("عقده لسه فاضل فيه وقت")
+        # الداتا بتقول إن الزحمة في المركز مرتبطة ببقاء أكتر مش برحيل أكتر،
+        # فالجملة بتوصف الحالة مش بتدّعي إنها سبب في الرحيل.
         if pl["mates"] >= 3:
-            bits.append("وفيه زحمة في مركزه")
+            bits.append("وفيه كام لاعب ثابت في مركزه")
         elif pl["mates"] >= 1:
             bits.append("وفيه زميل أو اتنين في مركزه")
         else:
-            bits.append("ومفيش زحمة في مركزه")
+            bits.append("ومفيش حد ثابت في مركزه غيره")
         if pl["age"] and pl["age"] <= 23:
             bits.append("وسنه صغير")
         pl["why"] = "، ".join(bits)
@@ -240,8 +321,24 @@ def main():
     players.sort(key=lambda p: -p["p_leave"])
     out = {"updated": TODAY.isoformat(), "snapshot": SNAP.isoformat(),
            "skipped_no_destination": no_dest,
-           "features": ["minutes", "contract", "age", "depth"],
-           "weights": W, "players": players}
+           "model": {"version": MODEL_VERSION,
+                     "fit": "logistic regression on nine transfer windows 2016/17-2024/25",
+                     "features": list(COEF) if FIT else [],
+                     "contract_in_score": False,
+                     "coefficients_standardized": FIT.get("coefficients_standardized"),
+                     "intercept": FIT.get("intercept"),
+                     "recalibrated_intercept": FIT.get("recalibrated_intercept"),
+                     "means": FIT.get("means"), "scales": FIT.get("scales"),
+                     "train_rows": FIT.get("train_rows"), "test_rows": FIT.get("test_rows"),
+                     "train_rate": FIT.get("train_rate"), "test_rate": FIT.get("test_rate"),
+                     "holdout_window": FIT.get("holdout_window"),
+                     "test_auc": FIT.get("test_auc"), "test_brier": FIT.get("test_brier"),
+                     "baseline_brier": FIT.get("baseline_brier"),
+                     "test_accuracy_at_50": FIT.get("test_accuracy_at_50"),
+                     "top_decile_precision": FIT.get("top_decile_precision"),
+                     "top_decile_lift": FIT.get("top_decile_lift"),
+                     "calibration_test": FIT.get("calibration_test")},
+           "players": players}
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     # لقطة append-only في كل بناء: الأرقام بتتحفظ بتاريخها وبنسخة الموديل

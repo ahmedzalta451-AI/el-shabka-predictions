@@ -1,0 +1,186 @@
+{
+ "window": 2025,
+ "rows_with_contract": 1003,
+ "share_of_window": 0.962,
+ "without_contract": {
+  "label": "no contract term",
+  "n": 1003,
+  "moved_rate": 0.3749,
+  "pseudo_r2": 0.0522,
+  "minutes_share": {
+   "coef": -1.6445,
+   "se": 0.3156,
+   "z": -5.21,
+   "p": 0.0
+  },
+  "age": {
+   "coef": -0.0223,
+   "se": 0.0256,
+   "z": -0.87,
+   "p": 0.3843
+  },
+  "mates": {
+   "coef": -0.1323,
+   "se": 0.0552,
+   "z": -2.4,
+   "p": 0.0165
+  },
+  "mv_change_12m": {
+   "coef": -0.3026,
+   "se": 0.1086,
+   "z": -2.79,
+   "p": 0.0053
+  },
+  "minutes_trend": {
+   "coef": -0.192,
+   "se": 0.5812,
+   "z": -0.33,
+   "p": 0.7411
+  },
+  "level_vs_club": {
+   "coef": 0.2602,
+   "se": 0.1091,
+   "z": 2.38,
+   "p": 0.0171
+  }
+ },
+ "with_contract": {
+  "label": "with contract months",
+  "n": 1003,
+  "moved_rate": 0.3749,
+  "pseudo_r2": 0.0821,
+  "minutes_share": {
+   "coef": -1.7161,
+   "se": 0.3221,
+   "z": -5.33,
+   "p": 0.0
+  },
+  "age": {
+   "coef": 0.0033,
+   "se": 0.0279,
+   "z": 0.12,
+   "p": 0.9048
+  },
+  "mates": {
+   "coef": -0.1592,
+   "se": 0.0562,
+   "z": -2.83,
+   "p": 0.0046
+  },
+  "mv_change_12m": {
+   "coef": -0.3907,
+   "se": 0.1115,
+   "z": -3.5,
+   "p": 0.0005
+  },
+  "minutes_trend": {
+   "coef": -0.2883,
+   "se": 0.5918,
+   "z": -0.49,
+   "p": 0.6262
+  },
+  "level_vs_club": {
+   "coef": 0.1817,
+   "se": 0.1114,
+   "z": 1.63,
+   "p": 0.1029
+  },
+  "contract_months": {
+   "coef": 0.0292,
+   "se": 0.0051,
+   "z": 5.72,
+   "p": 0.0
+  }
+ },
+ "contract_verdict": "significant",
+ "mates_only": {
+  "label": "mates without club strength",
+  "n": 8255,
+  "moved_rate": 0.3064,
+  "pseudo_r2": 0.0418,
+  "minutes_share": {
+   "coef": -1.4119,
+   "se": 0.1116,
+   "z": -12.65,
+   "p": 0.0
+  },
+  "age": {
+   "coef": -0.0513,
+   "se": 0.0088,
+   "z": -5.82,
+   "p": 0.0
+  },
+  "mates": {
+   "coef": -0.1517,
+   "se": 0.0206,
+   "z": -7.38,
+   "p": 0.0
+  },
+  "mv_change_12m": {
+   "coef": -0.1463,
+   "se": 0.0382,
+   "z": -3.83,
+   "p": 0.0001
+  },
+  "minutes_trend": {
+   "coef": -0.1689,
+   "se": 0.2237,
+   "z": -0.76,
+   "p": 0.45
+  },
+  "level_vs_club": {
+   "coef": 0.2345,
+   "se": 0.0319,
+   "z": 7.36,
+   "p": 0.0
+  }
+ },
+ "mates_controlled": {
+  "label": "mates with club strength",
+  "n": 8255,
+  "moved_rate": 0.3064,
+  "pseudo_r2": 0.051,
+  "minutes_share": {
+   "coef": -1.3152,
+   "se": 0.1131,
+   "z": -11.63,
+   "p": 0.0
+  },
+  "age": {
+   "coef": -0.0496,
+   "se": 0.0089,
+   "z": -5.58,
+   "p": 0.0
+  },
+  "mates": {
+   "coef": -0.1115,
+   "se": 0.0213,
+   "z": -5.24,
+   "p": 0.0
+  },
+  "mv_change_12m": {
+   "coef": -0.1504,
+   "se": 0.0383,
+   "z": -3.93,
+   "p": 0.0001
+  },
+  "minutes_trend": {
+   "coef": -0.1594,
+   "se": 0.2237,
+   "z": -0.71,
+   "p": 0.476
+  },
+  "level_vs_club": {
+   "coef": 0.0075,
+   "se": 0.0487,
+   "z": 0.15,
+   "p": 0.8774
+  },
+  "club_strength": {
+   "coef": -0.2766,
+   "se": 0.0429,
+   "z": -6.45,
+   "p": 0.0
+  }
+ }
+}

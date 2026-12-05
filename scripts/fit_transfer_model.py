@@ -170,6 +170,13 @@ def main():
                     "actual": round(float(yte[m].mean()), 4)})
     res["calibration_test"] = cal
 
+    # تصحيح المستوى: الفرق بين متوسط التوقع ومتوسط اللي حصل فعلاً في النافذة المحجوزة.
+    # بيتحفظ عشان لما نستخدم الموديل على نافذة جديدة نزحزح الإنترسبت بالفرق ده
+    # بدل ما ننشر أرقام أقل من الحقيقة بشكل منهجي.
+    shift = float(np.log(yte.mean() / (1 - yte.mean())) - np.log(p_te.mean() / (1 - p_te.mean())))
+    res["base_rate_shift_logit"] = round(shift, 4)
+    res["recalibrated_intercept"] = round(float(lr.intercept_[0]) + shift, 4)
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for k2, v in res.items():

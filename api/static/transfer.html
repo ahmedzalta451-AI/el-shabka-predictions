@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الشبكة | الانتقالات</title>
-<meta name="description" content="نسبة إن اللاعب يفضل في ناديه ونسبة كل نادي ممكن يروحه، محسوبة من دقايقه وعقده وسنه وزحمة مركزه.">
+<meta name="description" content="نسبة إن اللاعب يفضل في ناديه ونسبة كل نادي ممكن يروحه.">
 <meta name="theme-color" content="#0a0f0d">
-<meta property="og:title" content="الانتقالات | الشبكة"><meta property="og:description" content="نسبة إن اللاعب يفضل في ناديه ونسبة كل نادي ممكن يروحه، من دقايقه وعقده وسنه وزحمة مركزه."><meta property="og:url" content="https://el-shabka-predictions-api.vercel.app/transfer">
+<meta property="og:title" content="الانتقالات | الشبكة"><meta property="og:description" content="نسبة إن اللاعب يفضل في ناديه ونسبة كل نادي ممكن يروحه."><meta property="og:url" content="https://el-shabka-predictions-api.vercel.app/transfer">
 <meta property="og:image" content="https://el-shabka-predictions-api.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <style>
   :root{--bg:#0a0f0d;--card:#121a17;--card2:#18231f;--line:#22322c;--text:#e9f2ee;--muted:#8fa8a0;
@@ -81,7 +81,7 @@
 <div class="wrap">
   <header>
     <h1>الانتقالات</h1>
-    <p class="sub">لكل لاعب: نسبة إنه يفضل في ناديه، ونسبة كل نادي ممكن يروحه. الحساب من دقايقه وعقده وسنه وزحمة مركزه في فريقه.</p>
+    <p class="sub">لكل لاعب: نسبة إنه يفضل في ناديه، ونسبة كل نادي ممكن يروحه.</p>
   </header>
 
   <div class="chips" id="lgchips" aria-label="الدوري"></div>
@@ -208,8 +208,8 @@
   ]).then(function(res){
     DATA = res[0] || {}; FACES = res[1] || {};
     if (!(DATA.players||[]).length) { $("list").innerHTML = '<div class="empty">البيانات مش متاحة دلوقتي.</div>'; return; }
-    $("rule").textContent = "النسب دي تقديرنا إحنا من أربع حاجات: نسبة ماتشات فريقه اللي بدأها، وكام شهر فاضل في عقده، وسنه، وكام زميل في مركزه بيلعب بانتظام. العقود من لقطة Transfermarkt بتاريخ "
-      + (DATA.snapshot || "") + "، ومفيش هنا أي أودز سوق. البقاء وكل الوجهات بتجمع ١٠٠٪ لكل لاعب.";
+    $("rule").textContent = "النسب دي تقدير من موديل متدرّب على انتقالات المواسم الماضية، مش أودز سوق. "
+      + "البقاء وكل الوجهات بتجمع ١٠٠٪ لكل لاعب، والمعايرة (المتوقع مقابل اللي حصل) في السجل.";
     chips(); render(); credits();
   }).catch(function(){
     $("list").innerHTML = '<div class="empty">البيانات مش متاحة دلوقتي.</div>';

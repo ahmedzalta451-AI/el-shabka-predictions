@@ -98,5 +98,7 @@
    "predicted": 0.5045,
    "actual": 0.5619
   }
- ]
+ ],
+ "base_rate_shift_logit": 0.2794,
+ "recalibrated_intercept": -0.6299
 }

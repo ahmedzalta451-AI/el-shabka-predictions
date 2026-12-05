@@ -258,7 +258,9 @@ def ledger():
             c = dict(e.get("claims") or {})
             if kind == "transfer":
                 ps = c.get("players") or []
-                c = {"players": len(ps), "sample": ps[:3]}
+                c = {"players": len(ps), "sample": ps[:3],
+                     "model": c.get("model"), "calibration": c.get("calibration"),
+                     "contract": c.get("contract"), "mates": c.get("mates")}
             if "order" in c:
                 c["order_size"] = len(c.pop("order"))
             row = {k: e.get(k) for k in ("id", "subject", "publish_date", "settle_rule",
