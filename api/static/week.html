@@ -62,6 +62,7 @@ const $ = id => document.getElementById(id);
 const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function cl(m){ return m.competition_slug ? '<a class="tl" href="/competition/' + m.competition_slug + '">' + esc(m.competition) + '</a>' : esc(m.competition); }
 function fmt(d){ const [y,m,dd] = d.split("-").map(Number); const w = new Date(Date.UTC(y,m-1,dd)).getUTCDay();
   return DAYS[w] + " " + dd + " " + MONTHS[m-1]; }
 function slugOf(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
@@ -77,7 +78,7 @@ function card(m, i){
   const mx = Math.max(...pc), cols = ["var(--home)","var(--draw)","var(--away)"];
   const when = (m.verified === false) ? '<i class="kl unv">الوقت غير مؤكد</i>' : esc(m.time) + '<i class="kl">موعد انطلاق المباراة</i>';
   return '<div class="w"><div class="rank">' + (i+1) + '</div><div>'
-    + '<div class="top"><span>' + when + '</span><span>' + fmt(m.date) + ' · ' + esc(m.competition) + '</span></div>'
+    + '<div class="top"><span>' + when + '</span><span>' + fmt(m.date) + ' · ' + cl(m) + '</span></div>'
     + '<div class="teams"><span>' + nameLink(m,"home") + '</span><i>vs</i><span>' + nameLink(m,"away") + '</span></div>'
     + '<div class="bar">' + pc.map((v,k)=>'<b style="width:'+v+'%;background:'+cols[k]+'"></b>').join("") + '</div>'
     + '<div class="pc">' + pc.map((v,k)=>'<div class="' + (v===mx?"top1":"") + '" style="color:' + cols[k] + '"><strong>' + v + '%</strong><small>'

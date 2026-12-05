@@ -222,7 +222,7 @@ def cron_results(request: Request):
             return JSONResponse({"ok": False, "changed": True, "commit": None,
                                  "error": str(exc)[:300], "log": log}, status_code=502)
     return {"ok": True, "changed": changed, "commit": commit, "log": log, "meta": meta,
-            "global_elo": _refresh_global_elo(token)}
+            "global_elo": _refresh_global_elo(token), "tables": _refresh_tables(token)}
 
 
 def _refresh_global_elo(token):
@@ -237,6 +237,28 @@ def _refresh_global_elo(token):
                          "Global Elo: %d new match(es), as of %s" % (len([l for l in glog if l.startswith("applied")]), new["as_of"]),
                          "data/global_elo.json")
         return {"changed": True, "commit": c, "log": glog[-8:]}
+    except Exception as exc:  # noqa: BLE001
+        return {"changed": False, "error": str(exc)[:200]}
+
+
+def _refresh_tables(token):
+    """بيحدّث لقطة جداول الترتيب (data/tables.json) لما الأرقام تتغير. أي جدول مرفوض بنسيبه زي ما هو."""
+    try:
+        S = _standings_module()
+        got, errs = S.fetch_all()
+        text, sha = _gh_get_file(token, "data/tables.json")
+        cur = json.loads(text)
+        comps = dict(cur.get("competitions") or {})
+        changed = []
+        for slug, t in got.items():
+            if not S.same_rows(comps.get(slug), t):
+                comps[slug] = t
+                changed.append(slug)
+        if not changed:
+            return {"changed": False, "rejected": errs}
+        c = _gh_put_file(token, json.dumps({"competitions": comps}, ensure_ascii=False, indent=1), sha,
+                         "Standings: " + ", ".join(changed), "data/tables.json")
+        return {"changed": True, "commit": c, "slugs": changed, "rejected": errs}
     except Exception as exc:  # noqa: BLE001
         return {"changed": False, "error": str(exc)[:200]}
 
@@ -484,12 +506,20 @@ def _status(e, now_utc):
     return "started" if k <= now_utc else "upcoming"
 
 
+def _comp_slug(name):
+    """سلاج صفحة المسابقة لو ليها جدول محفوظ، غير كده None (مفيش لينك لصفحة مش موجودة)."""
+    for slug, t in ((_read_json("tables.json") or {}).get("competitions") or {}).items():
+        if t.get("name_ar") == name and t.get("rows"):
+            return slug
+    return None
+
+
 def _match(e, cdate, ctime):
     k = _kickoff_utc(e)
     return {"date": cdate, "time": ctime, "tz": "Africa/Cairo",
             "kickoff_utc": k.strftime("%Y-%m-%dT%H:%M:%SZ") if k else None,
             "verified": e.get("verified", True) is not False,
-            "competition": e["competition"], "home": e["home"], "away": e["away"], "p": e["p"],
+            "competition": e["competition"], "competition_slug": _comp_slug(e["competition"]), "home": e["home"], "away": e["away"], "p": e["p"],
             "home_slug": _team_slug(e["home"]), "away_slug": _team_slug(e["away"]),
             "pick": e.get("pick"), "result": e.get("result"),
             "status": _status(e, datetime.now(timezone.utc)),
@@ -650,6 +680,81 @@ def team_page(slug: str):
     return _static_page("team.html")
 
 
+# ---------------------------------------------------------------- صفحات المسابقات + جداول الترتيب
+def _standings_module():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("standings", str(ROOT / "scripts" / "standings.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_STANDINGS = None
+
+
+def _tables():
+    """الجداول الحية من ESPN (بعد الفحص)، ولو فشلت بنرجع آخر لقطة محفوظة ونقول إنها لقطة."""
+    global _STANDINGS
+    if _STANDINGS is None:
+        _STANDINGS = _standings_module()
+    snap = (_read_json("tables.json") or {}).get("competitions") or {}
+    return _STANDINGS.live(snap), _STANDINGS
+
+
+@app.get("/api/competitions")
+def competitions():
+    """المسابقات اللي ليها صفحة: بس اللي جدولها صالح دلوقتي."""
+    tabs, S = _tables()
+    return JSONResponse([{"slug": k, "name": v["name_ar"]} for k, v in tabs.items()],
+                        headers={"Cache-Control": "public, max-age=300"})
+
+
+@app.get("/api/competition")
+def competition(slug: str):
+    tabs, S = _tables()
+    t = tabs.get(slug)
+    if not t:
+        raise HTTPException(status_code=404, detail="مفيش صفحة للمسابقة دي")
+    name = t["name_ar"]
+    _teams_index()
+    rows = []
+    for r in t["rows"]:
+        res = P.resolve(r["team"])
+        shown = res or r["team"]
+        rows.append(dict(r, team=shown, slug=_team_slug(shown) if res else None))
+    ms = []
+    for e in _entries():
+        if e["competition"] != name:
+            continue
+        d_s, t_s = _cairo_parts(e)
+        ms.append(_match(e, d_s, t_s))
+    ms.sort(key=lambda m: (m["date"], m["time"]))
+    up = [m for m in ms if not m.get("result") and m["status"] in ("upcoming", "started")]
+    if up:
+        d0 = datetime.strptime(up[0]["date"], "%Y-%m-%d").date()
+        up = [m for m in up if (datetime.strptime(m["date"], "%Y-%m-%d").date() - d0).days <= 3]
+    settled = [m for m in ms if m.get("result")][-6:][::-1]
+    try:
+        fa = datetime.strptime(t["fetched_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(_cairo_zone())
+        upd = {"date": fa.date().isoformat(), "time": fa.strftime("%H:%M")}
+    except Exception:  # noqa: BLE001
+        upd = None
+    gps = [r["gp"] for r in rows]
+    return JSONResponse({"slug": slug, "name": name, "season": t.get("season"), "source": t.get("source", "ESPN"),
+                         "updated": upd, "from_snapshot": bool(t.get("from_snapshot")),
+                         "gp_min": min(gps), "gp_max": max(gps), "rows": rows, "upcoming": up, "settled": settled},
+                        headers={"Cache-Control": "public, max-age=120"})
+
+
+@app.get("/competition/{slug}")
+def competition_page(slug: str):
+    tabs, S = _tables()
+    if slug not in tabs:
+        raise HTTPException(status_code=404)
+    return _static_page("competition.html")
+
+
+
 @app.get("/og.png")
 def og_image():
     return FileResponse(ROOT / "assets" / "og.png", media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
@@ -666,7 +771,7 @@ def robots():
 
 @app.get("/sitemap.xml")
 def sitemap():
-    paths = list(_PAGES) + ["/team/" + sl for sl in sorted(_teams_index().values())]
+    paths = list(_PAGES) + ["/team/" + sl for sl in sorted(_teams_index().values())] + ["/competition/" + k for k in _tables()[0]]
     body = "".join(f"<url><loc>{_SITE}{p}</loc></url>" for p in paths)
     return Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>",
                     media_type="application/xml")

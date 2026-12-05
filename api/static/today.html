@@ -90,6 +90,7 @@ const $ = id => document.getElementById(id);
 const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function cl(m){ return m.competition_slug ? '<a class="tl" href="/competition/' + m.competition_slug + '">' + esc(m.competition) + '</a>' : esc(m.competition); }
 function fmt(d){ const [y,m,dd] = d.split("-").map(Number); const w = new Date(Date.UTC(y,m-1,dd)).getUTCDay();
   return DAYS[w] + " " + dd + " " + MONTHS[m-1] + " " + y; }
 function conf(c){
@@ -124,7 +125,7 @@ function card(m){
   const when = (unv ? '' : esc(m.time)) + (unv ? '<i class="kl unv">الوقت غير مؤكد</i>' : '<i class="kl">موعد انطلاق المباراة</i>');
   const mid = "m-" + (m.home_slug || "") + "-" + (m.away_slug || "");
   const hn = tl(m.home, m.home_slug), an = tl(m.away, m.away_slug);
-  return '<div class="m' + (st !== "upcoming" ? " done" : "") + '" id="' + mid + '"><div class="top"><span>' + when + tag + '</span><span>' + esc(m.competition) + '</span></div>'
+  return '<div class="m' + (st !== "upcoming" ? " done" : "") + '" id="' + mid + '"><div class="top"><span>' + when + tag + '</span><span>' + cl(m) + '</span></div>'
     + '<div class="teams"><span>' + hn + '</span><i>vs</i><span>' + an + '</span></div>'
     + '<div class="bar">' + pc.map((v,i)=>'<b style="width:'+v+'%;background:'+cols[i]+'"></b>').join("") + '</div>'
     + '<div class="pc">' + pc.map((v,i)=>'<div class="' + (v===mx?"top1":"") + '" style="color:' + cols[i] + '"><strong>' + v + '%</strong><small style="color:var(--muted)">'
@@ -152,7 +153,7 @@ async function load(date){
     if(!j.matches.length){ $("list").innerHTML = '<p class="empty">مفيش ماتشات متسجلة لليوم ده.</p>'; return; }
     let last = "";
     for(const m of j.matches){
-      if(m.competition !== last){ html += '<div class="lg">' + esc(m.competition) + '</div>'; last = m.competition; }
+      if(m.competition !== last){ html += '<div class="lg">' + cl(m) + '</div>'; last = m.competition; }
       html += card(m);
     }
   } else {                        // الصفحة الرئيسية: النهاردة + اللي بعده

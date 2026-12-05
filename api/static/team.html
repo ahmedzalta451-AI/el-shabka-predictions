@@ -75,6 +75,7 @@ const $ = id => document.getElementById(id);
 const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function cl(m){ return m.competition_slug ? '<a class="tl" href="/competition/' + m.competition_slug + '">' + esc(m.competition) + '</a>' : esc(m.competition); }
 function fmt(d){ const [y,m,dd] = d.split("-").map(Number); const w = new Date(Date.UTC(y,m-1,dd)).getUTCDay();
   return DAYS[w] + " " + dd + " " + MONTHS[m-1]; }
 function cardLink(m){ return "/today?date=" + m.date + "#m-" + (m.home_slug || "") + "-" + (m.away_slug || ""); }
@@ -86,7 +87,7 @@ function match(m, team){
   const hl = m.home === team ? '<b>' + esc(m.home) + '</b>' : tl(m.home, m.home_slug);
   const al = m.away === team ? '<b>' + esc(m.away) + '</b>' : tl(m.away, m.away_slug);
   const home = hl, away = al;
-  return '<div class="m"><div class="top"><span>' + when + '</span><span>' + fmt(m.date) + ' · ' + esc(m.competition) + '</span></div>'
+  return '<div class="m"><div class="top"><span>' + when + '</span><span>' + fmt(m.date) + ' · ' + cl(m) + '</span></div>'
     + '<div class="teams"><span>' + home + '</span><i>vs</i><span>' + away + '</span></div>'
     + '<div class="bar">' + pc.map((v,k)=>'<b style="width:'+v+'%;background:'+cols[k]+'"></b>').join("") + '</div>'
     + '<div class="pc">' + pc.map((v,k)=>'<div class="' + (v===mx?"top1":"") + '" style="color:' + cols[k] + '"><strong>' + v + '%</strong><small>'
@@ -96,7 +97,7 @@ function match(m, team){
 function settledRow(m){
   const ok = m.result.res === m.pick;
   return '<div class="row"><div class="n">' + tl(m.home,m.home_slug) + ' - ' + tl(m.away,m.away_slug)
-    + '<small>' + fmt(m.date) + ' · ' + esc(m.competition) + '</small></div>'
+    + '<small>' + fmt(m.date) + ' · ' + cl(m) + '</small></div>'
     + '<div class="sc">' + m.result.hg + ' - ' + m.result.ag + '</div>'
     + '<div class="' + (ok ? "ok" : "no") + '">' + (ok ? "✓ صح" : "✗ غلط") + '</div></div>';
 }
