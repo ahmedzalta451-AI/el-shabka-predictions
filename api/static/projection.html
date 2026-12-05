@@ -60,7 +60,9 @@
 </div>
 <script>
 const $ = id => document.getElementById(id);
+const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmtD(d){ const [y,m,dd] = d.split("-").map(Number); return dd + " " + MONTHS[m-1] + " " + y; }
 function tl(n, sl){ return sl ? '<a href="/team/' + sl + '">' + esc(n) + '</a>' : esc(n); }
 function pct(v){ return v >= 99.5 ? "99+" : (v > 0 && v < 0.05 ? "&lt;0.1" : String(Math.round(v*10)/10)); }
 function row(t, i, hasRel){
@@ -77,7 +79,7 @@ function box(l){
   const head = '<tr><th>#</th><th class="tm">Team</th><th>نقاط<br>دلوقتي</th><th>المتوقعة<br>(المدى)</th><th>اللقب<br>٪</th><th>أول 4<br>٪</th>'
     + (hasRel ? '<th>هبوط<br>٪</th>' : '') + '<th>صعوبة<br>الباقي</th></tr>';
   return '<div class="box"><div class="bh"><h2>' + esc(l.name) + '</h2>'
-    + '<span class="meta">نتايج لحد ' + esc(l.results_through || "") + '</span></div>'
+    + '<span class="meta">نتايج لحد ' + esc(l.results_through ? fmtD(l.results_through) : "") + '</span></div>'
     + '<table class="tb"><thead>' + head + '</thead><tbody>'
     + l.teams.map((t,i) => row(t,i,hasRel)).join("") + '</tbody></table>'
     + '<p class="stamp">مترتبين بالمركز المتوقع في نهاية الموسم · ' + l.remaining_matches + ' ماتش باقي في الدوري</p></div>';
