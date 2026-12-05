@@ -17,254 +17,130 @@
 "src": "/faces/abdallah-sima-61f8c1.jpg"
 },
 "Abdukodir Khusanov": {
-"author": "olympic.uz",
 "box": [
 0,
 0,
-301
+237
 ],
-"credit": "olympic.uz CC BY 4.0",
-"file": "File:Abdukodir Khusanov.jpg",
-"license": "CC BY 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Abdukodir_Khusanov.jpg",
+"credit": "https://en.wikipedia.org/wiki/Abdukodir_Khusanov",
+"face_px": 127,
+"file": "Abdukodir_Khusanov_(cropped).jpg",
+"from": "article",
+"license": "",
+"size": [
+237,
+354
+],
+"source": "https://en.wikipedia.org/wiki/Abdukodir_Khusanov",
 "src": "/faces/abdukodir-khusanov-70835c.jpg"
 },
 "Achraf Hakimi": {
-"author": "Bigmatbasket",
 "box": [
-104,
 0,
-296
+0,
+478
 ],
-"credit": "Bigmatbasket by-sa",
-"file": "Achraf Hakimi PSG",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=112094476",
+"credit": "https://en.wikipedia.org/wiki/Achraf_Hakimi",
+"face_px": 208,
+"file": "Achraf_Hakimi_Morocco_v_Norway_7_June_2026-32.jpg",
+"from": "article",
+"license": "",
+"size": [
+500,
+750
+],
+"source": "https://en.wikipedia.org/wiki/Achraf_Hakimi",
 "src": "/faces/achraf-hakimi-e2e59b.jpg"
 },
-"Adam Smith": {
-"author": "Webster Brothers,[1] restored by Adam Cuerden",
-"box": [
-123,
-236,
-1297
-],
-"credit": "Webster Brothers,[1] restored by Adam Cuerden Public domain",
-"file": "File:Giles Alexander Smith by the Webster Brothers.jpg",
-"license": "Public domain",
-"source": "https://commons.wikimedia.org/wiki/File:Giles_Alexander_Smith_by_the_Webster_Brothers.jpg",
-"src": "/faces/adam-smith-02a32e.jpg"
-},
-"Adrià Pedrosa": {
-"author": "Антон Зайцев",
-"box": [
-48,
-0,
-184
-],
-"credit": "Антон Зайцев by-sa",
-"file": "Adrià Pedrosa 2019 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=84827202",
-"src": "/faces/adria-pedrosa-cacd18.jpg"
-},
-"Adrián Niño": {
-"author": "Bibliotecas Municipais da Coruña",
-"box": [
-67,
-232,
-163
-],
-"credit": "Bibliotecas Municipais da Coruña by-nc-sa",
-"file": "Presentación do libro: 'Memorias de un niño entre niños' na Biblioteca Ágora",
-"from": "Openverse",
-"license": "by-nc-sa",
-"source": "https://www.flickr.com/photos/9743124@N03/53848033683",
-"src": "/faces/adrian-nino-54fccb.jpg"
-},
-"Afonso Moreira": {
-"author": "Fuguito",
-"box": [
-513,
-12,
-708
-],
-"credit": "Fuguito by",
-"file": "2026-07-21 Afonso Moreira Leverkusen",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=196557592",
-"src": "/faces/afonso-moreira-882d8f.jpg"
-},
 "Alejandro Grimaldo": {
-"author": "Catherine Kõrtsmik from Tallinn, Estonia",
 "box": [
-1995,
-239,
-2757
+115,
+0,
+351
 ],
-"credit": "Catherine Kõrtsmik from Tallinn, Estonia by",
-"file": "Alejandro Grimaldo (5)",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=20204633",
+"credit": "https://en.wikipedia.org/wiki/%C3%81lex_Grimaldo",
+"face_px": 153,
+"file": "Alex_Grimaldo_Argentina_v_Spain_19_July_2026-314.jpg",
+"from": "article",
+"license": "",
+"size": [
+500,
+750
+],
+"source": "https://en.wikipedia.org/wiki/%C3%81lex_Grimaldo",
 "src": "/faces/alejandro-grimaldo-c5bd3e.jpg"
 },
 "Alexander Isak": {
-"author": "Mikael Hervestad",
 "box": [
 0,
 0,
-1033
+500
 ],
-"credit": "Mikael Hervestad by-sa",
-"file": "Alexander Isak - Sweden - Greece21 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=193928111",
+"credit": "https://en.wikipedia.org/wiki/Alexander_Isak",
+"face_px": 262,
+"file": "Alexander_Isak_-_Sweden_-_Greece21_(cropped).jpg",
+"from": "article",
+"license": "",
+"size": [
+500,
+653
+],
+"source": "https://en.wikipedia.org/wiki/Alexander_Isak",
 "src": "/faces/alexander-isak-ef09ce.jpg"
 },
-"Amar Dedic": {
-"author": "Timmy96",
+"Antonio Rüdiger": {
 "box": [
-563,
+55,
 0,
-3012
+338
 ],
-"credit": "Timmy96 CC0",
-"file": "File:Amar_Dedić_07112026_(5).jpg",
-"license": "CC0",
-"source": "https://commons.wikimedia.org/wiki/File:Amar_Dedi%C4%87_07112026_(5).jpg",
-"src": "/faces/amar-dedic-a2035a.jpg"
-},
-"Amine Gouiri": null,
-"Anthony Oyono": {
-"author": "Antonio Fraioli",
-"box": [
-1012,
-277,
-724
+"credit": "https://en.wikipedia.org/wiki/Antonio_R%C3%BCdiger",
+"face_px": 147,
+"file": "Antonio_Rudiger_Ecuador_v_Germany_25_June_2026-002.jpg",
+"from": "article",
+"license": "",
+"size": [
+500,
+750
 ],
-"credit": "Antonio Fraioli by-sa",
-"file": "Anthony Oyono 2 G - Frosinone Calcio - MGP 5711 AF",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=125640356",
-"src": "/faces/anthony-oyono-085702.jpg"
-},
-"Antoine Semenyo": {
-"author": "Timmy96",
-"box": [
-3264,
-1536,
-1920
-],
-"credit": "Timmy96 cc0",
-"file": "Yehor Yarmolyuk, Antoine Semenyo and Keane Lewis-Potter 27122025 (1)",
-"from": "Openverse",
-"license": "cc0",
-"source": "https://commons.wikimedia.org/w/index.php?curid=181004736",
-"src": "/faces/antoine-semenyo-b9940b.jpg"
-},
-"Anton Stach": {
-"author": "Timmy96",
-"box": [
-2036,
-459,
-894
-],
-"credit": "Timmy96 CC0",
-"file": "File:Daniel James, Lukas Nmecha, Brenden Aaronson and Anton Stach 13092025 (1).jpg",
-"license": "CC0",
-"source": "https://commons.wikimedia.org/wiki/File:Daniel_James,_Lukas_Nmecha,_Brenden_Aaronson_and_Anton_Stach_13092025_(1).jpg",
-"src": "/faces/anton-stach-6a8daf.jpg"
-},
-"Antonio Raimondo": {
-"author": "Mariusowitsch",
-"box": [
-421,
-552,
-1660
-],
-"credit": "Mariusowitsch by",
-"file": "Raimondo Pereda - Busto di Antonio De Filippis, Cappella Nord 21, Cimitero di Lugano",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=200844975",
-"src": "/faces/antonio-raimondo-66557c.jpg"
-},
-"Antonio Rüdiger": null,
-"Archie Gray": {
-"author": "olav.rokne",
-"box": [
-273,
-142,
-280
-],
-"credit": "olav.rokne by-nc",
-"file": "Alasdair Gray's Archie McCandless from Poor Things",
-"from": "Openverse",
-"license": "by-nc",
-"source": "https://www.flickr.com/photos/200788293@N08/53924289526",
-"src": "/faces/archie-gray-e4b09d.jpg"
+"source": "https://en.wikipedia.org/wiki/Antonio_R%C3%BCdiger",
+"src": "/faces/antonio-rudiger-bced3c.jpg"
 },
 "Arda Güler": {
-"author": "LawEnthusiast",
 "box": [
-80,
-23,
-317
+38,
+0,
+179
 ],
-"credit": "LawEnthusiast by-sa",
-"file": "Arda Güler 2025",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=194345076",
+"credit": "https://en.wikipedia.org/wiki/Arda_G%C3%BCler",
+"face_px": 78,
+"file": "Arda_Güler_2025_(cropped).jpg",
+"from": "article",
+"license": "",
+"size": [
+250,
+292
+],
+"source": "https://en.wikipedia.org/wiki/Arda_G%C3%BCler",
 "src": "/faces/arda-guler-a33bc6.jpg"
 },
 "Bart Verbruggen": {
-"author": "LauraHale",
 "box": [
-3397,
-1955,
-1501
+63,
+0,
+140
 ],
-"credit": "LauraHale by-sa",
-"file": "Bart Verbruggen of the Netherlands Super Combined 2",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=24857363",
+"credit": "https://en.wikipedia.org/wiki/Bart_Verbruggen",
+"face_px": 61,
+"file": "Bart_Verbruggen.png",
+"from": "article",
+"license": "",
+"size": [
+226,
+352
+],
+"source": "https://en.wikipedia.org/wiki/Bart_Verbruggen",
 "src": "/faces/bart-verbruggen-41c32f.jpg"
-},
-"Bobby Thomas": {
-"author": "Sidewalks Entertainment",
-"box": [
-136,
-0,
-809
-],
-"credit": "Sidewalks Entertainment by",
-"file": "Bobbie Thomas on Sidewalks Entertainment",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=150285164",
-"src": "/faces/bobby-thomas-573558.jpg"
-},
-"Borna Sosa": {
-"author": "Jeollo von VfB-exklusiv.de",
-"box": [
-9,
-0,
-630
-],
-"credit": "Jeollo von VfB-exklusiv.de by",
-"file": "Borna sosa",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=70644001",
-"src": "/faces/borna-sosa-f8710e.jpg"
 },
 "Bradley Locko": {
 "box": [
@@ -283,75 +159,23 @@
 "source": "https://www.fotmob.com/players/1285784/bradley-locko",
 "src": "/faces/bradley-locko-a088e8.jpg"
 },
-"Brandon Thomas-Asante": {
-"author": "Bryan Berlin",
-"box": [
-438,
-0,
-2741
-],
-"credit": "Bryan Berlin by-sa",
-"file": "Brandon Thomas-Asante England v Ghana 23 June 2026-109",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=194888535",
-"src": "/faces/brandon-thomas-asante-48e837.jpg"
-},
-"Bremer": {
-"author": "marcgo.de",
-"box": [
-802,
-428,
-193
-],
-"credit": "marcgo.de by-nc-sa",
-"file": "Bremer Karneval 2010 - 4",
-"from": "Openverse",
-"license": "by-nc-sa",
-"source": "https://www.flickr.com/photos/37340831@N07/4335225978",
-"src": "/faces/bremer-0c7f33.jpg"
-},
 "Bruno Fernandes": {
-"author": "Bryan Berlin",
 "box": [
 0,
-0,
-2816
+3,
+500
 ],
-"credit": "Bryan Berlin by-sa",
-"file": "Bruno Fernandes USMNT v Portugal Mar 31 2026-27 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=189141800",
+"credit": "https://en.wikipedia.org/wiki/Bruno_Fernandes",
+"face_px": 223,
+"file": "Bruno_Fernandes_USMNT_v_Portugal_Mar_31_2026-27_(cropped).jpg",
+"from": "article",
+"license": "",
+"size": [
+500,
+750
+],
+"source": "https://en.wikipedia.org/wiki/Bruno_Fernandes",
 "src": "/faces/bruno-fernandes-df8f3f.jpg"
-},
-"Bukayo Saka": {
-"author": "Bryan Berlin",
-"box": [
-17,
-0,
-2649
-],
-"credit": "Bryan Berlin CC BY-SA 4.0",
-"file": "File:Bukayo_Saka_England_v_Ghana_23_June_2026-057_(cropped).jpg",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Bukayo_Saka_England_v_Ghana_23_June_2026-057_(cropped).jpg",
-"src": "/faces/bukayo-saka-57796e.jpg"
-},
-"Carl Rushworth": null,
-"Carlos Augusto": {
-"author": "prodculturalbr",
-"box": [
-287,
-0,
-602
-],
-"credit": "prodculturalbr by-sa",
-"file": "Carlos Augusto Calil",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://www.flickr.com/photos/51688133@N06/5278076542",
-"src": "/faces/carlos-augusto-148002.jpg"
 },
 "Casper Tengstedt": {
 "box": [
@@ -370,107 +194,77 @@
 "source": "https://www.toulousefc.com/equipes/equipe-professionnelle/casper-tengstedt",
 "src": "/faces/casper-tengstedt-fa68f9.jpg"
 },
-"Christian Kabasele": {
-"author": "Biser Todorov",
+"Christopher Nkunku": {
 "box": [
-383,
-153,
-197
-],
-"credit": "Biser Todorov by",
-"file": "Kristian kabasele",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=18921871",
-"src": "/faces/christian-kabasele-955815.jpg"
-},
-"Christos Mandas": null,
-"Cole Palmer": {
-"author": "The White House",
-"box": [
+134,
 0,
-17,
-286
+351
 ],
-"credit": "The White House Public domain",
-"file": "File:Cole_Palmer_2025_FIFA_Club_World_Cup_Final.jpg",
-"license": "Public domain",
-"source": "https://commons.wikimedia.org/wiki/File:Cole_Palmer_2025_FIFA_Club_World_Cup_Final.jpg",
-"src": "/faces/cole-palmer-28d1df.jpg"
-},
-"Dango Ouattara": {
-"author": "Timmy96",
-"box": [
-2086,
-195,
-625
+"credit": "https://en.wikipedia.org/wiki/Christopher_Nkunku",
+"face_px": 153,
+"file": "2022-07-30_Fußball,_Männer,_DFL-Supercup,_RB_Leipzig_-_FC_Bayern_München_1DX_3321_by_Stepro_(cropped).jpg",
+"from": "article",
+"license": "",
+"size": [
+500,
+534
 ],
-"credit": "Timmy96 cc0",
-"file": "Dango Ouattara's goal 29112025 (2)",
-"from": "Openverse",
-"license": "cc0",
-"source": "https://commons.wikimedia.org/w/index.php?curid=179321996",
-"src": "/faces/dango-ouattara-048e72.jpg"
+"source": "https://en.wikipedia.org/wiki/Christopher_Nkunku",
+"src": "/faces/christopher-nkunku-e0119a.jpg"
 },
 "Dani Olmo": {
-"author": "Bryan Berlin",
 "box": [
-133,
-101,
-2362
+24,
+16,
+439
 ],
-"credit": "Bryan Berlin by-sa",
-"file": "Dani Olmo France v Spain 7.24.26-176 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=195804651",
+"credit": "https://en.wikipedia.org/wiki/Dani_Olmo",
+"face_px": 191,
+"file": "Dani_Olmo_France_v_Spain_7.24.26-176_(cropped).jpg",
+"from": "article",
+"license": "",
+"size": [
+500,
+750
+],
+"source": "https://en.wikipedia.org/wiki/Dani_Olmo",
 "src": "/faces/dani-olmo-a9042a.jpg"
 },
-"Daniel Maldini": null,
-"Derry Scherhant": null,
-"Diego Coppola": null,
+"Diego Coppola": {
+"box": [
+80,
+0,
+170
+],
+"credit": "https://en.wikipedia.org/wiki/Diego_Coppola",
+"face_px": 74,
+"file": "Norway_Italy_-_June_2025_A_23_(cropped).jpg",
+"from": "article",
+"license": "",
+"size": [
+250,
+313
+],
+"source": "https://en.wikipedia.org/wiki/Diego_Coppola",
+"src": "/faces/diego-coppola-faacb5.jpg"
+},
 "Diego Moreira": {
-"author": "Sport Lisboa e Benfica",
 "box": [
-21,
-33,
-448
+31,
+0,
+469
 ],
-"credit": "Sport Lisboa e Benfica by",
-"file": "Diego Moreira",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=123224387",
+"credit": "https://en.wikipedia.org/wiki/Diego_Moreira",
+"face_px": 204,
+"file": "Diego_Moreira_Belgium_v_USA_6_July_2026-157.jpg",
+"from": "article",
+"license": "",
+"size": [
+500,
+750
+],
+"source": "https://en.wikipedia.org/wiki/Diego_Moreira",
 "src": "/faces/diego-moreira-8fac61.jpg"
-},
-"Donyell Malen": null,
-"Douglas Luiz": {
-"author": "Agencia de Noticias ANDES",
-"box": [
-0,
-0,
-371
-],
-"credit": "Agencia de Noticias ANDES by-sa",
-"file": "Douglas Luiz Soares de Paulo 2017",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=55174144",
-"src": "/faces/douglas-luiz-231161.jpg"
-},
-"Dávid Hancko": {
-"author": "Carlo Bruil Fotografie",
-"box": [
-168,
-0,
-482
-],
-"credit": "Carlo Bruil Fotografie by",
-"file": "Dávid Hancko",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=147938140",
-"src": "/faces/david-hancko-1041e9.jpg"
 },
 "Egil Selvik": {
 "box": [
@@ -490,257 +284,6 @@
 "source": "https://b.fssta.com/uploads/application/soccer/headshots/102610.png",
 "src": "/faces/egil-selvik-62cb32.jpg"
 },
-"Eljif Elmas": null,
-"Elye Wahi": {
-"box": [
-0,
-0,
-960
-],
-"credit": "Wikimedia Commons",
-"face_px": 421,
-"file": "big-Elye_Wahi.jpg",
-"from": "Wikimedia Commons",
-"license": "Wikimedia Commons (free licence)",
-"size": [
-960,
-1439
-],
-"source": "https://en.wikipedia.org/wiki/Elye_Wahi",
-"src": "/faces/elye-wahi-24d796.jpg"
-},
-"Emersonn": {
-"author": "COYB123",
-"box": [
-371,
-107,
-213
-],
-"credit": "COYB123 CC BY 4.0",
-"file": "File:Emersonn_220826.jpg",
-"license": "CC BY 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Emersonn_220826.jpg",
-"src": "/faces/emersonn-99999f.jpg"
-},
-"Emil Audero": {
-"author": "Corner Sampdoriano",
-"box": [
-0,
-0,
-474
-],
-"credit": "Corner Sampdoriano by",
-"file": "Emil Audero, 2023 (cropped)",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=162506434",
-"src": "/faces/emil-audero-59e903.jpg"
-},
-"Enzo Fernández": {
-"author": "Hossein Zohrevand",
-"box": [
-0,
-4,
-480
-],
-"credit": "Hossein Zohrevand by",
-"file": "Enzo Fernández WC2022",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=126240193",
-"src": "/faces/enzo-fernandez-185843.jpg"
-},
-"Eren Dinkci": {
-"author": "Silesia711",
-"box": [
-109,
-59,
-407
-],
-"credit": "Silesia711 by-sa",
-"file": "Eren Dinkci (2021)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=152164374",
-"src": "/faces/eren-dinkci-6593ad.jpg"
-},
-"Erling Haaland": {
-"author": "Jacek Stanislawek",
-"box": [
-169,
-0,
-664
-],
-"credit": "Jacek Stanislawek by-sa",
-"file": "Erling Haaland 2023 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=130860261",
-"src": "/faces/erling-haaland-acaf2f.jpg"
-},
-"Ermedin Demirovic": null,
-"Ethan Pinnock": {
-"author": "Timmy96",
-"box": [
-487,
-0,
-409
-],
-"credit": "Timmy96 cc0",
-"file": "Ethan Pinnock 29112025 (1)",
-"from": "Openverse",
-"license": "cc0",
-"source": "https://commons.wikimedia.org/w/index.php?curid=179306112",
-"src": "/faces/ethan-pinnock-b752df.jpg"
-},
-"Evanilson": {
-"author": "AFC Bournemouth",
-"box": [
-0,
-0,
-2160
-],
-"credit": "AFC Bournemouth by",
-"file": "Evanilson 2024",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=151615985",
-"src": "/faces/evanilson-a893fb.jpg"
-},
-"Fabian Rieder": null,
-"Felix Correia": null,
-"Felix Nmecha": {
-"author": "Bryan Berlin",
-"box": [
-286,
-114,
-2725
-],
-"credit": "Bryan Berlin by-sa",
-"file": "Felix Nmecha Ecuador v Germany 25 June 2026-150",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=195271232",
-"src": "/faces/felix-nmecha-a4f73c.jpg"
-},
-"Fermín López": {
-"author": "Biso",
-"box": [
-357,
-92,
-575
-],
-"credit": "Biso by",
-"file": "Fermín López",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=174499557",
-"src": "/faces/fermin-lopez-d87709.jpg"
-},
-"Florian Thauvin": {
-"author": "Кирилл Венедиктов",
-"box": [
-0,
-0,
-172
-],
-"credit": "Кирилл Венедиктов by-sa",
-"file": "Florian Thauvin 2018 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=71195359",
-"src": "/faces/florian-thauvin-e42345.jpg"
-},
-"Florian Wirtz": {
-"author": "Pyaet",
-"box": [
-0,
-0,
-2535
-],
-"credit": "Pyaet by-sa",
-"file": "Florian Wirtz, 2022-07-31, Saisoneröffnung Bayer 04, Leverkusen (1) (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=149431311",
-"src": "/faces/florian-wirtz-e77fe7.jpg"
-},
-"Franco Mastantuono": null,
-"Gabriel Magalhães": {
-"author": "YantsImages",
-"box": [
-8,
-0,
-639
-],
-"credit": "YantsImages by-sa",
-"file": "Gabriel Magalhães, Ismael Saibari at 2026 FIFA World Cup by YantsImages (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=194237026",
-"src": "/faces/gabriel-magalhaes-36a069.jpg"
-},
-"Gabriele Bracaglia": null,
-"Georges Mikautadze": null,
-"Giacomo Calo": null,
-"Giorgi Kvernadze": null,
-"Gregor Kobel": null,
-"Gustavo Varela": {
-"author": "Nehme1499",
-"box": [
-611,
-32,
-611
-],
-"credit": "Nehme1499 by-sa",
-"file": "Gustavo Varela, Monza vs. Sassuolo 2026-09-18 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=199776517",
-"src": "/faces/gustavo-varela-46897e.jpg"
-},
-"Harry Kane": {
-"author": "Number 10",
-"box": [
-0,
-0,
-880
-],
-"credit": "Number 10 by",
-"file": "Harry Kane 2023",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=142656390",
-"src": "/faces/harry-kane-1b0239.jpg"
-},
-"Harvey Barnes": {
-"author": "Pottercomuneo",
-"box": [
-0,
-0,
-1287
-],
-"credit": "Pottercomuneo by-sa",
-"file": "Harvey Barnes 2022 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=136831836",
-"src": "/faces/harvey-barnes-8c4760.jpg"
-},
-"Hugo Rincón": {
-"author": "Jose Carlos Mariategui Archive",
-"box": [
-723,
-201,
-165
-],
-"credit": "Jose Carlos Mariategui Archive by",
-"file": "En el Rincón Rojo",
-"from": "Openverse",
-"license": "by",
-"source": "https://www.flickr.com/photos/48298898@N02/4441734783",
-"src": "/faces/hugo-rincon-79ed14.jpg"
-},
 "Igor Paixão": {
 "box": [
 0,
@@ -758,230 +301,22 @@
 "source": "https://en.wikipedia.org/wiki/Igor_Paix%C3%A3o",
 "src": "/faces/igor-paixao-6f168d.jpg"
 },
-"Isco": {
-"author": "alf sigaro",
-"box": [
-88,
-578,
-181
-],
-"credit": "alf sigaro by-nc-nd",
-"file": "ISCO Berolina Westromat 2,8/35",
-"from": "Openverse",
-"license": "by-nc-nd",
-"source": "https://www.flickr.com/photos/14302756@N00/4325714296",
-"src": "/faces/isco-97c986.jpg"
-},
-"Ivan Provedel": null,
-"Jack Hinshelwood": {
-"author": "Timmy96",
-"box": [
-425,
-205,
-1522
-],
-"credit": "Timmy96 CC0",
-"file": "File:Jack_Hinshelwood_24012026_(2).jpg",
-"license": "CC0",
-"source": "https://commons.wikimedia.org/wiki/File:Jack_Hinshelwood_24012026_(2).jpg",
-"src": "/faces/jack-hinshelwood-0627ca.jpg"
-},
-"Jacobo Ramón": null,
-"James Maddison": {
-"author": "steeljam",
-"box": [
-263,
-183,
-149
-],
-"credit": "steeljam by-nc-nd",
-"file": "5090 Ralph, James (GBR) Maddison, Stephen (GBR) Luciani, Simone (GBR)",
-"from": "Openverse",
-"license": "by-nc-nd",
-"source": "https://www.flickr.com/photos/86228060@N00/18373719753",
-"src": "/faces/james-maddison-000614.jpg"
-},
-"Jan Oblak": {
-"author": "Анна Нэсси",
-"box": [
-226,
-0,
-524
-],
-"credit": "Анна Нэсси by-sa",
-"file": "Jan Oblak 2019",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=82834732",
-"src": "/faces/jan-oblak-c2718f.jpg"
-},
-"Jano Horst": null,
-"Joel Schmied": null,
-"Jonathan Clauss": null,
-"Jordan Henderson": {
-"author": "Danny Molyneux",
-"box": [
-143,
-0,
-211
-],
-"credit": "Danny Molyneux by",
-"file": "Jordan Henderson Liverpool vs Bolton 2011",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=16272772",
-"src": "/faces/jordan-henderson-cb8a94.jpg"
-},
-"Josko Gvardiol": {
-"author": "crop by FMSky",
-"box": [
-10,
-0,
-540
-],
-"credit": "crop by FMSky CC BY-SA 4.0",
-"file": "File:2021 Joško Gvardiol 2 (cropped2).jpg",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:2021_Jo%C5%A1ko_Gvardiol_2_(cropped2).jpg",
-"src": "/faces/josko-gvardiol-8c7c44.jpg"
-},
-"João Pedro": {
-"author": "João Maximiano Mafra",
-"box": [
-304,
-43,
-768
-],
-"credit": "João Maximiano Mafra Public domain",
-"file": "File:João Maximiano Mafra - Retrato de Dom Pedro II - 1851.jpg",
-"license": "Public domain",
-"source": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Maximiano_Mafra_-_Retrato_de_Dom_Pedro_II_-_1851.jpg",
-"src": "/faces/joao-pedro-f77b1a.jpg"
-},
-"Juan Iglesias": {
-"author": "Casa de América",
-"box": [
-285,
-298,
-181
-],
-"credit": "Casa de América by-nc-nd",
-"file": "Juan Iglesias y Gorka Moreno",
-"from": "Openverse",
-"license": "by-nc-nd",
-"source": "https://www.flickr.com/photos/49524344@N05/22816665491",
-"src": "/faces/juan-iglesias-07c55b.jpg"
-},
-"Jude Bellingham": {
-"author": "Barcex",
-"box": [
-0,
-0,
-1007
-],
-"credit": "Barcex by-sa",
-"file": "25th Laureus World Sports Awards - Red Carpet - Jude Bellingham - 240422 190551-2 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=148305571",
-"src": "/faces/jude-bellingham-a69e49.jpg"
-},
-"Juma Bah": null,
-"Jérémy Jacquet": {
-"author": "Paté kroute",
-"box": [
-93,
-0,
-379
-],
-"credit": "Paté kroute CC0",
-"file": "File:Jacquet_asse_srfc_2425.png",
-"license": "CC0",
-"source": "https://commons.wikimedia.org/wiki/File:Jacquet_asse_srfc_2425.png",
-"src": "/faces/jeremy-jacquet-d1f36e.jpg"
-},
-"Kamory Doumbia": null,
-"Keane Lewis-Potter": {
-"author": "Timmy96",
-"box": [
-0,
-132,
-1340
-],
-"credit": "Timmy96 CC0",
-"file": "File:Keane_Lewis-Potter_02082025_(2)_(cropped).jpg",
-"license": "CC0",
-"source": "https://commons.wikimedia.org/wiki/File:Keane_Lewis-Potter_02082025_(2)_(cropped).jpg",
-"src": "/faces/keane-lewis-potter-8ce8df.jpg"
-},
-"Konstantinos Tzolakis": {
-"author": "Mikael Hervestad",
-"box": [
-77,
-400,
-1207
-],
-"credit": "Mikael Hervestad CC BY-SA 4.0",
-"file": "File:Sweden_-_Greece27_(Konstantinos_Tzolakis)_(cropped).jpg",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Sweden_-_Greece27_(Konstantinos_Tzolakis)_(cropped).jpg",
-"src": "/faces/konstantinos-tzolakis-4fc6b3.jpg"
-},
-"Kristoffer Ajer": {
-"author": "Timmy96",
-"box": [
-274,
-31,
-204
-],
-"credit": "Timmy96 cc0",
-"file": "Kristoffer Ajer 02082025 (3)",
-"from": "Openverse",
-"license": "cc0",
-"source": "https://commons.wikimedia.org/w/index.php?curid=171452523",
-"src": "/faces/kristoffer-ajer-897b20.jpg"
-},
-"Kylian Mbappé": {
-"author": "Антон Зайцев",
-"box": [
-66,
-0,
-469
-],
-"credit": "Антон Зайцев by-sa",
-"file": "Kylian Mbappé 2018",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=70892836",
-"src": "/faces/kylian-mbappe-b1c8cd.jpg"
-},
-"Lamine Yamal": {
-"author": "Bryan Berlin",
-"box": [
-272,
-257,
-2665
-],
-"credit": "Bryan Berlin by-sa",
-"file": "Lamine Yamal France v Spain 7.24.26-142",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=195780204",
-"src": "/faces/lamine-yamal-d17632.jpg"
-},
-"Lassine Sinayoko": null,
 "Levi Colwill": {
-"author": "Cazza3012",
 "box": [
 0,
 0,
-331
+196
 ],
-"credit": "Cazza3012 by-sa",
-"file": "Levi Colwill (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=160650289",
+"credit": "https://en.wikipedia.org/wiki/Levi_Colwill",
+"face_px": 123,
+"file": "Levi_Colwill_FIFA_Club_World_Cup_final_extraction.jpg",
+"from": "article",
+"license": "",
+"size": [
+196,
+263
+],
+"source": "https://en.wikipedia.org/wiki/Levi_Colwill",
 "src": "/faces/levi-colwill-8f312a.jpg"
 },
 "Luc Zogbe": {
@@ -1002,232 +337,6 @@
 "source": "",
 "src": "/faces/luc-zogbe-fbc630.jpg"
 },
-"Lucas Boyé": {
-"author": "Argentina.gob.ar",
-"box": [
-71,
-0,
-241
-],
-"credit": "Argentina.gob.ar by",
-"file": "Argentina national football team - 2 - 2022 (Lucas Boyé)",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=160215042",
-"src": "/faces/lucas-boye-1d0e73.jpg"
-},
-"Luis Díaz": {
-"author": "Armada Española",
-"box": [
-498,
-76,
-526
-],
-"credit": "Armada Española by-nc-sa",
-"file": "Aviones Harrier y Osprey en la cubierta de vuelo del Juan Carlos I. Foto Luis Díaz-Bedia Astor",
-"from": "Openverse",
-"license": "by-nc-sa",
-"source": "https://www.flickr.com/photos/90010509@N03/22201196303",
-"src": "/faces/luis-diaz-d702c4.jpg"
-},
-"Luka Vuskovic": {
-"author": "Bryan Berlin",
-"box": [
-806,
-81,
-1968
-],
-"credit": "Bryan Berlin by-sa",
-"file": "Luka Vuskovic Croatia v Portugal 2 July 2026-020",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=195644436",
-"src": "/faces/luka-vuskovic-f50c3c.jpg"
-},
-"Lukás Hornícek": {
-"author": "Timmy96",
-"box": [
-112,
-92,
-1216
-],
-"credit": "Timmy96 CC0",
-"file": "File:William Osula and Lukáš Horníček 07112026 (1).jpg",
-"license": "CC0",
-"source": "https://commons.wikimedia.org/wiki/File:William_Osula_and_Luk%C3%A1%C5%A1_Horn%C3%AD%C4%8Dek_07112026_(1).jpg",
-"src": "/faces/lukas-hornicek-ac40d2.jpg"
-},
-"Marc Guéhi": {
-"author": "Bryan Berlin",
-"box": [
-0,
-0,
-3333
-],
-"credit": "Bryan Berlin CC BY-SA 4.0",
-"file": "File:Marc_Guehi_England_v_Panama_27_June_26-182.jpg",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Marc_Guehi_England_v_Panama_27_June_26-182.jpg",
-"src": "/faces/marc-guehi-d44edc.jpg"
-},
-"Marcus Thuram": {
-"author": "Bryan Berlin",
-"box": [
-51,
-0,
-1869
-],
-"credit": "Bryan Berlin by-sa",
-"file": "Marcus Thuram France v Senegal 16 June 2026-261 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=194375223",
-"src": "/faces/marcus-thuram-ea4f09.jpg"
-},
-"Mario Hermoso": {
-"author": "Анна Джалалян",
-"box": [
-68,
-0,
-761
-],
-"credit": "Анна Джалалян by-sa",
-"file": "Mario Hermoso 2019",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=83100050",
-"src": "/faces/mario-hermoso-572260.jpg"
-},
-"Marius Bulter": null,
-"Marvin Schwäbe": null,
-"Matthias Ginter": null,
-"Matvei Safonov": {
-"author": "Анна Нэсси",
-"box": [
-216,
-18,
-379
-],
-"credit": "Анна Нэсси by-sa",
-"file": "Matvei Safonov 2020",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=87864946",
-"src": "/faces/matvei-safonov-f58920.jpg"
-},
-"Matìas Soulè": null,
-"Michael Kayode": {
-"author": "Timmy96",
-"box": [
-465,
-907,
-526
-],
-"credit": "Timmy96 CC0",
-"file": "File:Brentford_v_AFC_Bournemouth_27122025_(Kayode).jpg",
-"license": "CC0",
-"source": "https://commons.wikimedia.org/wiki/File:Brentford_v_AFC_Bournemouth_27122025_(Kayode).jpg",
-"src": "/faces/michael-kayode-b3a829.jpg"
-},
-"Michael Olise": {
-"author": "Werner100359",
-"box": [
-0,
-0,
-335
-],
-"credit": "Werner100359 by-sa",
-"file": "Michael Olise bayern 2025",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=174455502",
-"src": "/faces/michael-olise-6b8736.jpg"
-},
-"Miguel Gutiérrez": {
-"author": "Docor Comunicacion",
-"box": [
-142,
-134,
-252
-],
-"credit": "Docor Comunicacion by-nc-nd",
-"file": "Miguel Gutiérrez, Pedro Ruiz y Jerónimo Sáiz",
-"from": "Openverse",
-"license": "by-nc-nd",
-"source": "https://www.flickr.com/photos/109756293@N04/15059624009",
-"src": "/faces/miguel-gutierrez-d8749d.jpg"
-},
-"Montassar Talbi": null,
-"Niclas Füllkrug": {
-"author": "Silesia711",
-"box": [
-225,
-22,
-478
-],
-"credit": "Silesia711 by-sa",
-"file": "NiclasFüllkrug (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=126211865",
-"src": "/faces/niclas-fullkrug-57de3e.jpg"
-},
-"Nico Paz": {
-"author": "Bryan Berlin",
-"box": [
-0,
-0,
-2015
-],
-"credit": "Bryan Berlin by-sa",
-"file": "Nico Paz Argentina v Egypt 7 July 2026-031 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=195633946",
-"src": "/faces/nico-paz-6764f9.jpg"
-},
-"Nico Williams": {
-"author": "Bryan Berlin",
-"box": [
-214,
-315,
-1030
-],
-"credit": "Bryan Berlin by-sa",
-"file": "Nico Williams Argentina v Spain 19 July 2026-196 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=196232770",
-"src": "/faces/nico-williams-e9ef48.jpg"
-},
-"Nicola Zalewski": {
-"author": "Werner100359",
-"box": [
-227,
-137,
-204
-],
-"credit": "Werner100359 by-sa",
-"file": "Nicola Zalewski 2023",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=133358815",
-"src": "/faces/nicola-zalewski-ddb61a.jpg"
-},
-"Nicolas Jackson": {
-"author": "Timmy96",
-"box": [
-406,
-221,
-163
-],
-"credit": "Timmy96 cc0",
-"file": "Nicolas Jackson 20042025 (2)",
-"from": "Openverse",
-"license": "cc0",
-"source": "https://commons.wikimedia.org/w/index.php?curid=164011300",
-"src": "/faces/nicolas-jackson-d0ae13.jpg"
-},
 "Niels Nkounkou": {
 "box": [
 418,
@@ -1245,176 +354,6 @@
 "source": "https://www.ogcnice.com/en/fiche/5966/niels-nkounkou.html",
 "src": "/faces/niels-nkounkou-aa4107.jpg"
 },
-"Nikola Krstovic": null,
-"Oliver McBurnie": {
-"author": "Steve Gregory",
-"box": [
-166,
-230,
-131
-],
-"credit": "Steve Gregory by-sa",
-"file": "Oliver McBurnie at Bristol Rovers",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=78767825",
-"src": "/faces/oliver-mcburnie-80c3a9.jpg"
-},
-"Oliver Provstgaard": null,
-"Omar El Hilali": null,
-"Pascal Gross": {
-"author": "James Boyes from UK",
-"box": [
-1296,
-915,
-747
-],
-"credit": "James Boyes from UK by",
-"file": "Pascal Gross",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=71381231",
-"src": "/faces/pascal-gross-3dac5e.jpg"
-},
-"Patrik Schick": null,
-"Raphinha": {
-"author": "Bryan Berlin",
-"box": [
-0,
-0,
-1759
-],
-"credit": "Bryan Berlin by-sa",
-"file": "Raphinha Brazil V Morocco 13 June 2026-133 (cropped)",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=194284379",
-"src": "/faces/raphinha-61ccce.jpg"
-},
-"Riccardo Calafiori": {
-"author": "Chensiyuan",
-"box": [
-1114,
-2605,
-2888
-],
-"credit": "Chensiyuan by-sa",
-"file": "1 Riccardo Calafiori 2026",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=192898380",
-"src": "/faces/riccardo-calafiori-71a23a.jpg"
-},
-"Roberto Fernández": {
-"author": "Universitat de Lleida (UdL)",
-"box": [
-0,
-0,
-685
-],
-"credit": "Universitat de Lleida (UdL) by-nc-sa",
-"file": "Roberto Fernández, rector de la Universitat de Lleida",
-"from": "Openverse",
-"license": "by-nc-sa",
-"source": "https://www.flickr.com/photos/79822116@N06/7347744868",
-"src": "/faces/roberto-fernandez-d2325a.jpg"
-},
-"Roger Brugué": null,
-"Said El Mala": null,
-"Samir El Mourabet": {
-"box": [
-275,
-141,
-529
-],
-"credit": "Wikimedia Commons",
-"face_px": 230,
-"file": "big-Samir_El_Mourabet.jpg",
-"from": "Wikimedia Commons",
-"license": "Wikimedia Commons (free licence)",
-"size": [
-960,
-1389
-],
-"source": "https://en.wikipedia.org/wiki/Samir_El_Mourabet",
-"src": "/faces/samir-el-mourabet-ad42b6.jpg"
-},
-"Samuel Mbangula": null,
-"Sean Longstaff": {
-"author": "Mattythewhite",
-"box": [
-254,
-323,
-340
-],
-"credit": "Mattythewhite by-sa",
-"file": "Sean Longstaff 2021-08-07 1",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=108336073",
-"src": "/faces/sean-longstaff-56cf5f.jpg"
-},
-"Semi Ajayi": {
-"author": "Timmy96",
-"box": [
-421,
-454,
-503
-],
-"credit": "Timmy96 CC0",
-"file": "File:Semi_Ajayi_2026.jpg",
-"license": "CC0",
-"source": "https://commons.wikimedia.org/wiki/File:Semi_Ajayi_2026.jpg",
-"src": "/faces/semi-ajayi-d0c5f2.jpg"
-},
-"Stefano Marino": {
-"author": "Marcok / it:wikipedia",
-"box": [
-363,
-140,
-618
-],
-"credit": "Marcok / it:wikipedia by",
-"file": "San Marino statua della libertà",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=2446021",
-"src": "/faces/stefano-marino-ca9728.jpg"
-},
-"Thierno Barry": null,
-"Thomas Jørgensen": null,
-"Tomas Bobcek": null,
-"Waldemar Anton": {
-"author": "aasenhistorie.no",
-"box": [
-249,
-76,
-204
-],
-"credit": "aasenhistorie.no by",
-"file": "Hilda og Anton Skjesol (1914)",
-"from": "Openverse",
-"license": "by",
-"source": "https://www.flickr.com/photos/93220794@N03/9622101587",
-"src": "/faces/waldemar-anton-d52053.jpg"
-},
-"Willi Orbán": null,
-"Yan Couto": null,
-"Yannik Keitel": null,
-"Yassir Zabiri": {
-"author": "Abdelali Bentarki",
-"box": [
-50,
-163,
-641
-],
-"credit": "Abdelali Bentarki by",
-"file": "Yassir Zabiri (cropped)",
-"from": "Openverse",
-"license": "by",
-"source": "https://commons.wikimedia.org/w/index.php?curid=190748096",
-"src": "/faces/yassir-zabiri-4e34d9.jpg"
-},
 "Youssouf Ndayishimiye": {
 "box": [
 237,
@@ -1431,21 +370,5 @@
 ],
 "source": "https://www.ogcnice.com/en/fiche/4409/youssouf-ndayishimiye.html",
 "src": "/faces/youssouf-ndayishimiye-d8118d.jpg"
-},
-"Zachary Athekame": null,
-"Álex Berenguer": null,
-"Ángel Pérez": {
-"author": "MUSEO DE BELLAS ARTES DE ASTURIAS",
-"box": [
-409,
-178,
-896
-],
-"credit": "MUSEO DE BELLAS ARTES DE ASTURIAS by-sa",
-"file": "José Antonio Sampil Labiades, por Ángel Pérez Díaz (h.1800). cop. Museo de Bellas Artes de Asturias",
-"from": "Openverse",
-"license": "by-sa",
-"source": "https://commons.wikimedia.org/w/index.php?curid=48294071",
-"src": "/faces/angel-perez-c84830.jpg"
 }
 }
