@@ -849,7 +849,7 @@ def players_page():
 
 @app.get("/ballon-dor")
 def ballon_dor_page():
-    """صاحب البلوندور — نفس الصفحة، والرابط ده هو اللي في القائمة."""
+    """صاحب البلندور — نفس الصفحة، والرابط ده هو اللي في القائمة."""
     return FileResponse(ROOT / "api" / "static" / "players.html")
 
 
