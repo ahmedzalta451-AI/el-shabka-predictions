@@ -76,7 +76,8 @@ def one(name, team, faces=None, cache=None):
             (rec.get("page") or "").replace(" ", "_"))
         fr = {"src": "/faces/" + out.name, "credit": article, "source": article,
               "from": "article", "file": fname, "license": li["license"], "author": li["author"],
-              "face_px": int(face[2]), "box": box}
+              "face_px": int(face[2]), "box": box,
+              "src_w": img.width, "src_h": img.height}
         rec["src"] = fr["src"]
         rec["license"] = li["license"]
         rec["author"] = li["author"]
