@@ -12,3 +12,5 @@
 {"snapshot_id": "2026-12-05T100757", "file": "2026-12-05T100757.json", "date": "2026-12-05", "players": 340, "model_version": "transfer-logit-v1-2026-12-05"}
 {"snapshot_id": "2026-12-05T100902", "file": "2026-12-05T100902.json", "date": "2026-12-05", "players": 340, "model_version": "transfer-logit-v1-2026-12-05"}
 {"snapshot_id": "2026-12-05T100906", "file": "2026-12-05T100906.json", "date": "2026-12-05", "players": 340, "model_version": "transfer-logit-v1-2026-12-05"}
+{"snapshot_id": "2026-12-05T100924", "file": "2026-12-05T100924.json", "date": "2026-12-05", "players": 340, "model_version": "transfer-logit-v1-2026-12-05"}
+{"snapshot_id": "2026-12-05T100931", "file": "2026-12-05T100931.json", "date": "2026-12-05", "players": 340, "model_version": "transfer-logit-v1-2026-12-05"}

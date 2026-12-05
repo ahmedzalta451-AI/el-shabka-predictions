@@ -3,7 +3,8 @@
  "snapshot": "2025-07-01",
  "as_of": {
   "club": "our own ingested ESPN lineups, latest appearance per player",
-  "contract_and_market_value": "Transfermarkt players table, frozen early July 2026",
+  "contract": "Transfermarkt players table, frozen early July 2026 (undated field)",
+  "market_value": "Transfermarkt player_valuations, latest dated row per player",
   "valuations": "Transfermarkt player_valuations, latest 2026-06-12",
   "transfers_and_games": "Transfermarkt transfers and games, latest 2026-07-06"
  },

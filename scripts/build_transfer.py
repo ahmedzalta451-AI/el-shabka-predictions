@@ -185,6 +185,21 @@ def main():
                 starts[name] = starts.get(name, 0) + 1
             team_pos.setdefault(team, {}).setdefault(pos, set()).add(name)
 
+    # القيمة السوقية من آخر صف مؤرّخ في player_valuations، مش العمود المجمّد
+    # في جدول players (اللي متجمّد في يوليو ٢٠٢٦).
+    try:
+        q5 = """
+        select distinct on (player_id) player_id, market_value_in_eur, date
+        from player_valuations order by player_id, date desc
+        """
+        val_latest = {pid: (mv2, d2) for pid, mv2, d2 in con.execute(q5).fetchall()}
+    except Exception as exc:
+        print("valuations unavailable:", exc)
+        val_latest = {}
+    mv_as_of = max((v[1] for v in val_latest.values()), default=None)
+    rows = [(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8],
+             (val_latest.get(r[0]) or (r[9], None))[0]) for r in rows]
+
     # متوسط قيمة كل نادي من كل لاعبيه (مش من المفلترين بس) - عشان حجم النادي يبان صح
     all_avg = {}
     for r in rows:
@@ -365,7 +380,8 @@ def main():
     players.sort(key=lambda p: -p["p_leave"])
     out = {"updated": TODAY.isoformat(), "snapshot": SNAP.isoformat(),
            "as_of": {"club": "our own ingested ESPN lineups, latest appearance per player",
-                     "contract_and_market_value": "Transfermarkt players table, frozen early July 2026",
+                     "contract": "Transfermarkt players table, frozen early July 2026 (undated field)",
+                     "market_value": "Transfermarkt player_valuations, latest dated row per player",
                      "valuations": "Transfermarkt player_valuations, latest 2026-06-12",
                      "transfers_and_games": "Transfermarkt transfers and games, latest 2026-07-06"},
            "skipped_no_destination": no_dest,
