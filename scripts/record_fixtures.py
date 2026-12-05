@@ -21,6 +21,8 @@ import common  # noqa: E402
 import predictor as predictor_mod  # noqa: E402
 
 DATA = ROOT / "data"
+# نفس الأسماء القصيرة اللي السجل مستخدمها للدوريين دول من الأول.
+NAME_OVERRIDE = {"E0": "الدوري الإنجليزي", "SP1": "الدوري الإسباني"}
 FEED = "https://www.football-data.co.uk/fixtures.csv"
 DAYS = 10
 
@@ -57,7 +59,7 @@ def main():
     unknown = collections.Counter()
     for row in fetch_rows():
         div = (row.get("Div") or "").strip()
-        name = common.LEAGUE_NAMES.get(div)
+        name = NAME_OVERRIDE.get(div) or common.LEAGUE_NAMES.get(div)
         if not name:
             skipped_league.append(div)
             continue

@@ -435,7 +435,23 @@ def _refresh_tables(token):
         return {"changed": False, "error": str(exc)[:200]}
 
 
-COMP_ORDER = {"دوري أبطال أوروبا": 0, "الدوري الإنجليزي": 1, "الدوري الإسباني": 2}
+# ترتيب ثابت للمسابقات في عرض اليوم: الأهم الأول، مش ترتيب الفيد.
+# 0 الأبطال/اليوروبا، 1-5 الدوريات الخمسة الكبرى، 6 بقية الدوريات الأوروبية الأولى، 9 التشامبيونشيب.
+COMP_ORDER = {
+    "دوري أبطال أوروبا": 0, "الدوري الأوروبي": 0,
+    "الدوري الإنجليزي": 1, "الدوري الإنجليزي الممتاز": 1,
+    "الدوري الإسباني": 2, "الدوري الإسباني (لا ليغا)": 2,
+    "الدوري الإيطالي (سيري آ)": 3,
+    "الدوري الألماني (بوندسليغا)": 4,
+    "الدوري الفرنسي (ليغ 1)": 5,
+    "الدوري الهولندي": 6, "الدوري البرتغالي": 6, "الدوري التركي": 6, "الدوري اليوناني": 6,
+    "دوري البطولة الإنجليزي (تشامبيونشيب)": 9,
+}
+COMP_REST = 7
+
+
+def _comp_rank(name):
+    return COMP_ORDER.get(name, COMP_REST)
 
 
 def _cairo_today():
@@ -476,7 +492,7 @@ def today(date: str = ""):
                     "prev": days[-1] if days else None, "next": None}
         day, fallback = later[0], True
     ms = [r for r in rows if r[0] == day]
-    ms.sort(key=lambda r: (COMP_ORDER.get(r[2]["competition"], 9), r[1], r[2]["home"]))
+    ms.sort(key=lambda r: (_comp_rank(r[2]["competition"]), r[1], r[2]["home"]))
     out = [_match(r[2], r[0], r[1]) for r in ms]
     i = days.index(day)
     return {"date": day, "asked": asked, "fallback": fallback, "matches": out,
@@ -627,7 +643,7 @@ def week():
             m["goals_norm"] = round(gn, 3)
             m["score"] = round(0.5 * en + 0.5 * gn, 4)
             m["reason"] = "النسب قريبة" if en >= gn else "متوقع أهداف كتير"
-    out.sort(key=lambda m: (-m["score"], m["date"], m["time"]))
+    out.sort(key=lambda m: (-m["score"], _comp_rank(m["competition"]), m["date"], m["time"]))
     return {"from": today.isoformat(), "to": (horizon - timedelta(days=1)).isoformat(),
             "basis": "الترتيب على حاجتين بالتساوي: قد إيه النسب التلاتة قريبة، وقد إيه الماتش متوقع فيه أهداف "
                      "حسب هجوم ودفاع الفريقين في آخر 5 ماتشات.",
