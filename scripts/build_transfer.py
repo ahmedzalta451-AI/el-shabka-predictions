@@ -348,12 +348,8 @@ def main():
             bits.append("بيبدأ نص ماتشات فريقه تقريباً")
         else:
             bits.append("من الأساسيين في فريقه")
-        if pl["months_left"] is None:
-            bits.append("عقده غير معروف")
-        elif pl["months_left"] <= 12:
-            bits.append("عقده بيخلص قريب")
-        else:
-            bits.append("عقده لسه فاضل فيه وقت")
+        # العقد مش بيتكتب في السطر: تاريخ انتهائه من لقطة يوليو ٢٠٢٦ المجمّدة،
+        # فأي لاعب جدّد بعدها هيطلع بتصريح غلط. بيفضل في ملف الداتا بتاريخه.
         # الداتا بتقول إن الزحمة في المركز مرتبطة ببقاء أكتر مش برحيل أكتر،
         # فالجملة بتوصف الحالة مش بتدّعي إنها سبب في الرحيل.
         if pl["mates"] >= 3:
@@ -368,6 +364,10 @@ def main():
 
     players.sort(key=lambda p: -p["p_leave"])
     out = {"updated": TODAY.isoformat(), "snapshot": SNAP.isoformat(),
+           "as_of": {"club": "our own ingested ESPN lineups, latest appearance per player",
+                     "contract_and_market_value": "Transfermarkt players table, frozen early July 2026",
+                     "valuations": "Transfermarkt player_valuations, latest 2026-06-12",
+                     "transfers_and_games": "Transfermarkt transfers and games, latest 2026-07-06"},
            "skipped_no_destination": no_dest,
            "model": {"version": MODEL_VERSION,
                      "fit": "logistic regression on nine transfer windows 2016/17-2024/25",
