@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشبكة | اللاعب</title>
+<meta name="description" content="أرقام اللاعب موسم بموسم: أهداف وصناعة ودقايق، وترتيبه في دوريه، وتقييم الشبكة.">
+<meta name="theme-color" content="#0a0f0d">
+<style>
+  :root{--bg:#0a0f0d;--card:#121a17;--card2:#18231f;--line:#22322c;--text:#e9f2ee;--muted:#8fa8a0;--accent:#25d366}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#123227 0%,var(--bg) 60%);color:var(--text);
+       font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;min-height:100vh;padding:16px 12px 96px}
+  .wrap{max-width:640px;margin:0 auto}
+  .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  header{text-align:center;margin-bottom:10px}
+  h1{margin:0;font-size:30px;line-height:1.3}
+  .latin{margin:6px 0 0;color:var(--muted);font-size:15px;direction:ltr}
+  .meta{margin:4px 0 0;color:var(--muted);font-size:13px;direction:ltr}
+  .top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
+  .top div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+  .top strong{display:block;font-size:26px;color:var(--accent);font-variant-numeric:tabular-nums}
+  .top small{color:var(--muted);font-size:12px}
+  .btn{display:block;text-align:center;background:var(--accent);color:#08120d;font-weight:800;border-radius:12px;
+       padding:13px;text-decoration:none;margin:10px 0 16px;font-size:15px}
+  h2{font-size:16px;margin:18px 4px 8px}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:120px;background:var(--card);border:1px solid var(--line);
+        border-radius:14px;padding:12px 10px 26px;position:relative}
+  .bar{flex:1;background:linear-gradient(180deg,#25d366,#136b3a);border-radius:6px 6px 3px 3px;position:relative;min-height:3px}
+  .bar span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted);direction:ltr}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th{color:var(--muted);font-weight:400;padding:9px 3px;border-bottom:1px solid var(--line);font-size:12px}
+  td{padding:10px 3px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  td.season{direction:ltr}
+  .src{color:#5d7269;font-size:11px;line-height:1.8;margin:14px 4px 0;text-align:center}
+  .empty{text-align:center;color:var(--muted);padding:30px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="nm">بيحمّل…</h1>
+    <p class="latin" id="nm2"></p>
+    <p class="meta" id="meta"></p>
+  </header>
+  <div class="top" id="top"></div>
+  <a class="btn" id="cardlink" href="#">نزّل كارت المشاركة</a>
+  <h2>التقييم موسم بموسم</h2>
+  <div class="bars" id="bars"></div>
+  <h2>الأرقام</h2>
+  <table id="tbl"></table>
+  <p class="src" id="src"></p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const seasonLabel = s => s + "/" + String(Number(s)+1).slice(2);
+const pid = (location.pathname.split("/").pop() || "").replace(/\D/g,"");
+(async()=>{
+  try{
+    const d = await (await fetch("/api/player?pid=" + pid)).json();
+    if(d.detail){ $("nm").textContent = "اللاعب مش موجود"; return; }
+    const last = d.seasons[d.seasons.length-1];
+    $("nm").textContent = d.name_ar || d.name;
+    $("nm2").textContent = d.name_ar ? d.name : "";
+    $("meta").textContent = last.club + " · " + last.comp_ar;
+    $("top").innerHTML = '<div><strong>' + last.goals + '</strong><small>أهداف</small></div>'
+      + '<div><strong>' + last.assists + '</strong><small>صناعة</small></div>'
+      + '<div><strong>' + last.rating.toFixed(1) + '</strong><small>تقييمنا</small></div>';
+    $("cardlink").href = "/api/player-card/" + pid + ".png";
+    const max = Math.max(...d.seasons.map(s => s.rating), 1);
+    $("bars").innerHTML = d.seasons.map(s =>
+      '<div class="bar" style="height:' + Math.max(3, Math.round(s.rating/max*88)) + '%" title="' + seasonLabel(s.season) + ': ' + s.rating + '"><span>' + seasonLabel(s.season).slice(2) + '</span></div>').join("");
+    $("tbl").innerHTML = '<tr><th>الموسم</th><th>فريقه</th><th>ماتشات</th><th>أهداف</th><th>صناعة</th><th>دقايق</th><th>تقييمنا</th><th>ترتيبه في الدوري</th></tr>'
+      + d.seasons.slice().reverse().map(s => '<tr><td class="season num">' + seasonLabel(s.season) + '</td><td>' + esc(s.club) + '</td><td>' + s.apps + '</td><td>' + s.goals + '</td><td>' + s.assists + '</td><td>' + s.mins + '</td><td>' + s.rating.toFixed(1) + '</td><td>' + s.rank + '</td></tr>').join("");
+    $("src").textContent = "الأرقام من Transfermarkt. التقييم على الأهداف والصناعة والدقايق بس، ومفيش لاعب تحت " + d.min_minutes + " دقيقة في الحساب.";
+  }catch(e){ $("nm").textContent = "حصلت مشكلة في التحميل"; }
+})();
+</script>
+<script src="/shell.js"></script>
+</body>
+</html>

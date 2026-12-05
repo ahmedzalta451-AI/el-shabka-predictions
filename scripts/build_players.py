@@ -44,6 +44,13 @@ def norm(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 con = duckdb.connect(os.path.join(PD, 'tm.duckdb'), read_only=True)
+# مركز الفايز بالكرة الذهبية: بيتولّد من Transfermarkt وبيتحفظ في data/players/winners_pos.json
+_POSFILE = os.path.join(OUT, 'players', 'winners_pos.json')
+_POS = {}
+try:
+    _POS = {norm(k): v for k, v in (json.load(open(_POSFILE, encoding='utf-8')).get('rows') or {}).items()}
+except Exception:  # noqa: BLE001
+    _POS = {}
 
 rows = con.execute("""
 SELECT g.competition_id AS comp, g.season AS season, a.player_id AS pid,
@@ -156,6 +163,7 @@ for season in SEASONS:
                     or norm(p['name']) in norm(b['player'])), None)
         real_out.append(dict(rank=b['rank'], player=b['player'], team=b['team'],
                              points=b['points'], our_rank=pos,
+                             pos=_POS.get(norm(b['player'])) if str(b['rank']) == '1' else None,
                              match_status=b['status']))
     seasons.append(dict(season=season, award_year=award,
                         top=rate[:12], volume=vol[:12], real=real_out))

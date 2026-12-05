@@ -1,0 +1,12 @@
+{
+ "note": "مركز كل فايز بالكرة الذهبية على Transfermarkt (Midfield/Defender/Attack/Goalkeeper)",
+ "source": "~/pd/tm.duckdb players.position",
+ "rows": {
+  "Cristiano Ronaldo": "Attack",
+  "Luka Modrić": "Midfield",
+  "Lionel Messi": "Attack",
+  "Karim Benzema": "Attack",
+  "Rodri": "Defender",
+  "Ousmane Dembélé": "Attack"
+ }
+}

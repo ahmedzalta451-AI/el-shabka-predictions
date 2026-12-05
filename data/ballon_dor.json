@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T01:15:15+00:00",
+ "generated_at": "2026-12-05T01:25:11+00:00",
  "basis": "كل موسم بيتقيّم بالموسم اللي خلص في سنة الجايزة (جايزة 2016 = موسم 2015/16).",
  "window": "من 2016 لحد 2025، و2020 مستثناة لأنها اتلغت.",
  "min_minutes": 900,
@@ -539,6 +539,7 @@
      "team": "Real Madrid",
      "points": "745",
      "our_rank": 1,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -547,6 +548,7 @@
      "team": "Barcelona",
      "points": "316",
      "our_rank": 4,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -555,6 +557,7 @@
      "team": "Atlético Madrid",
      "points": "198",
      "our_rank": null,
+     "pos": null,
      "match_status": "name+club"
     }
    ]
@@ -1029,6 +1032,7 @@
      "team": "Real Madrid",
      "points": "946",
      "our_rank": 1,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -1037,6 +1041,7 @@
      "team": "Barcelona",
      "points": "670",
      "our_rank": 7,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -1045,6 +1050,7 @@
      "team": "Paris Saint-Germain",
      "points": "361",
      "our_rank": 13,
+     "pos": null,
      "match_status": "name+club"
     }
    ]
@@ -1519,6 +1525,7 @@
      "team": "Real Madrid",
      "points": "753",
      "our_rank": null,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -1527,6 +1534,7 @@
      "team": "Juventus",
      "points": "476",
      "our_rank": null,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -1535,6 +1543,7 @@
      "team": "Atlético Madrid",
      "points": "414",
      "our_rank": 7,
+     "pos": null,
      "match_status": "name+club"
     }
    ]
@@ -2009,6 +2018,7 @@
      "team": "Barcelona",
      "points": "686",
      "our_rank": 4,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -2017,6 +2027,7 @@
      "team": "Liverpool",
      "points": "679",
      "our_rank": null,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -2025,6 +2036,7 @@
      "team": "Juventus",
      "points": "476",
      "our_rank": 7,
+     "pos": null,
      "match_status": "name+club"
     }
    ]
@@ -2499,6 +2511,7 @@
      "team": "Paris Saint-Germain",
      "points": "613",
      "our_rank": 1,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -2507,6 +2520,7 @@
      "team": "Bayern Munich",
      "points": "580",
      "our_rank": 7,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -2515,6 +2529,7 @@
      "team": "Chelsea",
      "points": "460",
      "our_rank": null,
+     "pos": null,
      "match_status": "name+club"
     }
    ]
@@ -2989,6 +3004,7 @@
      "team": "Real Madrid",
      "points": "549",
      "our_rank": 2,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -2997,6 +3013,7 @@
      "team": "Bayern Munich",
      "points": "193",
      "our_rank": 8,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -3005,6 +3022,7 @@
      "team": "Manchester City",
      "points": "175",
      "our_rank": 5,
+     "pos": null,
      "match_status": "name+club"
     }
    ]
@@ -3479,6 +3497,7 @@
      "team": "Inter Miami",
      "points": "462",
      "our_rank": 1,
+     "pos": null,
      "match_status": "name_only"
     },
     {
@@ -3487,6 +3506,7 @@
      "team": "Manchester City",
      "points": "357",
      "our_rank": 2,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -3495,6 +3515,7 @@
      "team": "Paris Saint-Germain",
      "points": "270",
      "our_rank": 9,
+     "pos": null,
      "match_status": "name+club"
     }
    ]
@@ -3969,6 +3990,7 @@
      "team": "Manchester City",
      "points": "1170",
      "our_rank": null,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -3977,6 +3999,7 @@
      "team": "Real Madrid",
      "points": "1129",
      "our_rank": 4,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -3985,6 +4008,7 @@
      "team": "Real Madrid",
      "points": "917",
      "our_rank": 2,
+     "pos": null,
      "match_status": "name+club"
     }
    ]
@@ -4459,6 +4483,7 @@
      "team": "Paris Saint-Germain",
      "points": "1380",
      "our_rank": 4,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -4467,6 +4492,7 @@
      "team": "Barcelona",
      "points": "1059",
      "our_rank": 12,
+     "pos": null,
      "match_status": "name+club"
     },
     {
@@ -4475,6 +4501,7 @@
      "team": "Paris Saint-Germain",
      "points": "703",
      "our_rank": null,
+     "pos": null,
      "match_status": "name+club"
     }
    ]

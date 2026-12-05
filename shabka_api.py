@@ -777,6 +777,71 @@ def simulation_page():
     return FileResponse(ROOT / "api" / "static" / "simulation.html")
 
 
+_PINDEX = None
+_COMP_AR = {"GB1": "الدوري الإنجليزي", "ES1": "الدوري الإسباني", "IT1": "الدوري الإيطالي",
+            "L1": "الدوري الألماني", "FR1": "الدوري الفرنسي"}
+
+
+def _pindex():
+    global _PINDEX
+    if _PINDEX is None:
+        d = _read_json("players/index.json") or {"cols": [], "rows": []}
+        cols = d.get("cols") or []
+        rows = [dict(zip(cols, r)) for r in d.get("rows") or []]
+        _PINDEX = {"rows": rows, "by_pid": {}, "note": d.get("note", ""), "min_minutes": d.get("min_minutes")}
+        for r in rows:
+            _PINDEX["by_pid"].setdefault(r["pid"], []).append(r)
+    return _PINDEX
+
+
+@app.get("/api/player")
+def player_data(pid: int):
+    """بيانات لاعب واحد موسم بموسم من فهرسنا (Transfermarkt)."""
+    idx = _pindex()
+    rows = idx["by_pid"].get(pid)
+    if not rows:
+        raise HTTPException(status_code=404, detail="اللاعب مش في الفهرس")
+    rows = sorted(rows, key=lambda r: r["season"])
+    cards = {c["pid"]: c for c in ((_read_json("players/cards.json") or {}).get("rows") or [])}
+    c = cards.get(pid) or {}
+    return JSONResponse({
+        "pid": pid, "name": rows[-1]["name"], "name_ar": c.get("name_ar", ""),
+        "note": idx["note"], "min_minutes": idx["min_minutes"],
+        "seasons": [{"season": r["season"], "comp": r["comp"], "comp_ar": _COMP_AR.get(r["comp"], r["comp"]),
+                     "club": r["club"], "mins": r["mins"], "goals": r["goals"], "assists": r["assists"],
+                     "rating": r["rating"], "rank": r["rank"], "apps": r["apps"]} for r in rows],
+    }, headers={"Cache-Control": "public, max-age=3600"})
+
+
+@app.get("/api/player-card/{pid}.png")
+def player_card_image(pid: int):
+    """كارت مشاركة 1080x1350 للاعب، بيتولّد من أرقامنا."""
+    idx = _pindex()
+    rows = idx["by_pid"].get(pid)
+    if not rows:
+        raise HTTPException(status_code=404, detail="اللاعب مش في الفهرس")
+    r = sorted(rows, key=lambda x: x["season"])[-1]
+    cards = {c["pid"]: c for c in ((_read_json("players/cards.json") or {}).get("rows") or [])}
+    ar = (cards.get(pid) or {}).get("name_ar", "")
+    import io
+    from PIL import Image
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("mpc", str(ROOT / "scripts" / "make_player_cards.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    img = mod.render({"name": r["name"], "name_ar": ar, "club": r["club"], "season": r["season"],
+                      "goals": r["goals"], "assists": r["assists"], "mins": r["mins"], "rating": r["rating"]})
+    buf = io.BytesIO()
+    img.save(buf, "PNG", optimize=True)
+    return Response(content=buf.getvalue(), media_type="image/png",
+                    headers={"Cache-Control": "public, max-age=86400"})
+
+
+@app.get("/player/{pid}")
+def player_page(pid: int):
+    return _static_page("player.html")
+
+
 @app.get("/players")
 def players_page():
     return FileResponse(ROOT / "api" / "static" / "players.html")

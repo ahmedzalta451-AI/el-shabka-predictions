@@ -26,6 +26,7 @@
   .lead b{color:var(--accent)}
   .see{font-size:12.5px;line-height:1.9;color:var(--muted);margin:0 2px 10px}
   .see b{color:var(--text);font-weight:700}
+  .why{color:#7f968e;font-size:11.5px;line-height:1.7;display:inline-block;margin-top:4px}
   .weights{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12px;
            line-height:1.9;color:var(--muted);margin-bottom:8px}
   .weights .w{color:var(--text);font-weight:700}
@@ -112,50 +113,28 @@ function seasonCard(s){
   const wi = list.findIndex(p => p.name === w1);
   const where = wi >= 0 ? `وحطّيناه في المركز <span class="num">${wi+1}</span>`
                         : `ومكانش في أول <span class="num">${list.length}</span> عندنا`;
-  const gap = hit ? "المعادلة جابت الفايز هنا" : `الفايز الحقيقي كان <b>${esc(w1)}</b>، ${where}`;
+  const mid = (s.real[0] && s.real[0].pos === "Midfield");
+  const why = (!hit && mid) ? '<br><span class="why">المعادلة بتحسب أهداف وصناعة بس، فلاعب الوسط المدافع مش بيطلع فيها.</span>' : "";
+  const gap = hit ? "توقعنا جاب الفايز هنا" : `الفايز الحقيقي كان <b>${esc(w1)}</b>، ${where}.${why}`;
   return `<div class="seasoncard">
     <div class="sc-h"><h3>موسم <span class="num">${esc(s.season)}/${String(Number(s.season)+1).slice(2)}</span></h3>
       <span class="yw">جايزة <span class="num">${esc(s.award_year)}</span></span></div>
     <div class="cols">
-      <div class="col"><h4>ترتيبنا بالمعادلة</h4>${ours}</div>
+      <div class="col"><h4>توقعنا</h4>${ours}</div>
       <div class="col"><h4>تصويت الكرة الذهبية الفعلي</h4>${real}</div>
     </div>
     <div class="gap">${gap}</div></div>`;
 }
 
-function fitLine(f){
-  if (!f) return "";
-  return `جرّبنا نحسّنها: ضفنا ${f.fitted.added}، وظبطنا الأوزان على ${f.train} وقسناها على ${f.test}.
-    برّا العينة جابت نفس الرقم <span class="num">${f.fitted.test_hits}/${f.fitted.test_of}</span>،
-    وجوّه العينة بقت أوحش: <span class="num">${f.fitted.train_hits}/${f.fitted.train_of}</span> بدل <span class="num">${f.base.train_hits}/${f.base.train_of}</span>.
-    يعني النسخة اللي ظبطناه بقيت أسوأ على بياناتها هي نفسها، فاللي شغال عندنا هو القديم.`;
-}
-
 function formulaBlock(d){
   const s = d.summary;
-  const w = d.weights;
-  const weights = `<div class="weights">
-    الأوزان: أهداف/90 <span class="w num">${w.goals}</span> ·
-    صناعة/90 <span class="w num">${w.assists}</span> ·
-    دقايق <span class="w num">${w.minutes}</span> ·
-    الدوري <span class="w num">${w.league}</span> ·
-    أبطال أوروبا <span class="w num">${w.champions_league}</span> ·
-    الكأس <span class="w num">${w.domestic_cup}</span> ·
-    منتخبات <span class="w num">${w.international}</span><br>
-    كل بطولة بتتضرب في نسبة دقايق اللاعب، فلاعب على الدكة في فريق بيكسب مش واخد حاجة من الميداليات.
-  </div>`;
+
   const sweep = (d.sweep || []).map(x => `${x.mult}×: ${x.hits}/${x.of}`).join(" · ");
   return `<div class="box">
     <div class="bh"><h2>الكرة الذهبية: معادلتنا مقابل التصويت</h2><span class="season">2016–2025</span></div>
     <p class="lead">المعادلة جابت الفايز الحقيقي في <b>${s.winner} من ${s.of}</b> مواسم،
       وفي أول 3 في <b>${s.top3} من ${s.of}</b>، وفي أول 5 في <b>${s.top5} من ${s.of}</b>.</p>
-    <p class="see">وفيه حاجتين المعادلة مش شايفاهم، وبنقولهم قبل أي حد يلاحظهم:
-      <b>لاعب الوسط المدافع</b> — المعادلة بتحسب أهداف وصناعة بس، فاللاعب اللي بياخد الكورة ويبدأ الهجمة
-      ومش بيسجل ولا بيصنع بيطلع صفر، عشان كده مودريتش 2018 ورودري 2024 مش في ترتيبنا.
-      و<b>مهاجم بيسجل أهداف كتير وفريقه مكسبش بطولة</b> — جزء من الدرجة عندنا جاي من البطولات،
-      فاللاعب ده بياخد من البطولات حاجة قليلة خالص.</p>
-    <p class="note" id="fittrial"></p>
-    ${weights}
+    <p class="see">المعادلة دي بتاعتنا: من أرقام اللاعبين والبطولات اللي فازوا بيها، ومش عندنا أي معلومة من جوّه التصويت.</p>
     <div class="toggle">
       <button id="b-rate" class="on" onclick="setMode('rate')">بالمعدل</button>
       <button id="b-vol" onclick="setMode('vol')">بالإجمالي</button>
@@ -189,7 +168,6 @@ function setMode(m){
     DATA = p;
     $("lic").textContent = p.licence || "";
     $("body").innerHTML = scorersCard(s) + formulaBlock(p);
-    $("fittrial").innerHTML = fitLine(p.fit_trial);
     setMode("rate");
   }catch(e){
     $("body").innerHTML = '<p class="empty">مش قادرين نحمّل البيانات دلوقتي.</p>';
