@@ -21,8 +21,9 @@
      icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/></svg>'},
     {href:"/formations", label:"أحسن ١١",
      icon:'<svg viewBox="0 0 24 24"><path d="M4 20v-4a8 8 0 0116 0v4"/><circle cx="12" cy="7" r="3"/><path d="M9 20h6"/></svg>'},
+    {href:"/transfer", label:"الانتقالات",
+     icon:'<svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/><path d="M4 8l3 3M20 16l-3-3"/></svg>'},
     {href:"/awards", label:"الجوايز",
-    {href:"/transfer", label:"الانتقالات", icon:'<svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/><path d="M4 8l3 3M20 16l-3-3"/></svg>'},
      icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg>'}
     // ضيف هنا: {href:"/xxx", label:"الاسم", icon:'<svg viewBox="0 0 24 24">...</svg>'},
   ];
