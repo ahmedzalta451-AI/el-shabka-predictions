@@ -38,5 +38,15 @@
    "min_prob": 0.0166,
    "max_prob": 0.9361
   }
+ },
+ {
+  "at": "2026-12-05T00:27:27Z",
+  "decision": "kept",
+  "reasons": [
+   "no new results since the last run, nothing to retrain"
+  ],
+  "n_matches": 44569,
+  "n_cross": 1501,
+  "data_through": "2026-12-03"
  }
 ]
