@@ -1,0 +1,110 @@
+{
+ "season": "2026/27",
+ "generated_from": "FBref league tables, 2026-27, big five, fetched one page at a time",
+ "basis": "أهداف/90 0.40 + صناعة/90 0.20، مضروبين في وزن الدقايق (2000 دقيقة = وزن كامل)، فوق 900 دقيقة، والدوريات الخمسة.",
+ "blind": "المعادلة دي مش شايفة أي عمل دفاعي ولا بطولات ولا أوروبا ولا منتخبات — البيانات دي مش متاحة للموسم الجاري.",
+ "cutoff_minutes": 900,
+ "players_in_pool": 458,
+ "top": [
+  {
+   "player": "Raphinha",
+   "team": "Barcelona",
+   "league": "La-Liga",
+   "pos": "FW",
+   "mins": 1077,
+   "goals": 19,
+   "assists": 3,
+   "rating": 55.0
+  },
+  {
+   "player": "Lamine Yamal",
+   "team": "Barcelona",
+   "league": "La-Liga",
+   "pos": "FW,MF",
+   "mins": 1232,
+   "goals": 12,
+   "assists": 11,
+   "rating": 49.6
+  },
+  {
+   "player": "Kylian Mbappé",
+   "team": "Real Madrid",
+   "league": "La-Liga",
+   "pos": "FW",
+   "mins": 1334,
+   "goals": 14,
+   "assists": 3,
+   "rating": 46.1
+  },
+  {
+   "player": "Yassir Zabiri",
+   "team": "Racing Sant",
+   "league": "La-Liga",
+   "pos": "FW",
+   "mins": 974,
+   "goals": 12,
+   "assists": 0,
+   "rating": 33.5
+  },
+  {
+   "player": "Erling Haaland",
+   "team": "Manchester City",
+   "league": "Premier-League",
+   "pos": "FW",
+   "mins": 1159,
+   "goals": 11,
+   "assists": 0,
+   "rating": 33.1
+  },
+  {
+   "player": "Gustavo Varela",
+   "team": "Monza",
+   "league": "Serie-A",
+   "pos": "FW",
+   "mins": 1026,
+   "goals": 11,
+   "assists": 1,
+   "rating": 32.9
+  },
+  {
+   "player": "Lassine Sinayoko",
+   "team": "Paris FC",
+   "league": "Ligue-1",
+   "pos": "FW",
+   "mins": 955,
+   "goals": 9,
+   "assists": 5,
+   "rating": 32.2
+  },
+  {
+   "player": "Niclas Füllkrug",
+   "team": "Werder Bremen",
+   "league": "Bundesliga",
+   "pos": "FW",
+   "mins": 922,
+   "goals": 11,
+   "assists": 1,
+   "rating": 31.9
+  },
+  {
+   "player": "Amine Gouiri",
+   "team": "Marseille",
+   "league": "Ligue-1",
+   "pos": "FW",
+   "mins": 1031,
+   "goals": 9,
+   "assists": 4,
+   "rating": 31.7
+  },
+  {
+   "player": "Ante Budimir",
+   "team": "Osasuna",
+   "league": "La-Liga",
+   "pos": "FW",
+   "mins": 1099,
+   "goals": 9,
+   "assists": 0,
+   "rating": 27.6
+  }
+ ]
+}

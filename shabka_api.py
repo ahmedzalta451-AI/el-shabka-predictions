@@ -856,7 +856,11 @@ def ballon_dor_page():
 @app.get("/api/players")
 def players_data():
     """معادلة الكرة الذهبية: ترتيبنا مقابل التصويت الحقيقي (data/ballon_dor.json)."""
-    return _json_file("ballon_dor.json", {"seasons": [], "error": "data_unavailable"})
+    data = _read_json("ballon_dor.json")
+    if data is None:
+        return JSONResponse({"seasons": [], "error": "data_unavailable"}, headers={"Cache-Control": "no-store"})
+    data["pick_2027"] = _read_json("players/pick_2027.json")
+    return JSONResponse(data, headers={"Cache-Control": "public, max-age=600"})
 
 
 @app.get("/parallel")

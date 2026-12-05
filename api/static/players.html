@@ -56,6 +56,7 @@
   .row .n{flex:1;direction:ltr;text-align:left;white-space:normal;overflow:hidden;line-height:1.3;
           display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:600;min-width:0}
   .row .v{display:none}
+  .row .gv{color:var(--muted);font-size:12px;margin-inline-start:auto;direction:ltr}
   .row.win .n{color:var(--accent)}
   .gap{margin-top:6px;font-size:11px;color:var(--muted);line-height:1.7;text-align:center;border-top:1px dashed var(--line);padding-top:6px}
   .gap b{color:var(--text)}
@@ -109,10 +110,22 @@ function seasonCard(s){
 }
 
 function awardsHead(d){
+  const p = d.pick_2027;
+  if (!p || !p.top || !p.top.length) {
+    return `<div class="box"><div class="bh"><h2>توقعنا لجايزة 2027</h2><span class="season">2027</span></div>
+      <p class="lead">مش جاهز لسه.</p></div>`;
+  }
+  const rows = p.top.slice(0,3).map((x,i) => `<div class="row${i===0?' win':''}">
+      <span class="r">${i+1}</span><span class="n">${esc(x.player)}</span>
+      <span class="gv num">${x.goals}/${x.assists}</span></div>`).join("");
+  const t1 = p.top[0];
   return `<div class="box">
     <div class="bh"><h2>توقعنا لجايزة 2027</h2><span class="season">2027</span></div>
-    <p class="lead">مش جاهز لسه. محتاجين أرقام الموسم الحالي في الدوريات الخمسة عشان نطلّع اسم نقدر ندافع عنه.</p>
-    <p class="note">أول ما تتوفر، التوقع بيتنشر هنا بتاريخه، وبيفضل ظاهر حتى بعد ما يتعدّاه غيره، وبيتحسم بعد الحفل.</p>
+    <p class="lead">توقعنا دلوقتي: <b>${esc(t1.player)}</b> — ${t1.goals} هدف و${t1.assists} صناعة في ${t1.mins} دقيقة.</p>
+    <div class="cols"><div class="col"><h4>أول 3 عندنا</h4>${rows}</div></div>
+    <p class="note">الأساس: أهداف وصناعة لكل 90 دقيقة ووزن الدقايق، على الدوريات الخمسة في الموسم الجاري (${p.players_in_pool} لاعب فوق ${p.cutoff_minutes} دقيقة).</p>
+    <p class="note">المعادلة مش شايفة عمل دفاعي ولا بطولات ولا أوروبا ولا منتخبات، لأن الأرقام دي مش متاحة للموسم الجاري. والتلاتة اللي فوق كلهم مهاجمين، وده نفسه بيقول إن المعادلة مش شايفة لاعب الوسط المدافع.</p>
+    <p class="note">التوقع ده مسجّل بتاريخه في السجل، ومش بيتعدل. لو اتعدّاه حد بعدين، الاتنين بيفضلوا ظاهرين.</p>
   </div>`;
 }
 

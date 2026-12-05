@@ -85,6 +85,59 @@
      "2024"
     ]
    }
+  },
+  {
+   "id": "awards|ballon-dor-2027-pick|2026-12-05",
+   "kind": "awards",
+   "subject": "توقع صاحب الكرة الذهبية 2027 (الموسم الجاري 2026/27)",
+   "subject_key": "ballon-dor-2027-pick",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T03:38:29+02:00",
+   "claims": {
+    "top3": [
+     {
+      "player": "Raphinha",
+      "team": "Barcelona",
+      "league": "La-Liga",
+      "goals": 19,
+      "assists": 3,
+      "mins": 1077,
+      "rating": 55.0
+     },
+     {
+      "player": "Lamine Yamal",
+      "team": "Barcelona",
+      "league": "La-Liga",
+      "goals": 12,
+      "assists": 11,
+      "mins": 1232,
+      "rating": 49.6
+     },
+     {
+      "player": "Kylian Mbappé",
+      "team": "Real Madrid",
+      "league": "La-Liga",
+      "goals": 14,
+      "assists": 3,
+      "mins": 1334,
+      "rating": 46.1
+     }
+    ],
+    "basis": "أهداف/90 0.40 + صناعة/90 0.20، مضروبين في وزن الدقايق (2000 دقيقة = وزن كامل)، فوق 900 دقيقة، والدوريات الخمسة.",
+    "blind": "المعادلة دي مش شايفة أي عمل دفاعي ولا بطولات ولا أوروبا ولا منتخبات — البيانات دي مش متاحة للموسم الجاري.",
+    "pool": 458,
+    "cutoff": 900
+   },
+   "settle_rule": "بنحسب ترتيب الموسم بأوزان المعادلة المجمّدة، ونقارن أول اسم عندنا بالفايز اللي اتعلن.",
+   "settle_note": "بعد إعلان جايزة 2027",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "evidence": {
+    "source": "FBref league tables, 2026-27, big five, fetched one page at a time",
+    "season": "2026/27"
+   },
+   "corrects": null
   }
  ],
  "updated": "2026-12-05"
