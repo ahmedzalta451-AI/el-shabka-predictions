@@ -128,6 +128,14 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
         + '<div class="ln"><b>' + esc(L.team || "-") + '</b> أول عندنا بـ' + num(L.exp_pts) + ' نقطة، وفرصة اللقب ' + num(L.title_pct + "%") + '</div>'
         + '<div class="pk"><span>' + esc(e.settle_note || "") + '</span><span class="badge wait">مستنية</span></div></div>';
     }
+    for(const e of (K.transfer || [])){
+      const c = e.claims || {}, sm = c.sample || [];
+      h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتسجل ' + num(e.publish_date) + '</span></div>'
+        + '<div class="ln">البقاء وكل نادي مع بعض = ١٠٠٪ لكل لاعب</div>'
+        + sm.map(p => '<div class="ln"><b>' + esc(p.player) + '</b> يفضل ' + num(p.stay_pct + "%")
+            + ' · ' + (p.destinations || []).map(d => esc(d.club) + ' ' + num(d.pct + "%")).join(" · ") + '</div>').join("")
+        + '<div class="pk"><span>' + esc(e.settle_note || "") + '</span><span class="badge wait">مستنية</span></div></div>';
+    }
     for(const e of (K.awards || []).filter(e => e.status === "pending")){
       const c = e.claims || {}, w = c.weights || {}, r = c.record_before || {};
       const pk = c.pick && c.pick.player ? c.pick : null;

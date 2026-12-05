@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الشبكة | الانتقالات</title>
+<meta name="description" content="نسبة إن اللاعب يفضل في ناديه ونسبة كل نادي ممكن يروحه، محسوبة من دقايقه وعقده وسنه وزحمة مركزه.">
+<meta name="theme-color" content="#0a0f0d">
+<meta property="og:title" content="الانتقالات | الشبكة"><meta property="og:description" content="نسبة إن اللاعب يفضل في ناديه ونسبة كل نادي ممكن يروحه، من دقايقه وعقده وسنه وزحمة مركزه."><meta property="og:url" content="https://el-shabka-predictions-api.vercel.app/transfer">
+<meta property="og:image" content="https://el-shabka-predictions-api.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<style>
+  :root{--bg:#0a0f0d;--card:#121a17;--card2:#18231f;--line:#22322c;--text:#e9f2ee;--muted:#8fa8a0;
+        --accent:#25d366;--accent2:#0e7a45;--warn:#f0cf7a;--stay:#4a8f74}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#123227 0%,var(--bg) 60%);color:var(--text);
+       font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;min-height:100vh;
+       padding:16px 12px calc(110px + env(safe-area-inset-bottom))}
+  .wrap{max-width:640px;margin:0 auto}
+  header{text-align:center;margin-bottom:14px}
+  h1{margin:0;font-size:27px;letter-spacing:-.2px}
+  .sub{margin:6px 0 0;color:var(--muted);font-size:12.5px;line-height:1.7;max-width:52ch;margin-inline:auto}
+  .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 10px}
+  .chips button{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+    color:var(--muted);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .chips button.on{background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.45);color:var(--text)}
+  .bar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:2px 4px 12px;
+    font-size:12px;color:var(--muted)}
+  .bar b{color:var(--text);font-size:13.5px}
+
+  #list{display:grid;grid-template-columns:1fr;gap:10px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+  .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+  .fc{width:56px;height:56px;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+      background:linear-gradient(160deg,#335445,#1a2c25);border:2px solid var(--c,#5d8a78);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  .fc img{width:100%;height:100%;object-fit:cover;display:block}
+  .fc i{font-style:normal;font-size:17px;font-weight:800;color:#f2fbf6;letter-spacing:.6px}
+  .who b{display:block;font-size:16px;direction:ltr;text-align:right}
+  .who small{display:block;color:var(--muted);font-size:11.5px;direction:ltr;text-align:right;margin-top:2px}
+  .who em{display:inline-block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:4px;
+      border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  .stay{text-align:center;min-width:62px}
+  .stay b{display:block;font-size:24px;line-height:1.15;font-weight:800;color:var(--stay);font-variant-numeric:tabular-nums}
+  .stay b .num{font-size:24px;font-weight:800;color:var(--stay)}
+  .stay span{display:block;font-size:10px;color:var(--muted);margin-top:1px}
+
+  .rows{margin-top:12px;display:grid;gap:7px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12.5px}
+  .row .nm{display:flex;align-items:center;gap:7px;min-width:0}
+  .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:var(--c,#4a8f74)}
+  .row .nm b{font-weight:700;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .nm i{font-style:normal;color:var(--muted);font-size:10.5px;direction:ltr}
+  .row s{text-decoration:none;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;direction:ltr}
+  .pb{height:6px;border-radius:4px;background:#1b2721;overflow:hidden;margin-top:4px;grid-column:1/-1}
+  .pb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--c,#4a8f74),rgba(255,255,255,.25))}
+  .why{margin:10px 2px 0;color:#cfe6da;font-size:11.5px;line-height:1.85;border-top:1px solid var(--line);padding-top:8px}
+  .why b{color:var(--muted);font-weight:700}
+  .rule{margin:14px 2px 0;color:var(--muted);font-size:11px;line-height:1.9;max-width:70ch}
+  .empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+
+  @media (min-width:720px){
+    .wrap{max-width:860px}
+    #list{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:1100px){
+    body{padding:20px 24px 48px}
+    .wrap{max-width:1180px}
+    #list{grid-template-columns:1fr 1fr 1fr;gap:14px}
+    h1{font-size:31px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>الانتقالات</h1>
+    <p class="sub">لكل لاعب: نسبة إنه يفضل في ناديه، ونسبة كل نادي ممكن يروحه. الحساب من دقايقه وعقده وسنه وزحمة مركزه في فريقه.</p>
+  </header>
+
+  <div class="chips" id="lgchips" aria-label="الدوري"></div>
+  <div class="chips" id="poschips" aria-label="المركز"></div>
+  <div class="bar"><b id="count"></b><span id="sort" role="button" tabindex="0">الأكثر احتمالاً للرحيل ⇅</span></div>
+
+  <div id="list"><div class="empty">بنحسب الأرقام…</div></div>
+  <p class="rule" id="rule"></p>
+</div>
+<script src="/shell.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var arNum = function(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+  var initials = function(n){ return String(n||"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){ return w[0]; }).join("").toUpperCase(); };
+
+  var CLUB = {
+    "Manchester City":"#6cabdd","Manchester United":"#da291c","Liverpool":"#c8102e","Arsenal":"#ef0107",
+    "Chelsea":"#034694","Tottenham Hotspur":"#132257","Newcastle United":"#241f20","Aston Villa":"#95bfe5",
+    "Brighton & Hove Albion":"#0057b8","Crystal Palace":"#1b458f","West Ham United":"#7a263a",
+    "Everton":"#003399","Nottingham Forest":"#dd0000","Brentford":"#e30613","Fulham":"#000000",
+    "AFC Bournemouth":"#da291c","Wolverhampton Wanderers":"#fdb913","Leeds United":"#1d428a",
+    "Sunderland":"#eb172b","Burnley":"#6c1d45","Real Madrid":"#febe10","FC Barcelona":"#a50044",
+    "Atlético de Madrid":"#cb3524","Sevilla FC":"#d0021b","Real Betis":"#00954c","Valencia CF":"#f6a800",
+    "Real Sociedad":"#0c3a7c","Athletic Club":"#ee2523","Villarreal CF":"#ffe667","Celta de Vigo":"#8ac3ee",
+    "Juventus Turin":"#000000","AC Milan":"#fb090b","Inter Milan":"#0068a8","SSC Napoli":"#12a0d7",
+    "AS Roma":"#8e1f2f","Lazio Rome":"#87d8f7","Atalanta":"#1e71b8","ACF Fiorentina":"#592c82",
+    "FC Bayern Munich":"#dc052d","Bayern Munich":"#dc052d","Borussia Dortmund":"#fde100",
+    "Bayer 04 Leverkusen":"#e32221","RB Leipzig":"#dd0741","Eintracht Frankfurt":"#e1000f",
+    "VfB Stuttgart":"#e32219","Borussia Mönchengladbach":"#000000","Paris Saint-Germain":"#004170",
+    "Olympique Marseille":"#2faee0","Olympique Lyonnais":"#14387f","AS Monaco":"#e63946","LOSC Lille":"#e01e13"
+  };
+  function colour(club){
+    if (CLUB[club]) return CLUB[club];
+    var h = 0; for (var i=0;i<club.length;i++) h = (h*31 + club.charCodeAt(i)) % 360;
+    return "hsl(" + h + ",38%,45%)";
+  }
+
+  var DATA = null, FACES = {}, league = "", pos = "", sort = "leave";
+
+  function chips(){
+    var lgs = [{k:"",t:"كل الدوريات"}];
+    var seen = {};
+    (DATA.players||[]).forEach(function(p){ if(!seen[p.league]){ seen[p.league]=1; lgs.push({k:p.league,t:p.league_ar}); } });
+    $("lgchips").innerHTML = lgs.map(function(l){
+      return '<button type="button" data-k="'+esc(l.k)+'"'+(l.k===league?' class="on"':'')+'>'+esc(l.t)+'</button>';
+    }).join("");
+    var ps = [{k:"",t:"كل المراكز"},{k:"GK",t:"حراسة"},{k:"DF",t:"دفاع"},{k:"MF",t:"وسط"},{k:"FW",t:"هجوم"}];
+    $("poschips").innerHTML = ps.map(function(x){
+      return '<button type="button" data-k="'+esc(x.k)+'"'+(x.k===pos?' class="on"':'')+'>'+esc(x.t)+'</button>';
+    }).join("");
+    $("lgchips").querySelectorAll("button").forEach(function(b){
+      b.onclick = function(){ league = b.dataset.k; render(); };
+    });
+    $("poschips").querySelectorAll("button").forEach(function(b){
+      b.onclick = function(){ pos = b.dataset.k; render(); };
+    });
+  }
+
+  function face(name){
+    var f = FACES[name];
+    return (f && f.src) ? '<img src="'+esc(f.src)+'" alt="">' : '<i>'+esc(initials(name))+'</i>';
+  }
+
+  function card(p){
+    var rows = p.pct.filter(function(x){ return x.label !== "stay"; }).map(function(x){
+      var c = colour(x.label);
+      return '<div class="row" style="--c:'+c+'">'
+        + '<span class="nm"><span class="dot"></span><b>'+esc(x.label)+'</b></span>'
+        + '<s class="num">'+x.pct+'%</s>'
+        + '<span class="pb"><i style="width:'+x.pct+'%"></i></span></div>';
+    }).join("");
+    var meta = [p.pos === "GK" ? "حراسة" : p.pos === "DF" ? "دفاع" : p.pos === "MF" ? "وسط" : "هجوم"];
+    if (p.age) meta.push(Math.round(p.age) + " سنة");
+    if (p.months_left === null) meta.push("عقده غير معروف");
+    else if (p.months_left <= 12) meta.push("عقده بيخلص قريب");
+    return '<article class="p" style="--c:'+colour(p.club)+'">'
+      + '<div class="top">'
+      +   '<div class="fc">'+face(p.name)+'</div>'
+      +   '<div class="who"><b>'+esc(p.name)+'</b><small>'+esc(p.club)+'</small><em>'+esc(meta.join(" · "))+'</em></div>'
+      +   '<div class="stay"><b><span class="num">'+p.stay+'%</span></b><span>يفضل</span></div>'
+      + '</div>'
+      + '<div class="rows">'+rows+'</div>'
+      + '<p class="why"><b>ليه:</b> '+esc(p.why)+'</p>'
+      + '</article>';
+  }
+
+  function render(){
+    var list = (DATA.players||[]).filter(function(p){
+      return (!league || p.league === league) && (!pos || p.pos === pos);
+    });
+    list.sort(function(a,b){ return sort === "leave" ? b.p_leave - a.p_leave : a.p_leave - b.p_leave; });
+    $("count").textContent = list.length + " لاعب";
+    $("sort").textContent = sort === "leave" ? "الأكثر احتمالاً للرحيل ⇅" : "الأكثر بقاءً ⇅";
+    $("list").innerHTML = list.length ? list.slice(0, 90).map(card).join("") : '<div class="empty">مفيش لاعبين بالفلتر ده.</div>';
+    document.querySelectorAll("#lgchips button").forEach(function(b){ b.classList.toggle("on", b.dataset.k === league); });
+    document.querySelectorAll("#poschips button").forEach(function(b){ b.classList.toggle("on", b.dataset.k === pos); });
+  }
+
+  $("sort").onclick = function(){ sort = sort === "leave" ? "stay" : "leave"; render(); };
+  $("sort").onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("sort").onclick(); } };
+
+  Promise.all([
+    fetch("/api/transfer").then(function(r){ return r.json(); }),
+    fetch("/api/faces").then(function(r){ return r.json(); }).catch(function(){ return {}; })
+  ]).then(function(res){
+    DATA = res[0] || {}; FACES = res[1] || {};
+    if (!(DATA.players||[]).length) { $("list").innerHTML = '<div class="empty">البيانات مش متاحة دلوقتي.</div>'; return; }
+    $("rule").textContent = "النسب دي تقديرنا إحنا من أربع حاجات: نسبة ماتشات فريقه اللي بدأها، وكام شهر فاضل في عقده، وسنه، وكام زميل في مركزه بيلعب بانتظام. العقود من لقطة Transfermarkt بتاريخ "
+      + (DATA.snapshot || "") + "، ومفيش هنا أي أودز سوق. البقاء وكل الوجهات بتجمع ١٠٠٪ لكل لاعب.";
+    chips(); render();
+  }).catch(function(){
+    $("list").innerHTML = '<div class="empty">البيانات مش متاحة دلوقتي.</div>';
+  });
+})();
+</script>
+</body>
+</html>

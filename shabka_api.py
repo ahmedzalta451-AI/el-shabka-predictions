@@ -241,6 +241,7 @@ def record():
 
 
 _LEDGER_FILES = {"projection": "record_projection.json",
+                 "transfer": "record_transfer.json",
                  "scorers": "record_scorers.json",
                  "awards": "record_awards.json"}
 
@@ -255,10 +256,14 @@ def ledger():
         slim = []
         for e in d.get("entries", []):
             c = dict(e.get("claims") or {})
+            if kind == "transfer":
+                ps = c.get("players") or []
+                c = {"players": len(ps), "sample": ps[:3]}
             if "order" in c:
                 c["order_size"] = len(c.pop("order"))
             row = {k: e.get(k) for k in ("id", "subject", "publish_date", "settle_rule",
-                                         "settle_note", "status", "result", "settled_at", "corrects")}
+                                         "settle_note", "settle_after", "status", "result",
+                                         "settled_at", "corrects")}
             row["claims"] = c
             slim.append(row)
         kinds[kind] = slim
@@ -955,6 +960,20 @@ def player_awards_data():
     if d is None:
         return JSONResponse({"leagues": [], "error": "data_unavailable"}, headers={"Cache-Control": "no-store"})
     return JSONResponse(d, headers={"Cache-Control": "public, max-age=600"})
+
+
+@app.get("/transfer")
+def transfer_page():
+    """الانتقالات: نسبة بقاء كل لاعب ونسبة كل نادي ممكن يروحه (data/transfer.json)."""
+    return _static_page("transfer.html")
+
+
+@app.get("/api/transfer")
+def transfer_data():
+    d = _read_json("transfer.json")
+    if d is None:
+        return JSONResponse({"players": [], "error": "data_unavailable"}, headers={"Cache-Control": "no-store"})
+    return JSONResponse(d, headers={"Cache-Control": "public, max-age=3600"})
 
 
 @app.get("/api/formations")

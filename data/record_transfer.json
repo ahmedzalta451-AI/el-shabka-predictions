@@ -1,0 +1,9330 @@
+{
+ "kind": "transfer",
+ "schema": 1,
+ "note": "توقعات صفحة الانتقالات: نسبة بقاء كل لاعب ونسبة كل نادي ممكن يروحه، محسوبة من دقايقه وعقده وسنه وزحمة مركزه. التوقع بيتقفل يوم النشر ومبيتعدلش.",
+ "entries": [
+  {
+   "id": "transfer|2026-12-05",
+   "kind": "transfer",
+   "subject": "الانتقالات — 323 لاعب",
+   "subject_key": "transfer-2026-12-05",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T07:58:17+02:00",
+   "contract_snapshot": "2025-07-01",
+   "claims": {
+    "players": [
+     {
+      "player": "Rudy Matondo",
+      "club": "AJ Auxerre",
+      "league": "fra.1",
+      "pos": "MF",
+      "age": 18.7,
+      "stay_pct": 17,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 49
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 34
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 12,
+       "share": 0.25,
+       "months_left": 18.8,
+       "mates": 7,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Brenden Aaronson",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 26.1,
+      "stay_pct": 17,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 32
+       },
+       {
+        "club": "AC Milan",
+        "pct": 27
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 24
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 6.8,
+       "mates": 6,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Tino Livramento",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 24.1,
+      "stay_pct": 19,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 34
+       },
+       {
+        "club": "Manchester United",
+        "pct": 26
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Alexis Claude-Maurice",
+      "club": "FC Augsburg",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 28.5,
+      "stay_pct": 19,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 31
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 29
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 11,
+       "share": 0.182,
+       "months_left": 6.8,
+       "mates": 5,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Karim Adeyemi",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 24.9,
+      "stay_pct": 20,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 28
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 27
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 25
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 11,
+       "share": 0.182,
+       "months_left": 6.8,
+       "mates": 3,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Ansu Fati",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "FW",
+      "age": 24.1,
+      "stay_pct": 20,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 29
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 29
+       },
+       {
+        "club": "Leeds United",
+        "pct": 22
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 12,
+       "share": 0.167,
+       "months_left": 0.0,
+       "mates": 2,
+       "contract": "2026-06-30"
+      }
+     },
+     {
+      "player": "Senny Mayulu",
+      "club": "Paris Saint-Germain",
+      "league": "fra.1",
+      "pos": "MF",
+      "age": 20.6,
+      "stay_pct": 21,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 40
+       },
+       {
+        "club": "Manchester City",
+        "pct": 39
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 13,
+       "share": 0.385,
+       "months_left": 6.8,
+       "mates": 3,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Mateo Kovacic",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 32.6,
+      "stay_pct": 21,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 79
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 6.8,
+       "mates": 5,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Lukas Nmecha",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 28.0,
+      "stay_pct": 21,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 30
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 25
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 24
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 6.8,
+       "mates": 3,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Carlos Baleba",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 22.9,
+      "stay_pct": 21,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 47
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 32
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 18.8,
+       "mates": 6,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Lucas Beraldo",
+      "club": "Paris Saint-Germain",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 23.0,
+      "stay_pct": 21,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 50
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 29
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 18.8,
+       "mates": 6,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Phil Foden",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 26.5,
+      "stay_pct": 22,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 78
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 13,
+       "share": 0.385,
+       "months_left": 6.8,
+       "mates": 5,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Nikolas Nartey",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 26.8,
+      "stay_pct": 22,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 35
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 23
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 20
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 11,
+       "share": 0.091,
+       "months_left": 18.8,
+       "mates": 8,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Assan Ouédraogo",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 20.6,
+      "stay_pct": 23,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 30
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 24
+       },
+       {
+        "club": "AC Milan",
+        "pct": 23
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 11,
+       "share": 0.091,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Christoph Baumgartner",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 27.3,
+      "stay_pct": 23,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 32
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 26
+       },
+       {
+        "club": "AC Milan",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 11,
+       "share": 0.091,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Ruben Loftus-Cheek",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "MF",
+      "age": 30.9,
+      "stay_pct": 23,
+      "destinations": [
+       {
+        "club": "Real Sociedad",
+        "pct": 34
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 22
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 6.8,
+       "mates": 4,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Mohammed Salisu",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 27.6,
+      "stay_pct": 23,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 32
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 25
+       },
+       {
+        "club": "Manchester United",
+        "pct": 20
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 12,
+       "share": 0.083,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Nicolas Seiwald",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 25.6,
+      "stay_pct": 23,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 31
+       },
+       {
+        "club": "AC Milan",
+        "pct": 25
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 11,
+       "share": 0.182,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Mason Mount",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 27.9,
+      "stay_pct": 23,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 31
+       },
+       {
+        "club": "AC Milan",
+        "pct": 25
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 18.8,
+       "mates": 6,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Mert Kömür",
+      "club": "FC Augsburg",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 21.4,
+      "stay_pct": 24,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 31
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 24
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 11,
+       "share": 0.091,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Sacha Boey",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 26.2,
+      "stay_pct": 24,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 32
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 24
+       },
+       {
+        "club": "Manchester United",
+        "pct": 20
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 12,
+       "share": 0.167,
+       "months_left": 18.8,
+       "mates": 6,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Christian Mawissa",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 21.6,
+      "stay_pct": 24,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 29
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 25
+       },
+       {
+        "club": "Manchester United",
+        "pct": 22
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 12,
+       "share": 0.083,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Ayden Heaven",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 20.2,
+      "stay_pct": 24,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 28
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 26
+       },
+       {
+        "club": "AC Milan",
+        "pct": 22
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Nicolás Domínguez",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 28.4,
+      "stay_pct": 24,
+      "destinations": [
+       {
+        "club": "RB Leipzig",
+        "pct": 26
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 25
+       },
+       {
+        "club": "AC Milan",
+        "pct": 25
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Fikayo Tomori",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "DF",
+      "age": 29.0,
+      "stay_pct": 25,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 32
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 22
+       },
+       {
+        "club": "Manchester United",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 6.8,
+       "mates": 3,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Ibrahim Sangaré",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 29.0,
+      "stay_pct": 25,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 26
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 26
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 23
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Hugo Larsson",
+      "club": "Eintracht Frankfurt",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 22.4,
+      "stay_pct": 25,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 31
+       },
+       {
+        "club": "AC Milan",
+        "pct": 24
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 20
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 11,
+       "share": 0.091,
+       "months_left": 30.8,
+       "mates": 7,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Wilfried Gnonto",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 23.1,
+      "stay_pct": 26,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 25
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 25
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 24
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 18.8,
+       "mates": 3,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Arsen Zakharyan",
+      "club": "Real Sociedad",
+      "league": "esp.1",
+      "pos": "MF",
+      "age": 23.5,
+      "stay_pct": 26,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 38
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 18
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 18
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 15,
+       "share": 0.067,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Jack Hinshelwood",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 21.7,
+      "stay_pct": 26,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 28
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 24
+       },
+       {
+        "club": "AC Milan",
+        "pct": 22
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 30.8,
+       "mates": 6,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Chadi Riad",
+      "club": "Crystal Palace",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 23.5,
+      "stay_pct": 26,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 33
+       },
+       {
+        "club": "AC Milan",
+        "pct": 22
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Mamadou Coulibaly",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "MF",
+      "age": 22.6,
+      "stay_pct": 27,
+      "destinations": [
+       {
+        "club": "RB Leipzig",
+        "pct": 25
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 24
+       },
+       {
+        "club": "AC Milan",
+        "pct": 24
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 12,
+       "share": 0.417,
+       "months_left": 18.8,
+       "mates": 6,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Moustapha Mbow",
+      "club": "Paris FC",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 26.7,
+      "stay_pct": 27,
+      "destinations": [
+       {
+        "club": "Rayo Vallecano",
+        "pct": 73
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 12,
+       "share": 0.25,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Noussair Mazraoui",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 29.1,
+      "stay_pct": 27,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 28
+       },
+       {
+        "club": "AC Milan",
+        "pct": 24
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Malick Yalcouyé",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 21.0,
+      "stay_pct": 28,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 28
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 22
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 22
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 30.8,
+       "mates": 6,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Ansgar Knauff",
+      "club": "Eintracht Frankfurt",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 24.9,
+      "stay_pct": 28,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 26
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 23
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 23
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 11,
+       "share": 0.364,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Tiago Tomás",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 24.5,
+      "stay_pct": 28,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 26
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 23
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 23
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 11,
+       "share": 0.091,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Taiwo Awoniyi",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 29.3,
+      "stay_pct": 28,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 28
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 22
+       },
+       {
+        "club": "Leeds United",
+        "pct": 22
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 6.8,
+       "mates": 4,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Alex Scott",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 23.3,
+      "stay_pct": 29,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 27
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 26
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 18
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Jens Castrop",
+      "club": "Borussia Mönchengladbach",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 23.4,
+      "stay_pct": 30,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 31
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 21
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 18
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 11,
+       "share": 0.182,
+       "months_left": 30.8,
+       "mates": 8,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Richarlison",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 29.6,
+      "stay_pct": 30,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 25
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 23
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 22
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 6.8,
+       "mates": 2,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Jean-Philippe Mateta",
+      "club": "Crystal Palace",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 29.4,
+      "stay_pct": 31,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 23
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 23
+       },
+       {
+        "club": "Manchester United",
+        "pct": 23
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 13,
+       "share": 0.308,
+       "months_left": 6.8,
+       "mates": 3,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Brajan Gruda",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 22.5,
+      "stay_pct": 31,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 26
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 22
+       },
+       {
+        "club": "AC Milan",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 11,
+       "share": 0.545,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Lorenz Assignon",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 26.5,
+      "stay_pct": 31,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 36
+       },
+       {
+        "club": "AC Milan",
+        "pct": 19
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 11,
+       "share": 0.091,
+       "months_left": 30.8,
+       "mates": 6,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Luke Shaw",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 31.4,
+      "stay_pct": 32,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 45
+       },
+       {
+        "club": "AC Milan",
+        "pct": 23
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 6.8,
+       "mates": 4,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Tom Bischof",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 21.4,
+      "stay_pct": 32,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 28
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 23
+       },
+       {
+        "club": "AC Milan",
+        "pct": 17
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 12,
+       "share": 0.333,
+       "months_left": 30.8,
+       "mates": 6,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Yasin Ayari",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 23.2,
+      "stay_pct": 32,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 28
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 23
+       },
+       {
+        "club": "AC Milan",
+        "pct": 17
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 13,
+       "share": 0.846,
+       "months_left": 6.8,
+       "mates": 5,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Patrick Osterhage",
+      "club": "SC Freiburg",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 26.8,
+      "stay_pct": 32,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 26
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 21
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 11,
+       "share": 0.091,
+       "months_left": null,
+       "mates": 5,
+       "contract": null
+      }
+     },
+     {
+      "player": "Joelinton",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 30.3,
+      "stay_pct": 32,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 27
+       },
+       {
+        "club": "AC Milan",
+        "pct": 22
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Konrad Laimer",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 29.5,
+      "stay_pct": 33,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 24
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 22
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 12,
+       "share": 0.583,
+       "months_left": 6.8,
+       "mates": 5,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Rassoul Ndiaye",
+      "club": "Le Havre AC",
+      "league": "fra.1",
+      "pos": "MF",
+      "age": 25.0,
+      "stay_pct": 33,
+      "destinations": [
+       {
+        "club": "Borussia Mönchengladbach",
+        "pct": 27
+       },
+       {
+        "club": "FC Augsburg",
+        "pct": 26
+       },
+       {
+        "club": "AJ Auxerre",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 12,
+       "share": 0.5,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Luca Jaquez",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 23.5,
+      "stay_pct": 33,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 34
+       },
+       {
+        "club": "AC Milan",
+        "pct": 19
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 11,
+       "share": 0.273,
+       "months_left": 30.8,
+       "mates": 6,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Eduardo Camavinga",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "MF",
+      "age": 24.1,
+      "stay_pct": 34,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 25
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 24
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 17
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 15,
+       "share": 0.267,
+       "months_left": 30.8,
+       "mates": 6,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Andrija Maksimovic",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 19.5,
+      "stay_pct": 34,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 30
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 21
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 11,
+       "share": 0.182,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Lewis Cook",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 29.8,
+      "stay_pct": 34,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 28
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 19
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 13,
+       "share": 0.308,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Marcelino Núñez",
+      "club": "Ipswich Town",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 26.8,
+      "stay_pct": 34,
+      "destinations": [
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 24
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 21
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 30.8,
+       "mates": 7,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Rico Lewis",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 22.0,
+      "stay_pct": 35,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 25
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 22
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 18
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "James Maddison",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 30.0,
+      "stay_pct": 35,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 25
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 21
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 13,
+       "share": 0.308,
+       "months_left": 18.8,
+       "mates": 6,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Folarin Balogun",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "FW",
+      "age": 25.4,
+      "stay_pct": 35,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 22
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 22
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 12,
+       "share": 0.083,
+       "months_left": 18.8,
+       "mates": 2,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Samuele Ricci",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "MF",
+      "age": 25.3,
+      "stay_pct": 35,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 27
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 20
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 18
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Mats Wieffer",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 27.1,
+      "stay_pct": 35,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 24
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 22
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Matthijs de Ligt",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 27.3,
+      "stay_pct": 35,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 24
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 22
+       },
+       {
+        "club": "AC Milan",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Nuno Mendes",
+      "club": "Paris Saint-Germain",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 24.5,
+      "stay_pct": 36,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 64
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 13,
+       "share": 0.308,
+       "months_left": 30.8,
+       "mates": 6,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Joe Willock",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 27.3,
+      "stay_pct": 36,
+      "destinations": [
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 23
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 21
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 20
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 6.8,
+       "mates": 4,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Aurèle Amenda",
+      "club": "Eintracht Frankfurt",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 23.3,
+      "stay_pct": 36,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 32
+       },
+       {
+        "club": "AC Milan",
+        "pct": 18
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 11,
+       "share": 0.364,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Djed Spence",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 26.3,
+      "stay_pct": 37,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 26
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 20
+       },
+       {
+        "club": "AC Milan",
+        "pct": 17
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Josha Vagnoman",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 26.0,
+      "stay_pct": 37,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 32
+       },
+       {
+        "club": "AC Milan",
+        "pct": 18
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 11,
+       "share": 0.545,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Farès Chaïbi",
+      "club": "Eintracht Frankfurt",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 24.0,
+      "stay_pct": 37,
+      "destinations": [
+       {
+        "club": "RB Leipzig",
+        "pct": 22
+       },
+       {
+        "club": "AC Milan",
+        "pct": 21
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 20
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 11,
+       "share": 0.636,
+       "months_left": 18.8,
+       "mates": 6,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Maghnes Akliouche",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "FW",
+      "age": 24.8,
+      "stay_pct": 37,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 23
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 22
+       },
+       {
+        "club": "Newcastle United",
+        "pct": 18
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 12,
+       "share": 0.167,
+       "months_left": 18.8,
+       "mates": 2,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Carney Chukwuemeka",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 23.1,
+      "stay_pct": 37,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 22
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 22
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 11,
+       "share": 0.091,
+       "months_left": 42.8,
+       "mates": 6,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Lennart Karl",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 18.8,
+      "stay_pct": 37,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 40
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 23
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 12,
+       "share": 0.583,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Brahim Díaz",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "FW",
+      "age": 27.3,
+      "stay_pct": 37,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 21
+       },
+       {
+        "club": "Manchester United",
+        "pct": 21
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 15,
+       "share": 0.133,
+       "months_left": 6.8,
+       "mates": 1,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Jamal Musiala",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 23.8,
+      "stay_pct": 38,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 62
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 12,
+       "share": 0.083,
+       "months_left": 42.8,
+       "mates": 6,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Ridle Baku",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 28.7,
+      "stay_pct": 39,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 30
+       },
+       {
+        "club": "AC Milan",
+        "pct": 17
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 11,
+       "share": 0.545,
+       "months_left": 6.8,
+       "mates": 3,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Joe Rodon",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 29.1,
+      "stay_pct": 39,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 23
+       },
+       {
+        "club": "AC Milan",
+        "pct": 20
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 18
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 18.8,
+       "mates": 3,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Igor Jesus",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 25.8,
+      "stay_pct": 39,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 22
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 20
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 13,
+       "share": 0.308,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Fabián Ruiz",
+      "club": "Paris Saint-Germain",
+      "league": "fra.1",
+      "pos": "MF",
+      "age": 30.7,
+      "stay_pct": 39,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 35
+       },
+       {
+        "club": "Manchester City",
+        "pct": 26
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 6.8,
+       "mates": 3,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Jordan Teze",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 27.2,
+      "stay_pct": 39,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 23
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 20
+       },
+       {
+        "club": "Manchester United",
+        "pct": 18
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 12,
+       "share": 0.25,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Rodri",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 30.5,
+      "stay_pct": 39,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 36
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 25
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 13,
+       "share": 0.692,
+       "months_left": 6.8,
+       "mates": 5,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Angelo Stiller",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 25.7,
+      "stay_pct": 39,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 28
+       },
+       {
+        "club": "AC Milan",
+        "pct": 19
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 11,
+       "share": 0.636,
+       "months_left": 18.8,
+       "mates": 7,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Aurélien Tchouaméni",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "MF",
+      "age": 26.9,
+      "stay_pct": 40,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 32
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 28
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 15,
+       "share": 0.6,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Matteo Gabbia",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "DF",
+      "age": 27.1,
+      "stay_pct": 40,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 26
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 18
+       },
+       {
+        "club": "Manchester United",
+        "pct": 16
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Matheus Nunes",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 28.3,
+      "stay_pct": 41,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 25
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 20
+       },
+       {
+        "club": "Manchester United",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Atakan Karazor",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 30.1,
+      "stay_pct": 41,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 29
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 19
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 11,
+       "share": 0.455,
+       "months_left": 18.8,
+       "mates": 8,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Wael Mohya",
+      "club": "Borussia Mönchengladbach",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 17.9,
+      "stay_pct": 41,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 22
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 22
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 11,
+       "share": 0.727,
+       "months_left": null,
+       "mates": 7,
+       "contract": null
+      }
+     },
+     {
+      "player": "Takumi Minamino",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "FW",
+      "age": 31.9,
+      "stay_pct": 41,
+      "destinations": [
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 20
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 20
+       },
+       {
+        "club": "Leeds United",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 12,
+       "share": 0.25,
+       "months_left": 6.8,
+       "mates": 2,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Lassine Sinayoko",
+      "club": "AJ Auxerre",
+      "league": "fra.1",
+      "pos": "FW",
+      "age": 27.0,
+      "stay_pct": 42,
+      "destinations": [
+       {
+        "club": "Borussia Mönchengladbach",
+        "pct": 30
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 28
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 12,
+       "share": 0.917,
+       "months_left": 6.8,
+       "mates": 4,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "John Stones",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 32.5,
+      "stay_pct": 42,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 31
+       },
+       {
+        "club": "Manchester United",
+        "pct": 27
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": null,
+       "mates": 5,
+       "contract": null
+      }
+     },
+     {
+      "player": "Bruno Guimarães",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 29.1,
+      "stay_pct": 42,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 31
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 27
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Justin Kluivert",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 27.6,
+      "stay_pct": 42,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 23
+       },
+       {
+        "club": "AC Milan",
+        "pct": 19
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 16
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 13,
+       "share": 0.615,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Omari Hutchinson",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 23.1,
+      "stay_pct": 42,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 21
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 20
+       },
+       {
+        "club": "AC Milan",
+        "pct": 17
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 42.8,
+       "mates": 4,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Anton Kade",
+      "club": "FC Augsburg",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 22.9,
+      "stay_pct": 43,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 25
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 17
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 11,
+       "share": 0.545,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Clément Akpa",
+      "club": "AJ Auxerre",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 25.0,
+      "stay_pct": 43,
+      "destinations": [
+       {
+        "club": "Rayo Vallecano",
+        "pct": 57
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 12,
+       "share": 0.75,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Can Uzun",
+      "club": "Eintracht Frankfurt",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 21.1,
+      "stay_pct": 43,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 26
+       },
+       {
+        "club": "AC Milan",
+        "pct": 18
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 11,
+       "share": 0.636,
+       "months_left": 30.8,
+       "mates": 6,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Josko Gvardiol",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 24.9,
+      "stay_pct": 43,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 29
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 18
+       },
+       {
+        "club": "Manchester United",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Nnamdi Collins",
+      "club": "Eintracht Frankfurt",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 22.9,
+      "stay_pct": 44,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 20
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 18
+       },
+       {
+        "club": "AC Milan",
+        "pct": 18
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 11,
+       "share": 0.273,
+       "months_left": 42.8,
+       "mates": 4,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Jacob Ramsey",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 25.5,
+      "stay_pct": 44,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 21
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 18
+       },
+       {
+        "club": "Manchester City",
+        "pct": 17
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Daniel James",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 29.1,
+      "stay_pct": 44,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 21
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 18
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 17
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Jaydee Canvot",
+      "club": "Crystal Palace",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 20.4,
+      "stay_pct": 44,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 22
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 19
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 13,
+       "share": 0.692,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Chris Richards",
+      "club": "Crystal Palace",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 26.7,
+      "stay_pct": 44,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 22
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 19
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 6.8,
+       "mates": 4,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Sean Longstaff",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 29.1,
+      "stay_pct": 45,
+      "destinations": [
+       {
+        "club": "RB Leipzig",
+        "pct": 19
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 18
+       },
+       {
+        "club": "AC Milan",
+        "pct": 18
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 13,
+       "share": 0.308,
+       "months_left": 30.8,
+       "mates": 6,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Samuel Chukwueze",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "FW",
+      "age": 27.5,
+      "stay_pct": 45,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 19
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 18
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 18
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 18.8,
+       "mates": 3,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Lucas Hernández",
+      "club": "Paris Saint-Germain",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 30.8,
+      "stay_pct": 45,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 36
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Tyrick Mitchell",
+      "club": "Crystal Palace",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 27.3,
+      "stay_pct": 45,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 20
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 19
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 16
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 6.8,
+       "mates": 4,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Issa Soumaré",
+      "club": "Le Havre AC",
+      "league": "fra.1",
+      "pos": "FW",
+      "age": 26.2,
+      "stay_pct": 45,
+      "destinations": [
+       {
+        "club": "Borussia Mönchengladbach",
+        "pct": 55
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 12,
+       "share": 0.167,
+       "months_left": 42.8,
+       "mates": 4,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Julian Ryerson",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 29.0,
+      "stay_pct": 46,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 20
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 19
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 11,
+       "share": 0.636,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Nico O'Reilly",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 21.7,
+      "stay_pct": 46,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 28
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 17
+       },
+       {
+        "club": "Manchester United",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 13,
+       "share": 0.385,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Ramon Hendriks",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 25.4,
+      "stay_pct": 47,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 20
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 18
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Cristian Romero",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 28.6,
+      "stay_pct": 47,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 20
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 19
+       },
+       {
+        "club": "Manchester United",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 13,
+       "share": 0.385,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Lucas Bergvall",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 20.8,
+      "stay_pct": 47,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 22
+       },
+       {
+        "club": "Manchester City",
+        "pct": 17
+       },
+       {
+        "club": "AC Milan",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 54.8,
+       "mates": 6,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Nico Elvedi",
+      "club": "Borussia Mönchengladbach",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 30.2,
+      "stay_pct": 47,
+      "destinations": [
+       {
+        "club": "Rayo Vallecano",
+        "pct": 53
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 11,
+       "share": 0.909,
+       "months_left": 6.8,
+       "mates": 5,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Tim Kleindienst",
+      "club": "Borussia Mönchengladbach",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 31.3,
+      "stay_pct": 47,
+      "destinations": [
+       {
+        "club": "Real Sociedad",
+        "pct": 28
+       },
+       {
+        "club": "Leeds United",
+        "pct": 25
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 11,
+       "share": 0.273,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Destiny Udogie",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 24.0,
+      "stay_pct": 47,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 21
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 17
+       },
+       {
+        "club": "AC Milan",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 13,
+       "share": 0.308,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Leon Goretzka",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 31.8,
+      "stay_pct": 48,
+      "destinations": [
+       {
+        "club": "RB Leipzig",
+        "pct": 18
+       },
+       {
+        "club": "AC Milan",
+        "pct": 17
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 17
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 12,
+       "share": 0.25,
+       "months_left": null,
+       "mates": 6,
+       "contract": null
+      }
+     },
+     {
+      "player": "Eddie Nketiah",
+      "club": "Crystal Palace",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 27.5,
+      "stay_pct": 48,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 20
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 17
+       },
+       {
+        "club": "Leeds United",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Pape Matar Sarr",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 24.2,
+      "stay_pct": 48,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 20
+       },
+       {
+        "club": "AC Milan",
+        "pct": 17
+       },
+       {
+        "club": "Manchester City",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 13,
+       "share": 0.308,
+       "months_left": 42.8,
+       "mates": 6,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Ardon Jashari",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "MF",
+      "age": 24.4,
+      "stay_pct": 48,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 22
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 15
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 13,
+       "share": 0.308,
+       "months_left": 42.8,
+       "mates": 4,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Georginio Rutter",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 24.6,
+      "stay_pct": 48,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 18
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 17
+       },
+       {
+        "club": "Manchester United",
+        "pct": 17
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 18.8,
+       "mates": 1,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Lisandro Martínez",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 28.9,
+      "stay_pct": 48,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 20
+       },
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 18
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 6.8,
+       "mates": 3,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Bernardo Silva",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 32.3,
+      "stay_pct": 48,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 33
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Rodrigo Bentancur",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 29.4,
+      "stay_pct": 48,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 20
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 17
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 13,
+       "share": 0.385,
+       "months_left": 30.8,
+       "mates": 6,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Marquinhos",
+      "club": "Paris Saint-Germain",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 32.6,
+      "stay_pct": 49,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 30
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 21
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Abdukodir Khusanov",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 22.8,
+      "stay_pct": 49,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 22
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 17
+       },
+       {
+        "club": "Manchester United",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 13,
+       "share": 0.692,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Youssouf Fofana",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "MF",
+      "age": 27.9,
+      "stay_pct": 49,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 22
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 15
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Christian Pulisic",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "FW",
+      "age": 28.2,
+      "stay_pct": 49,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 23
+       },
+       {
+        "club": "Manchester United",
+        "pct": 14
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 13,
+       "share": 0.615,
+       "months_left": 6.8,
+       "mates": 2,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Evann Guessand",
+      "club": "Crystal Palace",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 25.4,
+      "stay_pct": 49,
+      "destinations": [
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 18
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 17
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 16
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Maxence Lacroix",
+      "club": "Crystal Palace",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 26.7,
+      "stay_pct": 49,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 22
+       },
+       {
+        "club": "Manchester United",
+        "pct": 16
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Joshua Zirkzee",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 25.5,
+      "stay_pct": 50,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 18
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 16
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 16
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 30.8,
+       "mates": 2,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Jacob Murphy",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 31.8,
+      "stay_pct": 50,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 19
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 16
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 6.8,
+       "mates": 2,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Ola Aina",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 30.2,
+      "stay_pct": 50,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 19
+       },
+       {
+        "club": "AC Milan",
+        "pct": 16
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 18.8,
+       "mates": 3,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Willian Pacho",
+      "club": "Paris Saint-Germain",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 25.1,
+      "stay_pct": 50,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 50
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 13,
+       "share": 0.615,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Davide Bartesaghi",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "DF",
+      "age": 20.9,
+      "stay_pct": 51,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 17
+       },
+       {
+        "club": "Manchester United",
+        "pct": 16
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 16
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 13,
+       "share": 0.308,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Bilal El Khannouss",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 22.6,
+      "stay_pct": 51,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 21
+       },
+       {
+        "club": "AC Milan",
+        "pct": 16
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 11,
+       "share": 0.455,
+       "months_left": 42.8,
+       "mates": 8,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Takefusa Kubo",
+      "club": "Real Sociedad",
+      "league": "esp.1",
+      "pos": "FW",
+      "age": 25.5,
+      "stay_pct": 51,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 17
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 16
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 16
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 15,
+       "share": 0.4,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Yunus Musah",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "MF",
+      "age": 24.0,
+      "stay_pct": 51,
+      "destinations": [
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 18
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 16
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 18.8,
+       "mates": 3,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Daichi Kamada",
+      "club": "Crystal Palace",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 30.3,
+      "stay_pct": 51,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 22
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 15
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 6.8,
+       "mates": 6,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Leny Yoro",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 21.1,
+      "stay_pct": 51,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 22
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 17
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 13,
+       "share": 0.615,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Ezri Konsa",
+      "club": "Aston Villa",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 29.1,
+      "stay_pct": 52,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 20
+       },
+       {
+        "club": "Manchester United",
+        "pct": 15
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Bruno Fernandes",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 32.2,
+      "stay_pct": 52,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 18
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 15
+       },
+       {
+        "club": "Manchester City",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 6.8,
+       "mates": 5,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Anton Stach",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 28.1,
+      "stay_pct": 52,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 20
+       },
+       {
+        "club": "AC Milan",
+        "pct": 15
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Tyler Adams",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 27.8,
+      "stay_pct": 53,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 19
+       },
+       {
+        "club": "AC Milan",
+        "pct": 15
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 13,
+       "share": 0.846,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Jon Gorrotxategi",
+      "club": "Real Sociedad",
+      "league": "esp.1",
+      "pos": "MF",
+      "age": 24.8,
+      "stay_pct": 53,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 18
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 15
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 15,
+       "share": 0.4,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Beñat Turrientes",
+      "club": "Real Sociedad",
+      "league": "esp.1",
+      "pos": "MF",
+      "age": 24.8,
+      "stay_pct": 53,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 22
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 13
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 15,
+       "share": 0.4,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Ao Tanaka",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 28.2,
+      "stay_pct": 53,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 17
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 15
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 13,
+       "share": 0.846,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "David Raum",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 28.6,
+      "stay_pct": 53,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 17
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 16
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 11,
+       "share": 0.909,
+       "months_left": 6.8,
+       "mates": 3,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Morgan Gibbs-White",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 26.9,
+      "stay_pct": 54,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 24
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 22
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Kévin Danois",
+      "club": "AJ Auxerre",
+      "league": "fra.1",
+      "pos": "MF",
+      "age": 22.4,
+      "stay_pct": 54,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 27
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 12,
+       "share": 0.833,
+       "months_left": 30.8,
+       "mates": 6,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Arda Güler",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "MF",
+      "age": 21.8,
+      "stay_pct": 54,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 26
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 20
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 15,
+       "share": 0.867,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Finn Jeltsch",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 20.4,
+      "stay_pct": 54,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 18
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 16
+       },
+       {
+        "club": "AC Milan",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 11,
+       "share": 0.636,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Daniel Muñoz",
+      "club": "Crystal Palace",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 30.5,
+      "stay_pct": 54,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 16
+       },
+       {
+        "club": "Manchester United",
+        "pct": 15
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Marcos Senesi",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 29.6,
+      "stay_pct": 55,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 17
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 15
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 42.8,
+       "mates": 4,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Maximilian Mittelstädt",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 29.7,
+      "stay_pct": 55,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 17
+       },
+       {
+        "club": "AC Milan",
+        "pct": 15
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Josip Stanisic",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 26.7,
+      "stay_pct": 55,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 17
+       },
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 15
+       },
+       {
+        "club": "Manchester United",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 12,
+       "share": 0.667,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Rayan Cherki",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 23.3,
+      "stay_pct": 56,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 44
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 42.8,
+       "mates": 4,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Alphonso Davies",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 26.1,
+      "stay_pct": 56,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 17
+       },
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 14
+       },
+       {
+        "club": "Manchester United",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 12,
+       "share": 0.417,
+       "months_left": 42.8,
+       "mates": 6,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Manuel Akanji",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 31.4,
+      "stay_pct": 56,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 18
+       },
+       {
+        "club": "Manchester United",
+        "pct": 17
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Jeff Chabot",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 28.8,
+      "stay_pct": 57,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 19
+       },
+       {
+        "club": "AC Milan",
+        "pct": 13
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 11,
+       "share": 0.909,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Ousmane Dembélé",
+      "club": "Paris Saint-Germain",
+      "league": "fra.1",
+      "pos": "FW",
+      "age": 29.6,
+      "stay_pct": 57,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 43
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 18.8,
+       "mates": 1,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Micky van de Ven",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 25.6,
+      "stay_pct": 57,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 18
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 15
+       },
+       {
+        "club": "Manchester United",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Jamie Leweling",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 25.8,
+      "stay_pct": 57,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 15
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 14
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 11,
+       "share": 0.545,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Jérémy Doku",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 24.5,
+      "stay_pct": 57,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 27
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 16
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 18.8,
+       "mates": 1,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Endrick",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "FW",
+      "age": 20.4,
+      "stay_pct": 58,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 17
+       },
+       {
+        "club": "Manchester United",
+        "pct": 13
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 15,
+       "share": 0.067,
+       "months_left": 42.8,
+       "mates": 1,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Aleksandar Pavlovic",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 22.6,
+      "stay_pct": 58,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 42
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 12,
+       "share": 0.917,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Castello Lukeba",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 24.0,
+      "stay_pct": 58,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 18
+       },
+       {
+        "club": "Manchester United",
+        "pct": 13
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 11,
+       "share": 0.636,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Diogo Dalot",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 27.7,
+      "stay_pct": 58,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 16
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 14
+       },
+       {
+        "club": "AC Milan",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 18.8,
+       "mates": 3,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Serge Gnabry",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 31.4,
+      "stay_pct": 58,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 16
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 15
+       },
+       {
+        "club": "AFC Bournemouth",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 12,
+       "share": 0.167,
+       "months_left": 18.8,
+       "mates": 1,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Ermedin Demirovic",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 28.7,
+      "stay_pct": 58,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 15
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 14
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 11,
+       "share": 0.727,
+       "months_left": 18.8,
+       "mates": 3,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Chris Führich",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 28.9,
+      "stay_pct": 58,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 16
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 13
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 11,
+       "share": 0.727,
+       "months_left": 18.8,
+       "mates": 3,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Luka Sucic",
+      "club": "Real Sociedad",
+      "league": "esp.1",
+      "pos": "MF",
+      "age": 24.2,
+      "stay_pct": 59,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 19
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 11
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 15,
+       "share": 0.867,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Achraf Hakimi",
+      "club": "Paris Saint-Germain",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 28.1,
+      "stay_pct": 59,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 41
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 13,
+       "share": 0.692,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Youri Tielemans",
+      "club": "Aston Villa",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 29.6,
+      "stay_pct": 59,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 15
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 14
+       },
+       {
+        "club": "AC Milan",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 18.8,
+       "mates": 6,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Pau Torres",
+      "club": "Aston Villa",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 29.9,
+      "stay_pct": 59,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 15
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 13
+       },
+       {
+        "club": "AC Milan",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 13,
+       "share": 0.692,
+       "months_left": 18.8,
+       "mates": 3,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Ryan Christie",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 31.8,
+      "stay_pct": 59,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 20
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 13
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 8
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Fábio Silva",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 24.4,
+      "stay_pct": 59,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 14
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 14
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 11,
+       "share": 0.364,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Alexis Saelemaekers",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "MF",
+      "age": 27.4,
+      "stay_pct": 60,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 15
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 13
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 54.8,
+       "mates": 4,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Waldemar Anton",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 30.4,
+      "stay_pct": 60,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 15
+       },
+       {
+        "club": "AC Milan",
+        "pct": 13
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 11,
+       "share": 0.909,
+       "months_left": 18.8,
+       "mates": 4,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Malick Thiaw",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 25.3,
+      "stay_pct": 60,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 17
+       },
+       {
+        "club": "Manchester United",
+        "pct": 13
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 13,
+       "share": 0.846,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Álvaro Carreras",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "DF",
+      "age": 23.7,
+      "stay_pct": 60,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 20
+       },
+       {
+        "club": "Manchester United",
+        "pct": 11
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 15,
+       "share": 0.333,
+       "months_left": 54.8,
+       "mates": 4,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Archie Gray",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 20.7,
+      "stay_pct": 60,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 17
+       },
+       {
+        "club": "Manchester City",
+        "pct": 13
+       },
+       {
+        "club": "AC Milan",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Jaka Bijol",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 27.8,
+      "stay_pct": 60,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 14
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 13
+       },
+       {
+        "club": "AC Milan",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Harry Maguire",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 33.8,
+      "stay_pct": 60,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 27
+       },
+       {
+        "club": "AC Milan",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 13,
+       "share": 0.846,
+       "months_left": 6.8,
+       "mates": 3,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Lewis Hall",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 22.2,
+      "stay_pct": 60,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 16
+       },
+       {
+        "club": "Manchester United",
+        "pct": 13
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "John McGinn",
+      "club": "Aston Villa",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 32.1,
+      "stay_pct": 60,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 14
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 13
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 13,
+       "share": 0.846,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Elliot Anderson",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 24.1,
+      "stay_pct": 61,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 21
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 18
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": null,
+       "mates": 4,
+       "contract": null
+      }
+     },
+     {
+      "player": "Junior Kroupi",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 20.5,
+      "stay_pct": 61,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 27
+       },
+       {
+        "club": "Manchester United",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 2,
+       "team_games": 13,
+       "share": 0.154,
+       "months_left": 42.8,
+       "mates": 1,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Adam Wharton",
+      "club": "Crystal Palace",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 22.8,
+      "stay_pct": 61,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 39
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 30.8,
+       "mates": 6,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Kevin Danso",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 28.2,
+      "stay_pct": 61,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 14
+       },
+       {
+        "club": "AC Milan",
+        "pct": 13
+       },
+       {
+        "club": "Manchester United",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Emiliano Buendía",
+      "club": "Aston Villa",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 29.9,
+      "stay_pct": 61,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 13
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 13
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 13,
+       "share": 0.615,
+       "months_left": 6.8,
+       "mates": 1,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Lamine Camara",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "MF",
+      "age": 22.9,
+      "stay_pct": 62,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 16
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 13
+       },
+       {
+        "club": "AC Milan",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 12,
+       "share": 1.0,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Jayden Bogle",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 26.4,
+      "stay_pct": 62,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 17
+       },
+       {
+        "club": "AC Milan",
+        "pct": 11
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 18.8,
+       "mates": 3,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Álex Jiménez",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "DF",
+      "age": 21.6,
+      "stay_pct": 62,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 13
+       },
+       {
+        "club": "Manchester United",
+        "pct": 13
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 13,
+       "share": 0.846,
+       "months_left": null,
+       "mates": 3,
+       "contract": null
+      }
+     },
+     {
+      "player": "Sven Botman",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 26.9,
+      "stay_pct": 62,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 14
+       },
+       {
+        "club": "Manchester United",
+        "pct": 13
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 42.8,
+       "mates": 4,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Antonio Nusa",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 21.6,
+      "stay_pct": 62,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 13
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 13
+       },
+       {
+        "club": "Manchester United",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 11,
+       "share": 0.636,
+       "months_left": 30.8,
+       "mates": 2,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Rocco Reitz",
+      "club": "Borussia Mönchengladbach",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 24.5,
+      "stay_pct": 63,
+      "destinations": [
+       {
+        "club": "VfB Stuttgart",
+        "pct": 15
+       },
+       {
+        "club": "Ipswich Town",
+        "pct": 13
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 11,
+       "share": 0.364,
+       "months_left": 54.8,
+       "mates": 8,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Jonathan Tah",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 30.8,
+      "stay_pct": 63,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 14
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 13
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 12,
+       "share": 0.667,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "David Brooks",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 29.4,
+      "stay_pct": 62,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 14
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 12
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 30.8,
+       "mates": 1,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Denis Zakaria",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "MF",
+      "age": 30.0,
+      "stay_pct": 63,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 15
+       },
+       {
+        "club": "AC Milan",
+        "pct": 12
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 12,
+       "share": 1.0,
+       "months_left": 18.8,
+       "mates": 5,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Johan Manzambi",
+      "club": "SC Freiburg",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 21.1,
+      "stay_pct": 63,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 37
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Jobe Bellingham",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 21.2,
+      "stay_pct": 63,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 16
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 12
+       },
+       {
+        "club": "AC Milan",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Vanderson",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 25.5,
+      "stay_pct": 63,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 14
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 12
+       },
+       {
+        "club": "Manchester United",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 12,
+       "share": 1.0,
+       "months_left": 18.8,
+       "mates": 3,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Sebastiaan Bornauw",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 27.7,
+      "stay_pct": 64,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 24
+       },
+       {
+        "club": "AC Milan",
+        "pct": 12
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 13,
+       "share": 0.615,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Chema Andrés",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 21.6,
+      "stay_pct": 64,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 13
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 12
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": 42.8,
+       "mates": 8,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Patrick Dorgu",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 22.1,
+      "stay_pct": 65,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 14
+       },
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 11
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 13,
+       "share": 0.385,
+       "months_left": 42.8,
+       "mates": 2,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Arouna Sangante",
+      "club": "Le Havre AC",
+      "league": "fra.1",
+      "pos": "DF",
+      "age": 24.6,
+      "stay_pct": 65,
+      "destinations": [
+       {
+        "club": "Rayo Vallecano",
+        "pct": 35
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 12,
+       "share": 0.417,
+       "months_left": 54.8,
+       "mates": 4,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Daniel Svensson",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 24.8,
+      "stay_pct": 65,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 12
+       },
+       {
+        "club": "Manchester United",
+        "pct": 12
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 11,
+       "share": 1.0,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Nico González",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 24.9,
+      "stay_pct": 65,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 19
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 16
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Bradley Barcola",
+      "club": "Paris Saint-Germain",
+      "league": "fra.1",
+      "pos": "FW",
+      "age": 24.3,
+      "stay_pct": 66,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 24
+       },
+       {
+        "club": "Manchester United",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 13,
+       "share": 0.692,
+       "months_left": 18.8,
+       "mates": 1,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Federico Valverde",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "MF",
+      "age": 28.4,
+      "stay_pct": 66,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 19
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 15,
+       "share": 0.867,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Matty Cash",
+      "club": "Aston Villa",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 29.3,
+      "stay_pct": 66,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 12
+       },
+       {
+        "club": "Manchester United",
+        "pct": 11
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 13,
+       "share": 0.615,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Ander Barrenetxea",
+      "club": "Real Sociedad",
+      "league": "esp.1",
+      "pos": "FW",
+      "age": 24.9,
+      "stay_pct": 67,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 11
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 11
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 15,
+       "share": 0.533,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Marcus Tavernier",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 27.7,
+      "stay_pct": 67,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 13
+       },
+       {
+        "club": "AC Milan",
+        "pct": 11
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Rúben Dias",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 29.6,
+      "stay_pct": 67,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 15
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 11
+       },
+       {
+        "club": "Manchester United",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 13,
+       "share": 0.846,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Conor Gallagher",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 26.8,
+      "stay_pct": 67,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 13
+       },
+       {
+        "club": "Manchester City",
+        "pct": 10
+       },
+       {
+        "club": "AC Milan",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 13,
+       "share": 0.385,
+       "months_left": 54.8,
+       "mates": 6,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Luka Vuskovic",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 19.8,
+      "stay_pct": 67,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 16
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 10
+       },
+       {
+        "club": "Manchester United",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Joshua Kimmich",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 31.8,
+      "stay_pct": 68,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 12
+       },
+       {
+        "club": "Manchester City",
+        "pct": 11
+       },
+       {
+        "club": "AC Milan",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 12,
+       "share": 0.75,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Trent Alexander-Arnold",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "DF",
+      "age": 28.2,
+      "stay_pct": 68,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 19
+       },
+       {
+        "club": "Manchester United",
+        "pct": 7
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 15,
+       "share": 0.333,
+       "months_left": 54.8,
+       "mates": 4,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Fran García",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "DF",
+      "age": 27.3,
+      "stay_pct": 68,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 14
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 10
+       },
+       {
+        "club": "Manchester United",
+        "pct": 8
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 15,
+       "share": 0.667,
+       "months_left": 42.8,
+       "mates": 4,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Jan Paul van Hecke",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 26.5,
+      "stay_pct": 68,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 14
+       },
+       {
+        "club": "Manchester United",
+        "pct": 10
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 8
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": null,
+       "mates": 4,
+       "contract": null
+      }
+     },
+     {
+      "player": "Arthur Theate",
+      "club": "Eintracht Frankfurt",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 26.5,
+      "stay_pct": 68,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 13
+       },
+       {
+        "club": "AC Milan",
+        "pct": 10
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 11,
+       "share": 1.0,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Pedro Porro",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 27.2,
+      "stay_pct": 68,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 12
+       },
+       {
+        "club": "Manchester United",
+        "pct": 11
+       },
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 13,
+       "share": 0.385,
+       "months_left": 54.8,
+       "mates": 5,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Philipp Treu",
+      "club": "SC Freiburg",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 26.0,
+      "stay_pct": 68,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 19
+       },
+       {
+        "club": "AC Milan",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": null,
+       "mates": 3,
+       "contract": null
+      }
+     },
+     {
+      "player": "Carl Rushworth",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "pos": "GK",
+      "age": 25.4,
+      "stay_pct": 68,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 18
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 6.8,
+       "mates": 1,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Aleksandr Golovin",
+      "club": "AS Monaco",
+      "league": "fra.1",
+      "pos": "MF",
+      "age": 30.5,
+      "stay_pct": 69,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 11
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 10
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 12,
+       "share": 0.833,
+       "months_left": 30.8,
+       "mates": 5,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Mikel Oyarzabal",
+      "club": "Real Sociedad",
+      "league": "esp.1",
+      "pos": "FW",
+      "age": 29.6,
+      "stay_pct": 68,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 11
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 11
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 15,
+       "share": 0.733,
+       "months_left": 18.8,
+       "mates": 2,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Douglas Luiz",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 28.6,
+      "stay_pct": 69,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 11
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 10
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 30.8,
+       "mates": 4,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Amine Adli",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 26.6,
+      "stay_pct": 69,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 11
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 10
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 1,
+       "team_games": 13,
+       "share": 0.077,
+       "months_left": 42.8,
+       "mates": 1,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Gabriel Gudmundsson",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 27.6,
+      "stay_pct": 69,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 11
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 10
+       },
+       {
+        "club": "AC Milan",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "William Osula",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 23.3,
+      "stay_pct": 69,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 11
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 10
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 30.8,
+       "mates": 1,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Maximilian Beier",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 24.1,
+      "stay_pct": 70,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 10
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 10
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 11,
+       "share": 0.727,
+       "months_left": 30.8,
+       "mates": 2,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Conrad Harder",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 21.7,
+      "stay_pct": 70,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 10
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 10
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 11,
+       "share": 0.545,
+       "months_left": 42.8,
+       "mates": 2,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Kobbie Mainoo",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 21.6,
+      "stay_pct": 70,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 16
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 14
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 13,
+       "share": 0.692,
+       "months_left": 54.8,
+       "mates": 5,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Han-Noah Massengo",
+      "club": "FC Augsburg",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 25.4,
+      "stay_pct": 70,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 14
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 9
+       },
+       {
+        "club": "Borussia Mönchengladbach",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": 42.8,
+       "mates": 4,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Brennan Johnson",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 25.5,
+      "stay_pct": 70,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 10
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 10
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 13,
+       "share": 0.385,
+       "months_left": 42.8,
+       "mates": 2,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Orri Óskarsson",
+      "club": "Real Sociedad",
+      "league": "esp.1",
+      "pos": "FW",
+      "age": 22.3,
+      "stay_pct": 70,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 10
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 10
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 15,
+       "share": 0.533,
+       "months_left": 42.8,
+       "mates": 2,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Pascal Struijk",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 27.3,
+      "stay_pct": 70,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 10
+       },
+       {
+        "club": "Manchester United",
+        "pct": 10
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 54.8,
+       "mates": 3,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Ezechiel Banzuzi",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 21.8,
+      "stay_pct": 71,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 10
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 10
+       },
+       {
+        "club": "Eintracht Frankfurt",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 11,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 4,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Pervis Estupiñán",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "DF",
+      "age": 28.9,
+      "stay_pct": 71,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 16
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 7
+       },
+       {
+        "club": "Manchester United",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Jon Aramburu",
+      "club": "Real Sociedad",
+      "league": "esp.1",
+      "pos": "DF",
+      "age": 24.4,
+      "stay_pct": 71,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 18
+       },
+       {
+        "club": "AC Milan",
+        "pct": 11
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 15,
+       "share": 0.667,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Christopher Nkunku",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "FW",
+      "age": 29.1,
+      "stay_pct": 71,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 10
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 10
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Warren Zaïre-Emery",
+      "club": "Paris Saint-Germain",
+      "league": "fra.1",
+      "pos": "MF",
+      "age": 20.7,
+      "stay_pct": 71,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 16
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 30.8,
+       "mates": 2,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Anthony Elanga",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 24.6,
+      "stay_pct": 72,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 10
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 9
+       },
+       {
+        "club": "Manchester United",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 42.8,
+       "mates": 2,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Xaver Schlager",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 29.2,
+      "stay_pct": 72,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 12
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 9
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 11,
+       "share": 1.0,
+       "months_left": null,
+       "mates": 5,
+       "contract": null
+      }
+     },
+     {
+      "player": "Jorge de Frutos",
+      "club": "Rayo Vallecano",
+      "league": "esp.1",
+      "pos": "FW",
+      "age": 29.8,
+      "stay_pct": 72,
+      "destinations": [
+       {
+        "club": "Borussia Mönchengladbach",
+        "pct": 28
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 13,
+       "share": 0.615,
+       "months_left": 18.8,
+       "mates": 1,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Noah Okafor",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 26.5,
+      "stay_pct": 72,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 10
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 9
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 13,
+       "share": 0.692,
+       "months_left": 30.8,
+       "mates": 2,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Ilan Kebbal",
+      "club": "Paris FC",
+      "league": "fra.1",
+      "pos": "FW",
+      "age": 28.4,
+      "stay_pct": 73,
+      "destinations": [
+       {
+        "club": "Real Sociedad",
+        "pct": 14
+       },
+       {
+        "club": "Borussia Mönchengladbach",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 12,
+       "share": 0.917,
+       "months_left": 18.8,
+       "mates": 2,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "James Hill",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 24.9,
+      "stay_pct": 73,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 10
+       },
+       {
+        "club": "Manchester United",
+        "pct": 9
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 8
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Serhou Guirassy",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 30.7,
+      "stay_pct": 73,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 9
+       },
+       {
+        "club": "Manchester United",
+        "pct": 9
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": 18.8,
+       "mates": 2,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Dean Huijsen",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "DF",
+      "age": 21.6,
+      "stay_pct": 73,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 16
+       },
+       {
+        "club": "Manchester United",
+        "pct": 6
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 15,
+       "share": 0.867,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Maximilian Eggestein",
+      "club": "SC Freiburg",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 30.0,
+      "stay_pct": 73,
+      "destinations": [
+       {
+        "club": "Ipswich Town",
+        "pct": 12
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 8
+       },
+       {
+        "club": "VfB Stuttgart",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 11,
+       "share": 1.0,
+       "months_left": null,
+       "mates": 4,
+       "contract": null
+      }
+     },
+     {
+      "player": "Diego Gómez",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 23.7,
+      "stay_pct": 74,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 11
+       },
+       {
+        "club": "AC Milan",
+        "pct": 8
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Amad Diallo",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 24.4,
+      "stay_pct": 74,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 10
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 10
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 42.8,
+       "mates": 2,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Nathaniel Brown",
+      "club": "Eintracht Frankfurt",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 23.5,
+      "stay_pct": 74,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 11
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 9
+       },
+       {
+        "club": "AC Milan",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 11,
+       "share": 0.727,
+       "months_left": 54.8,
+       "mates": 4,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Neco Williams",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 25.6,
+      "stay_pct": 74,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 10
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 9
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Mathys Tel",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 21.6,
+      "stay_pct": 74,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 9
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 9
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 8
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 13,
+       "share": 0.385,
+       "months_left": 54.8,
+       "mates": 2,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Felix Nmecha",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "MF",
+      "age": 26.2,
+      "stay_pct": 74,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 12
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 9
+       },
+       {
+        "club": "AC Milan",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 11,
+       "share": 0.909,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Dayot Upamecano",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 28.1,
+      "stay_pct": 75,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 13
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 8
+       },
+       {
+        "club": "Manchester United",
+        "pct": 4
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 12,
+       "share": 0.833,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Ian Maatsen",
+      "club": "Aston Villa",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 24.7,
+      "stay_pct": 75,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 9
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 8
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 8
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Randal Kolo Muani",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 28.0,
+      "stay_pct": 75,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 9
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 8
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 8
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 18.8,
+       "mates": 2,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Deniz Undav",
+      "club": "VfB Stuttgart",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 30.4,
+      "stay_pct": 75,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 9
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 8
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 8
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": 30.8,
+       "mates": 3,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Anthony Gordon",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 25.8,
+      "stay_pct": 76,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 13
+       },
+       {
+        "club": "Manchester United",
+        "pct": 6
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 3,
+       "team_games": 13,
+       "share": 0.231,
+       "months_left": 54.8,
+       "mates": 2,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Luis Díaz",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 29.9,
+      "stay_pct": 75,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 13
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 8
+       },
+       {
+        "club": "Manchester United",
+        "pct": 4
+       }
+      ],
+      "inputs": {
+       "starts": 5,
+       "team_games": 12,
+       "share": 0.417,
+       "months_left": 30.8,
+       "mates": 1,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Jonas Urbig",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "GK",
+      "age": 23.3,
+      "stay_pct": 76,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 24
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 12,
+       "share": 0.5,
+       "months_left": 30.8,
+       "mates": 0,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Zachary Athekame",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "DF",
+      "age": 22.0,
+      "stay_pct": 75,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 12
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 7
+       },
+       {
+        "club": "Manchester United",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Harvey Barnes",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 29.0,
+      "stay_pct": 76,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 8
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 8
+       },
+       {
+        "club": "Manchester United",
+        "pct": 8
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 18.8,
+       "mates": 2,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Nick Woltemade",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 24.8,
+      "stay_pct": 76,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 12
+       },
+       {
+        "club": "Manchester United",
+        "pct": 6
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 4,
+       "team_games": 13,
+       "share": 0.308,
+       "months_left": 54.8,
+       "mates": 2,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Yan Diomande",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 20.1,
+      "stay_pct": 76,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 24
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": 42.8,
+       "mates": 2,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Dan Ndoye",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 26.1,
+      "stay_pct": 77,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 8
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 8
+       },
+       {
+        "club": "Manchester United",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Maxim De Cuyper",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 26.0,
+      "stay_pct": 77,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 8
+       },
+       {
+        "club": "Manchester United",
+        "pct": 8
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 4,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Ethan Ampadu",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 26.2,
+      "stay_pct": 77,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 10
+       },
+       {
+        "club": "AC Milan",
+        "pct": 7
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Dominic Calvert-Lewin",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 29.7,
+      "stay_pct": 77,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 8
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 8
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 18.8,
+       "mates": 2,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Alysson",
+      "club": "Aston Villa",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 20.6,
+      "stay_pct": 77,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 9
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 7
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 54.8,
+       "mates": 2,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Yan Couto",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 24.5,
+      "stay_pct": 78,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 9
+       },
+       {
+        "club": "AC Milan",
+        "pct": 7
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 11,
+       "share": 1.091,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Sergio Gómez",
+      "club": "Real Sociedad",
+      "league": "esp.1",
+      "pos": "DF",
+      "age": 26.3,
+      "stay_pct": 78,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 13
+       },
+       {
+        "club": "AC Milan",
+        "pct": 9
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 15,
+       "share": 0.8,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Franco Mastantuono",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "FW",
+      "age": 19.3,
+      "stay_pct": 78,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 10
+       },
+       {
+        "club": "Manchester United",
+        "pct": 6
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 15,
+       "share": 0.4,
+       "months_left": 54.8,
+       "mates": 1,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Boubacar Kamara",
+      "club": "Aston Villa",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 27.0,
+      "stay_pct": 78,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 8
+       },
+       {
+        "club": "Manchester City",
+        "pct": 8
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 5,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "James McAtee",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 24.1,
+      "stay_pct": 78,
+      "destinations": [
+       {
+        "club": "AC Milan",
+        "pct": 8
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 7
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Dean Henderson",
+      "club": "Crystal Palace",
+      "league": "eng.1",
+      "pos": "GK",
+      "age": 29.7,
+      "stay_pct": 79,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 11
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 13,
+       "share": 0.615,
+       "months_left": 18.8,
+       "mates": 0,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Jon Martín",
+      "club": "Real Sociedad",
+      "league": "esp.1",
+      "pos": "DF",
+      "age": 20.6,
+      "stay_pct": 79,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 11
+       },
+       {
+        "club": "AC Milan",
+        "pct": 10
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 15,
+       "share": 0.8,
+       "months_left": 54.8,
+       "mates": 3,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Harry Kane",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 33.4,
+      "stay_pct": 79,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 10
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 7
+       },
+       {
+        "club": "Manchester United",
+        "pct": 4
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 12,
+       "share": 0.75,
+       "months_left": 6.8,
+       "mates": 0,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Jair Cunha",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 21.7,
+      "stay_pct": 80,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 9
+       },
+       {
+        "club": "AC Milan",
+        "pct": 6
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 13,
+       "share": 0.846,
+       "months_left": 42.8,
+       "mates": 2,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Lewis Miley",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 20.6,
+      "stay_pct": 80,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 8
+       },
+       {
+        "club": "AC Milan",
+        "pct": 6
+       },
+       {
+        "club": "RB Leipzig",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 66.8,
+       "mates": 4,
+       "contract": "2032-06-30"
+      }
+     },
+     {
+      "player": "Younes Ebnoutalib",
+      "club": "Eintracht Frankfurt",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 23.2,
+      "stay_pct": 80,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 7
+       },
+       {
+        "club": "Real Sociedad",
+        "pct": 7
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 11,
+       "share": 0.727,
+       "months_left": 54.8,
+       "mates": 3,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Philipp Lienhart",
+      "club": "SC Freiburg",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 30.4,
+      "stay_pct": 80,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 13
+       },
+       {
+        "club": "AC Milan",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 11,
+       "share": 1.0,
+       "months_left": null,
+       "mates": 3,
+       "contract": null
+      }
+     },
+     {
+      "player": "Yuito Suzuki",
+      "club": "SC Freiburg",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 25.1,
+      "stay_pct": 81,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 7
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 6
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": null,
+       "mates": 1,
+       "contract": null
+      }
+     },
+     {
+      "player": "Jonathan Burkardt",
+      "club": "Eintracht Frankfurt",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 26.4,
+      "stay_pct": 81,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 7
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 6
+       },
+       {
+        "club": "Manchester United",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 11,
+       "share": 0.909,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Rômulo",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 24.8,
+      "stay_pct": 81,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 7
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 6
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 11,
+       "share": 0.545,
+       "months_left": 42.8,
+       "mates": 1,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Michael Olise",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 25.0,
+      "stay_pct": 81,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 19
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 12,
+       "share": 0.833,
+       "months_left": 30.8,
+       "mates": 1,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Nico Schlotterbeck",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 27.0,
+      "stay_pct": 81,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 11
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 8
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": 54.8,
+       "mates": 4,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Yoane Wissa",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 30.3,
+      "stay_pct": 81,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 7
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 6
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 8,
+       "team_games": 13,
+       "share": 0.615,
+       "months_left": 30.8,
+       "mates": 1,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Adrien Truffert",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 25.0,
+      "stay_pct": 82,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 7
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 6
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Bart Verbruggen",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "pos": "GK",
+      "age": 24.3,
+      "stay_pct": 83,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 9
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 8
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 18.8,
+       "mates": 0,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Mohammed Kudus",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 26.3,
+      "stay_pct": 82,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 8
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 6
+       },
+       {
+        "club": "Manchester United",
+        "pct": 4
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 54.8,
+       "mates": 2,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Omar Marmoush",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 27.8,
+      "stay_pct": 82,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 8
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 6
+       },
+       {
+        "club": "Manchester United",
+        "pct": 4
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 30.8,
+       "mates": 1,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Morgan Rogers",
+      "club": "Aston Villa",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 24.4,
+      "stay_pct": 83,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 10
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 54.8,
+       "mates": 6,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Marc Guéhi",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 26.4,
+      "stay_pct": 83,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 9
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 5
+       },
+       {
+        "club": "Manchester United",
+        "pct": 3
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 54.8,
+       "mates": 4,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Gonzalo García",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "FW",
+      "age": 22.7,
+      "stay_pct": 83,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 6
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 6
+       },
+       {
+        "club": "Newcastle United",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 15,
+       "share": 0.733,
+       "months_left": 42.8,
+       "mates": 1,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Ritsu Doan",
+      "club": "Eintracht Frankfurt",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 28.5,
+      "stay_pct": 83,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 6
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 6
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 11,
+       "share": 0.909,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Guglielmo Vicario",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "GK",
+      "age": 30.2,
+      "stay_pct": 84,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 9
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 7
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 18.8,
+       "mates": 1,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "James Justin",
+      "club": "Leeds United",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 28.8,
+      "stay_pct": 84,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 8
+       },
+       {
+        "club": "AC Milan",
+        "pct": 4
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 4
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 30.8,
+       "mates": 2,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Olivier Boscagli",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 29.0,
+      "stay_pct": 84,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 7
+       },
+       {
+        "club": "AC Milan",
+        "pct": 5
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 4
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Koni De Winter",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "DF",
+      "age": 24.5,
+      "stay_pct": 84,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 6
+       },
+       {
+        "club": "Manchester United",
+        "pct": 5
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 42.8,
+       "mates": 2,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Igor Matanovic",
+      "club": "SC Freiburg",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 23.7,
+      "stay_pct": 84,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 6
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 5
+       },
+       {
+        "club": "AS Monaco",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 11,
+       "share": 0.818,
+       "months_left": null,
+       "mates": 0,
+       "contract": null
+      }
+     },
+     {
+      "player": "Dara O'Shea",
+      "club": "Ipswich Town",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 27.8,
+      "stay_pct": 85,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 9
+       },
+       {
+        "club": "AC Milan",
+        "pct": 6
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Thibaut Courtois",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "pos": "GK",
+      "age": 34.6,
+      "stay_pct": 85,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 15
+       }
+      ],
+      "inputs": {
+       "starts": 14,
+       "team_games": 15,
+       "share": 0.933,
+       "months_left": 6.8,
+       "mates": 0,
+       "contract": "2027-06-30"
+      }
+     },
+     {
+      "player": "Dominic Solanke",
+      "club": "Tottenham Hotspur",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 29.2,
+      "stay_pct": 85,
+      "destinations": [
+       {
+        "club": "Crystal Palace",
+        "pct": 5
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 5
+       },
+       {
+        "club": "Manchester United",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 7,
+       "team_games": 13,
+       "share": 0.538,
+       "months_left": 42.8,
+       "mates": 1,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Murillo",
+      "club": "Nottingham Forest",
+      "league": "eng.1",
+      "pos": "DF",
+      "age": 24.4,
+      "stay_pct": 86,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 6
+       },
+       {
+        "club": "Manchester United",
+        "pct": 4
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 4
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 2,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Matheus Cunha",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 27.5,
+      "stay_pct": 87,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 8
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 9,
+       "team_games": 13,
+       "share": 0.692,
+       "months_left": 42.8,
+       "mates": 1,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Robin Koch",
+      "club": "Eintracht Frankfurt",
+      "league": "ger.1",
+      "pos": "DF",
+      "age": 30.4,
+      "stay_pct": 87,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 7
+       },
+       {
+        "club": "AC Milan",
+        "pct": 3
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 3
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 11,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 3,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Gregor Kobel",
+      "club": "Borussia Dortmund",
+      "league": "ger.1",
+      "pos": "GK",
+      "age": 29.0,
+      "stay_pct": 87,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 13
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 11,
+       "share": 1.0,
+       "months_left": 18.8,
+       "mates": 0,
+       "contract": "2028-06-30"
+      }
+     },
+     {
+      "player": "Antoine Semenyo",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 26.9,
+      "stay_pct": 87,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 8
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 6,
+       "team_games": 13,
+       "share": 0.462,
+       "months_left": 54.8,
+       "mates": 1,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Sandro Tonali",
+      "club": "Newcastle United",
+      "league": "eng.1",
+      "pos": "MF",
+      "age": 26.6,
+      "stay_pct": 89,
+      "destinations": [
+       {
+        "club": "Manchester City",
+        "pct": 6
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 13,
+       "share": 0.923,
+       "months_left": 66.8,
+       "mates": 5,
+       "contract": "2032-06-30"
+      }
+     },
+     {
+      "player": "Bryan Mbeumo",
+      "club": "Manchester United",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 27.3,
+      "stay_pct": 89,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 7
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 4
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 13,
+       "share": 0.846,
+       "months_left": 42.8,
+       "mates": 1,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "James Trafford",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "GK",
+      "age": 24.2,
+      "stay_pct": 90,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 5
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 5
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 1,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Oscar Bobb",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 23.4,
+      "stay_pct": 90,
+      "destinations": [
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 4
+       },
+       {
+        "club": "Manchester United",
+        "pct": 3
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 3
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 13,
+       "share": 0.769,
+       "months_left": 54.8,
+       "mates": 1,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Evanilson",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 27.2,
+      "stay_pct": 90,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 4
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 3
+       },
+       {
+        "club": "Manchester United",
+        "pct": 3
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 30.8,
+       "mates": 0,
+       "contract": "2029-06-30"
+      }
+     },
+     {
+      "player": "Rayan",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "FW",
+      "age": 20.3,
+      "stay_pct": 91,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 5
+       },
+       {
+        "club": "Manchester United",
+        "pct": 2
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 2
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 54.8,
+       "mates": 1,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Maarten Vandevoordt",
+      "club": "RB Leipzig",
+      "league": "ger.1",
+      "pos": "GK",
+      "age": 24.8,
+      "stay_pct": 92,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 5
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 3
+       }
+      ],
+      "inputs": {
+       "starts": 10,
+       "team_games": 11,
+       "share": 0.909,
+       "months_left": 42.8,
+       "mates": 0,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Niklas Beste",
+      "club": "SC Freiburg",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 27.9,
+      "stay_pct": 92,
+      "destinations": [
+       {
+        "club": "AS Monaco",
+        "pct": 3
+       },
+       {
+        "club": "Brighton & Hove Albion",
+        "pct": 3
+       },
+       {
+        "club": "Crystal Palace",
+        "pct": 2
+       }
+      ],
+      "inputs": {
+       "starts": 11,
+       "team_games": 11,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 1,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Gonçalo Ramos",
+      "club": "Paris Saint-Germain",
+      "league": "fra.1",
+      "pos": "FW",
+      "age": 25.5,
+      "stay_pct": 94,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 3
+       },
+       {
+        "club": "Manchester United",
+        "pct": 3
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 54.8,
+       "mates": 1,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Djordje Petrovic",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "pos": "GK",
+      "age": 27.2,
+      "stay_pct": 94,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 3
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 3
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 0,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Gianluigi Donnarumma",
+      "club": "Manchester City",
+      "league": "eng.1",
+      "pos": "GK",
+      "age": 27.8,
+      "stay_pct": 94,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 3
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 3
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 42.8,
+       "mates": 0,
+       "contract": "2030-06-30"
+      }
+     },
+     {
+      "player": "Mike Maignan",
+      "club": "AC Milan",
+      "league": "ita.1",
+      "pos": "GK",
+      "age": 31.4,
+      "stay_pct": 97,
+      "destinations": [
+       {
+        "club": "Bayern Munich",
+        "pct": 2
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 1
+       }
+      ],
+      "inputs": {
+       "starts": 13,
+       "team_games": 13,
+       "share": 1.0,
+       "months_left": 54.8,
+       "mates": 0,
+       "contract": "2031-06-30"
+      }
+     },
+     {
+      "player": "Nicolas Jackson",
+      "club": "Bayern Munich",
+      "league": "ger.1",
+      "pos": "FW",
+      "age": 25.5,
+      "stay_pct": 98,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 1
+       },
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 1
+       },
+       {
+        "club": "Manchester United",
+        "pct": 0
+       }
+      ],
+      "inputs": {
+       "starts": 12,
+       "team_games": 12,
+       "share": 1.0,
+       "months_left": 78.8,
+       "mates": 1,
+       "contract": "2033-06-30"
+      }
+     }
+    ]
+   },
+   "settle_rule": "بيتسوى بعد ما يقفل ميركاتو صيف ٢٠٢٧ (٢٠٢٧-٠٩-٠٢). بناخد النادي اللي اللاعب انتقل ليه فعلاً من Transfermarkt، أو بقاءه لو مازال في نفس النادي. بنحسب مجموع مربعات الخطأ على الخانات اللي نشرناها (البقاء + كل نادي مسمّى). لو انتقل لنادي مش من اللي سميناهم، كل الخانات بتتحسب غلط والنادي ده مبيتحسبش في أي خانة. السطر بيتكتب مرة واحدة ومبيتعدلش.",
+   "settle_note": "بيتسوى بعد ما يقفل ميركاتو صيف ٢٠٢٧ (٢٠٢٧-٠٩-٠٢)",
+   "settle_after": "2027-09-02",
+   "settled": false
+  }
+ ]
+}
