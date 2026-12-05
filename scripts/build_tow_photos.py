@@ -27,7 +27,10 @@ MIN_FACE_PX = 55           # أصغر وش مقبول في الصورة الأص
 MAX_CANDIDATES = 4
 
 # قصّات مضبوطة بإيد — بتغلب الكاشف لما يغلط.
-MANUAL_BOX = {}
+MANUAL_BOX = {
+    # قصّة مضبوطة بإيد (الملف الأصلي كان واضح، والكاشف كان بياخد حتة غلط)
+    "Kristoffer Ajer": [274, 31, 204],
+}
 
 # ملفات مجرّبة بإيد بتتجرّب الأول (اللي اتأكدنا إن وشها واضح).
 PREFERRED = {
@@ -35,8 +38,9 @@ PREFERRED = {
                         "File:Antonio_Rudiger_Ecuador_v_Germany_25_June_2026-002.jpg"],
     "Raphinha": ["File:Raphinha Brazil V Morocco 13 June 2026-133 (cropped).jpg",
                  "File:Raphinha_Brazil_V_Morocco_13_June_2026-133_(cropped).jpg"],
-    "James Maddison": ["File:James Maddison pre-match training (cropped).jpg",
-                       "File:James_Maddison_pre-match_training_(cropped).jpg"],
+    "Kristoffer Ajer": ["File:Cel-Zen (5) (cropped).jpg"],
+    "James Maddison": ["File:Rangers v Tottenham Hotspur (James Maddison).jpg",
+                       "File:Rangers_v_Tottenham_Hotspur_(James_Maddison).jpg"],
 }
 
 
@@ -127,7 +131,7 @@ def crop_face(img, face):
 def try_candidate(info, name):
     try:
         raw = urllib.request.urlopen(urllib.request.Request(info["url"], headers=UA), timeout=30).read()
-        if len(raw) > 8_000_000:
+        if len(raw) > 40_000_000:
             return None
         img = Image.open(io.BytesIO(raw)).convert("RGB")
     except Exception:  # noqa: BLE001
@@ -136,7 +140,7 @@ def try_candidate(info, name):
         box = MANUAL_BOX[name]
         side = box[2]
         sq = img.crop((box[0], box[1], box[0] + side, box[1] + side))
-        return sq, box, 1.0
+        return sq, box, 1.0, int(side)
     face = largest_face(img)
     if face is None:
         return None
@@ -145,8 +149,15 @@ def try_candidate(info, name):
     if cv2.Laplacian(patch, cv2.CV_64F).var() < 45:   # صورة مهزوزة أو ناعمة أوي
         return None
     sq, box = crop_face(img, face)
+    # تأكيد: لازم الكاشف يشوف وش جوه القصّة نفسها، وإلا يبقى ده مش وش (رقم على القميص مثلاً)
+    g2 = cv2.cvtColor(np.array(sq), cv2.COLOR_RGB2GRAY)
+    inside = CASCADE.detectMultiScale(g2, 1.08, 5, minSize=(40, 40))
+    if len(inside) == 0:
+        return None
+    if max(w for (_, _, w, _) in inside) < 0.30 * sq.width:
+        return None
     ratio = face[2] / max(1, box[2])
-    return sq, box, ratio
+    return sq, box, ratio, int(face[2])
 
 
 def main():
@@ -178,26 +189,27 @@ def main():
             got = try_candidate(info, name)
             if not got:
                 continue
-            sq, box, ratio = got
+            sq, box, ratio, face_px = got
             # الوش لازم ياخد نص المربّع على الأقل، وإلا مش هيبان على الموبايل
             if ratio < 0.42:
                 continue
-            if best is None or ratio > best[0]:
-                best = (ratio, sq, box, info)
-            if ratio >= 0.55:
+            # الأهم: أكبر وش بالبكسل. وش صغير مكبّر بيطلع مدهّن على الموبايل.
+            if best is None or face_px > best[0]:
+                best = (face_px, ratio, sq, box, info)
+            if face_px >= 400 and ratio >= 0.45:
                 break
         if not best:
             out[name] = {"img": None, "team": team}
             print("FALLBACK", name, "|", team)
             continue
-        ratio, sq, box, info = best
+        face_px, ratio, sq, box, info = best
         buf = io.BytesIO()
         sq.resize((SIZE, SIZE), Image.LANCZOS).save(buf, format="JPEG", quality=84, optimize=True)
         out[name] = {"img": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii"),
-                     "team": team, "crop": box, "face_ratio": round(ratio, 2),
+                     "team": team, "crop": box, "face_ratio": round(ratio, 2), "face_px": face_px,
                      "license": info["license"], "artist": info["artist"],
                      "file": info["file"], "source": info["source"]}
-        print("OK      ", name, "|", info["license"], "|", round(ratio, 2), "|", info["file"][:60])
+        print("OK      ", name, "|", info["license"], "|", round(ratio, 2), "|", face_px, "px |", info["file"][:52])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     fb = [n for n, v in out.items() if not v.get("img")]
