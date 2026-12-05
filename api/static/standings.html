@@ -43,6 +43,16 @@
   .more:active{background:var(--card2)}
   .empty{text-align:center;color:var(--muted);padding:30px 0}
   footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
+
+  @media (min-width:1100px){
+    body{padding:18px 20px 40px}
+    .wrap{max-width:1240px}
+    #body{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+    #body .gh,#body .warn,#body .unav,#body .more{grid-column:1/-1}
+    #body .gh{margin:4px 2px 0}
+    #body .box{margin-bottom:0}
+    header{margin-bottom:12px}
+  }
 </style>
 </head>
 <body>

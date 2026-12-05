@@ -54,6 +54,15 @@
   .sub2{color:var(--muted);font-size:12.5px;line-height:1.8;margin:2px 4px 10px}
   footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
 
+
+  @media (min-width:1100px){
+    body{padding:18px 20px 40px}
+    .wrap{max-width:1120px}
+    #list,#ledger{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+    #list>.d,#ledger>.d,#list>.empty,#ledger>.empty{grid-column:1/-1}
+    #list>.r,#ledger>.r{margin-bottom:0}
+    .stats{max-width:640px;margin-inline:auto}
+  }
 </style>
 </head>
 <body>
