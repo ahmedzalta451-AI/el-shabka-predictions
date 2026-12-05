@@ -284,6 +284,24 @@
 "source": "https://www.ccfc.co.uk/teams/first-team",
 "src": "/faces/bobby-thomas-573558.jpg"
 },
+"Bradley Barcola": {
+"author": "Bryan Berlin",
+"box": [
+0,
+0,
+250
+],
+"credit": "https://en.wikipedia.org/wiki/Bradley_Barcola",
+"face_px": 123,
+"file": "Bradley_Barcola_France_v_Spain_7.24.26-112_(cropped).jpg",
+"frame_share": 0.15091,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/Bradley_Barcola",
+"src": "/faces/bradley-barcola-46ca42.jpg",
+"src_h": 401,
+"src_w": 250
+},
 "Bradley Locko": {
 "box": [
 0,
@@ -469,6 +487,24 @@
 "license": "CC0",
 "source": "https://en.wikipedia.org/wiki/Christos_Mandas",
 "src": "/faces/christos-mandas-d1bcee.jpg"
+},
+"Conor Gallagher": {
+"author": "GrassShoots!",
+"box": [
+0,
+45,
+1184
+],
+"credit": "https://en.wikipedia.org/wiki/Conor_Gallagher",
+"face_px": 520,
+"file": "Conor_Gallagher_2024_(cropped).jpg",
+"frame_share": 0.15421,
+"from": "article",
+"license": "Public domain",
+"source": "https://en.wikipedia.org/wiki/Conor_Gallagher",
+"src": "/faces/conor-gallagher-fd55a0.jpg",
+"src_h": 1481,
+"src_w": 1184
 },
 "Cristian Romero": {
 "author": "Bryan Berlin",
@@ -1764,6 +1800,24 @@
 "source": "https://en.wikipedia.org/wiki/Niclas_Füllkrug",
 "src": "/faces/niclas-fullkrug-57de3e.jpg"
 },
+"Nico González": {
+"author": "Timmy96",
+"box": [
+0,
+0,
+223
+],
+"credit": "https://en.wikipedia.org/wiki/Nico_Gonz%C3%A1lez_%28footballer%2C_born_2002%29",
+"face_px": 97,
+"file": "Nico_González_07112026_(2).jpg",
+"frame_share": 0.11986,
+"from": "article",
+"license": "CC0",
+"source": "https://en.wikipedia.org/wiki/Nico_Gonz%C3%A1lez_%28footballer%2C_born_2002%29",
+"src": "/faces/nico-gonzalez-7e6da8.jpg",
+"src_h": 314,
+"src_w": 250
+},
 "Nico O'Reilly": {
 "author": "Bryan Berlin",
 "box": [
@@ -2117,6 +2171,24 @@
 "src_h": 375,
 "src_w": 250
 },
+"Rúben Dias": {
+"author": "Bryan Berlin",
+"box": [
+0,
+0,
+250
+],
+"credit": "https://en.wikipedia.org/wiki/R%C3%BAben_Dias",
+"face_px": 134,
+"file": "Ruben_Dias_Croatia_v_Portugal_2_July_2026-228_(cropped).jpg",
+"frame_share": 0.19153,
+"from": "article",
+"license": "CC BY-SA 4.0",
+"source": "https://en.wikipedia.org/wiki/R%C3%BAben_Dias",
+"src": "/faces/ruben-dias-25c370.jpg",
+"src_h": 375,
+"src_w": 250
+},
 "Said El Mala": {
 "author": "",
 "box": [
@@ -2264,6 +2336,24 @@
 "license": "",
 "source": "https://www.fotmob.com/players/1024946",
 "src": "/faces/tomas-bobcek-f76599.jpg"
+},
+"Trent Alexander-Arnold": {
+"author": "Антон Зайцев",
+"box": [
+0,
+0,
+288
+],
+"credit": "https://en.wikipedia.org/wiki/Trent_Alexander-Arnold",
+"face_px": 145,
+"file": "Trent_Alexander-Arnold_2018_(cropped).jpg",
+"frame_share": 0.17634,
+"from": "article",
+"license": "CC BY-SA 3.0",
+"source": "https://en.wikipedia.org/wiki/Trent_Alexander-Arnold",
+"src": "/faces/trent-alexander-arnold-1967d1.jpg",
+"src_h": 414,
+"src_w": 288
 },
 "Tyler Adams": {
 "author": "Bryan Berlin",
