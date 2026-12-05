@@ -17,6 +17,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/abdallah-sima-61f8c1.jpg"
 },
 "Abdukodir Khusanov": {
+"author": "olympic.uz",
 "box": [
 0,
 0,
@@ -26,7 +27,7 @@
 "face_px": 127,
 "file": "Abdukodir_Khusanov_(cropped).jpg",
 "from": "article",
-"license": "",
+"license": "CC BY-SA 4.0",
 "size": [
 237,
 354
@@ -35,6 +36,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/abdukodir-khusanov-70835c.jpg"
 },
 "Achraf Hakimi": {
+"author": "Bryan Berlin",
 "box": [
 0,
 0,
@@ -44,7 +46,7 @@
 "face_px": 208,
 "file": "Achraf_Hakimi_Morocco_v_Norway_7_June_2026-32.jpg",
 "from": "article",
-"license": "",
+"license": "CC BY-SA 4.0",
 "size": [
 500,
 750
@@ -53,6 +55,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/achraf-hakimi-e2e59b.jpg"
 },
 "Adrià Pedrosa": {
+"author": "Антон Зайцев",
 "credit": "https://en.wikipedia.org/wiki/Adrià_Pedrosa",
 "face_px": 59,
 "file": "Adrià_Pedrosa_2019_(cropped).jpg",
@@ -77,6 +80,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/adrian-nino-54fccb.jpg"
 },
 "Alejandro Grimaldo": {
+"author": "Bryan Berlin",
 "box": [
 115,
 0,
@@ -86,7 +90,7 @@
 "face_px": 153,
 "file": "Alex_Grimaldo_Argentina_v_Spain_19_July_2026-314.jpg",
 "from": "article",
-"license": "",
+"license": "CC BY-SA 4.0",
 "size": [
 500,
 750
@@ -95,6 +99,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/alejandro-grimaldo-c5bd3e.jpg"
 },
 "Alexander Isak": {
+"author": "Mikael Hervestad",
 "box": [
 0,
 0,
@@ -104,7 +109,7 @@
 "face_px": 262,
 "file": "Alexander_Isak_-_Sweden_-_Greece21_(cropped).jpg",
 "from": "article",
-"license": "",
+"license": "CC BY-SA 4.0",
 "size": [
 500,
 653
@@ -113,6 +118,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/alexander-isak-ef09ce.jpg"
 },
 "Amine Gouiri": {
+"author": "Supporterhéninois",
 "credit": "https://en.wikipedia.org/wiki/Amine_Gouiri",
 "face_px": 34,
 "file": "Lens_-_Stade_Rennais_(20-08-2023)_22.jpg",
@@ -122,6 +128,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/amine-gouiri-b79433.jpg"
 },
 "Anthony Oyono": {
+"author": "Antonio Fraioli",
 "credit": "https://en.wikipedia.org/wiki/Anthony_Oyono",
 "face_px": 63,
 "file": "Anthony_Oyono_2_G_-_Frosinone_Calcio_-_MGP_5711_AF.jpg",
@@ -131,6 +138,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/anthony-oyono-085702.jpg"
 },
 "Antoine Semenyo": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Antoine_Semenyo",
 "face_px": 64,
 "file": "Antoine_Semenyo_England_v_Ghana_23_June_2026-209_(cropped2).jpg",
@@ -140,6 +148,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/antoine-semenyo-b9940b.jpg"
 },
 "Antonio Rüdiger": {
+"author": "Bryan Berlin",
 "box": [
 55,
 0,
@@ -149,7 +158,7 @@
 "face_px": 147,
 "file": "Antonio_Rudiger_Ecuador_v_Germany_25_June_2026-002.jpg",
 "from": "article",
-"license": "",
+"license": "CC BY-SA 4.0",
 "size": [
 500,
 750
@@ -158,6 +167,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/antonio-rudiger-bced3c.jpg"
 },
 "Arda Güler": {
+"author": "LawEnthusiast",
 "box": [
 38,
 0,
@@ -167,7 +177,7 @@
 "face_px": 78,
 "file": "Arda_Güler_2025_(cropped).jpg",
 "from": "article",
-"license": "",
+"license": "CC BY-SA 4.0",
 "size": [
 250,
 292
@@ -176,6 +186,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/arda-guler-a33bc6.jpg"
 },
 "Bart Verbruggen": {
+"author": "AFC Bournemouth",
 "box": [
 63,
 0,
@@ -185,7 +196,7 @@
 "face_px": 61,
 "file": "Bart_Verbruggen.png",
 "from": "article",
-"license": "",
+"license": "CC BY 4.0",
 "size": [
 226,
 352
@@ -210,6 +221,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/bobby-thomas-573558.jpg"
 },
 "Borna Sosa": {
+"author": "MichaelEmilio",
 "credit": "https://en.wikipedia.org/wiki/Borna_Sosa",
 "face_px": 69,
 "file": "Fredrikstad_Fotballklubb_v_Crystal_Palace_FC,_28_August_2025_B28_(Borna_Sosa).jpg",
@@ -236,6 +248,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/bradley-locko-a088e8.jpg"
 },
 "Brandon Thomas-Asante": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Brandon_Thomas-Asante",
 "face_px": 64,
 "file": "Brandon_Thomas-Asante_England_v_Ghana_23_June_2026-109.jpg",
@@ -245,6 +258,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/brandon-thomas-asante-48e837.jpg"
 },
 "Bruno Fernandes": {
+"author": "Bryan Berlin",
 "box": [
 0,
 3,
@@ -254,7 +268,7 @@
 "face_px": 223,
 "file": "Bruno_Fernandes_USMNT_v_Portugal_Mar_31_2026-27_(cropped).jpg",
 "from": "article",
-"license": "",
+"license": "CC BY-SA 4.0",
 "size": [
 500,
 750
@@ -312,6 +326,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/casper-tengstedt-fa68f9.jpg"
 },
 "Christian Kabasele": {
+"author": "Biser Todorov",
 "box": [
 68,
 185,
@@ -326,6 +341,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/christian-kabasele-955815.jpg"
 },
 "Christopher Nkunku": {
+"author": "Steffen Prößdorf",
 "box": [
 134,
 0,
@@ -335,7 +351,7 @@
 "face_px": 153,
 "file": "2022-07-30_Fußball,_Männer,_DFL-Supercup,_RB_Leipzig_-_FC_Bayern_München_1DX_3321_by_Stepro_(cropped).jpg",
 "from": "article",
-"license": "",
+"license": "CC BY-SA 4.0",
 "size": [
 500,
 534
@@ -344,6 +360,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/christopher-nkunku-e0119a.jpg"
 },
 "Christos Mandas": {
+"author": "Timmy96",
 "credit": "https://en.wikipedia.org/wiki/Christos_Mandas",
 "face_px": 69,
 "file": "Christos_Mandas_09052026_(5).jpg",
@@ -368,6 +385,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/dango-ouattara-048e72.jpg"
 },
 "Dani Olmo": {
+"author": "Bryan Berlin",
 "box": [
 24,
 16,
@@ -377,7 +395,7 @@
 "face_px": 191,
 "file": "Dani_Olmo_France_v_Spain_7.24.26-176_(cropped).jpg",
 "from": "article",
-"license": "",
+"license": "CC BY-SA 4.0",
 "size": [
 500,
 750
@@ -386,6 +404,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/dani-olmo-a9042a.jpg"
 },
 "Diego Coppola": {
+"author": "MichaelEmilio",
 "box": [
 80,
 0,
@@ -395,7 +414,7 @@
 "face_px": 74,
 "file": "Norway_Italy_-_June_2025_A_23_(cropped).jpg",
 "from": "article",
-"license": "",
+"license": "CC BY 4.0",
 "size": [
 250,
 313
@@ -404,6 +423,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/diego-coppola-faacb5.jpg"
 },
 "Diego Moreira": {
+"author": "Bryan Berlin",
 "box": [
 31,
 0,
@@ -413,7 +433,7 @@
 "face_px": 204,
 "file": "Diego_Moreira_Belgium_v_USA_6_July_2026-157.jpg",
 "from": "article",
-"license": "",
+"license": "CC BY-SA 4.0",
 "size": [
 500,
 750
@@ -422,6 +442,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/diego-moreira-8fac61.jpg"
 },
 "Douglas Luiz": {
+"author": "MintyGel",
 "credit": "https://en.wikipedia.org/wiki/Douglas_Luiz",
 "face_px": 60,
 "file": "Douglas_Luiz_April_2026_(cropped).jpg",
@@ -431,6 +452,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/douglas-luiz-231161.jpg"
 },
 "Dávid Hancko": {
+"author": "Carlo Bruil Fotografie",
 "credit": "https://en.wikipedia.org/wiki/Dávid_Hancko",
 "face_px": 58,
 "file": "Dávid_Hancko.jpg",
@@ -458,6 +480,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/egil-selvik-62cb32.jpg"
 },
 "Eljif Elmas": {
+"author": "Антон Зайцев",
 "credit": "https://en.wikipedia.org/wiki/Eljif_Elmas",
 "face_px": 30,
 "file": "Elif_Elmas_2021.jpg",
@@ -467,6 +490,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/eljif-elmas-16fb79.jpg"
 },
 "Elye Wahi": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Elye_Wahi",
 "face_px": 72,
 "file": "Elye_Wahi_Cote_D'Ivoire_v_Ecuador_14_June_2026-51_(cropped).jpg",
@@ -476,6 +500,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/elye-wahi-24d796.jpg"
 },
 "Emil Audero": {
+"author": "Corner Sampdoriano",
 "credit": "https://en.wikipedia.org/wiki/Emil_Audero",
 "face_px": 138,
 "file": "Emil_Audero,_2023_(cropped).png",
@@ -485,6 +510,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/emil-audero-59e903.jpg"
 },
 "Enzo Fernández": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Enzo_Fernández",
 "face_px": 98,
 "file": "Enzo_Fernandez_Argentina_v_Spain_19_July_2026-050_(cropped).jpg",
@@ -494,6 +520,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/enzo-fernandez-185843.jpg"
 },
 "Eren Dinkci": {
+"author": "Silesia711",
 "box": [
 55,
 166,
@@ -508,6 +535,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/eren-dinkci-6593ad.jpg"
 },
 "Eric Dier": {
+"author": "Steffen Prößdorf",
 "credit": "https://en.wikipedia.org/wiki/Eric_Dier",
 "face_px": 92,
 "file": "2020-03-10_Fußball,_Männer,_UEFA_Champions_League_Achtelfinale,_RB_Leipzig_-_Tottenham_Hotspur_1DX_3691_by_Stepro.jpg",
@@ -517,6 +545,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/eric-dier-63b125.jpg"
 },
 "Erling Haaland": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Erling_Haaland",
 "face_px": 71,
 "file": "Erling_Haaland_France_v_Norway_26_June_26-008.jpg",
@@ -572,6 +601,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/felix-correia-cecaac.jpg"
 },
 "Felix Nmecha": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Felix_Nmecha",
 "face_px": 62,
 "file": "Felix_Nmecha_Ecuador_v_Germany_25_June_2026-150.jpg",
@@ -581,6 +611,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/felix-nmecha-a4f73c.jpg"
 },
 "Fermín López": {
+"author": "Biso",
 "credit": "https://en.wikipedia.org/wiki/Fermín_López",
 "face_px": 58,
 "file": "Fermín_López_(cropped).jpg",
@@ -590,6 +621,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/fermin-lopez-d87709.jpg"
 },
 "Florian Thauvin": {
+"author": "Антон Зайцев",
 "box": [
 76,
 0,
@@ -604,6 +636,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/florian-thauvin-e42345.jpg"
 },
 "Florian Wirtz": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Florian_Wirtz",
 "face_px": 63,
 "file": "Florian_Wirtz_Ecuador_v_Germany_25_June_2026-181_(cropped).jpg",
@@ -613,6 +646,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/florian-wirtz-e77fe7.jpg"
 },
 "Gabriel Magalhães": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Gabriel_Magalhães",
 "face_px": 68,
 "file": "Gabriel_Magalhaes_Brazil_V_Morocco_13_June_2026-132_(cropped).jpg",
@@ -622,6 +656,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/gabriel-magalhaes-36a069.jpg"
 },
 "Georges Mikautadze": {
+"author": "Paté kroute",
 "credit": "https://en.wikipedia.org/wiki/Georges_Mikautadze",
 "face_px": 77,
 "file": "Mikautadze_asse_ol_2425.png",
@@ -631,6 +666,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/georges-mikautadze-41d423.jpg"
 },
 "Gregor Kobel": {
+"author": "Sandro Halank, Wikimedia Commons",
 "credit": "https://en.wikipedia.org/wiki/Gregor_Kobel",
 "face_px": 58,
 "file": "2023-08-12_TSV_Schott_Mainz_gegen_Borussia_Dortmund_(DFB-Pokal_2023-24)_by_Sandro_Halank–090.jpg",
@@ -640,6 +676,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/gregor-kobel-a599e4.jpg"
 },
 "Harry Kane": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Harry_Kane",
 "face_px": 77,
 "file": "Harry_Kane_England_v_Ghana_23_June_2026-024_(cropped).jpg",
@@ -649,6 +686,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/harry-kane-1b0239.jpg"
 },
 "Harvey Barnes": {
+"author": "Timmy96",
 "box": [
 146,
 0,
@@ -695,6 +733,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/igor-paixao-6f168d.jpg"
 },
 "Illia Zabarnyi": {
+"author": "AFC Bournemouth",
 "credit": "https://en.wikipedia.org/wiki/Illia_Zabarnyi",
 "face_px": 103,
 "file": "Illya_Zabarnyi_2023.jpg",
@@ -704,6 +743,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/illia-zabarnyi-ccdf4a.jpg"
 },
 "Isco": {
+"author": "Антон Зайцев",
 "credit": "https://en.wikipedia.org/wiki/Isco",
 "face_px": 76,
 "file": "Liver-RM_(5)_(cropped).jpg",
@@ -729,6 +769,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/ivan-provedel-183524.jpg"
 },
 "Jack Hinshelwood": {
+"author": "Timmy96",
 "credit": "https://en.wikipedia.org/wiki/Jack_Hinshelwood",
 "face_px": 64,
 "file": "Jack_Hinshelwood_24012026_(2).jpg",
@@ -738,6 +779,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/jack-hinshelwood-0627ca.jpg"
 },
 "Jan Oblak": {
+"author": "Анна Нэсси",
 "credit": "https://en.wikipedia.org/wiki/Jan_Oblak",
 "face_px": 58,
 "file": "Jan_Oblak_2019.jpg",
@@ -763,6 +805,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/joel-schmied-79fd36.jpg"
 },
 "Jonathan Clauss": {
+"author": "Paté kroute",
 "credit": "https://en.wikipedia.org/wiki/Jonathan_Clauss",
 "face_px": 68,
 "file": "Clauss_asse_ogcn_2425.png",
@@ -772,6 +815,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/jonathan-clauss-95b757.jpg"
 },
 "Jordan Henderson": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Jordan_Henderson",
 "face_px": 73,
 "file": "Jordan_Henderson_England_v_Ghana_23_June_2026-029_(cropped).jpg",
@@ -781,6 +825,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/jordan-henderson-cb8a94.jpg"
 },
 "Jude Bellingham": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Jude_Bellingham",
 "face_px": 68,
 "file": "Jude_Bellingham_England_v_Ghana_23_June_2026-061_(cropped).jpg",
@@ -790,6 +835,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/jude-bellingham-a69e49.jpg"
 },
 "Juma Bah": {
+"author": "Paté kroute",
 "credit": "https://en.wikipedia.org/wiki/Juma_Bah",
 "face_px": 69,
 "file": "Bah_rcl_asse_2425.png",
@@ -799,6 +845,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/juma-bah-a26dd9.jpg"
 },
 "Keane Lewis-Potter": {
+"author": "Timmy96",
 "credit": "https://en.wikipedia.org/wiki/Keane_Lewis-Potter",
 "face_px": 95,
 "file": "Keane_Lewis-Potter_02082025_(2)_(cropped).jpg",
@@ -808,6 +855,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/keane-lewis-potter-8ce8df.jpg"
 },
 "Kristoffer Ajer": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Kristoffer_Ajer",
 "face_px": 66,
 "file": "Kristoffer_Vassbakk_Ajer_France_v_Norway_26_June_26-013.jpg",
@@ -817,6 +865,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/kristoffer-ajer-897b20.jpg"
 },
 "Kylian Mbappé": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Kylian_Mbappé",
 "face_px": 68,
 "file": "Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg",
@@ -826,6 +875,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/kylian-mbappe-b1c8cd.jpg"
 },
 "Lamine Yamal": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Lamine_Yamal",
 "face_px": 63,
 "file": "Lamine_Yamal_France_v_Spain_7.24.26-142.jpg",
@@ -835,6 +885,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/lamine-yamal-d17632.jpg"
 },
 "Lassine Sinayoko": {
+"author": "Paté kroute",
 "credit": "https://en.wikipedia.org/wiki/Lassine_Sinayoko",
 "face_px": 38,
 "file": "Sinayoko_aja_asse_2425.png",
@@ -844,6 +895,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/lassine-sinayoko-5d849c.jpg"
 },
 "Levi Colwill": {
+"author": "The White House",
 "box": [
 0,
 0,
@@ -853,7 +905,7 @@
 "face_px": 123,
 "file": "Levi_Colwill_FIFA_Club_World_Cup_final_extraction.jpg",
 "from": "article",
-"license": "",
+"license": "Public domain",
 "size": [
 196,
 263
@@ -880,6 +932,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/luc-zogbe-fbc630.jpg"
 },
 "Lucas Boyé": {
+"author": "Argentina.gob.ar",
 "credit": "https://en.wikipedia.org/wiki/Lucas_Boyé",
 "face_px": 25,
 "file": "Argentina_national_football_team_-_2_-_2022_(Lucas_Boyé).jpg",
@@ -889,6 +942,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/lucas-boye-1d0e73.jpg"
 },
 "Ludovic Ajorque": {
+"author": "Paté kroute",
 "credit": "https://en.wikipedia.org/wiki/Ludovic_Ajorque",
 "face_px": 64,
 "file": "Ajorque_asse_sb_2425.png",
@@ -898,6 +952,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/ludovic-ajorque-4b26e1.jpg"
 },
 "Luka Vuskovic": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Luka_Vušković",
 "face_px": 45,
 "file": "Luka_Vuskovic_Croatia_v_Portugal_2_July_2026-020.jpg",
@@ -922,6 +977,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/lukas-hornicek-ac40d2.jpg"
 },
 "Marcus Thuram": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Marcus_Thuram",
 "face_px": 74,
 "file": "Marcus_Thuram_France_v_Senegal_16_June_2026-261_(cropped).jpg",
@@ -931,6 +987,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/marcus-thuram-ea4f09.jpg"
 },
 "Mario Hermoso": {
+"author": "Анна Джалалян",
 "credit": "https://en.wikipedia.org/wiki/Mario_Hermoso",
 "face_px": 78,
 "file": "Mario_Hermoso_2019.jpg",
@@ -956,6 +1013,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/marius-bulter-52dd82.jpg"
 },
 "Marvin Schwäbe": {
+"author": "Sandro Halank , Wikimedia Commons",
 "credit": "https://en.wikipedia.org/wiki/Marvin_Schwäbe",
 "face_px": 59,
 "file": "2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_Köln_(DFB-Pokal)_by_Sandro_Halank–051.jpg",
@@ -965,6 +1023,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/marvin-schwabe-b5c7f9.jpg"
 },
 "Matthias Ginter": {
+"author": "Steffen Prößdorf",
 "credit": "https://en.wikipedia.org/wiki/Matthias_Ginter",
 "face_px": 96,
 "file": "Matthias_Ginter_2019.jpg",
@@ -974,6 +1033,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/matthias-ginter-c00a19.jpg"
 },
 "Matvei Safonov": {
+"author": "Paté kroute",
 "credit": "https://en.wikipedia.org/wiki/Matvey_Safonov",
 "face_px": 42,
 "file": "Safonov_asse_psg_2425.png",
@@ -998,6 +1058,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/matias-soule-3b30c9.jpg"
 },
 "Michael Olise": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Michael_Olise",
 "face_px": 71,
 "file": "Michael_Olise_France_v_Senegal_16_June_2026-307_(cropped).jpg",
@@ -1007,6 +1068,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/michael-olise-6b8736.jpg"
 },
 "Niclas Füllkrug": {
+"author": "Silesia711",
 "credit": "https://en.wikipedia.org/wiki/Niclas_Füllkrug",
 "face_px": 39,
 "file": "NiclasFüllkrug_(cropped).jpg",
@@ -1016,6 +1078,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/niclas-fullkrug-57de3e.jpg"
 },
 "Nico Paz": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Nico_Paz",
 "face_px": 60,
 "file": "Nico_Paz_Argentina_v_Spain_19_July_2026-057.jpg",
@@ -1025,6 +1088,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/nico-paz-6764f9.jpg"
 },
 "Nico Williams": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Nico_Williams",
 "face_px": 60,
 "file": "Nico_Williams_Argentina_v_Spain_19_July_2026-196_(cropped).jpg",
@@ -1066,6 +1130,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/niels-nkounkou-aa4107.jpg"
 },
 "Nikola Krstovic": {
+"author": "Giangiacomo Toma",
 "credit": "https://en.wikipedia.org/wiki/Nikola_Krstović",
 "face_px": 130,
 "file": "Nikola_Krstović_(cropped).jpg",
@@ -1075,6 +1140,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/nikola-krstovic-9890cd.jpg"
 },
 "Oliver McBurnie": {
+"author": "Timmy96",
 "credit": "https://en.wikipedia.org/wiki/Oli_McBurnie",
 "face_px": 109,
 "file": "Oli_McBurnie_17102026_(3).jpg",
@@ -1099,6 +1165,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/oliver-provstgaard-fa18bd.jpg"
 },
 "Omar El Hilali": {
+"author": "jamesboyes",
 "credit": "https://en.wikipedia.org/wiki/Omar_El_Hilali",
 "face_px": 135,
 "file": "BHA_5_v_Espanyol_1_pre_season_30_07_2022_51_(cropped).jpg",
@@ -1108,6 +1175,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/omar-el-hilali-99d7d4.jpg"
 },
 "Pascal Gross": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Pascal_Groß",
 "face_px": 64,
 "file": "Pascal_Gross_Ecuador_v_Germany_25_June_2026-065.jpg",
@@ -1117,6 +1185,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/pascal-gross-3dac5e.jpg"
 },
 "Patrik Schick": {
+"author": "Steffen Prößdorf",
 "credit": "https://en.wikipedia.org/wiki/Patrik_Schick",
 "face_px": 102,
 "file": "2020-03-10_Fußball,_Männer,_UEFA_Champions_League_Achtelfinale,_RB_Leipzig_-_Tottenham_Hotspur_1DX_3672_by_Stepro.jpg",
@@ -1126,6 +1195,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/patrik-schick-00f430.jpg"
 },
 "Raphinha": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Raphinha",
 "face_px": 69,
 "file": "Raphinha_Brazil_V_Morocco_13_June_2026-133_(cropped).jpg",
@@ -1135,6 +1205,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/raphinha-61ccce.jpg"
 },
 "Riccardo Calafiori": {
+"author": "Chensiyuan",
 "credit": "https://en.wikipedia.org/wiki/Riccardo_Calafiori",
 "face_px": 82,
 "file": "1_Riccardo_Calafiori_2026_(cropped).jpg",
@@ -1160,6 +1231,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/said-el-mala-dca76c.jpg"
 },
 "Samir El Mourabet": {
+"author": "Abdelali Bentarki",
 "credit": "https://en.wikipedia.org/wiki/Samir_El_Mourabet",
 "face_px": 59,
 "file": "Samir_El_Mourabet_vs_Paraguay_(cropped).jpg",
@@ -1169,6 +1241,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/samir-el-mourabet-ad42b6.jpg"
 },
 "Sheraldo Becker": {
+"author": "Richard Mulder",
 "credit": "https://en.wikipedia.org/wiki/Sheraldo_Becker",
 "face_px": 65,
 "file": "Sheraldo_Becker_(2018).jpg",
@@ -1193,6 +1266,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/stefano-marino-ca9728.jpg"
 },
 "Tiago Santos": {
+"author": "Supporterhéninois",
 "credit": "https://en.wikipedia.org/wiki/Tiago_Santos",
 "face_px": 62,
 "file": "RC_Lens_-_Lille_OSC_(08-10-2023)_7_(cropped).jpg",
@@ -1217,6 +1291,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/tomas-bobcek-f76599.jpg"
 },
 "Waldemar Anton": {
+"author": "Bryan Berlin",
 "credit": "https://en.wikipedia.org/wiki/Waldemar_Anton",
 "face_px": 67,
 "file": "Waldemar_Anton_Ecuador_v_Germany_25_June_2026-062.jpg",
@@ -1226,6 +1301,7 @@
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/waldemar-anton-d52053.jpg"
 },
 "Willi Orbán": {
+"author": "mlsz.hu – the official website of the Hungarian Football Federation",
 "credit": "https://en.wikipedia.org/wiki/Willi_Orbán",
 "face_px": 25,
 "file": "Orbanirl.jpg",
