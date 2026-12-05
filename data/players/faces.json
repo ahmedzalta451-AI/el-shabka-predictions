@@ -658,21 +658,6 @@
   "source": "https://en.wikipedia.org/wiki/Eljif_Elmas",
   "src": "/faces/eljif-elmas-16fb79.jpg"
  },
- "Elliot Anderson": {
-  "src": "/faces/fm-1089691.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1089691",
-  "credit": "https://www.fotmob.com/players/1089691",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Manchester City",
-  "club_mismatch": true
- },
  "Elye Wahi": {
   "author": "Bryan Berlin",
   "credit": "https://en.wikipedia.org/wiki/Elye_Wahi",
@@ -2125,21 +2110,6 @@
   "source": "https://en.wikipedia.org/wiki/Samir_El_Mourabet",
   "src": "/faces/samir-el-mourabet-ad42b6.jpg"
  },
- "Samuele Ricci": {
-  "src": "/faces/fm-941656.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/941656",
-  "credit": "https://www.fotmob.com/players/941656",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Como",
-  "club_mismatch": true
- },
  "Sheraldo Becker": {
   "author": "Richard Mulder",
   "credit": "https://en.wikipedia.org/wiki/Sheraldo_Becker",
@@ -2473,21 +2443,6 @@
   "team_on_source": "AFC Bournemouth",
   "club_mismatch": false
  },
- "Franco Mastantuono": {
-  "src": "/faces/fm-1607566.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1607566",
-  "credit": "https://www.fotmob.com/players/1607566",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Fiorentina",
-  "club_mismatch": true
- },
  "Anthony Gordon": {
   "src": "/faces/fm-906937.png",
   "from": "fotmob",
@@ -2668,21 +2623,6 @@
   "team_on_source": "RB Leipzig",
   "club_mismatch": false
  },
- "Issa Soumaré": {
-  "src": "/faces/fm-1103837.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1103837",
-  "credit": "https://www.fotmob.com/players/1103837",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Rennes",
-  "club_mismatch": true
- },
  "Jonas Urbig": {
   "src": "/faces/fm-1285872.png",
   "from": "fotmob",
@@ -2832,21 +2772,6 @@
   "face_px": 192,
   "team_on_source": "Tottenham Hotspur",
   "club_mismatch": false
- },
- "Conrad Harder": {
-  "src": "/faces/fm-1482294.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1482294",
-  "credit": "https://www.fotmob.com/players/1482294",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Strasbourg",
-  "club_mismatch": true
  },
  "Nnamdi Collins": {
   "src": "/faces/fm-1176780.png",
@@ -3043,21 +2968,6 @@
   "team_on_source": "Paris Saint-Germain",
   "club_mismatch": false
  },
- "Arouna Sangante": {
-  "src": "/faces/fm-1244272.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1244272",
-  "credit": "https://www.fotmob.com/players/1244272",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Sevilla",
-  "club_mismatch": true
- },
  "Jack Hinshelwood": {
   "src": "/faces/fm-1251334.png",
   "from": "fotmob",
@@ -3087,21 +2997,6 @@
   "face_px": 192,
   "team_on_source": "Manchester United",
   "club_mismatch": false
- },
- "Hugo Larsson": {
-  "src": "/faces/fm-1339269.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1339269",
-  "credit": "https://www.fotmob.com/players/1339269",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Fulham",
-  "club_mismatch": true
  },
  "Carney Chukwuemeka": {
   "src": "/faces/fm-1089685.png",
@@ -3238,21 +3133,6 @@
   "team_on_source": "Real Madrid",
   "club_mismatch": false
  },
- "Yan Diomande": {
-  "src": "/faces/fm-1735453.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1735453",
-  "credit": "https://www.fotmob.com/players/1735453",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Real Madrid",
-  "club_mismatch": true
- },
  "Nicolás Domínguez": {
   "src": "/faces/fm-827315.png",
   "from": "fotmob",
@@ -3343,21 +3223,6 @@
   "team_on_source": "Manchester United",
   "club_mismatch": false
  },
- "Alysson": {
-  "src": "/faces/fm-1603716.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1603716",
-  "credit": "https://www.fotmob.com/players/1603716",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Leixões",
-  "club_mismatch": true
- },
  "Ander Barrenetxea": {
   "src": "/faces/fm-1002618.png",
   "from": "fotmob",
@@ -3402,21 +3267,6 @@
   "face_px": 192,
   "team_on_source": "VfB Stuttgart",
   "club_mismatch": false
- },
- "Rudy Matondo": {
-  "src": "/faces/fm-1738340.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1738340",
-  "credit": "https://www.fotmob.com/players/1738340",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Paris FC",
-  "club_mismatch": true
  },
  "Destiny Udogie": {
   "src": "/faces/fm-1052898.png",
@@ -3508,21 +3358,6 @@
   "team_on_source": "Brighton & Hove Albion",
   "club_mismatch": false
  },
- "Marcos Senesi": {
-  "src": "/faces/fm-785411.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/785411",
-  "credit": "https://www.fotmob.com/players/785411",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Tottenham Hotspur",
-  "club_mismatch": true
- },
  "Jordan Teze": {
   "src": "/faces/fm-890263.png",
   "from": "fotmob",
@@ -3567,21 +3402,6 @@
   "face_px": 192,
   "team_on_source": "Manchester United",
   "club_mismatch": false
- },
- "Aurèle Amenda": {
-  "src": "/faces/fm-1257648.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1257648",
-  "credit": "https://www.fotmob.com/players/1257648",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Coventry City",
-  "club_mismatch": true
  },
  "Alex Scott": {
   "src": "/faces/fm-1233655.png",
@@ -3973,21 +3793,6 @@
   "team_on_source": "Le Havre",
   "club_mismatch": false
  },
- "Nathaniel Brown": {
-  "src": "/faces/fm-1395447.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1395447",
-  "credit": "https://www.fotmob.com/players/1395447",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Bayern München",
-  "club_mismatch": true
- },
  "Pervis Estupiñán": {
   "src": "/faces/fm-688278.png",
   "from": "fotmob",
@@ -4168,21 +3973,6 @@
   "team_on_source": "Manchester United",
   "club_mismatch": false
  },
- "Johan Manzambi": {
-  "src": "/faces/fm-1520063.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1520063",
-  "credit": "https://www.fotmob.com/players/1520063",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Aston Villa",
-  "club_mismatch": true
- },
  "Murillo": {
   "src": "/faces/fm-1458711.png",
   "from": "fotmob",
@@ -4227,21 +4017,6 @@
   "face_px": 192,
   "team_on_source": "Bayern München",
   "club_mismatch": false
- },
- "Rocco Reitz": {
-  "src": "/faces/fm-1174726.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1174726",
-  "credit": "https://www.fotmob.com/players/1174726",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "RB Leipzig",
-  "club_mismatch": true
  },
  "Ilan Kebbal": {
   "src": "/faces/fm-999690.png",
@@ -4603,21 +4378,6 @@
   "team_on_source": "Leeds United",
   "club_mismatch": false
  },
- "Sebastiaan Bornauw": {
-  "src": "/faces/fm-922892.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/922892",
-  "credit": "https://www.fotmob.com/players/922892",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Hamburger SV",
-  "club_mismatch": true
- },
  "Kevin Danso": {
   "src": "/faces/fm-754126.png",
   "from": "fotmob",
@@ -4677,21 +4437,6 @@
   "face_px": 192,
   "team_on_source": "Real Madrid",
   "club_mismatch": false
- },
- "Carl Rushworth": {
-  "src": "/faces/fm-1187236.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1187236",
-  "credit": "https://www.fotmob.com/players/1187236",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Coventry City",
-  "club_mismatch": true
  },
  "Gonçalo Ramos": {
   "src": "/faces/fm-940087.png",
@@ -4767,21 +4512,6 @@
   "face_px": 192,
   "team_on_source": "Eintracht Frankfurt",
   "club_mismatch": false
- },
- "Zachary Athekame": {
-  "src": "/faces/fm-1595629.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1595629",
-  "credit": "https://www.fotmob.com/players/1595629",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Lyon",
-  "club_mismatch": true
  },
  "Rodrigo Bentancur": {
   "src": "/faces/fm-620618.png",
@@ -4918,21 +4648,6 @@
   "team_on_source": "VfB Stuttgart",
   "club_mismatch": false
  },
- "Luka Vuskovic": {
-  "src": "/faces/fm-1413996.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1413996",
-  "credit": "https://www.fotmob.com/players/1413996",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Brighton & Hove Albion",
-  "club_mismatch": true
- },
  "Ritsu Doan": {
   "src": "/faces/fm-629805.png",
   "from": "fotmob",
@@ -5022,21 +4737,6 @@
   "face_px": 192,
   "team_on_source": "Monaco",
   "club_mismatch": false
- },
- "Lassine Sinayoko": {
-  "src": "/faces/fm-923196.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/923196",
-  "credit": "https://www.fotmob.com/players/923196",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Paris FC",
-  "club_mismatch": true
  },
  "Randal Kolo Muani": {
   "src": "/faces/fm-823825.png",
@@ -5621,21 +5321,6 @@
   ],
   "face_px": 192,
   "team_on_source": "Como",
-  "club_mismatch": true
- },
- "Chema Andrés": {
-  "src": "/faces/fm-1586552.png",
-  "from": "fotmob",
-  "source": "https://www.fotmob.com/players/1586552",
-  "credit": "https://www.fotmob.com/players/1586552",
-  "license": "FotMob",
-  "author": "FotMob",
-  "size": [
-   192,
-   192
-  ],
-  "face_px": 192,
-  "team_on_source": "Brighton & Hove Albion",
   "club_mismatch": true
  },
  "Jeff Chabot": {
