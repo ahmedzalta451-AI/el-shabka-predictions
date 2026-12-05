@@ -152,11 +152,21 @@
     return (f && f.src) ? '<img src="'+esc(f.src)+'" alt="">' : '<i>'+esc(initials(name))+'</i>';
   }
 
+  function apportion(vals, total){
+    var base = vals.map(function(v){ return Math.floor(v); });
+    var rest = total - base.reduce(function(a,x){ return a + x; }, 0);
+    var ord = vals.map(function(v,i){ return i; }).sort(function(i,j){ return (vals[j]-base[j]) - (vals[i]-base[i]) || i - j; });
+    for (var k = 0; k < rest && k < ord.length; k++) base[ord[k]]++;
+    return base;
+  }
+
   function card(p){
-    var leaveN = Math.round(p.p_leave * 100), stayN = 100 - leaveN;
-    var dests = p.pct.filter(function(x){ return x.label !== "stay"; }).map(function(x){ return {label:x.label, pct:x.pct}; });
-    var dsum = dests.reduce(function(a,x){ return a + x.pct; }, 0);
-    if (dests.length && dsum !== leaveN) dests[0].pct += leaveN - dsum;
+    var sh = apportion([p.p_leave * 100, (1 - p.p_leave) * 100], 100);
+    var leaveN = sh[0], stayN = sh[1];
+    var gs = (p.dest_clubs || []).map(function(d){ return d.gap; });
+    var gt = gs.reduce(function(a,x){ return a + x; }, 0) || 1;
+    var dp = apportion(gs.map(function(g){ return p.p_leave * 100 * g / gt; }), leaveN);
+    var dests = (p.dest_clubs || []).map(function(d, i){ return {label:d.club, pct:dp[i]}; });
     var rows = dests.map(function(x){
       var c = colour(x.label);
       return '<div class="row" style="--c:'+c+'">'
