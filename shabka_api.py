@@ -863,6 +863,20 @@ def players_data():
     return JSONResponse(data, headers={"Cache-Control": "public, max-age=600"})
 
 
+@app.get("/team-of-week")
+def team_of_week_page():
+    """تشكيلة الأسبوع: أفضل ١١ من ماتشات آخر ٧ أيام (data/players/team_of_week.json)."""
+    return _static_page("team-of-week.html")
+
+
+@app.get("/api/team-of-week")
+def team_of_week_data():
+    d = _read_json("players/team_of_week.json")
+    if d is None:
+        return JSONResponse({"xi": [], "error": "data_unavailable"}, headers={"Cache-Control": "no-store"})
+    return JSONResponse(d, headers={"Cache-Control": "public, max-age=600"})
+
+
 @app.get("/parallel")
 def parallel_page():
     return FileResponse(ROOT / "api" / "static" / "parallel.html")

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشبكة | تشكيلة الأسبوع</title>
+<meta name="description" content="أفضل ١١ لاعب في الدوريات الخمسة الكبرى من ماتشات آخر ٧ أيام، بأرقام ESPN نفسها وبمعادلة مكتوبة على الصفحة.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a0f0d">
+<style>
+  :root{--bg:#0a0f0d;--card:#121a17;--card2:#18231f;--line:#22322c;--text:#e9f2ee;--muted:#8fa8a0;
+        --accent:#25d366;--accent2:#0e7a45;--warn:#f0cf7a}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#123227 0%,var(--bg) 60%);color:var(--text);
+       font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;min-height:100vh;padding:16px 12px 40px}
+  .wrap{max-width:640px;margin:0 auto}
+  header{text-align:center;margin-bottom:10px}
+  h1{margin:0;font-size:24px}
+  .sub{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+  .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+  .bh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 2px 8px}
+  .bh h2{font-size:17px;margin:0;font-weight:700}
+  .bh .win{color:var(--muted);font-size:11px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+  .sc3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0 4px}
+  .sc3 div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center}
+  .sc3 b{display:block;font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
+  .sc3 span{font-size:11px;color:var(--muted)}
+  .line{margin-bottom:10px}
+  .line .lh{font-size:12px;color:var(--muted);margin:0 2px 6px;font-weight:700}
+  .pc{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:9px 10px;margin-bottom:7px}
+  .pn{display:flex;align-items:baseline;gap:8px;font-size:14.5px;margin-bottom:2px}
+  .pn b{direction:ltr;unicode-bidi:isolate}
+  .pn i{font-style:normal;color:var(--muted);font-size:11.5px;direction:ltr;unicode-bidi:isolate;margin-inline-start:auto}
+  .pc .sc3{margin:6px 0 0}
+  .pc .sc3 b{font-size:19px}
+  .note{font-size:11.5px;line-height:1.85;color:#7f968e;margin:6px 2px 0}
+  .note b{color:var(--text);font-weight:700}
+  .bench .br{display:flex;align-items:baseline;gap:8px;font-size:12.5px;padding:5px 2px;border-bottom:1px solid #1a2823}
+  .bench .br:last-child{border-bottom:0}
+  .bench .br b{direction:ltr;unicode-bidi:isolate}
+  .bench .br i{font-style:normal;color:var(--muted);font-size:11px;direction:ltr;unicode-bidi:isolate}
+  .bench .br span{margin-inline-start:auto;color:var(--accent);font-variant-numeric:tabular-nums;direction:ltr}
+  .src{font-size:11.5px;color:var(--muted);line-height:1.8;margin:8px 2px 0}
+  .empty{text-align:center;color:var(--muted);padding:30px 0}
+  footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>تشكيلة الأسبوع</h1>
+    <p class="sub">أفضل ١١ لاعب في الدوريات الخمسة الكبرى، من ماتشات آخر ٧ أيام</p>
+  </header>
+
+  <div class="box" id="meta"><div class="empty">بنجهّز التشكيلة…</div></div>
+  <div class="box" id="xi"><div class="empty">…</div></div>
+  <div class="box" id="benchbox" style="display:none">
+    <div class="bh"><h2>أقرب سبعة</h2><span class="win">مش في التشكيلة</span></div>
+    <div class="bench" id="bench"></div>
+  </div>
+  <div class="box" id="basisbox" style="display:none">
+    <div class="bh"><h2>إزاي اخترناهم</h2></div>
+    <p class="note" id="scorenote"></p>
+    <p class="note" id="minutesnote"></p>
+    <p class="note" id="blindnote"></p>
+  </div>
+  <p class="src">الأرقام من ملخصات ماتشات ESPN لكل ماتش انتهى في الفترة المكتوبة فوق. مفيش أرقام من عندنا.</p>
+  <footer>الشبكة — أرقام الماتش من ESPN، والاختيار معادلتنا المكتوبة على الصفحة.</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = v => '<span class="num">' + v + '</span>';
+const LINES = [["GK","حراسة المرمى"],["DF","دفاع"],["MF","وسط"],["FW","هجوم"]];
+
+(async () => {
+  let d;
+  try { d = await (await fetch("/api/team-of-week")).json(); }
+  catch (e) { $("meta").innerHTML = '<div class="empty">مش قادرين نحمّل التشكيلة دلوقتي.</div>'; $("xi").innerHTML = ""; return; }
+  if (!d || !d.xi || !d.xi.length) {
+    $("meta").innerHTML = '<div class="empty">لسه مفيش ماتشات كفاية في الفترة دي.</div>';
+    $("xi").innerHTML = ""; return;
+  }
+  const w = d.window || {};
+  $("meta").innerHTML = '<div class="bh"><h2>' + esc(d.formation || "4-3-3") + '</h2>'
+    + '<span class="win">' + num(w.from || "") + ' — ' + num(w.to || "") + '</span></div>'
+    + '<div class="sc3"><div><b>' + num(d.matches_counted || 0) + '</b><span>ماتش</span></div>'
+    + '<div><b>' + num(d.players_considered || 0) + '</b><span>لاعب أساسي</span></div>'
+    + '<div><b>' + num((d.xi || []).length) + '</b><span>في التشكيلة</span></div></div>';
+
+  let h = "";
+  for (const [g, label] of LINES) {
+    const rows = (d.xi || []).filter(p => p.slot === g);
+    if (!rows.length) continue;
+    h += '<div class="line"><div class="lh">' + label + '</div>';
+    for (const p of rows) {
+      const cells = g === "GK"
+        ? [["تصديات", p.saves], ["أهداف عليه", p.conceded], ["نقاطنا", p.score]]
+        : [["أهداف", p.goals], ["صناعة", p.assists], ["نقاطنا", p.score]];
+      h += '<div class="pc"><div class="pn"><b>' + esc(p.name) + '</b><i>' + esc(p.team) + '</i></div>'
+        + '<div class="sc3">' + cells.map(c => '<div><b>' + num(c[1]) + '</b><span>' + c[0] + '</span></div>').join("") + '</div>'
+        + '</div>';
+    }
+    h += '</div>';
+  }
+  $("xi").innerHTML = '<div class="bh"><h2>التشكيلة</h2><span class="win">' + esc(d.formation || "") + '</span></div>' + h;
+
+  if ((d.bench || []).length) {
+    $("benchbox").style.display = "";
+    $("bench").innerHTML = d.bench.map(p =>
+      '<div class="br"><b>' + esc(p.name) + '</b><i>' + esc(p.team) + '</i><span>' + num(p.score) + '</span></div>').join("");
+  }
+  if (d.score_note) {
+    $("basisbox").style.display = "";
+    $("scorenote").innerHTML = esc(d.score_note);
+    $("minutesnote").innerHTML = esc(d.minutes_note || "");
+    $("blindnote").innerHTML = esc(d.blind_note || "");
+  }
+})();
+</script>
+<script src="/shell.js"></script>
+</body>
+</html>

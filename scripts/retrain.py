@@ -449,7 +449,18 @@ def finish(entry, push, dry):
                 entry["ledger"] = "failed: " + (lg.stderr or lg.stdout or "")[-200:]
         except Exception as exc:  # noqa: BLE001
             entry["ledger"] = "failed: " + str(exc)[:200]
-        files = ["data/retrain_log.json"] + sim_files + led_files + (["data/team_state.csv", "data/team_state_meta.json"] if (entry.get("domestic_state") or {}).get("status") == "updated" else []) + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
+        # تشكيلة الأسبوع: بتتبني مع الريترين اليومي، ولو فشلت ما توقفش الريترين.
+        tw_file = []
+        try:
+            tw = run(sys.executable, str(ROOT / "scripts" / "build_team_of_week.py"))
+            if tw.returncode == 0:
+                tw_file = ["data/players/team_of_week.json"]
+                entry["team_of_week"] = (tw.stdout or "").strip().splitlines()[:1]
+            else:
+                entry["team_of_week"] = "failed: " + (tw.stderr or tw.stdout or "")[-200:]
+        except Exception as exc:  # noqa: BLE001
+            entry["team_of_week"] = "failed: " + str(exc)[:200]
+        files = ["data/retrain_log.json"] + sim_files + led_files + tw_file + (["data/team_state.csv", "data/team_state_meta.json"] if (entry.get("domestic_state") or {}).get("status") == "updated" else []) + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
         run("git", "add", *files)
         msg = "Retrain: %s (%s matches)%s" % (entry["decision"], entry.get("n_matches", "-"), "" if entry["decision"] == "swapped" else "")
         c = run("git", "commit", "-m", msg)
