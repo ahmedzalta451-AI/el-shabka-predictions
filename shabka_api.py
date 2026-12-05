@@ -187,13 +187,76 @@ def _gh_put_file(token, text, sha, message, path=CRON_PATH):
         return json.loads(r.read().decode("utf-8"))["commit"]["sha"]
 
 
-def _auto_results_module():
+def _load_script(name):
     import importlib.util
-    path = ROOT / "scripts" / "auto_results.py"
-    spec = importlib.util.spec_from_file_location("auto_results", str(path))
+    path = ROOT / "scripts" / name
+    spec = importlib.util.spec_from_file_location(name.rsplit(".", 1)[0], str(path))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def _auto_results_module():
+    return _load_script("auto_results.py")
+
+
+def _gh_commit_files(token, files, message):
+    """كوميت واحد بكل الملفات المتغيرة (Git data API) عشان منعملش كوميت لكل ملف."""
+    h = dict(_gh_headers(token), **{"Content-Type": "application/json"})
+    base = "https://api.github.com/repos/%s/git" % CRON_REPO
+
+    def call(url, data=None, method=None):
+        body = json.dumps(data).encode("utf-8") if data is not None else None
+        req = urllib.request.Request(url, data=body, method=method or ("POST" if data is not None else "GET"), headers=h)
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return json.loads(r.read().decode("utf-8"))
+
+    ref = call(base + "/refs/heads/" + CRON_BRANCH)
+    head_sha = ref["object"]["sha"]
+    head = call(base + "/commits/" + head_sha)
+    entries = [{"path": p, "mode": "100644", "type": "blob", "content": t} for p, t in files.items()]
+    tree = call(base + "/trees", {"base_tree": head["tree"]["sha"], "tree": entries})
+    commit = call(base + "/commits", {"message": message[:120], "tree": tree["sha"], "parents": [head_sha]})
+    call(base + "/refs/heads/" + CRON_BRANCH, {"sha": commit["sha"]}, method="PATCH")
+    return commit["sha"]
+
+
+class _GHLineupStore:
+    """Store لملفات التشكيلات على جيتهاب: قراءة فردية، وكتابة متجمعة في كوميت واحد في آخر المرور."""
+    def __init__(self, token):
+        self.token = token
+        self.staged = {}
+
+    def get(self, path):
+        try:
+            text, _sha = _gh_get_file(self.token, path)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return None, None
+            raise
+        return json.loads(text), None
+
+    def put(self, path, obj, token, message):
+        self.staged[path] = json.dumps(obj, ensure_ascii=False, indent=1)
+
+    def flush(self, message):
+        if not self.staged:
+            return None
+        return _gh_commit_files(self.token, self.staged, message)
+
+
+def _collect_lineups(token, record):
+    """بيلتقط تشكيلات الماتشات (بيانات تدريب مستقبلية فقط، مش مدخل للموديل). أي فشل: منسجبش اللي اتخزن قبله ونحاول المرة الجاية."""
+    try:
+        L = _load_script("lineups.py")
+        store = _GHLineupStore(token)
+        log = L.collect(record.get("entries", []), P.resolve, store, budget_s=25)
+        out = {"log": log, "commit": None}
+        if store.staged:
+            out["commit"] = store.flush("Lineups: %d capture(s), %d file(s)" % (len(log["captured"]), len(store.staged)))
+        return out
+    except Exception as exc:  # noqa: BLE001
+        return {"commit": None, "error": str(exc)[:200]}
 
 
 @app.get("/api/cron/results")
@@ -222,7 +285,8 @@ def cron_results(request: Request):
             return JSONResponse({"ok": False, "changed": True, "commit": None,
                                  "error": str(exc)[:300], "log": log}, status_code=502)
     return {"ok": True, "changed": changed, "commit": commit, "log": log, "meta": meta,
-            "global_elo": _refresh_global_elo(token), "tables": _refresh_tables(token)}
+            "global_elo": _refresh_global_elo(token), "tables": _refresh_tables(token),
+            "lineups": _collect_lineups(token, record)}
 
 
 def _refresh_global_elo(token):
