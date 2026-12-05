@@ -1,0 +1,301 @@
+{
+ "rows": [
+  {
+   "year": "2016",
+   "rank": "1st",
+   "player": "Cristiano Ronaldo",
+   "team": "Real Madrid",
+   "points": "745",
+   "pid": 8198,
+   "tm_name": "Cristiano Ronaldo",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2016",
+   "rank": "2nd",
+   "player": "Lionel Messi",
+   "team": "Barcelona",
+   "points": "316",
+   "pid": 28003,
+   "tm_name": "Lionel Messi",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2016",
+   "rank": "3rd",
+   "player": "Antoine Griezmann",
+   "team": "Atlético Madrid",
+   "points": "198",
+   "pid": 125781,
+   "tm_name": "Antoine Griezmann",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2017",
+   "rank": "1st",
+   "player": "Cristiano Ronaldo",
+   "team": "Real Madrid",
+   "points": "946",
+   "pid": 8198,
+   "tm_name": "Cristiano Ronaldo",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2017",
+   "rank": "2nd",
+   "player": "Lionel Messi",
+   "team": "Barcelona",
+   "points": "670",
+   "pid": 28003,
+   "tm_name": "Lionel Messi",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2017",
+   "rank": "3rd",
+   "player": "Neymar",
+   "team": "Paris Saint-Germain",
+   "points": "361",
+   "pid": 68290,
+   "tm_name": "Neymar",
+   "tm_pos": "Midfield",
+   "status": "name+club"
+  },
+  {
+   "year": "2018",
+   "rank": "1st",
+   "player": "Luka Modrić",
+   "team": "Real Madrid",
+   "points": "753",
+   "pid": 27992,
+   "tm_name": "Luka Modrić",
+   "tm_pos": "Midfield",
+   "status": "name+club"
+  },
+  {
+   "year": "2018",
+   "rank": "2nd",
+   "player": "Cristiano Ronaldo",
+   "team": "Juventus",
+   "points": "476",
+   "pid": 8198,
+   "tm_name": "Cristiano Ronaldo",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2018",
+   "rank": "3rd",
+   "player": "Antoine Griezmann",
+   "team": "Atlético Madrid",
+   "points": "414",
+   "pid": 125781,
+   "tm_name": "Antoine Griezmann",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2019",
+   "rank": "1st",
+   "player": "Lionel Messi",
+   "team": "Barcelona",
+   "points": "686",
+   "pid": 28003,
+   "tm_name": "Lionel Messi",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2019",
+   "rank": "2nd",
+   "player": "Virgil van Dijk",
+   "team": "Liverpool",
+   "points": "679",
+   "pid": 139208,
+   "tm_name": "Virgil van Dijk",
+   "tm_pos": "Defender",
+   "status": "name+club"
+  },
+  {
+   "year": "2019",
+   "rank": "3rd",
+   "player": "Cristiano Ronaldo",
+   "team": "Juventus",
+   "points": "476",
+   "pid": 8198,
+   "tm_name": "Cristiano Ronaldo",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2021",
+   "rank": "1st",
+   "player": "Lionel Messi",
+   "team": "Paris Saint-Germain",
+   "points": "613",
+   "pid": 28003,
+   "tm_name": "Lionel Messi",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2021",
+   "rank": "2nd",
+   "player": "Robert Lewandowski",
+   "team": "Bayern Munich",
+   "points": "580",
+   "pid": 38253,
+   "tm_name": "Robert Lewandowski",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2021",
+   "rank": "3rd",
+   "player": "Jorginho",
+   "team": "Chelsea",
+   "points": "460",
+   "pid": 102017,
+   "tm_name": "Jorginho",
+   "tm_pos": "Midfield",
+   "status": "name+club"
+  },
+  {
+   "year": "2022",
+   "rank": "1st",
+   "player": "Karim Benzema",
+   "team": "Real Madrid",
+   "points": "549",
+   "pid": 18922,
+   "tm_name": "Karim Benzema",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2022",
+   "rank": "2nd",
+   "player": "Sadio Mané",
+   "team": "Bayern Munich",
+   "points": "193",
+   "pid": 200512,
+   "tm_name": "Sadio Mané",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2022",
+   "rank": "3rd",
+   "player": "Kevin De Bruyne",
+   "team": "Manchester City",
+   "points": "175",
+   "pid": 88755,
+   "tm_name": "Kevin De Bruyne",
+   "tm_pos": "Midfield",
+   "status": "name+club"
+  },
+  {
+   "year": "2023",
+   "rank": "1st",
+   "player": "Lionel Messi",
+   "team": "Inter Miami",
+   "points": "462",
+   "pid": 28003,
+   "tm_name": "Lionel Messi",
+   "tm_pos": "Attack",
+   "status": "name_only"
+  },
+  {
+   "year": "2023",
+   "rank": "2nd",
+   "player": "Erling Haaland",
+   "team": "Manchester City",
+   "points": "357",
+   "pid": 418560,
+   "tm_name": "Erling Haaland",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2023",
+   "rank": "3rd",
+   "player": "Kylian Mbappé",
+   "team": "Paris Saint-Germain",
+   "points": "270",
+   "pid": 342229,
+   "tm_name": "Kylian Mbappé",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2024",
+   "rank": "1st",
+   "player": "Rodri",
+   "team": "Manchester City",
+   "points": "1170",
+   "pid": 357565,
+   "tm_name": "Rodri",
+   "tm_pos": "Midfield",
+   "status": "name+club"
+  },
+  {
+   "year": "2024",
+   "rank": "2nd",
+   "player": "Vinícius Júnior",
+   "team": "Real Madrid",
+   "points": "1129",
+   "pid": 371998,
+   "tm_name": "Vinicius Junior",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2024",
+   "rank": "3rd",
+   "player": "Jude Bellingham",
+   "team": "Real Madrid",
+   "points": "917",
+   "pid": 581678,
+   "tm_name": "Jude Bellingham",
+   "tm_pos": "Midfield",
+   "status": "name+club"
+  },
+  {
+   "year": "2025",
+   "rank": "1st",
+   "player": "Ousmane Dembélé",
+   "team": "Paris Saint-Germain",
+   "points": "1380",
+   "pid": 288230,
+   "tm_name": "Ousmane Dembélé",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2025",
+   "rank": "2nd",
+   "player": "Lamine Yamal",
+   "team": "Barcelona",
+   "points": "1059",
+   "pid": 937958,
+   "tm_name": "Lamine Yamal",
+   "tm_pos": "Attack",
+   "status": "name+club"
+  },
+  {
+   "year": "2025",
+   "rank": "3rd",
+   "player": "Vitinha",
+   "team": "Paris Saint-Germain",
+   "points": "703",
+   "pid": 487469,
+   "tm_name": "Vitinha",
+   "tm_pos": "Midfield",
+   "status": "name+club"
+  }
+ ]
+}

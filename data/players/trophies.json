@@ -1,0 +1,988 @@
+{
+ "rows": [
+  {
+   "comp": "GB1",
+   "season": 2015,
+   "title": "2015–16 Premier League",
+   "winner": "Leicester City",
+   "field": "winners",
+   "chars": 97726
+  },
+  {
+   "comp": "ES1",
+   "season": 2015,
+   "title": "2015–16 La Liga",
+   "winner": "Barcelona",
+   "field": "winners",
+   "chars": 69173
+  },
+  {
+   "comp": "IT1",
+   "season": 2015,
+   "title": "2015–16 Serie A",
+   "winner": "Juventus",
+   "field": "winners",
+   "chars": 51780
+  },
+  {
+   "comp": "L1",
+   "season": 2015,
+   "title": "2015–16 Bundesliga",
+   "winner": "Bayern Munich",
+   "field": "winners",
+   "chars": 60875
+  },
+  {
+   "comp": "FR1",
+   "season": 2015,
+   "title": "2015–16 Ligue 1",
+   "winner": "Paris Saint-Germain",
+   "field": "winners",
+   "chars": 46005
+  },
+  {
+   "comp": "CL",
+   "season": 2015,
+   "title": "2015–16 UEFA Champions League",
+   "winner": "Real Madrid",
+   "field": "champions_other",
+   "chars": 54319
+  },
+  {
+   "comp": "FAC",
+   "season": 2015,
+   "title": "2015–16 FA Cup",
+   "winner": "Manchester United",
+   "field": "champions",
+   "chars": 116744
+  },
+  {
+   "comp": "CDR",
+   "season": 2015,
+   "title": "2015–16 Copa del Rey",
+   "winner": "Barcelona",
+   "field": "winners",
+   "chars": 85278
+  },
+  {
+   "comp": "CIT",
+   "season": 2015,
+   "title": "2015–16 Coppa Italia",
+   "winner": "Juventus",
+   "field": "champions",
+   "chars": 60966
+  },
+  {
+   "comp": "DFB",
+   "season": 2015,
+   "title": "2015–16 DFB-Pokal",
+   "winner": "Bayern Munich",
+   "field": "winners",
+   "chars": 87443
+  },
+  {
+   "comp": "CDF",
+   "season": 2015,
+   "title": "2015–16 Coupe de France",
+   "winner": "Paris Saint-Germain",
+   "field": "champions",
+   "chars": 106342
+  },
+  {
+   "comp": "GB1",
+   "season": 2016,
+   "title": "2016–17 Premier League",
+   "winner": "Chelsea",
+   "field": "winners",
+   "chars": 95359
+  },
+  {
+   "comp": "ES1",
+   "season": 2016,
+   "title": "2016–17 La Liga",
+   "winner": "Real Madrid",
+   "field": "winners",
+   "chars": 76174
+  },
+  {
+   "comp": "IT1",
+   "season": 2016,
+   "title": "2016–17 Serie A",
+   "winner": "Juventus",
+   "field": "winners",
+   "chars": 57559
+  },
+  {
+   "comp": "L1",
+   "season": 2016,
+   "title": "2016–17 Bundesliga",
+   "winner": "Bayern Munich",
+   "field": "winners",
+   "chars": 50941
+  },
+  {
+   "comp": "FR1",
+   "season": 2016,
+   "title": "2016–17 Ligue 1",
+   "winner": "Monaco",
+   "field": "winners",
+   "chars": 44063
+  },
+  {
+   "comp": "CL",
+   "season": 2016,
+   "title": "2016–17 UEFA Champions League",
+   "winner": "Real Madrid",
+   "field": "champions_other",
+   "chars": 66404
+  },
+  {
+   "comp": "FAC",
+   "season": 2016,
+   "title": "2016–17 FA Cup",
+   "winner": "Arsenal",
+   "field": "champions",
+   "chars": 111766
+  },
+  {
+   "comp": "CDR",
+   "season": 2016,
+   "title": "2016–17 Copa del Rey",
+   "winner": "Barcelona",
+   "field": "champions",
+   "chars": 91952
+  },
+  {
+   "comp": "CIT",
+   "season": 2016,
+   "title": "2016–17 Coppa Italia",
+   "winner": "Juventus",
+   "field": "champions",
+   "chars": 65820
+  },
+  {
+   "comp": "DFB",
+   "season": 2016,
+   "title": "2016–17 DFB-Pokal",
+   "winner": "Borussia Dortmund",
+   "field": "winners",
+   "chars": 74041
+  },
+  {
+   "comp": "CDF",
+   "season": 2016,
+   "title": "2016–17 Coupe de France",
+   "winner": "Paris Saint-Germain",
+   "field": "champions",
+   "chars": 115043
+  },
+  {
+   "comp": "GB1",
+   "season": 2017,
+   "title": "2017–18 Premier League",
+   "winner": "Manchester City",
+   "field": "winners",
+   "chars": 121155
+  },
+  {
+   "comp": "ES1",
+   "season": 2017,
+   "title": "2017–18 La Liga",
+   "winner": "Barcelona",
+   "field": "winners",
+   "chars": 86861
+  },
+  {
+   "comp": "IT1",
+   "season": 2017,
+   "title": "2017–18 Serie A",
+   "winner": "Juventus",
+   "field": "winners",
+   "chars": 51577
+  },
+  {
+   "comp": "L1",
+   "season": 2017,
+   "title": "2017–18 Bundesliga",
+   "winner": "Bayern Munich",
+   "field": "winners",
+   "chars": 59921
+  },
+  {
+   "comp": "FR1",
+   "season": 2017,
+   "title": "2017–18 Ligue 1",
+   "winner": "Paris Saint-Germain",
+   "field": "winners",
+   "chars": 44487
+  },
+  {
+   "comp": "CL",
+   "season": 2017,
+   "title": "2017–18 UEFA Champions League",
+   "winner": "Real Madrid",
+   "field": "champions_other",
+   "chars": 53502
+  },
+  {
+   "comp": "FAC",
+   "season": 2017,
+   "title": "2017–18 FA Cup",
+   "winner": "Chelsea",
+   "field": "champions",
+   "chars": 111724
+  },
+  {
+   "comp": "CDR",
+   "season": 2017,
+   "title": "2017–18 Copa del Rey",
+   "winner": "Barcelona",
+   "field": "champions",
+   "chars": 81433
+  },
+  {
+   "comp": "CIT",
+   "season": 2017,
+   "title": "2017–18 Coppa Italia",
+   "winner": "Juventus",
+   "field": "champions",
+   "chars": 56398
+  },
+  {
+   "comp": "DFB",
+   "season": 2017,
+   "title": "2017–18 DFB-Pokal",
+   "winner": "Eintracht Frankfurt",
+   "field": "champions",
+   "chars": 68614
+  },
+  {
+   "comp": "CDF",
+   "season": 2017,
+   "title": "2017–18 Coupe de France",
+   "winner": "Paris Saint-Germain",
+   "field": "champions",
+   "chars": 126330
+  },
+  {
+   "comp": "GB1",
+   "season": 2018,
+   "title": "2018–19 Premier League",
+   "winner": "Manchester City",
+   "field": "winners",
+   "chars": 94847
+  },
+  {
+   "comp": "ES1",
+   "season": 2018,
+   "title": "2018–19 La Liga",
+   "winner": "Barcelona",
+   "field": "winners",
+   "chars": 83082
+  },
+  {
+   "comp": "IT1",
+   "season": 2018,
+   "title": "2018–19 Serie A",
+   "winner": "Juventus",
+   "field": "winners",
+   "chars": 52306
+  },
+  {
+   "comp": "L1",
+   "season": 2018,
+   "title": "2018–19 Bundesliga",
+   "winner": "Bayern Munich",
+   "field": "winners",
+   "chars": 53741
+  },
+  {
+   "comp": "FR1",
+   "season": 2018,
+   "title": "2018–19 Ligue 1",
+   "winner": "Paris Saint-Germain",
+   "field": "winners",
+   "chars": 43002
+  },
+  {
+   "comp": "CL",
+   "season": 2018,
+   "title": "2018–19 UEFA Champions League",
+   "winner": "Liverpool",
+   "field": "champions_other",
+   "chars": 62705
+  },
+  {
+   "comp": "FAC",
+   "season": 2018,
+   "title": "2018–19 FA Cup",
+   "winner": "Manchester City",
+   "field": "champions",
+   "chars": 104193
+  },
+  {
+   "comp": "CDR",
+   "season": 2018,
+   "title": "2018–19 Copa del Rey",
+   "winner": "Valencia",
+   "field": "champions",
+   "chars": 91521
+  },
+  {
+   "comp": "CIT",
+   "season": 2018,
+   "title": "2018–19 Coppa Italia",
+   "winner": "Lazio",
+   "field": "champions",
+   "chars": 61031
+  },
+  {
+   "comp": "DFB",
+   "season": 2018,
+   "title": "2018–19 DFB-Pokal",
+   "winner": "Bayern Munich",
+   "field": "winners",
+   "chars": 74580
+  },
+  {
+   "comp": "CDF",
+   "season": 2018,
+   "title": "2018–19 Coupe de France",
+   "winner": "Rennes",
+   "field": "champions",
+   "chars": 140616
+  },
+  {
+   "comp": "GB1",
+   "season": 2019,
+   "title": "2019–20 Premier League",
+   "winner": "Liverpool",
+   "field": "winners",
+   "chars": 102331
+  },
+  {
+   "comp": "ES1",
+   "season": 2019,
+   "title": "2019–20 La Liga",
+   "winner": "Real Madrid",
+   "field": "winners",
+   "chars": 68641
+  },
+  {
+   "comp": "IT1",
+   "season": 2019,
+   "title": "2019–20 Serie A",
+   "winner": "Juventus",
+   "field": "winners",
+   "chars": 60363
+  },
+  {
+   "comp": "L1",
+   "season": 2019,
+   "title": "2019–20 Bundesliga",
+   "winner": "Bayern Munich",
+   "field": "winners",
+   "chars": 82158
+  },
+  {
+   "comp": "FR1",
+   "season": 2019,
+   "title": "2019–20 Ligue 1",
+   "winner": "Paris Saint-Germain",
+   "field": "winners",
+   "chars": 40788
+  },
+  {
+   "comp": "CL",
+   "season": 2019,
+   "title": "2019–20 UEFA Champions League",
+   "winner": "Bayern Munich",
+   "field": "champions_other",
+   "chars": 63565
+  },
+  {
+   "comp": "FAC",
+   "season": 2019,
+   "title": "2019–20 FA Cup",
+   "winner": "Arsenal",
+   "field": "champions",
+   "chars": 114976
+  },
+  {
+   "comp": "CDR",
+   "season": 2019,
+   "title": "2019–20 Copa del Rey",
+   "winner": "Real Sociedad",
+   "field": "champions",
+   "chars": 111065
+  },
+  {
+   "comp": "CIT",
+   "season": 2019,
+   "title": "2019–20 Coppa Italia",
+   "winner": "Napoli",
+   "field": "champions",
+   "chars": 72659
+  },
+  {
+   "comp": "DFB",
+   "season": 2019,
+   "title": "2019–20 DFB-Pokal",
+   "winner": "Bayern Munich",
+   "field": "winners",
+   "chars": 74605
+  },
+  {
+   "comp": "CDF",
+   "season": 2019,
+   "title": "2019–20 Coupe de France",
+   "winner": "Paris Saint-Germain",
+   "field": "champions",
+   "chars": 151202
+  },
+  {
+   "comp": "GB1",
+   "season": 2020,
+   "title": "2020–21 Premier League",
+   "winner": "Manchester City",
+   "field": "winners",
+   "chars": 89463
+  },
+  {
+   "comp": "ES1",
+   "season": 2020,
+   "title": "2020–21 La Liga",
+   "winner": "Atlético Madrid",
+   "field": "winners",
+   "chars": 65728
+  },
+  {
+   "comp": "IT1",
+   "season": 2020,
+   "title": "2020–21 Serie A",
+   "winner": "Inter Milan",
+   "field": "winners",
+   "chars": 52799
+  },
+  {
+   "comp": "L1",
+   "season": 2020,
+   "title": "2020–21 Bundesliga",
+   "winner": "Bayern Munich",
+   "field": "winners",
+   "chars": 66907
+  },
+  {
+   "comp": "FR1",
+   "season": 2020,
+   "title": "2020–21 Ligue 1",
+   "winner": "Lille",
+   "field": "winners",
+   "chars": 43535
+  },
+  {
+   "comp": "CL",
+   "season": 2020,
+   "title": "2020–21 UEFA Champions League",
+   "winner": "Chelsea",
+   "field": "champions_other",
+   "chars": 85586
+  },
+  {
+   "comp": "FAC",
+   "season": 2020,
+   "title": "2020–21 FA Cup",
+   "winner": "Leicester City",
+   "field": "champions",
+   "chars": 115433
+  },
+  {
+   "comp": "CDR",
+   "season": 2020,
+   "title": "2020–21 Copa del Rey",
+   "winner": "Barcelona",
+   "field": "champions",
+   "chars": 97801
+  },
+  {
+   "comp": "CIT",
+   "season": 2020,
+   "title": "2020–21 Coppa Italia",
+   "winner": "Juventus",
+   "field": "champions",
+   "chars": 67053
+  },
+  {
+   "comp": "DFB",
+   "season": 2020,
+   "title": "2020–21 DFB-Pokal",
+   "winner": "Borussia Dortmund",
+   "field": "winners",
+   "chars": 83893
+  },
+  {
+   "comp": "CDF",
+   "season": 2020,
+   "title": "2020–21 Coupe de France",
+   "winner": "Paris Saint-Germain",
+   "field": "champions",
+   "chars": 122426
+  },
+  {
+   "comp": "GB1",
+   "season": 2021,
+   "title": "2021–22 Premier League",
+   "winner": "Manchester City",
+   "field": "winners",
+   "chars": 109122
+  },
+  {
+   "comp": "ES1",
+   "season": 2021,
+   "title": "2021–22 La Liga",
+   "winner": "Real Madrid",
+   "field": "winners",
+   "chars": 66447
+  },
+  {
+   "comp": "IT1",
+   "season": 2021,
+   "title": "2021–22 Serie A",
+   "winner": "AC Milan",
+   "field": "winners",
+   "chars": 68190
+  },
+  {
+   "comp": "L1",
+   "season": 2021,
+   "title": "2021–22 Bundesliga",
+   "winner": "Bayern Munich",
+   "field": "winners",
+   "chars": 53240
+  },
+  {
+   "comp": "FR1",
+   "season": 2021,
+   "title": "2021–22 Ligue 1",
+   "winner": "Paris Saint-Germain",
+   "field": "winners",
+   "chars": 48936
+  },
+  {
+   "comp": "CL",
+   "season": 2021,
+   "title": "2021–22 UEFA Champions League",
+   "winner": "Real Madrid",
+   "field": "champions_other",
+   "chars": 57059
+  },
+  {
+   "comp": "FAC",
+   "season": 2021,
+   "title": "2021–22 FA Cup",
+   "winner": "Liverpool",
+   "field": "champions",
+   "chars": 110314
+  },
+  {
+   "comp": "CDR",
+   "season": 2021,
+   "title": "2021–22 Copa del Rey",
+   "winner": "Real Betis",
+   "field": "champions",
+   "chars": 102965
+  },
+  {
+   "comp": "CIT",
+   "season": 2021,
+   "title": "2021–22 Coppa Italia",
+   "winner": "Internazionale",
+   "field": "champions",
+   "chars": 41665
+  },
+  {
+   "comp": "DFB",
+   "season": 2021,
+   "title": "2021–22 DFB-Pokal",
+   "winner": "RB Leipzig",
+   "field": "winners",
+   "chars": 82247
+  },
+  {
+   "comp": "CDF",
+   "season": 2021,
+   "title": "2021–22 Coupe de France",
+   "winner": "Nantes",
+   "field": "champions",
+   "chars": 140340
+  },
+  {
+   "comp": "GB1",
+   "season": 2022,
+   "title": "2022–23 Premier League",
+   "winner": "Manchester City",
+   "field": "winners",
+   "chars": 132371
+  },
+  {
+   "comp": "ES1",
+   "season": 2022,
+   "title": "2022–23 La Liga",
+   "winner": "Barcelona",
+   "field": "winners",
+   "chars": 60028
+  },
+  {
+   "comp": "IT1",
+   "season": 2022,
+   "title": "2022–23 Serie A",
+   "winner": "Napoli",
+   "field": "winners",
+   "chars": 66690
+  },
+  {
+   "comp": "L1",
+   "season": 2022,
+   "title": "2022–23 Bundesliga",
+   "winner": "Bayern Munich",
+   "field": "winners",
+   "chars": 74604
+  },
+  {
+   "comp": "FR1",
+   "season": 2022,
+   "title": "2022–23 Ligue 1",
+   "winner": "Paris Saint-Germain",
+   "field": "winners",
+   "chars": 61968
+  },
+  {
+   "comp": "CL",
+   "season": 2022,
+   "title": "2022–23 UEFA Champions League",
+   "winner": "Manchester City",
+   "field": "champions_other",
+   "chars": 44508
+  },
+  {
+   "comp": "FAC",
+   "season": 2022,
+   "title": "2022–23 FA Cup",
+   "winner": "Manchester City",
+   "field": "champions",
+   "chars": 116430
+  },
+  {
+   "comp": "CDR",
+   "season": 2022,
+   "title": "2022–23 Copa del Rey",
+   "winner": "Real Madrid",
+   "field": "champions",
+   "chars": 116467
+  },
+  {
+   "comp": "CIT",
+   "season": 2022,
+   "title": "2022–23 Coppa Italia",
+   "winner": "Inter",
+   "field": "champions",
+   "chars": 35320
+  },
+  {
+   "comp": "DFB",
+   "season": 2022,
+   "title": "2022–23 DFB-Pokal",
+   "winner": "RB Leipzig",
+   "field": "champions",
+   "chars": 77647
+  },
+  {
+   "comp": "CDF",
+   "season": 2022,
+   "title": "2022–23 Coupe de France",
+   "winner": "Toulouse",
+   "field": "champions",
+   "chars": 130529
+  },
+  {
+   "comp": "GB1",
+   "season": 2023,
+   "title": "2023–24 Premier League",
+   "winner": "Manchester City",
+   "field": "winners",
+   "chars": 135067
+  },
+  {
+   "comp": "ES1",
+   "season": 2023,
+   "title": "2023–24 La Liga",
+   "winner": "Real Madrid",
+   "field": "winners",
+   "chars": 73605
+  },
+  {
+   "comp": "IT1",
+   "season": 2023,
+   "title": "2023–24 Serie A",
+   "winner": "Inter Milan",
+   "field": "winners",
+   "chars": 59363
+  },
+  {
+   "comp": "L1",
+   "season": 2023,
+   "title": "2023–24 Bundesliga",
+   "winner": "Bayer Leverkusen",
+   "field": "winners",
+   "chars": 64445
+  },
+  {
+   "comp": "FR1",
+   "season": 2023,
+   "title": "2023–24 Ligue 1",
+   "winner": "Paris Saint-Germain",
+   "field": "winners",
+   "chars": 51018
+  },
+  {
+   "comp": "CL",
+   "season": 2023,
+   "title": "2023–24 UEFA Champions League",
+   "winner": "Real Madrid",
+   "field": "champions_other",
+   "chars": 43977
+  },
+  {
+   "comp": "FAC",
+   "season": 2023,
+   "title": "2023–24 FA Cup",
+   "winner": "Manchester United",
+   "field": "winners",
+   "chars": 123237
+  },
+  {
+   "comp": "CDR",
+   "season": 2023,
+   "title": "2023–24 Copa del Rey",
+   "winner": "Athletic Bilbao",
+   "field": "winners",
+   "chars": 105469
+  },
+  {
+   "comp": "CIT",
+   "season": 2023,
+   "title": "2023–24 Coppa Italia",
+   "winner": "Juventus",
+   "field": "winners",
+   "chars": 39374
+  },
+  {
+   "comp": "DFB",
+   "season": 2023,
+   "title": "2023–24 DFB-Pokal",
+   "winner": "Bayer Leverkusen",
+   "field": "winners",
+   "chars": 77900
+  },
+  {
+   "comp": "CDF",
+   "season": 2023,
+   "title": "2023–24 Coupe de France",
+   "winner": "Paris Saint-Germain",
+   "field": "winners",
+   "chars": 136934
+  },
+  {
+   "comp": "GB1",
+   "season": 2024,
+   "title": "2024–25 Premier League",
+   "winner": "Liverpool",
+   "field": "winners",
+   "chars": 141786
+  },
+  {
+   "comp": "ES1",
+   "season": 2024,
+   "title": "2024–25 La Liga",
+   "winner": "Barcelona",
+   "field": "winners",
+   "chars": 87503
+  },
+  {
+   "comp": "IT1",
+   "season": 2024,
+   "title": "2024–25 Serie A",
+   "winner": "Napoli",
+   "field": "winners",
+   "chars": 63130
+  },
+  {
+   "comp": "L1",
+   "season": 2024,
+   "title": "2024–25 Bundesliga",
+   "winner": "Bayern Munich",
+   "field": "winners",
+   "chars": 56001
+  },
+  {
+   "comp": "FR1",
+   "season": 2024,
+   "title": "2024–25 Ligue 1",
+   "winner": "Paris Saint-Germain",
+   "field": "winners",
+   "chars": 63756
+  },
+  {
+   "comp": "CL",
+   "season": 2024,
+   "title": "2024–25 UEFA Champions League",
+   "winner": "Paris Saint-Germain",
+   "field": "champions_other",
+   "chars": 46637
+  },
+  {
+   "comp": "FAC",
+   "season": 2024,
+   "title": "2024–25 FA Cup",
+   "winner": "Crystal Palace",
+   "field": "winners",
+   "chars": 102691
+  },
+  {
+   "comp": "CDR",
+   "season": 2024,
+   "title": "2024–25 Copa del Rey",
+   "winner": "Barcelona",
+   "field": "champions",
+   "chars": 110640
+  },
+  {
+   "comp": "CIT",
+   "season": 2024,
+   "title": "2024–25 Coppa Italia",
+   "winner": "Bologna",
+   "field": "winners",
+   "chars": 40800
+  },
+  {
+   "comp": "DFB",
+   "season": 2024,
+   "title": "2024–25 DFB-Pokal",
+   "winner": "VfB Stuttgart",
+   "field": "winners",
+   "chars": 63065
+  },
+  {
+   "comp": "CDF",
+   "season": 2024,
+   "title": "2024–25 Coupe de France",
+   "winner": "Paris Saint-Germain",
+   "field": "winners",
+   "chars": 85345
+  },
+  {
+   "comp": "EURO",
+   "season": 2015,
+   "title": "UEFA Euro 2016",
+   "winner": "POR",
+   "field": "champions",
+   "chars": 109511
+  },
+  {
+   "comp": "EURO",
+   "season": 2020,
+   "title": "UEFA Euro 2020",
+   "winner": "ITA",
+   "field": "champions",
+   "chars": 216037
+  },
+  {
+   "comp": "EURO",
+   "season": 2023,
+   "title": "UEFA Euro 2024",
+   "winner": "Spain",
+   "field": "champions",
+   "chars": 159206
+  },
+  {
+   "comp": "FIWC",
+   "season": 2017,
+   "title": "2018 FIFA World Cup",
+   "winner": "France",
+   "field": "champions",
+   "chars": 203369
+  },
+  {
+   "comp": "FIWC",
+   "season": 2022,
+   "title": "2022 FIFA World Cup",
+   "winner": "ARG",
+   "field": "champions",
+   "chars": 307880
+  },
+  {
+   "comp": "COPA",
+   "season": 2015,
+   "title": "Copa América Centenario",
+   "winner": "Chile",
+   "field": "champions",
+   "chars": 72421
+  },
+  {
+   "comp": "COPA",
+   "season": 2018,
+   "title": "2019 Copa América",
+   "winner": "Brazil",
+   "field": "champions",
+   "chars": 56176
+  },
+  {
+   "comp": "COPA",
+   "season": 2020,
+   "title": "2021 Copa América",
+   "winner": "Argentina",
+   "field": "champions",
+   "chars": 89133
+  },
+  {
+   "comp": "COPA",
+   "season": 2023,
+   "title": "2024 Copa América",
+   "winner": "ARG",
+   "field": "champions",
+   "chars": 110096
+  },
+  {
+   "comp": "AFCN",
+   "season": 2016,
+   "title": "2017 Africa Cup of Nations",
+   "winner": "CMR",
+   "field": "champions",
+   "chars": 47161
+  },
+  {
+   "comp": "AFCN",
+   "season": 2018,
+   "title": "2019 Africa Cup of Nations",
+   "winner": "ALG",
+   "field": "champions",
+   "chars": 54918
+  },
+  {
+   "comp": "AFCN",
+   "season": 2021,
+   "title": "2021 Africa Cup of Nations",
+   "winner": "SEN",
+   "field": "champions",
+   "chars": 70594
+  },
+  {
+   "comp": "AFCN",
+   "season": 2023,
+   "title": "2023 Africa Cup of Nations",
+   "winner": "CIV",
+   "field": "champions",
+   "chars": 87478
+  }
+ ]
+}

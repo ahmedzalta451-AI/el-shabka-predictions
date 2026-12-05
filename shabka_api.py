@@ -752,6 +752,23 @@ def simulation_page():
     return FileResponse(ROOT / "api" / "static" / "simulation.html")
 
 
+@app.get("/players")
+def players_page():
+    return FileResponse(ROOT / "api" / "static" / "players.html")
+
+
+@app.get("/api/players")
+def players_data():
+    """معادلة الكرة الذهبية: ترتيبنا مقابل التصويت الحقيقي (data/ballon_dor.json)."""
+    return _json_file("ballon_dor.json", {"seasons": [], "error": "data_unavailable"})
+
+
+@app.get("/api/pl-scorers")
+def pl_scorers():
+    """هدافي البريميرليج من ويكيبيديا (data/pl_scorers.json). مش من حساباتنا."""
+    return _json_file("pl_scorers.json", {"rows": [], "error": "data_unavailable"})
+
+
 @app.get("/parallel")
 def parallel_page():
     return FileResponse(ROOT / "api" / "static" / "parallel.html")

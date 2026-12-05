@@ -7,3 +7,4 @@ output/
 data/raw_cl/
 data/raw_extra2/
 data/espn_cross_cache.json
+data/players/aggregates.json
