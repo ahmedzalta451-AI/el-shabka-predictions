@@ -61,7 +61,8 @@
 "Dango Ouattara": {
 "at": 1796447922.4399536,
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Dango_Ouattara_29112025_%281%29.jpg/250px-Dango_Ouattara_29112025_%281%29.jpg",
-"page": "Dango Ouattara"
+"page": "Dango Ouattara",
+"src": "/faces/dango-ouattara-048e72.jpg"
 },
 "Daniel Maldini": {
 "at": 1796448056.8265219,
@@ -124,6 +125,7 @@
 },
 "Franco Mastantuono": {
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Franco_Mastantuono_in_2025_%28cropped%29.jpg/250px-Franco_Mastantuono_in_2025_%28cropped%29.jpg",
+"needs_box": true,
 "page": "Franco Mastantuono"
 },
 "Gabriele Bracaglia": {
@@ -168,6 +170,7 @@
 },
 "James Maddison": {
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/James_Maddison_pre-match_training_%28cropped%29.jpg/250px-James_Maddison_pre-match_training_%28cropped%29.jpg",
+"needs_box": true,
 "page": "James Maddison"
 },
 "Jano Horst": {
@@ -182,6 +185,62 @@
 },
 "João Pedro": {
 "img": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Jo%C3%A3o_Pedro%2C_2025_FIFA_Club_World_Cup_final_%2854654843615%29.jpg",
+"needs_box": true,
 "page": "João Pedro (footballer, born 2001)"
+},
+"Juan Iglesias": {
+"at": 1796448319.3199787,
+"none": true,
+"page": "Juan Iglesias",
+"why": "article has no image"
+},
+"Kamory Doumbia": {
+"at": 1796448319.900117,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Doumbia_asse_sb_2425.png/250px-Doumbia_asse_sb_2425.png",
+"page": "Kamory Doumbia"
+},
+"Luis Díaz": {
+"at": 1796448342.762608,
+"none": true,
+"page": "Luis Díaz",
+"why": "article has no image"
+},
+"Lukás Hornícek": {
+"at": 1796448343.3762686,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Luk%C3%A1%C5%A1_Horn%C3%AD%C4%8Dek_07112026_%282%29.jpg/250px-Luk%C3%A1%C5%A1_Horn%C3%AD%C4%8Dek_07112026_%282%29.jpg",
+"page": "Lukáš Horníček",
+"src": "/faces/lukas-hornicek-ac40d2.jpg"
+},
+"Marius Bulter": {
+"at": 1796448366.6611028,
+"none": true,
+"page": "Marius Bülter",
+"why": "article has no image"
+},
+"Matìas Soulè": {
+"at": 1796448367.2822168,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Soul%C3%A9_ASRoma_2025_%28cropped%29.jpeg/250px-Soul%C3%A9_ASRoma_2025_%28cropped%29.jpeg",
+"page": "Matías Soulé"
+},
+"Miguel Gutiérrez": {
+"at": 1796448390.1730063,
+"none": true,
+"page": "Miguel Gutiérrez",
+"why": "article has no image"
+},
+"Montassar Talbi": {
+"at": 1796448390.812232,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Montassar_Talbi_2021.jpg/250px-Montassar_Talbi_2021.jpg",
+"page": "Montassar Talbi"
+},
+"Nicola Zalewski": {
+"at": 1796448413.955321,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/FC_Salzburg_gegen_AS_Roma_%28UEFA_Euroleague_play-off%2C_2023-02-16%29_14_%28cropped%29.jpg/250px-FC_Salzburg_gegen_AS_Roma_%28UEFA_Euroleague_play-off%2C_2023-02-16%29_14_%28cropped%29.jpg",
+"page": "Nicola Zalewski"
+},
+"Nicolas Jackson": {
+"at": 1796448437.0918674,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Nicolas_Jackson_France_v_Senegal_16_June_2026-369_%28cropped%29.jpg/250px-Nicolas_Jackson_France_v_Senegal_16_June_2026-369_%28cropped%29.jpg",
+"page": "Nicolas Jackson"
 }
 }

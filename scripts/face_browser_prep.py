@@ -26,11 +26,16 @@ ROWS = 2
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=40)
+    ap.add_argument("--names-file", default="",
+                    help="ملف فيه أسماء سطر لكل اسم: يجهّز الدفعات للأسماء دي بس")
     args = ap.parse_args()
 
     faces = json.loads(fp.FACES.read_text(encoding="utf-8")) if fp.FACES.exists() else {}
     cache = json.loads(fp.CACHE.read_text(encoding="utf-8")) if fp.CACHE.exists() else {}
     names = fp.names_on_site()
+    if args.names_file:
+        want = {l.strip() for l in open(args.names_file, encoding="utf-8") if l.strip()}
+        names = {n: t for n, t in names.items() if n in want}
 
     todo = []
     for name, team in sorted(names.items()):

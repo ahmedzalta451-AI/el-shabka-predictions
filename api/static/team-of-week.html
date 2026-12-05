@@ -413,8 +413,13 @@ function statCells(p, g) {
           + '<div class="who"><b>' + esc(w.name) + '</b><small>' + esc(w.team) + '</small><em>' + esc(v.name_ar) + '</em></div>'
           + '<div class="n3">' + cells + '</div></div>';
       }).join("");
-      const credited = lg.filter(v => v.top && v.top[0] && (awp[v.top[0].name] || {}).img).length;
-      $("awcredit").textContent = credited + " صور من ويكيميديا كومنز، ترخيص حر، واسم صاحب كل صورة في قايمة المصادر تحت.";
+      const awList = lg.filter(v => v.top && v.top[0] && (awp[v.top[0].name] || {}).img)
+        .map(v => awp[v.top[0].name]);
+      const awFree = awList.filter(m => m.license).length, awPress = awList.length - awFree;
+      $("awcredit").textContent = awList.length + " صورة لاعبين"
+        + (awFree ? "، " + awFree + " بترخيص حر من ويكيميديا كومنز واسم المصوّر مكتوب" : "")
+        + (awPress ? "، و" + awPress + " صورة صحفية بلا ترخيص حر" : "")
+        + ". كل صورة ومصدرها تحت.";
       $("awardsbox").style.display = "";
     }
   } catch (e) { /* القسم ما يظهرش لو البيانات مش متاحة */ }
@@ -422,17 +427,37 @@ function statCells(p, g) {
   const credited = d.xi.filter(p => (ph[p.name] || {}).img);
   if (credited.length) {
     $("creditsbox").style.display = "";
-    $("credits").innerHTML = credited.length + ' صورة من ويكيميديا كومنز، مرخّصة للاستخدام، والتعديل الوحيد إننا قصّيناها مربّع. '
-      + 'الباقي دواير مصمّمة بأسلوبنا.';
+    const wFree = credited.filter(p => (ph[p.name] || {}).license).length;
+    const wPress = credited.length - wFree;
+    $("credits").innerHTML = credited.length + ' صورة لاعبين'
+      + (wFree ? '، ' + wFree + ' بترخيص حر من ويكيميديا كومنز واسم المصوّر مكتوب' : '')
+      + (wPress ? '، و' + wPress + ' صورة صحفية بلا ترخيص حر' : '')
+      + '. التعديل الوحيد إننا قصّيناها مربّع، والباقي دواير مصمّمة بأسلوبنا.';
     $("creditlist").innerHTML = credited.map(p => {
-      const m = ph[p.name];
-      const link = m.source ? '<a href="' + esc(m.source) + '" rel="nofollow noopener" target="_blank">' + esc(m.file.replace(/^File:/, "")) + '</a>' : esc(m.file || "");
-      return '<div>' + esc(p.name) + ' — ' + link + ' — ' + esc(m.license || "") + (m.artist ? ' — ' + esc(m.artist) : "") + '</div>';
+      return '<div>' + esc(p.name) + ' — ' + fcCredit(ph[p.name]) + '</div>';
     }).join("");
   }
 })();
 </script>
 
+<script>
+/* سطر المصدر لكل صورة، بيتولّد من المخزن نفسه: ترخيص حر واسم المصوّر، أو صورة صحفية بلا ترخيص. */
+window.fcCredit = function(m){
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  m = m || {};
+  if (m.license) {
+    var f = String(m.file || "").replace(/^File:/, "").replace(/ /g, "_");
+    var commons = f ? '<a href="https://commons.wikimedia.org/wiki/File:' + esc(encodeURIComponent(f))
+      + '" rel="nofollow noopener" target="_blank">ويكيميديا كومنز</a>' : "ويكيميديا كومنز";
+    var who = m.author || m.artist || "";
+    return esc(m.license) + (who ? " — " + esc(who) : "") + " — " + commons;
+  }
+  var host = "";
+  try { host = new URL(m.credit || m.source || "").hostname.replace(/^www\./, ""); } catch (e) { host = ""; }
+  return "صورة صحفية" + (host ? " — المصدر: " + esc(host) : "") + " — بلا ترخيص حر";
+};
+</script>
 <script>
 /* عرض الجولة: أحسن ١١ في آخر جولة كاملة لكل دوري من الخمسة الكبار. */
 (function(){
@@ -524,17 +549,12 @@ function statCells(p, g) {
     var free = credited.filter(function(p){ return !!FACES[p.name].license; }).length;
     var press = credited.length - free;
     $("mdcredit").innerHTML = credited.length + ' صورة لاعبين'
-      + (free ? '، منها ' + free + ' بترخيص حر من ويكيميديا كومنز وأوبنفيرس' : '')
-      + (press ? '، و' + press + ' صورة صحفية بلا ترخيص حر، باسم المصدر تحت' : '')
+      + (free ? '، ' + free + ' بترخيص حر من ويكيميديا كومنز واسم المصوّر مكتوب' : '')
+      + (press ? '، و' + press + ' صورة صحفية بلا ترخيص حر' : '')
       + '. القصّ مربّع على الوش، والباقي دواير بأسلوبنا.'
       + (credited.length ? '<details class="credits"><summary>كل صورة ومصدرها</summary><div>'
           + credited.map(function(p){
-              var m = FACES[p.name];
-              if (!m.license) return '<div>' + esc(p.name) + ' — ' + esc(m.credit || "صورة صحفية، المصدر غير محدد") + '</div>';
-              var link = m.source ? '<a href="' + esc(m.source) + '" rel="nofollow noopener" target="_blank">'
-                + esc((m.file || p.name).replace(/^File:/, "")) + '</a>' : esc(m.file || p.name);
-              var extra = [m.license, m.author].filter(Boolean).join(" — ");
-              return '<div>' + esc(p.name) + ' — ' + link + (extra ? ' — ' + esc(extra) : '') + '</div>';
+              return '<div>' + esc(p.name) + ' — ' + fcCredit(FACES[p.name]) + '</div>';
             }).join("") + '</div></details>' : '');
   }
 

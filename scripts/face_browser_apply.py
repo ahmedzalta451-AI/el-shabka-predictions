@@ -56,11 +56,13 @@ def main():
                                                               optimize=True)
             rec = cache.get(name) or {}
             fname = re.sub(r"^\d+px-", "", urllib.parse.unquote((rec.get("img") or "").split("/")[-1]))
-            lic = fp.licence(fname) if fname else ""
+            li = fp.licence(fname) if fname else {"license": "", "author": ""}
+            lic = li["license"]
             article = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(
                 (rec.get("page") or "").replace(" ", "_"))
             faces[name] = {"src": "/faces/" + out.name, "credit": article, "source": article,
                            "from": "article", "file": fname, "license": lic,
+                           "author": li["author"],
                            "face_px": int(face[2]), "box": box}
             cache.setdefault(name, {})["src"] = faces[name]["src"]
             residue.pop(name, None)

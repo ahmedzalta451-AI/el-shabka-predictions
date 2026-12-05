@@ -25,11 +25,16 @@
  },
  {
   "name": "Archie Gray",
-  "why": "no readable face in the article image"
+  "team": "Tottenham Hotspur",
+  "why": "download blocked",
+  "page": "Archie Gray",
+  "club_page": false
  },
  {
   "name": "Bobby Thomas",
-  "why": "no readable face in the article image"
+  "team": "Coventry City",
+  "why": "no readable face in the article image",
+  "page": "Bobby Thomas (footballer)"
  },
  {
   "name": "Bremer",
@@ -50,10 +55,6 @@
   "page": "Carlos Augusto"
  },
  {
-  "name": "Dango Ouattara",
-  "why": "no readable face in the article image"
- },
- {
   "name": "Daniel Maldini",
   "team": "Cagliari",
   "why": "article has no image",
@@ -67,22 +68,92 @@
  },
  {
   "name": "Donyell Malen",
-  "why": "no readable face in the article image"
+  "team": "AS Roma",
+  "why": "no readable face in the article image",
+  "page": "Donyell Malen"
  },
  {
   "name": "Ethan Pinnock",
-  "why": "no readable face in the article image"
+  "team": "Coventry City",
+  "why": "download blocked",
+  "page": "Ethan Pinnock",
+  "club_page": true
  },
  {
   "name": "Franco Mastantuono",
-  "why": "no readable face in the article image"
+  "team": "Fiorentina",
+  "why": "no readable face in the article image",
+  "page": "Franco Mastantuono"
  },
  {
   "name": "James Maddison",
-  "why": "no readable face in the article image"
+  "team": "Tottenham Hotspur",
+  "why": "no readable face in the article image",
+  "page": "James Maddison"
  },
  {
   "name": "João Pedro",
-  "why": "no readable face in the article image"
+  "team": "Chelsea",
+  "why": "no readable face in the article image",
+  "page": "João Pedro (footballer, born 2001)"
+ },
+ {
+  "name": "Juan Iglesias",
+  "team": "Sevilla",
+  "why": "article has no image",
+  "page": "Juan Iglesias"
+ },
+ {
+  "name": "Kamory Doumbia",
+  "team": "Brest",
+  "why": "download blocked",
+  "page": "Kamory Doumbia",
+  "club_page": false
+ },
+ {
+  "name": "Luis Díaz",
+  "team": "Bayern Munich",
+  "why": "article has no image",
+  "page": "Luis Díaz"
+ },
+ {
+  "name": "Marius Bulter",
+  "team": "FC Cologne",
+  "why": "article has no image",
+  "page": "Marius Bülter"
+ },
+ {
+  "name": "Matìas Soulè",
+  "team": "AS Roma",
+  "why": "download blocked",
+  "page": "Matías Soulé",
+  "club_page": false
+ },
+ {
+  "name": "Miguel Gutiérrez",
+  "team": "Bayer Leverkusen",
+  "why": "article has no image",
+  "page": "Miguel Gutiérrez"
+ },
+ {
+  "name": "Montassar Talbi",
+  "team": "Lorient",
+  "why": "download blocked",
+  "page": "Montassar Talbi",
+  "club_page": false
+ },
+ {
+  "name": "Nicola Zalewski",
+  "team": "Atalanta",
+  "why": "download blocked",
+  "page": "Nicola Zalewski",
+  "club_page": false
+ },
+ {
+  "name": "Nicolas Jackson",
+  "team": "Aston Villa",
+  "why": "download blocked",
+  "page": "Nicolas Jackson",
+  "club_page": false
  }
 ]

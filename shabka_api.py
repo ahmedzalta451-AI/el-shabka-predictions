@@ -72,6 +72,8 @@ class Match(BaseModel):
 
 
 RAW_BASE = "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/data/"
+FACES_RAW = ("https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/"
+             "main/api/static/faces/")
 RAW_TTL = 90            # ثواني بين كل فحص للنسخة الحية على جيتهاب
 _RAW_CACHE = {}         # name -> {"ts", "etag", "data"}
 
@@ -924,9 +926,21 @@ def face_file(name: str):
     if "/" in name or not name.endswith(".jpg"):
         raise HTTPException(status_code=404, detail="not found")
     p = ROOT / "api" / "static" / "faces" / name
-    if not p.is_file():
-        raise HTTPException(status_code=404, detail="not found")
-    return FileResponse(p, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=604800"})
+    if p.is_file():
+        return FileResponse(p, media_type="image/jpeg",
+                            headers={"Cache-Control": "public, max-age=604800"})
+    # الصورة بتتقرا من نفس النسخة اللي faces.json بيتقرا منها (جيتهاب main):
+    # كده مستحيل البيانات تقول فيه صورة والملف مش موجود في النسخة اللي شغّالة.
+    try:
+        req = urllib.request.Request(FACES_RAW + name, headers={"User-Agent": "el-shabka-raw"})
+        with urllib.request.urlopen(req, timeout=5) as r:
+            blob = r.read()
+        if blob[:3] == b"\xff\xd8\xff":
+            return Response(content=blob, media_type="image/jpeg",
+                            headers={"Cache-Control": "public, max-age=604800"})
+    except Exception:
+        pass
+    raise HTTPException(status_code=404, detail="not found")
 
 
 @app.get("/awards")

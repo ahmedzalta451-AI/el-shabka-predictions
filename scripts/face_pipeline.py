@@ -13,6 +13,7 @@
   python scripts/face_pipeline.py --from-cache    # محاولة تنزيل اللي اتحلّ قبل كده بس، من غير أي بحث جديد
 """
 import argparse
+import html as html_mod
 import io
 import json
 import os
@@ -23,6 +24,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -119,9 +121,10 @@ def to_original(u):
 
 
 def licence(file_name):
-    """ترخيص ملف كومنز من extmetadata — المصدر الوحيد اللي بيرجّع اسم الترخيص."""
+    """ترخيص ملف كومنز والمصوّر بتاعه من extmetadata — المصدر الوحيد اللي بيرجّع الاتنين."""
+    out = {"license": "", "author": ""}
     if not file_name:
-        return ""
+        return out
     q = urllib.parse.urlencode({"action": "query", "format": "json",
                                 "titles": "File:" + file_name,
                                 "prop": "imageinfo", "iiprop": "extmetadata"})
@@ -130,10 +133,16 @@ def licence(file_name):
         for p in ((d.get("query") or {}).get("pages") or {}).values():
             ii = (p.get("imageinfo") or [{}])[0]
             em = ii.get("extmetadata") or {}
-            return ((em.get("LicenseShortName") or {}).get("value") or "").strip()
+            out["license"] = ((em.get("LicenseShortName") or {}).get("value") or "").strip()
+            art = (em.get("Artist") or {}).get("value") or ""
+            art = re.sub(r"<[^>]+>", " ", art)
+            art = html_mod.unescape(art)
+            art = re.sub(r"\s+", " ", art).strip(" ,;·-")
+            out["author"] = art[:90]
+            break
     except Exception:
-        return ""
-    return ""
+        pass
+    return out
 
 
 def _club_url(team):
@@ -149,31 +158,151 @@ def _norm(s):
     return re.sub(r"[^a-z]", "", s.lower())
 
 
-def club_image(name, team):
-    """بندوّر على صورة اللاعب في صفحة فريقه الرسمية: اسم الملف لازم يكون فيه اسمه.
+class _Node(object):
+    __slots__ = ("tag", "attrs", "kids", "up")
 
-    مفيش تخمين للينكات: اللي مش في club_squads.json بيتخطّى ويروح للريسيديو.
+    def __init__(self, tag, attrs, up):
+        self.tag = tag
+        self.attrs = attrs
+        self.kids = []
+        self.up = up
+
+
+class _Tree(HTMLParser):
+    """شجرة HTML خفيفة من غير أي مكتبة برّه: عشان نعرف الصورة جوه أي بلوك بالظبط."""
+    VOID = {"img", "br", "meta", "link", "input", "hr", "source", "area", "base"}
+
+    def __init__(self):
+        HTMLParser.__init__(self, convert_charrefs=True)
+        self.root = _Node("#root", {}, None)
+        self.cur = self.root
+
+    def handle_starttag(self, tag, attrs):
+        n = _Node(tag, dict(attrs), self.cur)
+        self.cur.kids.append(n)
+        if tag not in self.VOID:
+            self.cur = n
+
+    def handle_startendtag(self, tag, attrs):
+        self.cur.kids.append(_Node(tag, dict(attrs), self.cur))
+
+    def handle_endtag(self, tag):
+        n = self.cur
+        while n is not None and n.tag != tag:
+            n = n.up
+        if n is not None and n.up is not None:
+            self.cur = n.up
+
+    def handle_data(self, data):
+        if data.strip():
+            self.cur.kids.append(data)
+
+
+def _text(node):
+    out = []
+    stack = [node]
+    while stack:
+        n = stack.pop()
+        if isinstance(n, str):
+            out.append(n)
+        else:
+            stack.extend(reversed(n.kids))
+    return re.sub(r"\s+", " ", " ".join(out)).strip()
+
+
+def _imgs(node):
+    out = []
+    stack = [node]
+    while stack:
+        n = stack.pop()
+        if isinstance(n, str) or n.tag != "img":
+            if not isinstance(n, str):
+                stack.extend(n.kids)
+            continue
+        src = n.attrs.get("src") or n.attrs.get("data-src") or n.attrs.get("data-lazy-src") or ""
+        if not src and n.attrs.get("srcset"):
+            src = n.attrs["srcset"].split(",")[0].strip().split(" ")[0]
+        src = (src or "").replace("&amp;", "&").strip()
+        low = src.lower()
+        if not src or low.startswith("data:") or ".svg" in low or "logo" in low \
+                or "icon" in low or "crest" in low or "badge" in low or "placeholder" in low \
+                or "background" in low or "sprite" in low or "pattern" in low \
+                or "silhouette" in low or "avatar" in low or "no-photo" in low \
+                or "nophoto" in low or "default" in low or "flag" in low:
+            continue
+        out.append(src)
+    return out
+
+
+def _club_cards(html):
+    """كل بلوك في الصفحة نصّه قصير وجواه صورة واحدة: كارت اللاعب، مش الصفحة كلها."""
+    t = _Tree()
+    try:
+        t.feed(html)
+    except Exception:
+        return []
+    cards = []
+    stack = [(t.root, 0)]
+    while stack:
+        node, depth = stack.pop()
+        txt = _text(node)
+        if len(txt) <= 140 and txt:
+            imgs = _imgs(node)
+            # الصورة الواحدة ممكن تيجي مرتين بأحجام مختلفة (responsive) — المهم صورة واحدة مختلفة
+            uniq = []
+            for i in imgs:
+                if i.split("?")[0] not in [u.split("?")[0] for u in uniq]:
+                    uniq.append(i)
+            if len(uniq) == 1:
+                cards.append((txt, uniq[0], depth))
+        for k in node.kids:
+            if not isinstance(k, str):
+                stack.append((k, depth + 1))
+    return cards
+
+
+def club_image(name, team):
+    """صورة اللاعب من صفحة فريقه الرسمية — من كارت اللاعب نفسه، مش من اسم ملف.
+
+    الشرط: البلوك اللي فيه الصورة لازم يكون نصه قصير (كارت واحد) وفيه اسمنا بالكامل
+    ككلمات، وإلا الاسم بيروح للريسيديو. مفيش تخمين للينكات: اللي مش في
+    club_squads.json بيتخطّى.
     """
     url = _club_url(team)
     if not url:
-        return None, None
+        return None, None, ""
     try:
         html = _get(url).decode("utf-8", "ignore")
     except Exception:
-        return None, None
-    toks = [t for t in re.split(r"[^A-Za-z\u00C0-\u024F]+", name) if len(t) > 2]
-    if not toks:
-        return None, None
-    want = [_norm(t) for t in toks[-2:]]
-    srcs = re.findall(r'<img[^>]+src="([^"]+)"', html) + re.findall(r'data-src="([^"]+)"', html)
-    for src in srcs:
-        src = src.replace("&amp;", "&")
-        base = _norm(src.split("?")[0].split("/")[-1])
-        if all(w in base for w in want):
-            if src.startswith("/"):
-                src = url.split("/", 3)[0] + "//" + url.split("/")[2] + src
-            return src, url
-    return None, None
+        return None, None, ""
+    words = [_norm(w) for w in re.split(r"\s+", name or "")]
+    words = [w for w in words if len(w) > 1]
+    if len(words) < 2:
+        return None, None, ""
+    best = None
+    for txt, src, depth in _club_cards(html):
+        raw_words = [w for w in re.split(r"[^\w'’.-]+", txt) if w]
+        card_words = [_norm(w) for w in raw_words]
+        if not all(w in card_words for w in words):
+            continue
+        if len(card_words) > 12:
+            continue
+        num = ""
+        for w in raw_words:
+            if w.isdigit() and 1 <= int(w) <= 99:
+                num = w
+                break
+        key = (depth, -len(card_words))
+        if best is None or key > best[0]:
+            best = (key, src, num)
+    if not best:
+        return None, None, ""
+    src = best[1]
+    if src.startswith("//"):
+        src = "https:" + src
+    elif src.startswith("/"):
+        src = url.split("/", 3)[0] + "//" + url.split("/")[2] + src
+    return src, url, best[2]
 
 
 def names_on_site():
@@ -307,19 +436,22 @@ def main():
             sq.resize((bf.SIZE, bf.SIZE), Image.LANCZOS).save(out, format="JPEG", quality=86,
                                                               optimize=True)
             fname = re.sub(r"^\d+px-", "", urllib.parse.unquote(rec["img"].split("/")[-1]))
-            lic = licence(fname)
+            li = licence(fname)
+            lic = li["license"]
             article = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(
                 (rec.get("page") or "").replace(" ", "_"))
             faces[name] = {"src": "/faces/" + out.name, "credit": article, "source": article,
                            "from": "article", "file": fname, "license": lic,
+                           "author": li["author"],
                            "face_px": int(face[2]), "box": box}
             cache[name]["src"] = faces[name]["src"]
             cache[name]["license"] = lic
+            cache[name]["author"] = li["author"]
             residue.pop(name, None)
             added += 1
         except Exception as e:
             # ساق صفحة النادي: من غير براوزر، وبتشتغل أوتوماتيك في الريترين.
-            csrc, cpage = club_image(name, team)
+            csrc, cpage, cnum = club_image(name, team)
             if csrc:
                 try:
                     raw = _get(csrc, ua=IMG_UA)
@@ -333,7 +465,8 @@ def main():
                             out, format="JPEG", quality=86, optimize=True)
                         faces[name] = {"src": "/faces/" + out.name, "credit": cpage, "source": cpage,
                                        "from": "club", "file": csrc.split("/")[-1][:80],
-                                       "license": "", "face_px": int(face[2]), "box": box}
+                                       "license": "", "author": "", "number": cnum,
+                                       "face_px": int(face[2]), "box": box}
                         cache[name]["src"] = faces[name]["src"]
                         residue.pop(name, None)
                         added += 1
