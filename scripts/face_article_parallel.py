@@ -89,8 +89,36 @@ def one(name, team, faces=None, cache=None):
         return name, None, rec, {"name": name, "team": team, "why": "article image not usable"}
 
 
+def one_club(name, team):
+    """ساق كارت النادي: صورة من صفحة النادي الرسمية، مع لينك الصفحة كمصدر."""
+    try:
+        csrc, cpage, cnum = F.club_image(name, team)
+        if not csrc:
+            return name, None, None, None
+        raw = F._get(csrc, ua=F.IMG_UA)
+        img = Image.open(io.BytesIO(raw)).convert("RGB")
+        with DETECT:
+            face = tp.largest_face(img)
+        if face is None:
+            return name, None, None, {"name": name, "team": team, "why": "club card: no face"}
+        with DETECT:
+            sq, box = tp.crop_face(img, face)
+        bf.FACES.mkdir(parents=True, exist_ok=True)
+        out = bf.FACES / (bf.slugify(name) + ".jpg")
+        sq.resize((bf.SIZE, bf.SIZE), Image.LANCZOS).save(out, format="JPEG", quality=86, optimize=True)
+        fr = {"src": "/faces/" + out.name, "credit": cpage, "source": cpage, "from": "club",
+              "file": csrc.split("/")[-1][:80], "license": "press/club media - source named",
+              "author": "", "face_px": int(face[2]), "box": box,
+              "src_w": img.width, "src_h": img.height,
+              "frame_share": round((face[2] * face[3]) / float(img.width * img.height), 5)}
+        return name, fr, None, None
+    except Exception:
+        return name, None, None, {"name": name, "team": team, "why": "club card: failed"}
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--leg", default="article", choices=("article", "club"))
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--seconds", type=int, default=100)
@@ -126,7 +154,9 @@ def main():
     done = 0
     # بروسيسات مش ثريدات: كشف الوش مش آمن على نفس العملية في نفس الوقت (سيجفولت)
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(one, n, t, faces, cache): (n, t) for n, t in todo}
+        fn = one if args.leg == "article" else one_club
+        futs = {ex.submit(fn, n, t, faces, cache) if args.leg == "article"
+                else ex.submit(fn, n, t): (n, t) for n, t in todo}
         for fut in as_completed(futs):
             name, fr, rec, res = fut.result()
             done += 1

@@ -432,6 +432,11 @@
 "page": "Daniel Muñoz",
 "why": "article has no image"
 },
+"Daniel Svensson": {
+"at": 1796454236.6974156,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Anders_Svensson_2.jpg/250px-Anders_Svensson_2.jpg",
+"page": "Anders Svensson"
+},
 "David Brooks": {
 "at": 1796453764.965841,
 "none": true,
@@ -764,6 +769,11 @@
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Jamie_Leweling_Ecuador_v_Germany_25_June_2026-070.jpg/250px-Jamie_Leweling_Ecuador_v_Germany_25_June_2026-070.jpg",
 "page": "Jamie Leweling"
 },
+"Jan Paul van Hecke": {
+"at": 1796454237.0452056,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Jan_Paul_van_Hecke_24012026_%282%29_%28cropped%29.jpg/250px-Jan_Paul_van_Hecke_24012026_%282%29_%28cropped%29.jpg",
+"page": "Jan Paul van Hecke"
+},
 "Jano Horst": {
 "none": true,
 "page": "Jano ter Horst",
@@ -884,6 +894,14 @@
 "license": "CC BY 3.0",
 "page": "Josha Vagnoman",
 "src": "/faces/josha-vagnoman-c4e3c6.jpg"
+},
+"Joshua Kimmich": {
+"at": 1796454236.8568738,
+"author": "Bryan Berlin",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Joshua_Kimmich_Ecuador_v_Germany_25_June_2026-149.jpg/250px-Joshua_Kimmich_Ecuador_v_Germany_25_June_2026-149.jpg",
+"license": "CC BY-SA 4.0",
+"page": "Joshua Kimmich",
+"src": "/faces/joshua-kimmich-f2bdba.jpg"
 },
 "Joshua Zirkzee": {
 "at": 1796452928.8838525,
@@ -1146,6 +1164,11 @@
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Marcos_Senesi_Argentina_v_Spain_19_July_2026-266.jpg/250px-Marcos_Senesi_Argentina_v_Spain_19_July_2026-266.jpg",
 "page": "Marcos Senesi"
 },
+"Marcus Tavernier": {
+"at": 1796454236.680809,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Marcus_Tavernier_2022.jpg/250px-Marcus_Tavernier_2022.jpg",
+"page": "Marcus Tavernier"
+},
 "Marius Bulter": {
 "at": 1796448366.6611028,
 "none": true,
@@ -1205,6 +1228,11 @@
 "license": "CC BY-SA 4.0",
 "page": "Matthijs de Ligt",
 "src": "/faces/matthijs-de-ligt-f219d0.jpg"
+},
+"Matty Cash": {
+"at": 1796454236.736892,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Matty_Cash_%28cropped%29.jpg/250px-Matty_Cash_%28cropped%29.jpg",
+"page": "Matty Cash"
 },
 "Matìas Soulè": {
 "at": 1796448367.2822168,
@@ -1393,6 +1421,14 @@
 "page": "Pau Torres",
 "src": "/faces/pau-torres-0e568e.jpg"
 },
+"Pedro Porro": {
+"at": 1796454355.826374,
+"author": "Bryan Berlin",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Pedro_Porro_France_v_Spain_7.24.26-108_%28cropped%291.jpg/250px-Pedro_Porro_France_v_Spain_7.24.26-108_%28cropped%291.jpg",
+"license": "CC BY-SA 4.0",
+"page": "Pedro Porro",
+"src": "/faces/pedro-porro-7edcce.jpg"
+},
 "Phil Foden": {
 "at": 1796450531.930588,
 "author": "Steffen Prößdorf",
@@ -1400,6 +1436,12 @@
 "license": "CC BY-SA 4.0",
 "page": "Phil Foden",
 "src": "/faces/phil-foden-553f34.jpg"
+},
+"Philipp Treu": {
+"at": 1796454247.958967,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/2025-04-23_-_FC_St_Pauli_-_Philipp_Treu.jpg/250px-2025-04-23_-_FC_St_Pauli_-_Philipp_Treu.jpg",
+"needs_box": true,
+"page": "Philipp Treu"
 },
 "Ramon Hendriks": {
 "at": 1796451373.2750227,
@@ -1532,6 +1574,11 @@
 "license": "CC BY-SA 4.0",
 "page": "Sean Longstaff",
 "src": "/faces/sean-longstaff-56cf5f.jpg"
+},
+"Sebastiaan Bornauw": {
+"at": 1796454236.6189766,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Sebastiaan_Bornauw_01-_VfL_Wolfsburg_%282024%29_%28cropped%29.jpg/250px-Sebastiaan_Bornauw_01-_VfL_Wolfsburg_%282024%29_%28cropped%29.jpg",
+"page": "Sebastiaan Bornauw"
 },
 "Senny Mayulu": {
 "at": 1796450481.4708605,

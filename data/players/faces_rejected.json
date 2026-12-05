@@ -162,12 +162,6 @@
   "was": "/faces/waldemar-anton-d52053.jpg",
   "source": "https://en.wikipedia.org/wiki/Waldemar_Anton"
  },
- "Senny Mayulu": {
-  "name": "Senny Mayulu",
-  "why": "face is 3.2% of the original frame",
-  "was": "/faces/senny-mayulu-b91f34.jpg",
-  "source": "https://en.wikipedia.org/wiki/Senny_Mayulu"
- },
  "Nikolas Nartey": {
   "name": "Nikolas Nartey",
   "why": "no clear face in the crop",
@@ -179,12 +173,6 @@
   "why": "face is 0.6% of the original frame",
   "was": "/faces/mohammed-salisu-220400.jpg",
   "source": "https://en.wikipedia.org/wiki/Mohammed_Salisu"
- },
- "Fikayo Tomori": {
-  "name": "Fikayo Tomori",
-  "why": "face is 2.6% of the original frame",
-  "was": "/faces/fikayo-tomori-02f395.jpg",
-  "source": "https://en.wikipedia.org/wiki/Fikayo_Tomori"
  },
  "Wilfried Gnonto": {
   "name": "Wilfried Gnonto",
@@ -282,53 +270,11 @@
   "was": "/faces/sacha-boey-0851d7.jpg",
   "source": "https://en.wikipedia.org/wiki/Sacha_Boey"
  },
- "Tino Livramento": {
-  "name": "Tino Livramento",
-  "why": "face is 3.1% of the original frame",
-  "was": "/faces/tino-livramento-4eb3d0.jpg",
-  "source": "https://en.wikipedia.org/wiki/Tino_Livramento"
- },
- "Andrija Maksimovic": {
-  "name": "Andrija Maksimovic",
-  "why": "face is 3.3% of the original frame",
-  "was": "/faces/andrija-maksimovic-b4bcf6.jpg",
-  "source": "https://en.wikipedia.org/wiki/Andrija_Maksimovi%C4%87"
- },
- "Rico Lewis": {
-  "name": "Rico Lewis",
-  "why": "face is 3.4% of the original frame",
-  "was": "/faces/rico-lewis-6f435b.jpg",
-  "source": "https://en.wikipedia.org/wiki/Rico_Lewis"
- },
- "Eduardo Camavinga": {
-  "name": "Eduardo Camavinga",
-  "why": "face is 3.6% of the original frame",
-  "was": "/faces/eduardo-camavinga-054690.jpg",
-  "source": "https://en.wikipedia.org/wiki/Eduardo_Camavinga"
- },
- "Joe Willock": {
-  "name": "Joe Willock",
-  "why": "face is 2.8% of the original frame",
-  "was": "/faces/joe-willock-5b8961.jpg",
-  "source": "https://en.wikipedia.org/wiki/Joe_Willock"
- },
- "Willian Pacho": {
-  "name": "Willian Pacho",
-  "why": "face is 3.8% of the original frame",
-  "was": "/faces/willian-pacho-44d8eb.jpg",
-  "source": "https://en.wikipedia.org/wiki/Willian_Pacho"
- },
  "Jordan Teze": {
   "name": "Jordan Teze",
   "why": "no clear face in the crop",
   "was": "/faces/jordan-teze-8fb68c.jpg",
   "source": "https://en.wikipedia.org/wiki/Jordan_Teze"
- },
- "Sean Longstaff": {
-  "name": "Sean Longstaff",
-  "why": "face is 3.5% of the original frame",
-  "was": "/faces/sean-longstaff-56cf5f.jpg",
-  "source": "https://en.wikipedia.org/wiki/Sean_Longstaff"
  },
  "Lucas Hernández": {
   "name": "Lucas Hernández",
@@ -342,24 +288,6 @@
   "was": "/faces/issa-soumare-178f70.jpg",
   "source": "https://en.wikipedia.org/wiki/Issa_Soumar%C3%A9"
  },
- "Ramon Hendriks": {
-  "name": "Ramon Hendriks",
-  "why": "face is 2.4% of the original frame",
-  "was": "/faces/ramon-hendriks-70dc0f.jpg",
-  "source": "https://en.wikipedia.org/wiki/Ramon_Hendriks"
- },
- "Archie Gray": {
-  "name": "Archie Gray",
-  "why": "face is 2.8% of the original frame",
-  "was": "/faces/archie-gray-e4b09d.jpg",
-  "source": "https://en.wikipedia.org/wiki/Archie_Gray"
- },
- "Junior Kroupi": {
-  "name": "Junior Kroupi",
-  "why": "face is 2.9% of the original frame",
-  "was": "/faces/junior-kroupi-eeb42f.jpg",
-  "source": "https://en.wikipedia.org/wiki/Eli_Junior_Kroupi"
- },
  "Adam Wharton": {
   "name": "Adam Wharton",
   "why": "second face in the crop (78 vs 114)",
@@ -371,5 +299,11 @@
   "why": "no clear face in the crop",
   "was": "/faces/denis-zakaria-565e2b.jpg",
   "source": "https://en.wikipedia.org/wiki/Denis_Zakaria"
+ },
+ "Joshua Kimmich": {
+  "name": "Joshua Kimmich",
+  "why": "second face in the crop (92 vs 109)",
+  "was": "/faces/joshua-kimmich-f2bdba.jpg",
+  "source": "https://en.wikipedia.org/wiki/Joshua_Kimmich"
  }
 }
