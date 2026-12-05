@@ -429,6 +429,22 @@
     }
    },
    "key_events": null
+  },
+  {
+   "fetched_at": "2026-12-05T12:27:26Z",
+   "type": "pre",
+   "status": "STATUS_SCHEDULED",
+   "minutes_to_kickoff": 32.6,
+   "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882780",
+   "lineups_present": true,
+   "lineup_hash": "f3262aeece3e",
+   "injuries": {
+    "summary_has_injuries_field": false,
+    "entries": 0
+   },
+   "teams": null,
+   "unchanged_since": "2026-12-05T12:14:42Z",
+   "key_events": null
   }
  ],
  "complete": false
