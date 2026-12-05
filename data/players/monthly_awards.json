@@ -1,0 +1,613 @@
+{
+ "month": "2026-11",
+ "min_starts": 2,
+ "measure": "نقطة لكل ماتش بدأ فيها + ٢ لكل هدف + ١.٥ لكل صناعة + نقطة لكل فوز للفريق + ٠.٥ للتعادل",
+ "leagues": {
+  "eng.1": {
+   "slug": "premier-league",
+   "comp": "eng.1",
+   "matches": 32,
+   "top": [
+    {
+     "name": "Florian Wirtz",
+     "team": "Liverpool",
+     "pos": "AM",
+     "starts": 4,
+     "goals": 2,
+     "assists": 3,
+     "wins": 2,
+     "draws": 1,
+     "points": 15.0
+    },
+    {
+     "name": "Thierno Barry",
+     "team": "Everton",
+     "pos": "F",
+     "starts": 4,
+     "goals": 3,
+     "assists": 1,
+     "wins": 2,
+     "draws": 1,
+     "points": 14.0
+    },
+    {
+     "name": "Oliver McBurnie",
+     "team": "Hull City",
+     "pos": "CF-L",
+     "starts": 3,
+     "goals": 3,
+     "assists": 1,
+     "wins": 2,
+     "draws": 0,
+     "points": 12.5
+    },
+    {
+     "name": "Kai Havertz",
+     "team": "Arsenal",
+     "pos": "F",
+     "starts": 4,
+     "goals": 2,
+     "assists": 1,
+     "wins": 2,
+     "draws": 2,
+     "points": 12.5
+    },
+    {
+     "name": "Dominic Calvert-Lewin",
+     "team": "Leeds United",
+     "pos": "F",
+     "starts": 3,
+     "goals": 2,
+     "assists": 1,
+     "wins": 3,
+     "draws": 0,
+     "points": 11.5
+    },
+    {
+     "name": "Evanilson",
+     "team": "AFC Bournemouth",
+     "pos": "F",
+     "starts": 3,
+     "goals": 2,
+     "assists": 1,
+     "wins": 3,
+     "draws": 0,
+     "points": 11.5
+    },
+    {
+     "name": "Sean Longstaff",
+     "team": "Leeds United",
+     "pos": "CF-R",
+     "starts": 3,
+     "goals": 2,
+     "assists": 1,
+     "wins": 3,
+     "draws": 0,
+     "points": 11.5
+    },
+    {
+     "name": "Dominik Szoboszlai",
+     "team": "Liverpool",
+     "pos": "RM",
+     "starts": 3,
+     "goals": 2,
+     "assists": 1,
+     "wins": 2,
+     "draws": 1,
+     "points": 11.0
+    },
+    {
+     "name": "Morgan Gibbs-White",
+     "team": "Nottingham Forest",
+     "pos": "CF-L",
+     "starts": 3,
+     "goals": 2,
+     "assists": 1,
+     "wins": 2,
+     "draws": 0,
+     "points": 10.5
+    },
+    {
+     "name": "Martin Ødegaard",
+     "team": "Arsenal",
+     "pos": "AM",
+     "starts": 4,
+     "goals": 1,
+     "assists": 1,
+     "wins": 2,
+     "draws": 2,
+     "points": 10.5
+    }
+   ],
+   "n_qualified": 228,
+   "need_starts": 2,
+   "teams": 20,
+   "name_ar": "الدوري الإنجليزي"
+  },
+  "esp.1": {
+   "slug": "la-liga",
+   "comp": "esp.1",
+   "matches": 35,
+   "top": [
+    {
+     "name": "Yassir Zabiri",
+     "team": "Racing Santander",
+     "pos": "F",
+     "starts": 4,
+     "goals": 4,
+     "assists": 0,
+     "wins": 3,
+     "draws": 0,
+     "points": 15.0
+    },
+    {
+     "name": "Kylian Mbappé",
+     "team": "Real Madrid",
+     "pos": "F",
+     "starts": 4,
+     "goals": 3,
+     "assists": 1,
+     "wins": 3,
+     "draws": 0,
+     "points": 14.5
+    },
+    {
+     "name": "Lamine Yamal",
+     "team": "Barcelona",
+     "pos": "RM",
+     "starts": 3,
+     "goals": 1,
+     "assists": 4,
+     "wins": 3,
+     "draws": 0,
+     "points": 14.0
+    },
+    {
+     "name": "Nico Williams",
+     "team": "Athletic Club",
+     "pos": "LM",
+     "starts": 4,
+     "goals": 2,
+     "assists": 2,
+     "wins": 2,
+     "draws": 1,
+     "points": 13.5
+    },
+    {
+     "name": "Jude Bellingham",
+     "team": "Real Madrid",
+     "pos": "AM",
+     "starts": 4,
+     "goals": 2,
+     "assists": 1,
+     "wins": 3,
+     "draws": 0,
+     "points": 12.5
+    },
+    {
+     "name": "Raphinha",
+     "team": "Barcelona",
+     "pos": "F",
+     "starts": 3,
+     "goals": 3,
+     "assists": 0,
+     "wins": 3,
+     "draws": 0,
+     "points": 12.0
+    },
+    {
+     "name": "Arda Güler",
+     "team": "Real Madrid",
+     "pos": "AM-R",
+     "starts": 4,
+     "goals": 1,
+     "assists": 2,
+     "wins": 3,
+     "draws": 0,
+     "points": 12.0
+    },
+    {
+     "name": "Julián Álvarez",
+     "team": "Atlético Madrid",
+     "pos": "CF-L",
+     "starts": 3,
+     "goals": 1,
+     "assists": 3,
+     "wins": 2,
+     "draws": 0,
+     "points": 11.5
+    },
+    {
+     "name": "Ángel Pérez",
+     "team": "Alavés",
+     "pos": "RM",
+     "starts": 3,
+     "goals": 2,
+     "assists": 1,
+     "wins": 2,
+     "draws": 1,
+     "points": 11.0
+    },
+    {
+     "name": "Álex Berenguer",
+     "team": "Athletic Club",
+     "pos": "RM",
+     "starts": 4,
+     "goals": 2,
+     "assists": 0,
+     "wins": 2,
+     "draws": 1,
+     "points": 10.5
+    }
+   ],
+   "n_qualified": 236,
+   "need_starts": 2,
+   "teams": 20,
+   "name_ar": "الدوري الإسباني"
+  },
+  "ita.1": {
+   "slug": "serie-a",
+   "comp": "ita.1",
+   "matches": 37,
+   "top": [
+    {
+     "name": "Donyell Malen",
+     "team": "AS Roma",
+     "pos": "F",
+     "starts": 3,
+     "goals": 5,
+     "assists": 2,
+     "wins": 3,
+     "draws": 0,
+     "points": 19.0
+    },
+    {
+     "name": "Tijjani Noslin",
+     "team": "Lazio",
+     "pos": "F",
+     "starts": 4,
+     "goals": 2,
+     "assists": 2,
+     "wins": 3,
+     "draws": 1,
+     "points": 14.5
+    },
+    {
+     "name": "Marcus Thuram",
+     "team": "Internazionale",
+     "pos": "CF-L",
+     "starts": 3,
+     "goals": 3,
+     "assists": 1,
+     "wins": 2,
+     "draws": 1,
+     "points": 13.0
+    },
+    {
+     "name": "Gustav Isaksen",
+     "team": "Lazio",
+     "pos": "RF",
+     "starts": 4,
+     "goals": 2,
+     "assists": 1,
+     "wins": 3,
+     "draws": 1,
+     "points": 13.0
+    },
+    {
+     "name": "Adrien Rabiot",
+     "team": "AC Milan",
+     "pos": "CM-L",
+     "starts": 3,
+     "goals": 1,
+     "assists": 3,
+     "wins": 3,
+     "draws": 0,
+     "points": 12.5
+    },
+    {
+     "name": "Nicola Zalewski",
+     "team": "Atalanta",
+     "pos": "AM-R",
+     "starts": 4,
+     "goals": 0,
+     "assists": 4,
+     "wins": 2,
+     "draws": 1,
+     "points": 12.5
+    },
+    {
+     "name": "Milutin Osmajic",
+     "team": "Genoa",
+     "pos": "F",
+     "starts": 4,
+     "goals": 3,
+     "assists": 0,
+     "wins": 2,
+     "draws": 0,
+     "points": 12.0
+    },
+    {
+     "name": "Pio Esposito",
+     "team": "Internazionale",
+     "pos": "CF-R",
+     "starts": 2,
+     "goals": 4,
+     "assists": 0,
+     "wins": 1,
+     "draws": 1,
+     "points": 11.5
+    },
+    {
+     "name": "Rodrigo Mora",
+     "team": "AS Roma",
+     "pos": "CF-L",
+     "starts": 3,
+     "goals": 2,
+     "assists": 1,
+     "wins": 3,
+     "draws": 0,
+     "points": 11.5
+    },
+    {
+     "name": "Davide Frattesi",
+     "team": "Lazio",
+     "pos": "RM",
+     "starts": 4,
+     "goals": 2,
+     "assists": 0,
+     "wins": 3,
+     "draws": 1,
+     "points": 11.5
+    }
+   ],
+   "n_qualified": 245,
+   "need_starts": 2,
+   "teams": 20,
+   "name_ar": "الدوري الإيطالي"
+  },
+  "ger.1": {
+   "slug": "bundesliga",
+   "comp": "ger.1",
+   "matches": 29,
+   "top": [
+    {
+     "name": "Said El Mala",
+     "team": "FC Cologne",
+     "pos": "CF-L",
+     "starts": 4,
+     "goals": 3,
+     "assists": 1,
+     "wins": 1,
+     "draws": 2,
+     "points": 13.5
+    },
+    {
+     "name": "Felix Nmecha",
+     "team": "Borussia Dortmund",
+     "pos": "LM",
+     "starts": 3,
+     "goals": 4,
+     "assists": 0,
+     "wins": 2,
+     "draws": 0,
+     "points": 13.0
+    },
+    {
+     "name": "Jonathan Burkardt",
+     "team": "Eintracht Frankfurt",
+     "pos": "F",
+     "starts": 3,
+     "goals": 3,
+     "assists": 1,
+     "wins": 1,
+     "draws": 2,
+     "points": 12.5
+    },
+    {
+     "name": "Patrik Schick",
+     "team": "Bayer Leverkusen",
+     "pos": "F",
+     "starts": 3,
+     "goals": 3,
+     "assists": 0,
+     "wins": 3,
+     "draws": 0,
+     "points": 12.0
+    },
+    {
+     "name": "Brajan Gruda",
+     "team": "RB Leipzig",
+     "pos": "AM-R",
+     "starts": 3,
+     "goals": 1,
+     "assists": 3,
+     "wins": 2,
+     "draws": 1,
+     "points": 12.0
+    },
+    {
+     "name": "Afonso Moreira",
+     "team": "Bayer Leverkusen",
+     "pos": "AM-R",
+     "starts": 3,
+     "goals": 2,
+     "assists": 1,
+     "wins": 3,
+     "draws": 0,
+     "points": 11.5
+    },
+    {
+     "name": "Marius Bulter",
+     "team": "FC Cologne",
+     "pos": "CF-R",
+     "starts": 3,
+     "goals": 3,
+     "assists": 0,
+     "wins": 1,
+     "draws": 1,
+     "points": 10.5
+    },
+    {
+     "name": "Stefano Marino",
+     "team": "SC Paderborn 07",
+     "pos": "CF-L",
+     "starts": 3,
+     "goals": 3,
+     "assists": 0,
+     "wins": 1,
+     "draws": 1,
+     "points": 10.5
+    },
+    {
+     "name": "Albert Grønbaek",
+     "team": "Hamburg SV",
+     "pos": "CF-L",
+     "starts": 4,
+     "goals": 1,
+     "assists": 2,
+     "wins": 1,
+     "draws": 1,
+     "points": 10.5
+    },
+    {
+     "name": "Niclas Füllkrug",
+     "team": "Werder Bremen",
+     "pos": "F",
+     "starts": 3,
+     "goals": 2,
+     "assists": 1,
+     "wins": 1,
+     "draws": 1,
+     "points": 10.0
+    }
+   ],
+   "n_qualified": 203,
+   "need_starts": 2,
+   "teams": 18,
+   "name_ar": "الدوري الألماني"
+  },
+  "fra.1": {
+   "slug": "ligue-1",
+   "comp": "fra.1",
+   "matches": 32,
+   "top": [
+    {
+     "name": "Amine Gouiri",
+     "team": "Marseille",
+     "pos": "F",
+     "starts": 4,
+     "goals": 4,
+     "assists": 2,
+     "wins": 3,
+     "draws": 0,
+     "points": 18.0
+    },
+    {
+     "name": "Gessime Yassine",
+     "team": "Strasbourg",
+     "pos": "RF",
+     "starts": 4,
+     "goals": 2,
+     "assists": 2,
+     "wins": 2,
+     "draws": 0,
+     "points": 13.0
+    },
+    {
+     "name": "Lassine Sinayoko",
+     "team": "Paris FC",
+     "pos": "F",
+     "starts": 3,
+     "goals": 3,
+     "assists": 1,
+     "wins": 2,
+     "draws": 0,
+     "points": 12.5
+    },
+    {
+     "name": "Igor Paixão",
+     "team": "Marseille",
+     "pos": "LM",
+     "starts": 4,
+     "goals": 2,
+     "assists": 1,
+     "wins": 3,
+     "draws": 0,
+     "points": 12.5
+    },
+    {
+     "name": "Ludovic Ajorque",
+     "team": "Brest",
+     "pos": "F",
+     "starts": 4,
+     "goals": 2,
+     "assists": 0,
+     "wins": 4,
+     "draws": 0,
+     "points": 12.0
+    },
+    {
+     "name": "Pablo Pagis",
+     "team": "Paris FC",
+     "pos": "AM",
+     "starts": 4,
+     "goals": 1,
+     "assists": 2,
+     "wins": 3,
+     "draws": 0,
+     "points": 12.0
+    },
+    {
+     "name": "Senny Mayulu",
+     "team": "Paris Saint-Germain",
+     "pos": "RM",
+     "starts": 3,
+     "goals": 2,
+     "assists": 1,
+     "wins": 3,
+     "draws": 0,
+     "points": 11.5
+    },
+    {
+     "name": "Jonathan Clauss",
+     "team": "Nice",
+     "pos": "RM",
+     "starts": 3,
+     "goals": 1,
+     "assists": 3,
+     "wins": 2,
+     "draws": 0,
+     "points": 11.5
+    },
+    {
+     "name": "Elye Wahi",
+     "team": "Nice",
+     "pos": "F",
+     "starts": 3,
+     "goals": 3,
+     "assists": 0,
+     "wins": 2,
+     "draws": 0,
+     "points": 11.0
+    },
+    {
+     "name": "Vanderson",
+     "team": "AS Monaco",
+     "pos": "RB",
+     "starts": 4,
+     "goals": 1,
+     "assists": 2,
+     "wins": 1,
+     "draws": 2,
+     "points": 11.0
+    }
+   ],
+   "n_qualified": 212,
+   "need_starts": 2,
+   "teams": 18,
+   "name_ar": "الدوري الفرنسي"
+  }
+ },
+ "generated": "2026-12-05 04:12"
+}

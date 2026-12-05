@@ -605,6 +605,18 @@ def tow_photos():
     return _json_file("players/tow_photos.json", {})
 
 
+@app.get("/api/monthly-awards")
+def monthly_awards():
+    """أفضل لاعب في كل دوري من الخمسة الكبرى للشهر اللي خلص، بتقييمنا الشهري."""
+    return _json_file("players/monthly_awards.json", {})
+
+
+@app.get("/api/monthly-awards-photos")
+def monthly_awards_photos():
+    """صور الفايزين في جائزة الشهر مع الترخيص والمصدر."""
+    return _json_file("players/monthly_awards_photos.json", {})
+
+
 @app.get("/api/week")
 def week():
     """أهم ماتشات الأسبوع: ترتيب على قد إيه النسب قريبة + قد إيه الأهداف متوقعة."""
