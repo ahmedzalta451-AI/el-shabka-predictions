@@ -164,7 +164,8 @@ async function load(date){
     if(!j.days.length){ $("list").innerHTML = '<p class="empty">مفيش ماتشات جاية متسجلة دلوقتي.</p>'; return; }
     if(j.days[0].date !== j.today) $("notice").innerHTML = '<div class="notice">مفيش ماتشات النهاردة، دي أقرب ماتشات جاية.</div>';
     for(const d of j.days){
-      html += '<div class="lg">' + (d.label ? d.label + " · " : "") + fmt(d.date) + '</div>';
+      // رأس اليوم الأول مكرر: العنوان فوق بيقول نفس التاريخ، فمش بنكتبه تاني.
+      if(d.date !== j.today) html += '<div class="lg">' + (d.label ? d.label + " · " : "") + fmt(d.date) + '</div>';
       for(const m of d.matches) html += card(m);
     }
   }

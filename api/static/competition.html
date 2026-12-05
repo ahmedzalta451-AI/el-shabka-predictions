@@ -80,6 +80,15 @@
   a.tl{color:inherit;text-decoration:underline;text-decoration-color:#2f4a40;text-underline-offset:3px}
   .stamp{font-size:12px;color:var(--muted);line-height:1.8;margin:8px 2px 0}
   .warn{background:#2a2110;border:1px solid #5a4617;color:#f0cf7a;border-radius:12px;padding:9px 12px;font-size:12.5px;margin-bottom:10px;line-height:1.7}
+
+@media (min-width:900px){
+  #body,#body:has(>.m){display:block}
+  #body .tw{max-width:700px;margin:14px auto}
+  #body .tb{width:100%}
+  #body .stamp{max-width:700px;margin:8px auto 0;text-align:center}
+  #body>.m{display:inline-block;width:calc(33.333% - 11px);vertical-align:top;margin:0 4px 10px}
+  #body>.m .pc strong{font-size:19px}
+}
 </style>
 </head>
 <body>
