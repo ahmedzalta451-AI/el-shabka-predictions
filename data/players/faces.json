@@ -1,5 +1,21 @@
 {
-"Abdallah Sima": null,
+"Abdallah Sima": {
+"box": [
+235,
+40,
+420
+],
+"credit": "https://en.wikipedia.org/wiki/Abdallah_Sima",
+"face_px": 420,
+"file": "big-Abdallah_Sima.jpg",
+"from": "supplied",
+"size": [
+960,
+1697
+],
+"source": "https://en.wikipedia.org/wiki/Abdallah_Sima",
+"src": "/faces/abdallah-sima-61f8c1.jpg"
+},
 "Abdukodir Khusanov": {
 "author": "olympic.uz",
 "box": [
@@ -250,7 +266,23 @@
 "source": "https://commons.wikimedia.org/w/index.php?curid=70644001",
 "src": "/faces/borna-sosa-f8710e.jpg"
 },
-"Bradley Locko": null,
+"Bradley Locko": {
+"box": [
+0,
+0,
+192
+],
+"credit": "FotMob — صورة صحفية بلا ترخيص حر",
+"face_px": 192,
+"file": "locko-flat.jpg",
+"from": "supplied",
+"size": [
+192,
+192
+],
+"source": "https://www.fotmob.com/players/1285784/bradley-locko",
+"src": "/faces/bradley-locko-a088e8.jpg"
+},
 "Brandon Thomas-Asante": {
 "author": "Bryan Berlin",
 "box": [
@@ -321,7 +353,23 @@
 "source": "https://www.flickr.com/photos/51688133@N06/5278076542",
 "src": "/faces/carlos-augusto-148002.jpg"
 },
-"Casper Tengstedt": null,
+"Casper Tengstedt": {
+"box": [
+266,
+0,
+380
+],
+"credit": "Toulouse FC — صورة صحفية بلا ترخيص حر",
+"face_px": 380,
+"file": "teng2.png",
+"from": "supplied",
+"size": [
+800,
+1128
+],
+"source": "https://www.toulousefc.com/equipes/equipe-professionnelle/casper-tengstedt",
+"src": "/faces/casper-tengstedt-fa68f9.jpg"
+},
 "Christian Kabasele": {
 "author": "Biser Todorov",
 "box": [
@@ -443,7 +491,24 @@
 "src": "/faces/egil-selvik-62cb32.jpg"
 },
 "Eljif Elmas": null,
-"Elye Wahi": null,
+"Elye Wahi": {
+"box": [
+0,
+0,
+960
+],
+"credit": "Wikimedia Commons",
+"face_px": 421,
+"file": "big-Elye_Wahi.jpg",
+"from": "Wikimedia Commons",
+"license": "Wikimedia Commons (free licence)",
+"size": [
+960,
+1439
+],
+"source": "https://en.wikipedia.org/wiki/Elye_Wahi",
+"src": "/faces/elye-wahi-24d796.jpg"
+},
 "Emersonn": {
 "author": "COYB123",
 "box": [
@@ -676,7 +741,23 @@
 "source": "https://www.flickr.com/photos/48298898@N02/4441734783",
 "src": "/faces/hugo-rincon-79ed14.jpg"
 },
-"Igor Paixão": null,
+"Igor Paixão": {
+"box": [
+0,
+0,
+960
+],
+"credit": "https://en.wikipedia.org/wiki/Igor_Paix%C3%A3o",
+"face_px": 480,
+"file": "big-Igor_Paixão.jpg",
+"from": "supplied",
+"size": [
+960,
+1477
+],
+"source": "https://en.wikipedia.org/wiki/Igor_Paix%C3%A3o",
+"src": "/faces/igor-paixao-6f168d.jpg"
+},
 "Isco": {
 "author": "alf sigaro",
 "box": [
@@ -1147,7 +1228,23 @@
 "source": "https://commons.wikimedia.org/w/index.php?curid=164011300",
 "src": "/faces/nicolas-jackson-d0ae13.jpg"
 },
-"Niels Nkounkou": null,
+"Niels Nkounkou": {
+"box": [
+418,
+0,
+700
+],
+"credit": "OGC Nice — صورة صحفية بلا ترخيص حر",
+"face_px": 700,
+"file": "nk.jpg",
+"from": "supplied",
+"size": [
+1536,
+1920
+],
+"source": "https://www.ogcnice.com/en/fiche/5966/niels-nkounkou.html",
+"src": "/faces/niels-nkounkou-aa4107.jpg"
+},
 "Nikola Krstovic": null,
 "Oliver McBurnie": {
 "author": "Steve Gregory",
@@ -1224,7 +1321,24 @@
 },
 "Roger Brugué": null,
 "Said El Mala": null,
-"Samir El Mourabet": null,
+"Samir El Mourabet": {
+"box": [
+275,
+141,
+529
+],
+"credit": "Wikimedia Commons",
+"face_px": 230,
+"file": "big-Samir_El_Mourabet.jpg",
+"from": "Wikimedia Commons",
+"license": "Wikimedia Commons (free licence)",
+"size": [
+960,
+1389
+],
+"source": "https://en.wikipedia.org/wiki/Samir_El_Mourabet",
+"src": "/faces/samir-el-mourabet-ad42b6.jpg"
+},
 "Samuel Mbangula": null,
 "Sean Longstaff": {
 "author": "Mattythewhite",

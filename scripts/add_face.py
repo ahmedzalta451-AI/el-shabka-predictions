@@ -30,11 +30,20 @@ def main():
         print("usage: --name NAME --file PATH [--source URL]")
         return 1
     img = Image.open(path).convert("RGB")
-    face = tp.largest_face(img)
-    if face is None:
-        print("NO FACE in", path)
-        return 2
-    sq, box = tp.crop_face(img, face)
+    boxarg = args.get("box", "")
+    if boxarg:
+        x, y, side = [int(v) for v in boxarg.split(",")]
+        side = min(side, img.width, img.height)
+        x = max(0, min(x, img.width - side))
+        y = max(0, min(y, img.height - side))
+        sq, box = img.crop((x, y, x + side, y + side)), [x, y, side]
+        face = (x, y, side, side)
+    else:
+        face = tp.largest_face(img)
+        if face is None:
+            print("NO FACE in", path)
+            return 2
+        sq, box = tp.crop_face(img, face)
     bf.FACES.mkdir(parents=True, exist_ok=True)
     out = bf.FACES / (bf.slugify(name) + ".jpg")
     sq.resize((bf.SIZE, bf.SIZE), Image.LANCZOS).save(out, format="JPEG", quality=86, optimize=True)
