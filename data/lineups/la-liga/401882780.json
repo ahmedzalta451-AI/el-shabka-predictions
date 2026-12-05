@@ -25,6 +25,410 @@
    },
    "teams": null,
    "key_events": null
+  },
+  {
+   "fetched_at": "2026-12-05T12:14:42Z",
+   "type": "pre",
+   "status": "STATUS_SCHEDULED",
+   "minutes_to_kickoff": 45.3,
+   "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882780",
+   "lineups_present": true,
+   "lineup_hash": "f3262aeece3e",
+   "injuries": {
+    "summary_has_injuries_field": false,
+    "entries": 0
+   },
+   "teams": {
+    "home": {
+     "team": "Racing Santander",
+     "espn_team_id": "87",
+     "formation": "4-2-3-1",
+     "starters": [
+      {
+       "id": "323970",
+       "name": "Julen Agirrezabala",
+       "jersey": "13",
+       "pos": "G",
+       "place": "1"
+      },
+      {
+       "id": "333927",
+       "name": "Jeanuël Belocian",
+       "jersey": "24",
+       "pos": "D",
+       "place": "6"
+      },
+      {
+       "id": "178237",
+       "name": "Jorge Salinas",
+       "jersey": "17",
+       "pos": "D",
+       "place": "3"
+      },
+      {
+       "id": "282672",
+       "name": "Pablo Ramon",
+       "jersey": "5",
+       "pos": "D",
+       "place": "2"
+      },
+      {
+       "id": "361455",
+       "name": "Pedro Felipe ",
+       "jersey": "22",
+       "pos": "D",
+       "place": "5"
+      },
+      {
+       "id": "125383",
+       "name": "Sergio Canales",
+       "jersey": "20",
+       "pos": "M",
+       "place": "10"
+      },
+      {
+       "id": "107960",
+       "name": "Matteo Prati",
+       "jersey": "18",
+       "pos": "M",
+       "place": "8"
+      },
+      {
+       "id": "417258",
+       "name": "Iker Luque",
+       "jersey": "19",
+       "pos": "M",
+       "place": "7"
+      },
+      {
+       "id": "284699",
+       "name": "Iñigo Vicente",
+       "jersey": "10",
+       "pos": "M",
+       "place": "11"
+      },
+      {
+       "id": "330545",
+       "name": "Iván Martín",
+       "jersey": "23",
+       "pos": "M",
+       "place": "4"
+      },
+      {
+       "id": "390389",
+       "name": "Yassir Zabiri",
+       "jersey": "21",
+       "pos": "F",
+       "place": "9"
+      }
+     ],
+     "bench": [
+      {
+       "id": "286604",
+       "name": "André Almeida",
+       "jersey": "8",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "279699",
+       "name": "Íñigo Sainz",
+       "jersey": "6",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "222365",
+       "name": "Asier Villalibre",
+       "jersey": "12",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "334268",
+       "name": "Juan Carlos Arana",
+       "jersey": "9",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "367499",
+       "name": "Facundo González",
+       "jersey": "16",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "289439",
+       "name": "Giorgi Guliashvili",
+       "jersey": "7",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "3128976",
+       "name": "Jorge Castellanos Del Olmo",
+       "jersey": "33",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "414075",
+       "name": "Andrés Vallecillo",
+       "jersey": "29",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "242007",
+       "name": "Aarón Martín",
+       "jersey": "3",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "3100788",
+       "name": "Hugo Pérez Sañudo",
+       "jersey": "38",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "400222",
+       "name": "Simon Eriksson",
+       "jersey": "1",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "259839",
+       "name": "Manu",
+       "jersey": "4",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      }
+     ]
+    },
+    "away": {
+     "team": "Deportivo",
+     "espn_team_id": "90",
+     "formation": "5-3-2",
+     "starters": [
+      {
+       "id": "300926",
+       "name": "Leo Román",
+       "jersey": "13",
+       "pos": "G",
+       "place": "1"
+      },
+      {
+       "id": "188398",
+       "name": "José María Giménez",
+       "jersey": "20",
+       "pos": "D",
+       "place": "4"
+      },
+      {
+       "id": "375390",
+       "name": "David Mella",
+       "jersey": "11",
+       "pos": "D",
+       "place": "2"
+      },
+      {
+       "id": "308006",
+       "name": "Adrià Altimira",
+       "jersey": "2",
+       "pos": "D",
+       "place": "6"
+      },
+      {
+       "id": "275924",
+       "name": "Giacomo Quagliata",
+       "jersey": "12",
+       "pos": "D",
+       "place": "3"
+      },
+      {
+       "id": "259915",
+       "name": "Miguel Loureiro",
+       "jersey": "15",
+       "pos": "D",
+       "place": "5"
+      },
+      {
+       "id": "297353",
+       "name": "Mario Soriano Carreno",
+       "jersey": "21",
+       "pos": "M",
+       "place": "7"
+      },
+      {
+       "id": "356639",
+       "name": "Lorenzo Amatucci",
+       "jersey": "16",
+       "pos": "M",
+       "place": "11"
+      },
+      {
+       "id": "345489",
+       "name": "Marc Casadó",
+       "jersey": "6",
+       "pos": "M",
+       "place": "8"
+      },
+      {
+       "id": "122260",
+       "name": "Pierre-Emerick Aubameyang",
+       "jersey": "7",
+       "pos": "F",
+       "place": "9"
+      },
+      {
+       "id": "414299",
+       "name": "Bil Nsongo",
+       "jersey": "32",
+       "pos": "F",
+       "place": "10"
+      }
+     ],
+     "bench": [
+      {
+       "id": "286769",
+       "name": "Zakaria Eddahchouri",
+       "jersey": "9",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "312392",
+       "name": "Yeremay Hernández",
+       "jersey": "10",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "220626",
+       "name": "Adama Traoré",
+       "jersey": "24",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "321112",
+       "name": "Lucas Noubi",
+       "jersey": "4",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "279609",
+       "name": "Riki Rodríguez",
+       "jersey": "14",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "96060",
+       "name": "Álvaro Fernández",
+       "jersey": "25",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "214319",
+       "name": "Angeliño",
+       "jersey": "17",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "384414",
+       "name": "Jonathan Asp Jensen",
+       "jersey": "18",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "331742",
+       "name": "Diego Villares",
+       "jersey": "8",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "300333",
+       "name": "Arnau Comas",
+       "jersey": "3",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "157568",
+       "name": "Ximo Navarro",
+       "jersey": "23",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      },
+      {
+       "id": "324166",
+       "name": "Luismi Cruz",
+       "jersey": "19",
+       "pos": "SUB",
+       "place": "0",
+       "subbed_in": true,
+       "subbed_out": true
+      }
+     ]
+    }
+   },
+   "key_events": null
   }
  ],
  "complete": false
