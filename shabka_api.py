@@ -906,9 +906,15 @@ def award_picks_data():
     return JSONResponse(d, headers={"Cache-Control": "public, max-age=600"})
 
 
+@app.get("/formations")
+def formations_page():
+    """التشكيلات: أفضل ١١ في ماتشات الأسبوع (data/players/team_of_week.json)."""
+    return _static_page("team-of-week.html")
+
+
 @app.get("/team-of-week")
 def team_of_week_page():
-    """تشكيلة الأسبوع: أفضل ١١ من ماتشات آخر ٧ أيام (data/players/team_of_week.json)."""
+    """الرابط القديم بيفضل شغال — الصفحة اسمها التشكيلات."""
     return _static_page("team-of-week.html")
 
 
