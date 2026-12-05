@@ -94,7 +94,7 @@ function box(c){
   }catch(e){ $("body").innerHTML = '<p class="empty">حصلت مشكلة في التحميل، جرّب تاني.</p>'; return; }
   const groups = j.groups || [];
   $("body").innerHTML = groups.length
-    ? groups.map(g => '<h3 class="gh">' + esc(g.group) + '</h3>' + g.boxes.map(box).join("")).join("")
+    ? groups.map(g => '<h3 class="gh">' + esc(g.group) + '</h3><div class="cgrid">' + g.boxes.map(box).join("") + '</div>').join("")
     : '<p class="empty">مفيش جداول متاحة دلوقتي.</p>';
 })();
 </script>

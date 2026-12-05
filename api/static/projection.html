@@ -96,7 +96,7 @@ function box(l){
   }catch(e){ $("body").innerHTML = '<p class="empty">حصلت مشكلة في التحميل، جرّب تاني.</p>'; return; }
   $("sims").textContent = j.sims || "1000";
   const lgs = j.leagues || [];
-  $("body").innerHTML = lgs.length ? lgs.map(box).join("") : '<p class="empty">الإسقاط مش متاح دلوقتي.</p>';
+  $("body").innerHTML = lgs.length ? '<div class="cgrid">' + lgs.map(box).join("") + '</div>' : '<p class="empty">الإسقاط مش متاح دلوقتي.</p>';
   const np = j.not_projected || [];
   if(np.length){
     $("notp").innerHTML = '<div class="note"><b>مش بنعمل إسقاط لـ:</b><br>' + np.map(x => '· ' + esc(x.name) + ' - ' + esc(x.reason)).join('<br>') + '</div>';
