@@ -32,11 +32,11 @@
   .pitchbox{padding:10px 10px 6px}
   .pitch{position:relative;direction:ltr;aspect-ratio:100/132;border-radius:16px;overflow:hidden;
          background:linear-gradient(180deg,var(--pitch1),var(--pitch2));border:1px solid #1d3329}
-  .pitch::after{content:"";position:absolute;inset:0;
+  .pitch::after{content:"";position:absolute;inset:0;pointer-events:none;
          background:repeating-linear-gradient(180deg,rgba(255,255,255,.028) 0 12.5%,transparent 12.5% 25%)}
-  .pitch svg{position:absolute;inset:0;width:100%;height:100%}
-  .pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;
-      gap:4px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;width:66px}
+  .pitch svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .pl{position:absolute;z-index:2;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;
+      gap:4px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;width:66px;touch-action:manipulation}
   .av{width:52px;height:52px;border-radius:50%;overflow:hidden;display:grid;place-items:center;
       background:linear-gradient(160deg,#335445,#1a2c25);border:2px solid var(--ring,#5d8a78);
       box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10)}
@@ -49,7 +49,10 @@
   .pl .cl{font-size:9px;color:#9db5ac;direction:ltr;text-align:center;max-width:74px;
           overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pl.on .av,.pl:hover .av{outline:2px solid var(--accent);outline-offset:2px}
-  .detail{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;max-width:680px;margin-inline:auto}
+  .detail{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;max-width:680px;margin-inline:auto;
+          position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));z-index:8;
+          background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px 10px;
+          box-shadow:0 8px 24px rgba(0,0,0,.5)}
   .detail .who{display:flex;align-items:baseline;gap:8px;font-size:13px;min-height:18px}
   .detail .who b{direction:ltr}
   .detail .who i{font-style:normal;color:var(--muted);font-size:11px;margin-inline-start:8px}
@@ -170,6 +173,7 @@
     #linesbox,#mdcreditbox{grid-column:1/-1}
     .pitchbox .pitch{height:calc(100vh - 320px);width:auto;aspect-ratio:100/132;max-width:100%;margin-inline:auto}
     .pl{width:84px}.pl .nm{max-width:84px;font-size:10px}.pl .cl{max-width:84px;font-size:8.5px}
+    .detail{position:static;background:none;border:0;box-shadow:none;padding:0;margin-top:12px}
     .av{width:56px;height:56px}
     #mdtblbox table{font-size:13px}
     #linesbox .lnlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
