@@ -21,10 +21,12 @@ SETTLE_RULE = (
 )
 
 
-def main():
+def main(corrects=None):
     src = json.load(open(SRC, encoding="utf-8"))
     today = src.get("updated") or dt.date.today().isoformat()
     entry_id = "transfer|%s" % today
+    if corrects:
+        entry_id = "%s|corr-%s" % (entry_id, dt.datetime.now().strftime("%H%M%S"))
 
     rec = {"kind": "transfer", "schema": 1,
            "note": "توقعات صفحة الانتقالات: نسبة بقاء كل لاعب ونسبة كل نادي ممكن يروحه، "
@@ -60,9 +62,16 @@ def main():
         "settle_after": SETTLE_DATE,
         "settled": False,
     })
+    if corrects:
+        rec["entries"][-1]["corrects"] = corrects
+        rec["entries"][-1]["subject"] = "الانتقالات — %d لاعب (تصحيح)" % len(picks)
     json.dump(rec, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("recorded", entry_id, "players", len(picks))
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    corr = None
+    if "--corrects" in sys.argv:
+        corr = sys.argv[sys.argv.index("--corrects") + 1]
+    main(corr)
