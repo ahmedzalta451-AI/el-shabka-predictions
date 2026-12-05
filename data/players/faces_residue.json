@@ -1,108 +1,338 @@
 [
- {
-  "name": "Afonso Moreira",
-  "team": "Bayer Leverkusen",
-  "why": "article has no image",
-  "page": "Afonso Moreira"
- },
- {
-  "name": "Amine El Ouazzani",
-  "team": "Angers",
-  "why": "article has no image",
-  "page": "Amine El Ouazzani"
- },
- {
-  "name": "Antonio Raimondo",
-  "team": "Frosinone",
-  "why": "article has no image",
-  "page": "Antonio Raimondo"
- },
- {
-  "name": "Archie Gray",
-  "team": "Tottenham Hotspur",
-  "why": "download blocked",
-  "page": "Archie Gray",
-  "club_page": false
- },
- {
-  "name": "Bremer",
-  "team": "Juventus",
-  "why": "article has no image",
-  "page": "Bremer"
- },
- {
-  "name": "Daniel Maldini",
-  "team": "Cagliari",
-  "why": "article has no image",
-  "page": "Daniel Maldini"
- },
- {
-  "name": "Derry Scherhant",
-  "team": "SC Freiburg",
-  "why": "article has no image",
-  "page": "Derry Scherhant"
- },
- {
-  "name": "Donyell Malen",
-  "team": "AS Roma",
-  "why": "no readable face in the article image",
-  "page": "Donyell Malen"
- },
- {
-  "name": "Franco Mastantuono",
-  "team": "Fiorentina",
-  "why": "no readable face in the article image",
-  "page": "Franco Mastantuono"
- },
- {
-  "name": "James Maddison",
-  "team": "Tottenham Hotspur",
-  "why": "no readable face in the article image",
-  "page": "James Maddison"
- },
- {
-  "name": "João Pedro",
-  "team": "Chelsea",
-  "why": "no readable face in the article image",
-  "page": "João Pedro (footballer, born 2001)"
- },
- {
-  "name": "Juan Iglesias",
-  "team": "Sevilla",
-  "why": "article has no image",
-  "page": "Juan Iglesias"
- },
- {
-  "name": "Kamory Doumbia",
-  "team": "Brest",
-  "why": "download blocked",
-  "page": "Kamory Doumbia",
-  "club_page": false
- },
- {
-  "name": "Luis Díaz",
-  "team": "Bayern Munich",
-  "why": "article has no image",
-  "page": "Luis Díaz"
- },
- {
-  "name": "Miguel Gutiérrez",
-  "team": "Bayer Leverkusen",
-  "why": "article has no image",
-  "page": "Miguel Gutiérrez"
- },
- {
-  "name": "Montassar Talbi",
-  "team": "Lorient",
-  "why": "download blocked",
-  "page": "Montassar Talbi",
-  "club_page": false
- },
- {
-  "name": "Nicolas Jackson",
-  "team": "Aston Villa",
-  "why": "download blocked",
-  "page": "Nicolas Jackson",
-  "club_page": false
- }
+{
+"name": "Afonso Moreira",
+"team": "Bayer Leverkusen",
+"why": "article has no image",
+"page": "Afonso Moreira"
+},
+{
+"name": "Amine El Ouazzani",
+"team": "Angers",
+"why": "article has no image",
+"page": "Amine El Ouazzani"
+},
+{
+"name": "Antonio Raimondo",
+"team": "Frosinone",
+"why": "article has no image",
+"page": "Antonio Raimondo"
+},
+{
+"name": "Archie Gray",
+"team": "Tottenham Hotspur",
+"why": "download blocked",
+"page": "Archie Gray",
+"club_page": false
+},
+{
+"name": "Bremer",
+"team": "Juventus",
+"why": "article has no image",
+"page": "Bremer"
+},
+{
+"name": "Carlos Baleba",
+"team": "Brighton & Hove Albion",
+"why": "no readable face in the article image",
+"page": "Carlos Baleba"
+},
+{
+"name": "Daniel Maldini",
+"team": "Cagliari",
+"why": "article has no image",
+"page": "Daniel Maldini"
+},
+{
+"name": "Derry Scherhant",
+"team": "SC Freiburg",
+"why": "article has no image",
+"page": "Derry Scherhant"
+},
+{
+"name": "Donyell Malen",
+"team": "AS Roma",
+"why": "no readable face in the article image",
+"page": "Donyell Malen"
+},
+{
+"name": "Franco Mastantuono",
+"team": "Fiorentina",
+"why": "no readable face in the article image",
+"page": "Franco Mastantuono"
+},
+{
+"name": "James Maddison",
+"team": "Tottenham Hotspur",
+"why": "article image not usable"
+},
+{
+"name": "João Pedro",
+"team": "Chelsea",
+"why": "no readable face in the article image",
+"page": "João Pedro (footballer, born 2001)"
+},
+{
+"name": "Juan Iglesias",
+"team": "Sevilla",
+"why": "article has no image",
+"page": "Juan Iglesias"
+},
+{
+"name": "Kamory Doumbia",
+"team": "Brest",
+"why": "download blocked",
+"page": "Kamory Doumbia",
+"club_page": false
+},
+{
+"name": "Luis Díaz",
+"team": "Bayern Munich",
+"why": "article has no image",
+"page": "Luis Díaz"
+},
+{
+"name": "Miguel Gutiérrez",
+"team": "Bayer Leverkusen",
+"why": "article has no image",
+"page": "Miguel Gutiérrez"
+},
+{
+"name": "Montassar Talbi",
+"team": "Lorient",
+"why": "download blocked",
+"page": "Montassar Talbi",
+"club_page": false
+},
+{
+"name": "Nicolas Jackson",
+"team": "Aston Villa",
+"why": "download blocked",
+"page": "Nicolas Jackson",
+"club_page": false
+},
+{
+"name": "Rudy Matondo",
+"team": "AJ Auxerre",
+"why": "article has no image",
+"page": "Rudy Matondo"
+},
+{
+"name": "Mert Kömür",
+"team": "FC Augsburg",
+"why": "article has no image",
+"page": "Mert Kömür"
+},
+{
+"name": "Nicolás Domínguez",
+"team": "Nottingham Forest",
+"why": "article has no image",
+"page": "Nicolás Domínguez"
+},
+{
+"name": "Ibrahim Sangaré",
+"team": "Nottingham Forest",
+"why": "article has no image",
+"page": "Ibrahim Sangaré"
+},
+{
+"name": "Hugo Larsson",
+"team": "Eintracht Frankfurt",
+"why": "article has no image",
+"page": "Hugo Larsson"
+},
+{
+"name": "Nicolas Seiwald",
+"team": "RB Leipzig",
+"why": "article image not usable"
+},
+{
+"name": "Mamadou Coulibaly",
+"team": "AS Monaco",
+"why": "article has no image",
+"page": "Mamadou Coulibaly"
+},
+{
+"name": "Moustapha Mbow",
+"team": "Paris FC",
+"why": "article has no image",
+"page": "Moustapha Mbow"
+},
+{
+"name": "Malick Yalcouyé",
+"team": "Brighton & Hove Albion",
+"why": "article has no image",
+"page": "Malick Yalcouyé"
+},
+{
+"name": "Alex Scott",
+"team": "AFC Bournemouth",
+"why": "article has no image",
+"page": "Alex Scott"
+},
+{
+"name": "Jens Castrop",
+"team": "Borussia Mönchengladbach",
+"why": "article has no image",
+"page": "Jens Castrop"
+},
+{
+"name": "Brajan Gruda",
+"team": "RB Leipzig",
+"why": "article has no image",
+"page": "Brajan Gruda"
+},
+{
+"name": "Tom Bischof",
+"team": "Bayern Munich",
+"why": "article has no image",
+"page": "Tom Bischof"
+},
+{
+"name": "Ansgar Knauff",
+"team": "Eintracht Frankfurt",
+"why": "article image not usable"
+},
+{
+"name": "Patrick Osterhage",
+"team": "SC Freiburg",
+"why": "article has no image",
+"page": "Patrick Osterhage"
+},
+{
+"name": "Taiwo Awoniyi",
+"team": "Nottingham Forest",
+"why": "article image not usable"
+},
+{
+"name": "Jean-Philippe Mateta",
+"team": "Crystal Palace",
+"why": "article image not usable"
+},
+{
+"name": "Rassoul Ndiaye",
+"team": "Le Havre AC",
+"why": "article has no image",
+"page": "Rassoul Ndiaye"
+},
+{
+"name": "Luca Jaquez",
+"team": "VfB Stuttgart",
+"why": "article has no image",
+"page": "Luca Jaquez"
+},
+{
+"name": "Luke Shaw",
+"team": "Manchester United",
+"why": "no readable face in the article image",
+"page": "Luke Shaw"
+},
+{
+"name": "Lewis Cook",
+"team": "AFC Bournemouth",
+"why": "article has no image",
+"page": "Lewis Cook"
+},
+{
+"name": "Yasin Ayari",
+"team": "Brighton & Hove Albion",
+"why": "article image not usable"
+},
+{
+"name": "Joelinton",
+"team": "Newcastle United",
+"why": "article image not usable"
+},
+{
+"name": "Eduardo Camavinga",
+"team": "Real Madrid",
+"why": "article image not usable"
+},
+{
+"name": "Marcelino Núñez",
+"team": "Ipswich Town",
+"why": "article image not usable"
+},
+{
+"name": "Samuele Ricci",
+"team": "AC Milan",
+"why": "article image not usable"
+},
+{
+"name": "Joe Rodon",
+"team": "Leeds United",
+"why": "no readable face in the article image",
+"page": "Joe Rodon"
+},
+{
+"name": "Joe Willock",
+"team": "Newcastle United",
+"why": "article image not usable"
+},
+{
+"name": "Brahim Díaz",
+"team": "Real Madrid",
+"why": "article image not usable"
+},
+{
+"name": "Maghnes Akliouche",
+"team": "AS Monaco",
+"why": "article image not usable"
+},
+{
+"name": "Daniel James",
+"team": "Leeds United",
+"why": "article has no image",
+"page": "Daniel James"
+},
+{
+"name": "Jordan Teze",
+"team": "AS Monaco",
+"why": "article image not usable"
+},
+{
+"name": "Chris Richards",
+"team": "Crystal Palace",
+"why": "article has no image",
+"page": "Chris Richards"
+},
+{
+"name": "Angelo Stiller",
+"team": "VfB Stuttgart",
+"why": "article image not usable"
+},
+{
+"name": "Takumi Minamino",
+"team": "AS Monaco",
+"why": "article image not usable"
+},
+{
+"name": "Omari Hutchinson",
+"team": "Nottingham Forest",
+"why": "article image not usable"
+},
+{
+"name": "Justin Kluivert",
+"team": "AFC Bournemouth",
+"why": "article image not usable"
+},
+{
+"name": "Jaydee Canvot",
+"team": "Crystal Palace",
+"why": "article image not usable"
+},
+{
+"name": "Lucas Hernández",
+"team": "Paris Saint-Germain",
+"why": "article image not usable"
+},
+{
+"name": "Sean Longstaff",
+"team": "Leeds United",
+"why": "article image not usable"
+},
+{
+"name": "Issa Soumaré",
+"team": "Le Havre AC",
+"why": "article image not usable"
+}
 ]

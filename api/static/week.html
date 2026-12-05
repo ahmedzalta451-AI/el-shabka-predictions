@@ -25,7 +25,9 @@
      display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
   .rank{width:34px;height:34px;border-radius:11px;background:#0f1815;border:1px solid var(--line);color:var(--accent);
         display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;margin-top:2px}
-  .top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-bottom:6px}
+  .top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-bottom:6px;
+       flex-wrap:wrap;row-gap:3px}
+  .tl{color:var(--accent);text-decoration:none;border-bottom:1px solid #1d4a33}
   .kl{font-style:normal;font-size:10px;color:#6f8a81;margin-inline-start:5px;white-space:nowrap}
   .kl.unv{color:#d9a93a}
   .teams{font-size:17px;font-weight:700;line-height:1.45;text-align:center;direction:ltr;margin-bottom:8px}
@@ -46,6 +48,16 @@
   .more:active{background:var(--card2)}
   .empty{text-align:center;color:var(--muted);padding:30px 0}
   footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
+  @media (min-width:1080px){
+    body{padding:22px 24px 48px}
+    .wrap{max-width:1180px}
+    h1{font-size:30px}
+    .sub{font-size:13.5px;max-width:70ch;margin-inline:auto}
+    #list{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+    .w{margin-bottom:0}
+    .teams{font-size:18px}
+    .pc strong{font-size:18px}
+  }
 </style>
 </head>
 <body>

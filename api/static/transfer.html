@@ -55,6 +55,13 @@
   .pb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--c,#4a8f74),rgba(255,255,255,.25))}
   .why{margin:10px 2px 0;color:#cfe6da;font-size:11.5px;line-height:1.85;border-top:1px solid var(--line);padding-top:8px}
   .why b{color:var(--muted);font-weight:700}
+  .cr{margin:16px 2px 0;border-top:1px solid var(--line);padding-top:10px}
+  .cr summary{cursor:pointer;color:var(--muted);font-size:11.5px;font-weight:700;list-style:none}
+  .cr summary::-webkit-details-marker{display:none}
+  .cr summary::before{content:"▾ ";color:var(--accent)}
+  .cr div{display:grid;gap:3px;margin-top:8px;font-size:10.5px;color:#8fa8a0;line-height:1.6}
+  .cr b{color:var(--text);font-weight:700;direction:ltr;text-align:right}
+  .cr a{color:#7fb99f;text-decoration:none;direction:ltr;unicode-bidi:isolate}
   .rule{margin:14px 2px 0;color:var(--muted);font-size:11px;line-height:1.9;max-width:70ch}
   .empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
 
@@ -83,6 +90,7 @@
 
   <div id="list"><div class="empty">بنحسب الأرقام…</div></div>
   <p class="rule" id="rule"></p>
+  <details class="cr" id="cr"><summary>مصادر الصور وتراخيصها</summary><div id="crlist"></div></details>
 </div>
 <script src="/shell.js"></script>
 <script>
@@ -176,6 +184,21 @@
     document.querySelectorAll("#poschips button").forEach(function(b){ b.classList.toggle("on", b.dataset.k === pos); });
   }
 
+  function credits(){
+    var rows = (DATA.players||[]).filter(function(p){ return FACES[p.name] && FACES[p.name].src; })
+      .map(function(p){
+        var f = FACES[p.name];
+        var lic = f.license ? esc(f.license) : "ترخيص مش محدد";
+        var au = f.author ? " · " + esc(f.author) : "";
+        var src = f.credit || f.source;
+        return '<div><b>' + esc(p.name) + '</b>'
+          + (src ? ' <a href="' + esc(src) + '" target="_blank" rel="noopener">المصدر</a>' : '')
+          + ' · ' + lic + au + '</div>';
+      });
+    $("crlist").innerHTML = rows.length ? rows.join("") : '<div>مفيش صور على الصفحة دي لسه.</div>';
+    if (!rows.length) $("cr").style.display = "none";
+  }
+
   $("sort").onclick = function(){ sort = sort === "leave" ? "stay" : "leave"; render(); };
   $("sort").onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("sort").onclick(); } };
 
@@ -187,7 +210,7 @@
     if (!(DATA.players||[]).length) { $("list").innerHTML = '<div class="empty">البيانات مش متاحة دلوقتي.</div>'; return; }
     $("rule").textContent = "النسب دي تقديرنا إحنا من أربع حاجات: نسبة ماتشات فريقه اللي بدأها، وكام شهر فاضل في عقده، وسنه، وكام زميل في مركزه بيلعب بانتظام. العقود من لقطة Transfermarkt بتاريخ "
       + (DATA.snapshot || "") + "، ومفيش هنا أي أودز سوق. البقاء وكل الوجهات بتجمع ١٠٠٪ لكل لاعب.";
-    chips(); render();
+    chips(); render(); credits();
   }).catch(function(){
     $("list").innerHTML = '<div class="empty">البيانات مش متاحة دلوقتي.</div>';
   });

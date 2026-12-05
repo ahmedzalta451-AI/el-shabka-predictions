@@ -305,6 +305,15 @@ def club_image(name, team):
     return src, url, best[2]
 
 
+def transfer_order():
+    """أسماء لاعبي صفحة الانتقالات بترتيب الصفحة: الأكثر احتمالاً للرحيل الأول."""
+    try:
+        tr = json.loads((DATA.parent / "transfer.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+    return [p["name"] for p in tr.get("players", []) if p.get("name")]
+
+
 def names_on_site():
     """كل الأسماء اللي بتظهر على الموقع، بفريقها."""
     out = {}
@@ -355,6 +364,12 @@ def names_on_site():
                 add(p.get("name"), p.get("team"))
     except FileNotFoundError:
         pass
+    try:
+        tr = json.loads((DATA.parent / "transfer.json").read_text(encoding="utf-8"))
+        for p in tr.get("players", []):
+            add(p.get("name"), p.get("club"))
+    except FileNotFoundError:
+        pass
     return out
 
 
@@ -375,7 +390,10 @@ def main():
             residue = {}
 
     names = names_on_site()
-    todo = [(n, t) for n, t in sorted(names.items()) if not (faces.get(n) or {}).get("src")]
+    todo = [(n, names.get(n, "")) for n in transfer_order() if not (faces.get(n) or {}).get("src")]
+    _seen = {n for n, _ in todo}
+    todo += [(n, t) for n, t in sorted(names.items())
+             if not (faces.get(n) or {}).get("src") and n not in _seen]
     started = time.time()
     added = 0
     tried = 0
