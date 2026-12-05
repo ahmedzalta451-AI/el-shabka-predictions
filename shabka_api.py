@@ -847,6 +847,12 @@ def players_page():
     return FileResponse(ROOT / "api" / "static" / "players.html")
 
 
+@app.get("/ballon-dor")
+def ballon_dor_page():
+    """صاحب البلوندور — نفس الصفحة، والرابط ده هو اللي في القائمة."""
+    return FileResponse(ROOT / "api" / "static" / "players.html")
+
+
 @app.get("/api/players")
 def players_data():
     """معادلة الكرة الذهبية: ترتيبنا مقابل التصويت الحقيقي (data/ballon_dor.json)."""
