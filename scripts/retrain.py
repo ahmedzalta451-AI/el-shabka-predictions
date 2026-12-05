@@ -483,6 +483,17 @@ def finish(entry, push, dry):
                 entry["monthly_awards"] = "failed: " + (aw.stderr or aw.stdout or "")[-200:]
         except Exception as exc:  # noqa: BLE001
             entry["monthly_awards"] = "failed: " + str(exc)[:200]
+        # صور فايزين جائزة الشهر: بتتجاب مع الريترين عشان الفايز الجديد ما يقعدش على الحروف الأولى.
+        awp_files = []
+        try:
+            awp = run(sys.executable, str(ROOT / "scripts" / "build_award_photos.py"))
+            if awp.returncode == 0 and (ROOT / "data" / "players" / "monthly_awards_photos.json").exists():
+                awp_files = ["data/players/monthly_awards_photos.json"]
+                entry["award_photos"] = (awp.stdout or "").strip().splitlines()[-1:]
+            else:
+                entry["award_photos"] = "failed: " + (awp.stderr or awp.stdout or "")[-200:]
+        except Exception as exc:  # noqa: BLE001
+            entry["award_photos"] = "failed: " + str(exc)[:200]
         # ماتشات جاية لكل دوري الموديل بيغطيه: /today و /week بيقروا data/record.json،
         # فلو السكربت ده ما اشتغلش الصفحتين بيرجعوا لدوريين بس. فشله ما يوقفش الريترين.
         fx_files = []
@@ -495,7 +506,7 @@ def finish(entry, push, dry):
                 entry["fixtures"] = "failed: " + (fx.stderr or fx.stdout or "")[-200:]
         except Exception as exc:  # noqa: BLE001
             entry["fixtures"] = "failed: " + str(exc)[:200]
-        files = ["data/retrain_log.json"] + sim_files + led_files + tw_file + ph_files + aw_files + fx_files + (["data/team_state.csv", "data/team_state_meta.json"] if (entry.get("domestic_state") or {}).get("status") == "updated" else []) + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
+        files = ["data/retrain_log.json"] + sim_files + led_files + tw_file + ph_files + aw_files + awp_files + fx_files + (["data/team_state.csv", "data/team_state_meta.json"] if (entry.get("domestic_state") or {}).get("status") == "updated" else []) + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
         run("git", "add", *files)
         msg = "Retrain: %s (%s matches)%s" % (entry["decision"], entry.get("n_matches", "-"), "" if entry["decision"] == "swapped" else "")
         c = run("git", "commit", "-m", msg)
