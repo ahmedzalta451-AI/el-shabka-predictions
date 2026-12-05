@@ -39,7 +39,10 @@ _API_LOCK = threading.Lock()
 _LAST_CALL = [0.0]
 
 
-def api_slow(host, params, tries=3):
+COMMONS_DOWN = [False]
+
+
+def api_slow(host, params, tries=2):
     """Wikimedia answers 429 if you hammer it, and a 429 here silently turns into "no photo of Haaland".
     One call at a time, a small gap between them, and a retry with backoff."""
     for i in range(tries):
@@ -52,6 +55,9 @@ def api_slow(host, params, tries=3):
             return tp.api(host, params)
         except Exception:                              # noqa: BLE001
             time.sleep(0.7 * (i + 1))
+    if "commons.wikimedia.org" in host:
+        # كومنز زعّجتنا مرة: مش هنستنى ٥٠ ثانية في كل لاعب، بنكمّل على Openverse.
+        COMMONS_DOWN[0] = True
     raise RuntimeError("wikimedia api failed: %s" % host)
 
 
@@ -101,24 +107,59 @@ def wanted():
 
 tp.api = api_slow
 
+OPENVERSE = "https://api.openverse.org/v1/images/"
+
+
+def openverse_candidates(name):
+    """مصدر تاني مرخّص: Openverse بتجمّع صور CC من فليكر وغيرها، وبترجّع الترخيص واسم صاحب الصورة.
+    بنستخدمه لما كومنز يرد بالراحة أو يزعّجنا (429)، عشان الصفحة متطلعش بدواير فاضية."""
+    import urllib.parse
+    out = []
+    q = urllib.parse.urlencode({"q": name, "license_type": "all-cc", "page_size": "12"})
+    try:
+        req = urllib.request.Request(OPENVERSE + "?" + q, headers={"User-Agent": tp.UA["User-Agent"]})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.loads(r.read().decode("utf-8"))
+    except Exception:                                  # noqa: BLE001
+        return out
+    last = name.split()[-1].lower()
+    for it in d.get("results") or []:
+        title = (it.get("title") or "") + " " + (it.get("creator") or "")
+        if last not in title.lower():
+            continue
+        url = it.get("url")
+        if not url:
+            continue
+        out.append({"url": url, "license": it.get("license"), "artist": it.get("creator"),
+                    "source": it.get("foreign_landing_url"), "file": it.get("title") or name,
+                    "w": it.get("width"), "h": it.get("height"), "from": "openverse"})
+    return out
+
 
 def fetch_one(name):
     """بيجرّب مرشّحين كومنز بالترتيب ويرجّع أحسن صورة قصّها."""
     titles = []
-    for t in tp.PREFERRED.get(name, []):
-        if t not in titles:
-            titles.append(t)
-    for t in tp.page_image_titles(name):
-        if t not in titles:
-            titles.append(t)
-    for t in tp.commons_candidates(name):
-        if t not in titles:
-            titles.append(t)
+    if not COMMONS_DOWN[0]:
+        for t in tp.PREFERRED.get(name, []):
+            if t not in titles:
+                titles.append(t)
+        for t in tp.page_image_titles(name):
+            if t not in titles:
+                titles.append(t)
+        for t in tp.commons_candidates(name):
+            if t not in titles:
+                titles.append(t)
     best = None
+    infos = []
     for title in titles[:6]:
         info = tp.file_info(title)
-        if not info:
-            continue
+        if info:
+            info["from"] = "commons"
+            infos.append(info)
+    # لو كومنز مجابش وش واضح، بندر على Openverse قبل ما نستسلم للدايرة.
+    if not infos:
+        infos = openverse_candidates(name)
+    for info in infos:
         with LOCK:
             got = tp.try_candidate(info, name)
         if not got:
@@ -130,6 +171,13 @@ def fetch_one(name):
         if face_px >= 160:
             break
     if best is None:
+        for info in openverse_candidates(name):
+            with LOCK:
+                got = tp.try_candidate(info, name)
+            if got:
+                best = (got[3], got[0], info, got[1])
+                break
+    if best is None:
         return None
     score, sq, info, box = best
     FACES.mkdir(parents=True, exist_ok=True)
@@ -137,7 +185,8 @@ def fetch_one(name):
     img = sq.resize((SIZE, SIZE), tp.Image.LANCZOS)
     img.save(path, format="JPEG", quality=84, optimize=True)
     credit = " ".join(x for x in [info.get("artist") or "", info.get("license") or ""] if x).strip()
-    return {"src": "/faces/" + path.name, "credit": credit or "Wikimedia Commons",
+    src_name = "Openverse" if info.get("from") == "openverse" else "Wikimedia Commons"
+    return {"src": "/faces/" + path.name, "credit": credit or src_name, "from": src_name,
             "license": info.get("license"), "author": info.get("artist"),
             "source": info.get("source"), "file": info.get("file"), "box": box}
 
