@@ -103,15 +103,16 @@
 const $ = id => document.getElementById(id);
 const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-const esc = s => String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s).replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function fmt(d){ const [y,m,dd]=d.split("-").map(Number); return DAYS[new Date(Date.UTC(y,m-1,dd)).getUTCDay()]+" "+dd+" "+MONTHS[m-1]; }
-const noteFmt = t => esc(String(t).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/(\d{4})-(\d{2})-(\d{2})/g, m => fmt(m)));
+const noteFmt = t => esc(String(t).replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660).replace(/(\d{4})-(\d{2})-(\d{2})/g, m => fmt(m)));
+const subjFix = t => String(t).replace(/\((\d{4})[–-](\d{4})\)/, "من $1 لحد $2، من غير 2020");
 const PK = {H:"فوز صاحب الأرض", D:"تعادل", A:"فوز الضيف"};
 function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n) + '</a>' : esc(n); }
 (async()=>{
   if(location.hash === "#cal") document.querySelector(".cal").open = true;
   try{ const c = await (await fetch("/api/calibration")).json();
-    $("cal").innerHTML = '<table><tr><th>أعلى احتمال</th><th>صح فعلًا</th><th>ماتشات</th><th>المستوى</th></tr>'
+    $("cal").innerHTML = '<table><tr><th>أعلى احتمال</th><th>صح فعلاً</th><th>ماتشات</th><th>المستوى</th></tr>'
       + c.bands.map(b => '<tr><td style="direction:ltr">' + esc(b.band) + '</td><td>' + (b.hit_rate*100).toFixed(1) + '%</td><td>' + b.n + '</td><td>' + esc(b.level) + '</td></tr>').join("") + '</table>';
   }catch(e){ $("cal").innerHTML = '<p class="empty">الجدول مش متاح دلوقتي.</p>'; }
   let j; try{ j = await (await fetch("/api/record")).json(); }catch(e){ $("note").textContent=""; $("list").innerHTML='<p class="empty">حصلت مشكلة في التحميل.</p>'; return; }
@@ -243,14 +244,14 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
       const grouped = j > i && y1 && y2;
       const subj = grouped ? String(first.subject).replace(y1, y1 + "–" + y2) : first.subject;
       const note = grouped ? "بيتحسم كل سنة بعد إعلان جايزتها. الموديل بيدي نفس الإجابة في السنين دي." : (first.settle_note || "");
-      h += '<div class="r"><div class="t"><span>' + esc(subj) + '</span><span>اتسجل ' + esc(fmt(first.publish_date)) + '</span></div>'
+      h += '<div class="r"><div class="t"><span>' + esc(subjFix(subj)) + '</span><span>اتسجل ' + esc(fmt(first.publish_date)) + '</span></div>'
         + aw[i].body
         + '<div class="pk"><span>' + noteFmt(note) + '</span><span class="badge wait">مفتوح</span></div></div>';
       i = j + 1;
     }
     for(const e of (K.awards || []).filter(e => e.status === "settled")){
       const r = e.result || {};
-      h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتحسم</span></div>'
+      h += '<div class="r"><div class="t"><span>' + esc(subjFix(e.subject)) + '</span><span>اتحسم</span></div>'
         + '<div class="cells"><div class="c"><div class="rown">'
         + '<div><strong>' + num(r.seasons) + '</strong><small>مواسم</small></div>'
         + '<div><strong>' + num(r.winner_hits) + '</strong><small>الفايز صح</small></div>'

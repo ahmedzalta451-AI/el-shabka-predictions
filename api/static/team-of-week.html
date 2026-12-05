@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الشبكة | أحسن ١١</title>
-<meta name="description" content="أفضل ١١ لاعب في الدوريات الخمسة الكبرى من ماتشات آخر ٧ أيام، على الملعب بمراكزهم.">
+<title>الشبكة | أحسن 11</title>
+<meta name="description" content="أفضل 11 لاعب في الدوريات الخمسة الكبرى من ماتشات آخر 7 أيام، على الملعب بمراكزهم.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a0f0d">
 <style>
@@ -187,8 +187,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>أحسن ١١</h1>
-    <p class="sub">أفضل ١١ لاعب في ماتشات الأسبوع، الدوريات الخمسة الكبرى</p>
+    <h1>أحسن 11</h1>
+    <p class="sub">أفضل 11 لاعب في ماتشات الأسبوع، الدوريات الخمسة الكبرى</p>
   </header>
 
   <nav class="vtabs" id="vtabs" aria-label="نوع التشكيلة">
@@ -459,7 +459,7 @@ window.fcCredit = function(m){
 };
 </script>
 <script>
-/* عرض الجولة: أحسن ١١ في آخر جولة كاملة لكل دوري من الخمسة الكبار. */
+/* عرض الجولة: أحسن 11 في آخر جولة كاملة لكل دوري من الخمسة الكبار. */
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
@@ -575,9 +575,9 @@ window.fcCredit = function(m){
     var L = (DATA.leagues || []).filter(function(x){ return x.slug === slug; })[0];
     if (!L) return;
     var xi = (L.season || {}).xi || [];
-    var groups = [["DF", "أحسن خط دفاع", "أحسن ٤ مدافعين، كل واحد لوحده"],
-                  ["MF", "أحسن خط وسط", "أحسن ٣ في الوسط، كل واحد لوحده"],
-                  ["FW", "أحسن خط هجوم", "أحسن ٣ في الهجوم، كل واحد لوحده"]];
+    var groups = [["DF", "أحسن خط دفاع", "أحسن 4 مدافعين، كل واحد لوحده"],
+                  ["MF", "أحسن خط وسط", "أحسن 3 في الوسط، كل واحد لوحده"],
+                  ["FW", "أحسن خط هجوم", "أحسن 3 في الهجوم، كل واحد لوحده"]];
     $("lnlab").innerHTML = '<b>الخطوط · ' + esc(L.name_ar) + '</b><span>'
       + arRange((L.season || {}).from, (L.season || {}).to) + '</span>';
     $("lnlist").innerHTML = groups.map(function(g){
@@ -589,7 +589,7 @@ window.fcCredit = function(m){
               + '<s class="num">' + p.points + '</s></li>';
           }).join("") + '</ol></div>';
     }).join("");
-    $("lnnote").textContent = "أحسن خط دفاع يعني أحسن ٤ مدافعين كل واحد لوحده على نقاطه في الموسم، "
+    $("lnnote").textContent = "أحسن خط دفاع يعني أحسن 4 مدافعين كل واحد لوحده على نقاطه في الموسم، "
       + "مش رباعي لعب مع بعض. نفس التقييم اللي في صفحة الجوايز، والاختيار اختيارنا من أرقام الماتشات مش تشكيلة رسمية.";
   }
 
