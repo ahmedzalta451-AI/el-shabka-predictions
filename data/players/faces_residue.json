@@ -1,11 +1,5 @@
 [
  {
-  "name": "Adrián Niño",
-  "team": "Málaga",
-  "why": "article has no image",
-  "page": "Adrián Niño"
- },
- {
   "name": "Afonso Moreira",
   "team": "Bayer Leverkusen",
   "why": "article has no image",
@@ -55,11 +49,6 @@
   "page": "Donyell Malen"
  },
  {
-  "name": "Ethan Pinnock",
-  "why": "article image is a full-body or side shot; automatic face crop cannot read it",
-  "page": "Ethan Pinnock"
- },
- {
   "name": "Franco Mastantuono",
   "team": "Fiorentina",
   "why": "no readable face in the article image",
@@ -97,11 +86,6 @@
   "page": "Luis Díaz"
  },
  {
-  "name": "Matìas Soulè",
-  "why": "article image is a full-body or side shot; automatic face crop cannot read it",
-  "page": "Matìas Soulè"
- },
- {
   "name": "Miguel Gutiérrez",
   "team": "Bayer Leverkusen",
   "why": "article has no image",
@@ -113,11 +97,6 @@
   "why": "download blocked",
   "page": "Montassar Talbi",
   "club_page": false
- },
- {
-  "name": "Nicola Zalewski",
-  "why": "article image is a full-body or side shot; automatic face crop cannot read it",
-  "page": "Nicola Zalewski"
  },
  {
   "name": "Nicolas Jackson",

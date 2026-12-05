@@ -61,6 +61,21 @@
 "source": "https://en.wikipedia.org/wiki/Adrià_Pedrosa",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/adria-pedrosa-cacd18.jpg"
 },
+"Adrián Niño": {
+"author": "",
+"box": [
+0,
+0,
+192
+],
+"credit": "https://www.fotmob.com/players/1403695",
+"face_px": 192,
+"file": "1403695.png",
+"from": "press",
+"license": "",
+"source": "https://www.fotmob.com/players/1403695",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/adrian-nino-54fccb.jpg"
+},
 "Alejandro Grimaldo": {
 "box": [
 115,
@@ -510,6 +525,21 @@
 "source": "https://en.wikipedia.org/wiki/Erling_Haaland",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/erling-haaland-acaf2f.jpg"
 },
+"Ethan Pinnock": {
+"author": "",
+"box": [
+0,
+0,
+192
+],
+"credit": "https://www.fotmob.com/players/711357",
+"face_px": 192,
+"file": "711357.png",
+"from": "press",
+"license": "",
+"source": "https://www.fotmob.com/players/711357",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/ethan-pinnock-b752df.jpg"
+},
 "Fabian Rieder": {
 "author": "",
 "box": [
@@ -525,6 +555,21 @@
 "number": "32",
 "source": "https://www.fcaugsburg.de/team/",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/fabian-rieder-772b66.jpg"
+},
+"Felix Correia": {
+"author": "",
+"box": [
+0,
+3,
+165
+],
+"credit": "https://www.fotmob.com/players/942358",
+"face_px": 165,
+"file": "942358.png",
+"from": "press",
+"license": "",
+"source": "https://www.fotmob.com/players/942358",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/felix-correia-cecaac.jpg"
 },
 "Felix Nmecha": {
 "credit": "https://en.wikipedia.org/wiki/Felix_Nmecha",
@@ -616,6 +661,21 @@
 "license": "CC0",
 "source": "https://en.wikipedia.org/wiki/Harvey_Barnes",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/harvey-barnes-8c4760.jpg"
+},
+"Hugo Rincón": {
+"author": "",
+"box": [
+0,
+0,
+192
+],
+"credit": "https://www.fotmob.com/players/1427819",
+"face_px": 192,
+"file": "1427819.png",
+"from": "press",
+"license": "",
+"source": "https://www.fotmob.com/players/1427819",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/hugo-rincon-79ed14.jpg"
 },
 "Igor Paixão": {
 "box": [
@@ -922,6 +982,21 @@
 "source": "https://en.wikipedia.org/wiki/Matvey_Safonov",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/matvei-safonov-f58920.jpg"
 },
+"Matìas Soulè": {
+"author": "",
+"box": [
+0,
+0,
+192
+],
+"credit": "https://www.fotmob.com/players/1280082",
+"face_px": 192,
+"file": "1280082.png",
+"from": "press",
+"license": "",
+"source": "https://www.fotmob.com/players/1280082",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/matias-soule-3b30c9.jpg"
+},
 "Michael Olise": {
 "credit": "https://en.wikipedia.org/wiki/Michael_Olise",
 "face_px": 71,
@@ -958,6 +1033,21 @@
 "source": "https://en.wikipedia.org/wiki/Nico_Williams",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/nico-williams-e9ef48.jpg"
 },
+"Nicola Zalewski": {
+"author": "",
+"box": [
+0,
+0,
+192
+],
+"credit": "https://www.fotmob.com/players/1053714",
+"face_px": 192,
+"file": "1053714.png",
+"from": "press",
+"license": "",
+"source": "https://www.fotmob.com/players/1053714",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/nicola-zalewski-ddb61a.jpg"
+},
 "Niels Nkounkou": {
 "box": [
 418,
@@ -992,6 +1082,21 @@
 "license": "CC0",
 "source": "https://en.wikipedia.org/wiki/Oli_McBurnie",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/oliver-mcburnie-80c3a9.jpg"
+},
+"Oliver Provstgaard": {
+"author": "",
+"box": [
+0,
+0,
+192
+],
+"credit": "https://www.fotmob.com/players/1333331",
+"face_px": 192,
+"file": "1333331.png",
+"from": "press",
+"license": "",
+"source": "https://www.fotmob.com/players/1333331",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/oliver-provstgaard-fa18bd.jpg"
 },
 "Omar El Hilali": {
 "credit": "https://en.wikipedia.org/wiki/Omar_El_Hilali",
@@ -1072,6 +1177,21 @@
 "source": "https://en.wikipedia.org/wiki/Sheraldo_Becker",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/sheraldo-becker-229325.jpg"
 },
+"Stefano Marino": {
+"author": "",
+"box": [
+0,
+0,
+192
+],
+"credit": "https://www.fotmob.com/players/1321553",
+"face_px": 192,
+"file": "1321553.png",
+"from": "press",
+"license": "",
+"source": "https://www.fotmob.com/players/1321553",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/stefano-marino-ca9728.jpg"
+},
 "Tiago Santos": {
 "credit": "https://en.wikipedia.org/wiki/Tiago_Santos",
 "face_px": 62,
@@ -1080,6 +1200,21 @@
 "license": "CC0",
 "source": "https://en.wikipedia.org/wiki/Tiago_Santos",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/tiago-santos-9e7e94.jpg"
+},
+"Tomas Bobcek": {
+"author": "",
+"box": [
+0,
+0,
+192
+],
+"credit": "https://www.fotmob.com/players/1024946",
+"face_px": 192,
+"file": "1024946.png",
+"from": "press",
+"license": "",
+"source": "https://www.fotmob.com/players/1024946",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/tomas-bobcek-f76599.jpg"
 },
 "Waldemar Anton": {
 "credit": "https://en.wikipedia.org/wiki/Waldemar_Anton",
@@ -1131,5 +1266,20 @@
 ],
 "source": "https://www.ogcnice.com/en/fiche/4409/youssouf-ndayishimiye.html",
 "src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/youssouf-ndayishimiye-d8118d.jpg"
+},
+"Ángel Pérez": {
+"author": "",
+"box": [
+0,
+0,
+192
+],
+"credit": "https://www.fotmob.com/players/1563022",
+"face_px": 192,
+"file": "1563022.png",
+"from": "press",
+"license": "",
+"source": "https://www.fotmob.com/players/1563022",
+"src": "https://raw.githubusercontent.com/ahmedzalta451-AI/el-shabka-predictions/main/api/static/faces/angel-perez-c84830.jpg"
 }
 }
