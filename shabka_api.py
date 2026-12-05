@@ -930,11 +930,12 @@ def team_of_week_page():
 @app.get("/faces/{name}")
 def face_file(name: str):
     """صور اللاعبين (api/static/faces). الصور صغيرة وبتتحمّل مرة واحدة، فكاش أسبوع."""
-    if "/" in name or not name.endswith(".jpg"):
+    if "/" in name or not (name.endswith(".jpg") or name.endswith(".png")):
         raise HTTPException(status_code=404, detail="not found")
+    is_png = name.endswith(".png")
     p = ROOT / "api" / "static" / "faces" / name
     if p.is_file():
-        return FileResponse(p, media_type="image/jpeg",
+        return FileResponse(p, media_type="image/png" if is_png else "image/jpeg",
                             headers={"Cache-Control": "public, max-age=604800"})
     # الصورة بتتقرا من نفس النسخة اللي faces.json بيتقرا منها (جيتهاب main):
     # كده مستحيل البيانات تقول فيه صورة والملف مش موجود في النسخة اللي شغّالة.
@@ -942,8 +943,8 @@ def face_file(name: str):
         req = urllib.request.Request(FACES_RAW + name, headers={"User-Agent": "el-shabka-raw"})
         with urllib.request.urlopen(req, timeout=5) as r:
             blob = r.read()
-        if blob[:3] == b"\xff\xd8\xff":
-            return Response(content=blob, media_type="image/jpeg",
+        if blob[:3] == b"\xff\xd8\xff" or blob[:8] == b"\x89PNG\r\n\x1a\n":
+            return Response(content=blob, media_type="image/png" if is_png else "image/jpeg",
                             headers={"Cache-Control": "public, max-age=604800"})
     except Exception:
         pass
