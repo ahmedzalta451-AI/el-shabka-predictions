@@ -98,7 +98,7 @@ def confidence(P, home, away, p, competition="", match_date=""):
     if competition and trained(competition):
         why.append({"warn": False, "text": f"الموديل بيعرف {competition} كويس لأنه اتدرب على ماتشاته"})
     elif competition:
-        why.append({"warn": True, "text": f"{competition} مش من الدوريات اللي الموديل اتدرب عليها، فمش بنقدر نقيس نسبة صح التوقع هنا"})
+        why.append({"warn": True, "text": f"نسبة صح التوقع في {competition} لسه مش مقاسة، لأن القياس اتعمل على الدوريات المحلية بس"})
     # 3) قد إيه الموديل عارف كل فريق، وبياناته حديثة ولا لأ
     h, a = P.resolve(home), P.resolve(away)
     q10 = float(P.state["matches"].quantile(0.1))
@@ -173,5 +173,5 @@ def short_line(c):
     if not c or "level" not in c:
         return ""
     if c["level"] == "غير مقاس":
-        return "ثقة غير مقاسة - المسابقة دي مش في بيانات الموديل"
+        return "الثقة في المسابقة دي لسه مش مقاسة"
     return f"ثقة {c['level']} - التوقعات اللي زي دي بتصح {c['hit']} مرة من كل 100"

@@ -96,7 +96,7 @@ function conf(c){
   if(!c || !c.level) return "";
   if(c.level === "غير مقاس"){
     const why0 = (c.why || []).map(w => '<li class="' + (w.warn ? "w" : "k") + '">' + (w.warn ? "⚠ " : "✓ ") + esc(w.text) + '</li>').join("");
-    return '<div class="cf lo0"><div class="cfh"><b>ثقة غير مقاسة</b><span>المسابقة دي مش في بيانات الموديل، فمعندناش نسبة صح مقاسة ليها</span></div>'
+    return '<div class="cf lo0"><div class="cfh"><b>ثقة غير مقاسة</b><span>الثقة في المسابقة دي لسه مش مقاسة، فمعندناش نسبة صح مقاسة ليها</span></div>'
       + '<details><summary>ليه؟</summary><ul>' + why0 + '</ul><p>الأرقام دي من بيانات الموديل، مش تقدير.</p></details></div>';
   }
   const cl = c.level === "عالية" ? "hi" : c.level === "متوسطة" ? "mid" : "lo";
