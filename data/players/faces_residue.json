@@ -25,15 +25,11 @@
  },
  {
   "name": "Archie Gray",
-  "team": "Tottenham Hotspur",
-  "why": "download blocked",
-  "page": "Archie Gray"
+  "why": "no readable face in the article image"
  },
  {
   "name": "Bobby Thomas",
-  "team": "Coventry City",
-  "why": "download blocked",
-  "page": "Bobby Thomas (footballer)"
+  "why": "no readable face in the article image"
  },
  {
   "name": "Bremer",
@@ -54,15 +50,39 @@
   "page": "Carlos Augusto"
  },
  {
-  "name": "Christian Kabasele",
-  "team": "Udinese",
-  "why": "download blocked",
-  "page": "Christian Kabasele"
+  "name": "Dango Ouattara",
+  "why": "no readable face in the article image"
  },
  {
-  "name": "Dango Ouattara",
-  "team": "Brentford",
-  "why": "download blocked",
-  "page": "Dango Ouattara"
+  "name": "Daniel Maldini",
+  "team": "Cagliari",
+  "why": "article has no image",
+  "page": "Daniel Maldini"
+ },
+ {
+  "name": "Derry Scherhant",
+  "team": "SC Freiburg",
+  "why": "article has no image",
+  "page": "Derry Scherhant"
+ },
+ {
+  "name": "Donyell Malen",
+  "why": "no readable face in the article image"
+ },
+ {
+  "name": "Ethan Pinnock",
+  "why": "no readable face in the article image"
+ },
+ {
+  "name": "Franco Mastantuono",
+  "why": "no readable face in the article image"
+ },
+ {
+  "name": "James Maddison",
+  "why": "no readable face in the article image"
+ },
+ {
+  "name": "João Pedro",
+  "why": "no readable face in the article image"
  }
 ]

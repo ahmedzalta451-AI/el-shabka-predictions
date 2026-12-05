@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "players"
 CACHE = DATA / "face_cache.json"
 RESIDUE = DATA / "faces_residue.json"
+CLUBS = DATA / "club_squads.json"
 FACES = DATA / "faces.json"
 CORE = "https://api.wikimedia.org/core/v1/wikipedia/en"
 UA = "ElShabkaSite/1.0 (https://el-shabka-predictions-api.vercel.app; contact: elshabka@example.com)"
@@ -118,12 +119,61 @@ def to_original(u):
 
 
 def licence(file_name):
+    """ترخيص ملف كومنز من extmetadata — المصدر الوحيد اللي بيرجّع اسم الترخيص."""
+    if not file_name:
+        return ""
+    q = urllib.parse.urlencode({"action": "query", "format": "json",
+                                "titles": "File:" + file_name,
+                                "prop": "imageinfo", "iiprop": "extmetadata"})
     try:
-        d = json.loads(_get("https://api.wikimedia.org/core/v1/commons/file/" +
-                            urllib.parse.quote("File:" + file_name)))
-        return (d.get("license") or {}).get("title", "") or ""
+        d = json.loads(_get("https://commons.wikimedia.org/w/api.php?" + q))
+        for p in ((d.get("query") or {}).get("pages") or {}).values():
+            ii = (p.get("imageinfo") or [{}])[0]
+            em = ii.get("extmetadata") or {}
+            return ((em.get("LicenseShortName") or {}).get("value") or "").strip()
     except Exception:
         return ""
+    return ""
+
+
+def _club_url(team):
+    try:
+        return (json.loads(CLUBS.read_text(encoding="utf-8")) or {}).get(team) or ""
+    except FileNotFoundError:
+        return ""
+
+
+def _norm(s):
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^a-z]", "", s.lower())
+
+
+def club_image(name, team):
+    """بندوّر على صورة اللاعب في صفحة فريقه الرسمية: اسم الملف لازم يكون فيه اسمه.
+
+    مفيش تخمين للينكات: اللي مش في club_squads.json بيتخطّى ويروح للريسيديو.
+    """
+    url = _club_url(team)
+    if not url:
+        return None, None
+    try:
+        html = _get(url).decode("utf-8", "ignore")
+    except Exception:
+        return None, None
+    toks = [t for t in re.split(r"[^A-Za-z\u00C0-\u024F]+", name) if len(t) > 2]
+    if not toks:
+        return None, None
+    want = [_norm(t) for t in toks[-2:]]
+    srcs = re.findall(r'<img[^>]+src="([^"]+)"', html) + re.findall(r'data-src="([^"]+)"', html)
+    for src in srcs:
+        src = src.replace("&amp;", "&")
+        base = _norm(src.split("?")[0].split("/")[-1])
+        if all(w in base for w in want):
+            if src.startswith("/"):
+                src = url.split("/", 3)[0] + "//" + url.split("/")[2] + src
+            return src, url
+    return None, None
 
 
 def names_on_site():
@@ -268,9 +318,31 @@ def main():
             residue.pop(name, None)
             added += 1
         except Exception as e:
+            # ساق صفحة النادي: من غير براوزر، وبتشتغل أوتوماتيك في الريترين.
+            csrc, cpage = club_image(name, team)
+            if csrc:
+                try:
+                    raw = _get(csrc, ua=IMG_UA)
+                    img = Image.open(io.BytesIO(raw)).convert("RGB")
+                    face = tp.largest_face(img)
+                    if face is not None:
+                        sq, box = tp.crop_face(img, face)
+                        bf.FACES.mkdir(parents=True, exist_ok=True)
+                        out = bf.FACES / (bf.slugify(name) + ".jpg")
+                        sq.resize((bf.SIZE, bf.SIZE), Image.LANCZOS).save(
+                            out, format="JPEG", quality=86, optimize=True)
+                        faces[name] = {"src": "/faces/" + out.name, "credit": cpage, "source": cpage,
+                                       "from": "club", "file": csrc.split("/")[-1][:80],
+                                       "license": "", "face_px": int(face[2]), "box": box}
+                        cache[name]["src"] = faces[name]["src"]
+                        residue.pop(name, None)
+                        added += 1
+                        continue
+                except Exception:
+                    pass
             residue[name] = {"name": name, "team": team, "why": "download blocked" if
                              "blocked" in str(e) else "download failed: %s" % type(e).__name__,
-                             "page": rec.get("page")}
+                             "page": rec.get("page"), "club_page": bool(_club_url(team))}
 
     FACES.write_text(json.dumps(faces, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")

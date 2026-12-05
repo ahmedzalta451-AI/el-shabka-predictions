@@ -31,6 +31,7 @@
 "Bobby Thomas": {
 "at": 1796447874.519295,
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Bobby_Thomas.png/250px-Bobby_Thomas.png",
+"needs_box": true,
 "page": "Bobby Thomas (footballer)"
 },
 "Bremer": {
@@ -54,11 +55,133 @@
 "Christian Kabasele": {
 "at": 1796447899.392227,
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Kristian_kabasele.jpg/250px-Kristian_kabasele.jpg",
-"page": "Christian Kabasele"
+"page": "Christian Kabasele",
+"src": "/faces/christian-kabasele-955815.jpg"
 },
 "Dango Ouattara": {
 "at": 1796447922.4399536,
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Dango_Ouattara_29112025_%281%29.jpg/250px-Dango_Ouattara_29112025_%281%29.jpg",
 "page": "Dango Ouattara"
+},
+"Daniel Maldini": {
+"at": 1796448056.8265219,
+"none": true,
+"page": "Daniel Maldini",
+"why": "article has no image"
+},
+"Derry Scherhant": {
+"at": 1796448057.4466558,
+"none": true,
+"page": "Derry Scherhant",
+"why": "article has no image"
+},
+"Donyell Malen": {
+"at": 1796448058.1516244,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/DONYELL_MALEN_%E2%80%93_2023.08.12_%2802%29.jpg/250px-DONYELL_MALEN_%E2%80%93_2023.08.12_%2802%29.jpg",
+"needs_box": true,
+"page": "Donyell Malen"
+},
+"Eren Dinkci": {
+"at": 1796448059.1500194,
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/ErenDinkci.jpg/250px-ErenDinkci.jpg",
+"needs_box": true,
+"page": "Eren Dinkçi",
+"src": "/faces/eren-dinkci-6593ad.jpg"
+},
+"Ermedin Demirovic": {
+"none": true,
+"page": "Ermedin Demirović",
+"why": "article has no image"
+},
+"Esteban Lepaul": {
+"none": true,
+"page": "Esteban Lepaul",
+"why": "article has no image"
+},
+"Ethan Pinnock": {
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Ethan_Pinnock%2C_Brentford_F.C._footballer%2C_November_2025.jpg/250px-Ethan_Pinnock%2C_Brentford_F.C._footballer%2C_November_2025.jpg",
+"page": "Ethan Pinnock"
+},
+"Evanilson": {
+"none": true,
+"page": "Evanilson",
+"why": "article has no image"
+},
+"Fabian Rieder": {
+"none": true,
+"page": "Fabian Rieder",
+"why": "article has no image"
+},
+"Felix Correia": {
+"none": true,
+"page": "Félix Correia",
+"why": "article has no image"
+},
+"Florian Thauvin": {
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/FRA-ARG_%286%29.jpg/250px-FRA-ARG_%286%29.jpg",
+"page": "Florian Thauvin",
+"src": "/faces/florian-thauvin-e42345.jpg"
+},
+"Franco Mastantuono": {
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Franco_Mastantuono_in_2025_%28cropped%29.jpg/250px-Franco_Mastantuono_in_2025_%28cropped%29.jpg",
+"page": "Franco Mastantuono"
+},
+"Gabriele Bracaglia": {
+"none": true,
+"page": "Gabriele Bracaglia",
+"why": "article has no image"
+},
+"Giacomo Calo": {
+"none": true,
+"page": "Giacomo Calò",
+"why": "article has no image"
+},
+"Giorgi Kvernadze": {
+"none": true,
+"page": "Giorgi Kvernadze",
+"why": "article has no image"
+},
+"Gustavo Varela": {
+"none": true,
+"page": "Gustavo Varela",
+"why": "article has no image"
+},
+"Harvey Barnes": {
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Harvey_Barnes_and_Rodrigo_Muniz_24052026_%281%29.jpg/250px-Harvey_Barnes_and_Rodrigo_Muniz_24052026_%281%29.jpg",
+"page": "Harvey Barnes",
+"src": "/faces/harvey-barnes-8c4760.jpg"
+},
+"Hugo Rincón": {
+"none": true,
+"page": "Hugo Rincón",
+"why": "article has no image"
+},
+"Ivan Provedel": {
+"none": true,
+"page": "Ivan Provedel",
+"why": "article has no image"
+},
+"Jacobo Ramón": {
+"none": true,
+"page": "Jacobo Ramón",
+"why": "article has no image"
+},
+"James Maddison": {
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/James_Maddison_pre-match_training_%28cropped%29.jpg/250px-James_Maddison_pre-match_training_%28cropped%29.jpg",
+"page": "James Maddison"
+},
+"Jano Horst": {
+"none": true,
+"page": "Jano ter Horst",
+"why": "article has no image"
+},
+"Joel Schmied": {
+"none": true,
+"page": "Joël Schmied",
+"why": "article has no image"
+},
+"João Pedro": {
+"img": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Jo%C3%A3o_Pedro%2C_2025_FIFA_Club_World_Cup_final_%2854654843615%29.jpg",
+"page": "João Pedro (footballer, born 2001)"
 }
 }
