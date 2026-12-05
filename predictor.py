@@ -68,6 +68,7 @@ class Predictor:
         # الموديل v2: مقياس تقييم واحد لكل الفرق، بيتستخدم بس لما الفريقين من دوريين مختلفين
         self.cross = None
         self.gelo = {}
+        self.gelo_meta = {}
         try:
             cw = json.loads((model_dir / "logreg_weights_cross.json").read_text(encoding="utf-8"))
             ge = json.loads((data_dir / "global_elo.json").read_text(encoding="utf-8"))
@@ -75,6 +76,7 @@ class Predictor:
                               mean=np.array(cw["mean"], dtype=float), scale=np.array(cw["scale"], dtype=float))
             self.gelo = ge.get("ratings", {})
             self.gelo_as_of = ge.get("as_of", "")
+            self.gelo_meta = {"as_of": ge.get("as_of", ""), "n_matches": ge.get("n_matches", 0), "n_cross": ge.get("n_cross", 0)}
         except Exception:  # noqa: BLE001 - من غير الملفات دي الموديل بيشتغل زي الأول
             self.cross = None
 

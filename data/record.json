@@ -399,16 +399,23 @@
    "home": "AEK",
    "away": "Galatasaray",
    "p": [
-    0.3936,
-    0.2474,
-    0.3589
+    0.3306,
+    0.2288,
+    0.4407
    ],
-   "pick": "H",
+   "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
    "hit": null,
    "kickoff_utc": "2026-12-08T20:00:00Z",
-   "verified": true
+   "verified": true,
+   "p_previous": [
+    0.3936,
+    0.2474,
+    0.3589
+   ],
+   "model": "v2-global",
+   "regenerated_at": "2026-12-05T00:04:17Z"
   },
   {
    "date": "2026-12-08",
@@ -417,16 +424,23 @@
    "home": "Roma",
    "away": "Sp Lisbon",
    "p": [
-    0.3998,
-    0.2525,
-    0.3477
+    0.4917,
+    0.2446,
+    0.2638
    ],
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
    "hit": null,
    "kickoff_utc": "2026-12-08T20:00:00Z",
-   "verified": true
+   "verified": true,
+   "p_previous": [
+    0.3998,
+    0.2525,
+    0.3477
+   ],
+   "model": "v2-global",
+   "regenerated_at": "2026-12-05T00:04:17Z"
   },
   {
    "date": "2026-12-08",
@@ -435,16 +449,23 @@
    "home": "Aston Villa",
    "away": "Paris SG",
    "p": [
-    0.2635,
-    0.2319,
-    0.5046
+    0.3165,
+    0.2266,
+    0.4568
    ],
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
    "hit": null,
    "kickoff_utc": "2026-12-08T20:00:00Z",
-   "verified": true
+   "verified": true,
+   "p_previous": [
+    0.2635,
+    0.2319,
+    0.5046
+   ],
+   "model": "v2-global",
+   "regenerated_at": "2026-12-05T00:04:17Z"
   },
   {
    "date": "2026-12-08",
@@ -453,16 +474,23 @@
    "home": "Barcelona",
    "away": "Man City",
    "p": [
-    0.6188,
-    0.1978,
-    0.1834
+    0.6426,
+    0.1775,
+    0.1798
    ],
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
    "hit": null,
    "kickoff_utc": "2026-12-08T20:00:00Z",
-   "verified": true
+   "verified": true,
+   "p_previous": [
+    0.6188,
+    0.1978,
+    0.1834
+   ],
+   "model": "v2-global",
+   "regenerated_at": "2026-12-05T00:04:17Z"
   },
   {
    "date": "2026-12-08",
@@ -471,16 +499,23 @@
    "home": "Man United",
    "away": "RB Leipzig",
    "p": [
-    0.3048,
-    0.2344,
-    0.4608
+    0.3339,
+    0.2304,
+    0.4357
    ],
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
    "hit": null,
    "kickoff_utc": "2026-12-08T20:00:00Z",
-   "verified": true
+   "verified": true,
+   "p_previous": [
+    0.3048,
+    0.2344,
+    0.4608
+   ],
+   "model": "v2-global",
+   "regenerated_at": "2026-12-05T00:04:17Z"
   },
   {
    "date": "2026-12-09",
@@ -507,16 +542,23 @@
    "home": "Betis",
    "away": "Como",
    "p": [
-    0.3504,
-    0.2719,
-    0.3777
+    0.3856,
+    0.2579,
+    0.3565
    ],
-   "pick": "A",
+   "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
    "hit": null,
    "kickoff_utc": "2026-12-09T17:45:00Z",
-   "verified": true
+   "verified": true,
+   "p_previous": [
+    0.3504,
+    0.2719,
+    0.3777
+   ],
+   "model": "v2-global",
+   "regenerated_at": "2026-12-05T00:04:17Z"
   },
   {
    "date": "2026-12-09",
@@ -525,16 +567,23 @@
    "home": "Arsenal",
    "away": "Real Madrid",
    "p": [
-    0.5217,
-    0.2259,
-    0.2525
+    0.5241,
+    0.2092,
+    0.2667
    ],
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
    "hit": null,
    "kickoff_utc": "2026-12-09T20:00:00Z",
-   "verified": true
+   "verified": true,
+   "p_previous": [
+    0.5217,
+    0.2259,
+    0.2525
+   ],
+   "model": "v2-global",
+   "regenerated_at": "2026-12-05T00:04:17Z"
   },
   {
    "date": "2026-12-09",
@@ -543,16 +592,23 @@
    "home": "Dortmund",
    "away": "Inter",
    "p": [
-    0.3498,
-    0.2353,
-    0.415
+    0.3559,
+    0.2245,
+    0.4196
    ],
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
    "hit": null,
    "kickoff_utc": "2026-12-09T20:00:00Z",
-   "verified": true
+   "verified": true,
+   "p_previous": [
+    0.3498,
+    0.2353,
+    0.415
+   ],
+   "model": "v2-global",
+   "regenerated_at": "2026-12-05T00:04:17Z"
   },
   {
    "date": "2026-12-09",
@@ -561,16 +617,23 @@
    "home": "Lens",
    "away": "Bodo/Glimt",
    "p": [
-    0.2246,
-    0.2093,
-    0.5661
+    0.2129,
+    0.2031,
+    0.584
    ],
    "pick": "A",
    "recorded_at": "2026-12-03",
    "result": null,
    "hit": null,
    "kickoff_utc": "2026-12-09T20:00:00Z",
-   "verified": true
+   "verified": true,
+   "p_previous": [
+    0.2246,
+    0.2093,
+    0.5661
+   ],
+   "model": "v2-global",
+   "regenerated_at": "2026-12-05T00:04:17Z"
   },
   {
    "date": "2026-12-09",
@@ -579,16 +642,23 @@
    "home": "Liverpool",
    "away": "Porto",
    "p": [
-    0.3154,
-    0.2366,
-    0.4479
+    0.4254,
+    0.2362,
+    0.3384
    ],
-   "pick": "A",
+   "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
    "hit": null,
    "kickoff_utc": "2026-12-09T20:00:00Z",
-   "verified": true
+   "verified": true,
+   "p_previous": [
+    0.3154,
+    0.2366,
+    0.4479
+   ],
+   "model": "v2-global",
+   "regenerated_at": "2026-12-05T00:04:17Z"
   },
   {
    "date": "2026-12-09",
@@ -597,16 +667,23 @@
    "home": "PSV Eindhoven",
    "away": "Ath Madrid",
    "p": [
-    0.6849,
-    0.1834,
-    0.1317
+    0.6114,
+    0.2024,
+    0.1862
    ],
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
    "hit": null,
    "kickoff_utc": "2026-12-09T20:00:00Z",
-   "verified": true
+   "verified": true,
+   "p_previous": [
+    0.6849,
+    0.1834,
+    0.1317
+   ],
+   "model": "v2-global",
+   "regenerated_at": "2026-12-05T00:04:17Z"
   },
   {
    "date": "2026-12-09",
@@ -615,16 +692,23 @@
    "home": "Stuttgart",
    "away": "Lille",
    "p": [
-    0.4478,
-    0.2574,
-    0.2948
+    0.414,
+    0.2577,
+    0.3283
    ],
    "pick": "H",
    "recorded_at": "2026-12-03",
    "result": null,
    "hit": null,
    "kickoff_utc": "2026-12-09T20:00:00Z",
-   "verified": true
+   "verified": true,
+   "p_previous": [
+    0.4478,
+    0.2574,
+    0.2948
+   ],
+   "model": "v2-global",
+   "regenerated_at": "2026-12-05T00:04:17Z"
   },
   {
    "date": "2026-12-11",
@@ -991,7 +1075,7 @@
   {
    "date": "2026-12-05",
    "model": "v2-global",
-   "text": "الموديل اتغيّر في 5 ديسمبر 2026: ماتشات الفرق من دوريين مختلفين (دوري الأبطال واليوروبا) بقت بتتحسب بمقياس تقييم واحد لكل الفرق. ماتشات نفس الدوري زي ما هي. كل توقع اتسجل قبل التاريخ ده فضل زي ما هو بالموديل القديم ومتعدّلش."
+   "text": "الموديل اتغيّر في 5 ديسمبر 2026: ماتشات الفرق من دوريين مختلفين (دوري الأبطال واليوروبا) بقت بتتحسب بمقياس تقييم واحد لكل الفرق. التوقع بيتثبّت لحظة ما الماتش يبدأ، فالماتشات اللي ماكانتش بدأت لسه اتحدّثت بالموديل الجديد قبل ما تبدأ (متعلّم عليها بتاريخ التحديث). الماتشات اللي بدأت أو خلصت فضلت زي ما هي ومتعدّلتش. ماتشات نفس الدوري زي ما هي."
   }
  ]
 }

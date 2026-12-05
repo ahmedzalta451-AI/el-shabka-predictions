@@ -98,8 +98,14 @@ def health():
         "simulation": sim.get("generated") if isinstance(sim, dict) else None,
     }
     ok = all(v for v in fresh.values())
-    return {"status": "ok" if ok else "degraded", "trained_until": P.trained_until,
-            "n_matches": P.n_matches, "teams": len(P.state), "data_updated": fresh,
+    g = P.gelo_meta
+    v2 = bool(P.cross) and bool(g.get("as_of"))
+    return {"status": "ok" if ok else "degraded", "model": "v2-global" if v2 else "v1",
+            "trained_until": g["as_of"] if v2 else P.trained_until,
+            "n_matches": g["n_matches"] if v2 else P.n_matches,
+            "n_cross_matches": g.get("n_cross", 0) if v2 else 0,
+            "domestic_trained_until": P.trained_until, "domestic_n_matches": P.n_matches,
+            "teams": len(P.state), "data_updated": fresh,
             "today": _cairo_today().isoformat()}
 
 
