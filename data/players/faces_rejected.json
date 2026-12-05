@@ -71,10 +71,9 @@
  },
  "Brenden Aaronson": {
   "name": "Brenden Aaronson",
-  "why": "second face in frame (71 px vs 77 px)",
+  "why": "second face in the crop (84 vs 112)",
   "was": "/faces/brenden-aaronson-842b98.jpg",
-  "source": "https://en.wikipedia.org/wiki/Brenden_Aaronson",
-  "at": 1796451493.4938576
+  "source": "https://en.wikipedia.org/wiki/Brenden_Aaronson"
  },
  "Christian Kabasele": {
   "name": "Christian Kabasele",
