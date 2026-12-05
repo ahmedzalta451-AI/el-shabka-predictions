@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشبكة | الترتيب المتوقع</title>
+<meta name="description" content="إسقاط الموديل لترتيب نهاية الموسم في الدوريات الخمسة الكبرى: النقاط المتوقعة واحتمالات اللقب والمربع والهبوط.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a0f0d">
+<style>
+  :root{--bg:#0a0f0d;--card:#121a17;--card2:#18231f;--line:#22322c;--text:#e9f2ee;--muted:#8fa8a0;
+        --accent:#25d366;--accent2:#0e7a45;--danger:#ff8b8b}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#123227 0%,var(--bg) 60%);color:var(--text);
+       font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;min-height:100vh;padding:16px 12px 40px}
+  .wrap{max-width:640px;margin:0 auto}
+  header{text-align:center;margin-bottom:6px}
+  h1{margin:0;font-size:24px}
+  .sub{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.8}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;
+        color:var(--muted);line-height:1.9;margin:12px 0}
+  .note b{color:var(--text)}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+  .bh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 2px 8px}
+  .bh h2{font-size:17px;margin:0;color:var(--text);font-weight:700}
+  .bh .meta{color:var(--muted);font-size:11px;white-space:nowrap}
+  table.tb{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+  .tb th{color:var(--muted);font-weight:600;font-size:10.5px;padding:6px 1px;text-align:center;border-bottom:1px solid var(--line);line-height:1.5}
+  .tb td{padding:6.5px 1px;text-align:center;border-bottom:1px solid #1a2823}
+  .tb tr:last-child td{border-bottom:0}
+  .tb td.rk{color:var(--muted);width:18px;font-size:11px}
+  .tb td.tm,.tb th.tm{text-align:right;direction:ltr;padding-inline:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px;font-weight:600}
+  .tb td.num{direction:ltr}
+  .tb td.xp{font-weight:800;color:var(--accent);direction:ltr}
+  .tb td.xp small{display:block;font-weight:400;color:var(--muted);font-size:9.5px;direction:ltr}
+  .tb td.tt{color:var(--accent);font-weight:700}
+  .tb td.rl{color:var(--danger)}
+  .tb a{color:var(--text);text-decoration:none;font-weight:600}
+  .tb a:active{color:var(--accent)}
+  .hard{display:inline-block;min-width:34px;border-radius:8px;padding:2px 4px;font-size:11px;background:var(--card2)}
+  .stamp{font-size:11.5px;color:var(--muted);line-height:1.8;margin:8px 2px 0}
+  .empty{text-align:center;color:var(--muted);padding:30px 0}
+  footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>الترتيب المتوقع</h1>
+    <p class="sub">إسقاط من الموديل على باقي ماتشات الموسم، مش تأكيد ولا ضمان.<br>بنلعب كل ماتش باقي <span id="sims">…</span> مرة افتراضيًا ونحسب متوسط النقاط واحتمالات اللقب والمربع والهبوط.</p>
+  </header>
+  <div class="note" id="howto">
+    <b>تقرا الجدول إزاي:</b> «المتوقعة» هي متوسط النقاط في نهاية الموسم وتحتها المدى الشائع (من 10% لـ 90% من المحاكيات).
+    «صعوبة الباقي» = متوسط احتمال إن الفريق <b>ميكسبش</b> في ماتشاته الباقية - كل ما الرقم يكبر، الجدول الباقي أصعب.
+    عشان كده ممكن فريقين بنفس النقاط دلوقتي يطلع ليهم إسقاط مختلف: الفرق في القوة وفي الماتشات الباقية.
+  </div>
+  <div id="body"><p class="empty">بيحمّل…</p></div>
+  <div id="notp"></div>
+  <footer>إسقاطات موديل الشبكة من نتايج الموسم (football-data.co.uk) وبتتجدد يوميًا.<br>مش بتتسجل كتوقعات في سجلنا - السجل فيه توقعات الماتشات المعلنة بس.</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function tl(n, sl){ return sl ? '<a href="/team/' + sl + '">' + esc(n) + '</a>' : esc(n); }
+function pct(v){ return v >= 99.5 ? "99+" : (v > 0 && v < 0.05 ? "&lt;0.1" : String(Math.round(v*10)/10)); }
+function row(t, i, hasRel){
+  return '<tr><td class="rk">' + (i+1) + '</td><td class="tm">' + tl(t.team, t.slug) + '</td>'
+    + '<td class="num">' + t.pts + '</td>'
+    + '<td class="xp">' + t.exp_pts + (t.exp_lo != null ? '<small>' + t.exp_lo + '–' + t.exp_hi + '</small>' : '') + '</td>'
+    + '<td class="tt">' + pct(t.title) + '</td>'
+    + '<td class="num">' + pct(t.top4) + '</td>'
+    + (hasRel ? '<td class="rl">' + pct(t.rel) + '</td>' : '')
+    + '<td class="num">' + (t.rem_hard != null ? '<span class="hard">' + Math.round(t.rem_hard) + '</span>' : '') + '</td></tr>';
+}
+function box(l){
+  const hasRel = (l.relegation_spots || 0) > 0;
+  const head = '<tr><th>#</th><th class="tm">Team</th><th>نقاط<br>دلوقتي</th><th>المتوقعة<br>(المدى)</th><th>اللقب<br>٪</th><th>أول 4<br>٪</th>'
+    + (hasRel ? '<th>هبوط<br>٪</th>' : '') + '<th>صعوبة<br>الباقي</th></tr>';
+  return '<div class="box"><div class="bh"><h2>' + esc(l.name) + '</h2>'
+    + '<span class="meta">نتايج لحد ' + esc(l.results_through || "") + '</span></div>'
+    + '<table class="tb"><thead>' + head + '</thead><tbody>'
+    + l.teams.map((t,i) => row(t,i,hasRel)).join("") + '</tbody></table>'
+    + '<p class="stamp">مترتبين بالمركز المتوقع في نهاية الموسم · ' + l.remaining_matches + ' ماتش باقي في الدوري</p></div>';
+}
+(async function(){
+  let j;
+  try{
+    const r = await fetch("/api/projection");
+    if(!r.ok) throw new Error("http " + r.status);
+    j = await r.json();
+  }catch(e){ $("body").innerHTML = '<p class="empty">حصلت مشكلة في التحميل، جرّب تاني.</p>'; return; }
+  $("sims").textContent = j.sims || "1000";
+  const lgs = j.leagues || [];
+  $("body").innerHTML = lgs.length ? lgs.map(box).join("") : '<p class="empty">الإسقاط مش متاح دلوقتي.</p>';
+  const np = j.not_projected || [];
+  if(np.length){
+    $("notp").innerHTML = '<div class="note"><b>مش بنعمل إسقاط لـ:</b><br>' + np.map(x => '· ' + esc(x.name) + ' - ' + esc(x.reason)).join('<br>') + '</div>';
+  }
+})();
+</script>
+<script src="/shell.js"></script>
+</body>
+</html>

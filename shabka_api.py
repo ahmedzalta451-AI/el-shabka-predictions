@@ -701,6 +701,45 @@ def simulation():
     return _json_file("simulation.json", {"leagues": [], "skipped": [], "error": "data_unavailable"})
 
 
+# الترتيب المتوقع: إسقاط نهاية الموسم للدوريات الخمسة الكبرى من محاكاة الموسم (بتتجدد يومي مع الرتريين).
+_PROJECTION_LEAGUES = ["E0", "SP1", "I1", "D1", "F1"]
+_PROJECTION_NOT = [{"name": "دوري أبطال أوروبا", "reason": "مرحلة الدوري فيه بجدول ماتشات جزئي مش دوري كامل، فطريقة المحاكاة بتاعتنا مش بتنطبق عليه لسه"},
+                   {"name": "الدوري المصري", "reason": "الموديل مش مغطيه أصلًا، فمفيش إسقاط نقدر نعمله من غير ما نخترع أرقام"}]
+
+
+@app.get("/api/projection")
+def projection():
+    """إسقاط الترتيب النهائي: نقاط متوقعة ومدى، واحتمالات اللقب/أول 4/الهبوط، وصعوبة الماتشات الباقية.
+    ده إسقاط من الموديل، مش سجل ولا توقع مُسجل: مبيتكتبش في record.json أبد."""
+    data = _read_json("simulation.json") or {}
+    _teams_index()
+    out = []
+    for lg in data.get("leagues", []):
+        if lg.get("code") not in _PROJECTION_LEAGUES:
+            continue
+        teams = []
+        for t in lg.get("teams", []):
+            res = P.resolve(t["team"])
+            shown = res or t["team"]
+            teams.append({"team": shown, "slug": _team_slug(shown) if res else None,
+                          "pts": t["pts"], "exp_pts": t["exp_pts"], "exp_lo": t.get("exp_pts_p10"),
+                          "exp_hi": t.get("exp_pts_p90"), "exp_rank": t.get("exp_rank"),
+                          "title": t["title"], "top4": t["top4"], "rel": t["rel"],
+                          "rem_hard": t.get("rem_hard"), "rem_n": t.get("rem_n")})
+        teams.sort(key=lambda x: (x["exp_rank"] if x["exp_rank"] is not None else 99))
+        out.append({"code": lg["code"], "name": lg["name"], "relegation_spots": lg.get("relegation_spots", 0),
+                    "remaining_matches": lg.get("remaining_matches"), "results_through": lg.get("results_through"),
+                    "teams": teams})
+    return JSONResponse({"generated": data.get("generated"), "sims": data.get("sims"),
+                         "leagues": out, "not_projected": _PROJECTION_NOT},
+                        headers={"Cache-Control": "public, max-age=300"})
+
+
+@app.get("/projection")
+def projection_page():
+    return _static_page("projection.html")
+
+
 @app.get("/shell.js")
 def shell_js():
     return FileResponse(ROOT / "api" / "static" / "shell.js", media_type="application/javascript",
@@ -866,7 +905,7 @@ def og_image():
 
 
 _SITE = "https://el-shabka-predictions-api.vercel.app"
-_PAGES = ["/", "/predict", "/record", "/week", "/simulation", "/parallel", "/standings", "/privacy", "/terms", "/contact"]
+_PAGES = ["/", "/predict", "/record", "/week", "/simulation", "/parallel", "/standings", "/projection", "/privacy", "/terms", "/contact"]
 
 
 @app.get("/robots.txt")

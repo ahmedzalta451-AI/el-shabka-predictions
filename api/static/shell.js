@@ -9,6 +9,8 @@
   var MENU = [
     {href:"/standings", label:"الترتيب",
      icon:'<svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M4 20h10"/></svg>'},
+    {href:"/projection", label:"الترتيب المتوقع",
+     icon:'<svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/><path d="M4 9l6-4 6 8"/></svg>'},
     {href:"/week", label:"أهم ماتشات الأسبوع",
      icon:'<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg>'},
     {href:"/simulation", label:"محاكاة الموسم",

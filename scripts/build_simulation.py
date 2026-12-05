@@ -126,8 +126,22 @@ for lg, (name, n_teams, n_rel) in LEAGUES.items():
     # فحص منطقي
     assert abs(title.sum() - 100) < 1e-6 and abs(top4.sum() - 400) < 1e-6 and abs(rel.sum() - 100 * n_rel) < 1e-6
     exp_pts = P_.mean(0)
+    exp_rank = rank.mean(0) + 1
+    rank_std = rank.std(0)
+    pts_lo = np.percentile(P_, 10, axis=0)
+    pts_hi = np.percentile(P_, 90, axis=0)
+    # صعوبة الباقي: متوسط احتمال إن الفريق ميكسبش في ماتشاته الباقية (0-100). كل ما تكبر، الجدول أصعب.
+    hard = np.zeros(n_teams); nrem = np.zeros(n_teams)
+    for k in range(len(hi)):
+        hard[hi[k]] += (1 - probs[k, 0]) * 100; nrem[hi[k]] += 1
+        hard[ai[k]] += (1 - probs[k, 2]) * 100; nrem[ai[k]] += 1
+    rem_hard = np.where(nrem > 0, hard / np.maximum(nrem, 1), 0)
     t_out = [{"team": t, "played": int(pl[idx[t]]), "pts": int(pts[idx[t]]), "gd": int(gd[idx[t]]),
-              "exp_pts": round(float(exp_pts[idx[t]]), 1), "title": round(float(title[idx[t]]), 1),
+              "exp_pts": round(float(exp_pts[idx[t]]), 1),
+              "exp_pts_p10": round(float(pts_lo[idx[t]])), "exp_pts_p90": round(float(pts_hi[idx[t]])),
+              "exp_rank": round(float(exp_rank[idx[t]]), 1), "rank_std": round(float(rank_std[idx[t]]), 2),
+              "rem_hard": round(float(rem_hard[idx[t]]), 1), "rem_n": int(nrem[idx[t]]),
+              "title": round(float(title[idx[t]]), 1),
               "top4": round(float(top4[idx[t]]), 1), "rel": round(float(rel[idx[t]]), 1)} for t in teams]
     t_out.sort(key=lambda x: (-x["title"], -x["top4"], -x["exp_pts"]))
     dates = []

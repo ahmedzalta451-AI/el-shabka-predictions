@@ -427,7 +427,18 @@ def finish(entry, push, dry):
     if push:
         env = git_env()
         run = lambda *a: subprocess.run(a, cwd=str(ROOT), env=env, capture_output=True, text=True)
-        files = ["data/retrain_log.json"] + (["data/team_state.csv", "data/team_state_meta.json"] if (entry.get("domestic_state") or {}).get("status") == "updated" else []) + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
+        # إعادة بناء محاكاة الموسم (الترتيب المتوقع + عالم موازٍ) عشان الصفحات تفضل متحركة مع النتايج.
+        # فشلها ما يوقفش الرتريين: بتتسجل في اللوج وبتتحاول تاني يوم.
+        sim_files = []
+        try:
+            s = run(sys.executable, str(ROOT / "scripts" / "build_simulation.py"))
+            if s.returncode == 0:
+                sim_files = ["data/simulation.json", "data/parallel.json"]
+            else:
+                entry["simulation"] = "failed: " + (s.stderr or s.stdout or "")[-200:]
+        except Exception as exc:  # noqa: BLE001
+            entry["simulation"] = "failed: " + str(exc)[:200]
+        files = ["data/retrain_log.json"] + sim_files + (["data/team_state.csv", "data/team_state_meta.json"] if (entry.get("domestic_state") or {}).get("status") == "updated" else []) + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
         run("git", "add", *files)
         msg = "Retrain: %s (%s matches)%s" % (entry["decision"], entry.get("n_matches", "-"), "" if entry["decision"] == "swapped" else "")
         c = run("git", "commit", "-m", msg)
