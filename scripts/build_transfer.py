@@ -13,6 +13,7 @@
 import datetime as dt
 import json
 import math
+import unicodedata
 import os
 import sys
 
@@ -68,6 +69,42 @@ def main():
     """, [season]).fetchall()
     clubs = {r[0]: {"name": r[1], "comp": r[2], "squad": r[3], "value": r[4] or 0}
              for r in con.execute("select club_id, name, domestic_competition_id, squad_size, total_market_value from clubs").fetchall()}
+
+    # النادي الحالي من ماتشاتنا إحنا (تشكيلات ESPN): آخر ماتش ظهر فيها اللاعب.
+    # لقطة Transfermarkt بتتجمد في يوليو، فالنادي فيها بيفضل قديم لحد ما اللاعب
+    # يظهر في تشكيلة فريقه الجديد عندنا.
+    def _toks(x):
+        x = unicodedata.normalize("NFKD", str(x or "")).encode("ascii", "ignore").decode().lower()
+        return {w for w in x.split() if w not in {"afc", "as", "fc", "cf", "sc", "ac", "club", "de", "the"}}
+
+    _sm = json.load(open(os.path.join(ROOT, "data", "players", "season_matches.json"), encoding="utf-8"))
+    latest_team = {}
+    for _mid, _m in (_sm.get("matches") or {}).items():
+        _d = _m.get("date") or ""
+        for _p in _m.get("players") or []:
+            _cur = latest_team.get(_p[0])
+            if _cur is None or _d >= _cur[0]:
+                latest_team[_p[0]] = (_d, _p[1], _m.get("league"))
+
+    _club_list = [(cid, info["name"], info["comp"]) for cid, info in clubs.items()]
+    def match_club(team):
+        """أقرب نادي في Transfermarkt لاسم فريق من ماتشاتنا."""
+        tt = _toks(team)
+        if not tt:
+            return None
+        best, score, tie = None, 0.0, False
+        for cid, cname2, comp2 in _club_list:
+            ct = _toks(cname2)
+            if not ct:
+                continue
+            sc = len(tt & ct) / len(tt | ct)      # تشابه جاكارد: بيفرّق «باريس» عن «باريس سان جيرمان»
+            if sc > score + 1e-9:
+                best, score, tie = cid, sc, False
+            elif abs(sc - score) <= 1e-9 and sc > 0:
+                tie = True
+        if best is None or score < 0.5 or tie:
+            return None                            # مش متأكد → منغيّرش النادي
+        return best
 
     # الموديل المركّب على تاريخ الانتقالات (scripts/fit_transfer_model.py)
     fit_path = os.path.join(ROOT, "data", "transfer_model_fit.json")
@@ -160,6 +197,16 @@ def main():
         g = GROUPS.get(pos)
         if not g:
             continue
+        # النادي اللي اللاعب بيلعب فيه فعلاً دلوقتي (من ماتشاتنا)، مش نادي اللقطة
+        club_source, club_as_of = "tm_snapshot", None
+        _hit = latest_team.get(name)
+        if _hit and not (_toks(cname) & _toks(_hit[1])):
+            _cid2 = match_club(_hit[1])
+            if _cid2:
+                cname, cid = clubs[_cid2]["name"], _cid2
+                comp = clubs[_cid2]["comp"] if clubs[_cid2]["comp"] in BIG5 else {
+                    "eng.1": "GB1", "esp.1": "ES1", "ita.1": "IT1", "fra.1": "L1", "ger.1": "DE1"}.get(_hit[2], comp)
+                club_source, club_as_of = "espn_lineups", _hit[0]
         games = team_games.get(cname, 0)
         if games < 6:                      # فريقنا مالوش ماتشات كفاية → مانقدرش نحكم
             continue
@@ -188,6 +235,7 @@ def main():
                                             else ("known" if ced else "unknown")),
                         "months_left": round(ml, 1) if ml is not None else None,
                         "mates": mates, "mv": mv, "p_leave": 0.0,
+                        "club_source": club_source, "club_as_of": club_as_of,
                         "_f": (f_minutes, f_contract, f_age, f_depth)})
 
     # كل حاجة من الأربعة بتتقاس بالنسبة لمجموعة اللاعبين نفسها (انحراف معياري)،

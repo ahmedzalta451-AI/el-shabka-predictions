@@ -8,3 +8,5 @@
 {"snapshot_id": "2026-12-05T092031", "file": "2026-12-05T092031.json", "date": "2026-12-05", "players": 323, "model_version": "transfer-logit-v1-2026-12-05"}
 {"snapshot_id": "2026-12-05T092037", "file": "2026-12-05T092037.json", "date": "2026-12-05", "players": 323, "model_version": "transfer-logit-v1-2026-12-05"}
 {"snapshot_id": "2026-12-05T092203", "file": "2026-12-05T092203.json", "date": "2026-12-05", "players": 323, "model_version": "transfer-logit-v1-2026-12-05"}
+{"snapshot_id": "2026-12-05T100746", "file": "2026-12-05T100746.json", "date": "2026-12-05", "players": 326, "model_version": "transfer-logit-v1-2026-12-05"}
+{"snapshot_id": "2026-12-05T100757", "file": "2026-12-05T100757.json", "date": "2026-12-05", "players": 340, "model_version": "transfer-logit-v1-2026-12-05"}

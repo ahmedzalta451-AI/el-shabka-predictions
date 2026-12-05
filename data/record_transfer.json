@@ -1,7 +1,7 @@
 {
  "kind": "transfer",
  "schema": 1,
- "note": "توقعات صفحة الانتقالات: نسبة بقاء كل لاعب ونسبة كل نادي ممكن يروحه. الحساب من دقايقه وسنه وعدد اللاعبين الثابتين في مركزه، والعقد بيتعرض كسياق مش داخل في النسبة. التوقع بيتقفل يوم النشر ومبيتعدلش.",
+ "note": "توقعات صفحة الانتقالات: نسبة بقاء كل لاعب ونسبة كل نادي ممكن يروحه. النادي الحالي من تشكيلات الموسم اللي بنقراها، والعقد والقيمة من لقطة Transfermarkt بتاعة يوليو ٢٠٢٦. التوقع بيتقفل يوم النشر ومبيتعدلش.",
  "entries": [
   {
    "id": "transfer|2026-12-05",
@@ -19076,6 +19076,171 @@
    "settle_after": "2027-09-02",
    "settled": false,
    "corrects": "transfer|2026-12-05|fit-0921"
+  },
+  {
+   "id": "transfer|2026-12-05|clubs-1010",
+   "kind": "transfer",
+   "subject": "الانتقالات — النادي بقى من تشكيلات الموسم الحالي",
+   "subject_key": "transfer-2026-12-05",
+   "publish_date": "2026-12-05",
+   "published_at": "2026-12-05T10:08:05+02:00",
+   "contract_snapshot": "2026-07 (لاعبين وعقود)، 2026-06-12 (قيم سوقية)",
+   "claims": {
+    "players": [
+     {
+      "player": "Junior Kroupi",
+      "club": "AFC Bournemouth",
+      "league": "eng.1",
+      "stay_pct": 46,
+      "destinations": [
+       {
+        "club": "Real Madrid",
+        "pct": 25
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 18
+       },
+       {
+        "club": "Manchester United",
+        "pct": 11
+       }
+      ],
+      "p_leave": 0.5428
+     },
+     {
+      "player": "Endrick",
+      "club": "Real Madrid",
+      "league": "esp.1",
+      "stay_pct": 46,
+      "destinations": [
+       {
+        "club": "Paris Saint-Germain",
+        "pct": 21
+       },
+       {
+        "club": "Bayern Munich",
+        "pct": 18
+       },
+       {
+        "club": "Manchester United",
+        "pct": 15
+       }
+      ],
+      "p_leave": 0.5397
+     },
+     {
+      "player": "Georginio Rutter",
+      "club": "Brighton & Hove Albion",
+      "league": "eng.1",
+      "stay_pct": 52,
+      "destinations": [
+       {
+        "club": "Manchester United",
+        "pct": 16
+       },
+       {
+        "club": "Tottenham Hotspur",
+        "pct": 16
+       },
+       {
+        "club": "Real Madrid",
+        "pct": 16
+       }
+      ],
+      "p_leave": 0.4779
+     }
+    ],
+    "clubs": {
+     "changed": 76,
+     "pool": 340,
+     "source": "our own ingested ESPN lineups (data/players/season_matches.json), latest appearance",
+     "first_page": [
+      {
+       "player": "Maghnes Akliouche",
+       "club": "Paris Saint-Germain",
+       "as_of": "2026-10-30",
+       "was_tm_club": null
+      },
+      {
+       "player": "Matias Fernandez-Pardo",
+       "club": "Newcastle United",
+       "as_of": "2026-10-17",
+       "was_tm_club": null
+      },
+      {
+       "player": "Honest Ahanor",
+       "club": "Crystal Palace",
+       "as_of": "2026-10-18",
+       "was_tm_club": null
+      },
+      {
+       "player": "Héctor Fort",
+       "club": "Real Sociedad",
+       "as_of": "2026-12-02",
+       "was_tm_club": null
+      },
+      {
+       "player": "Yan Diomande",
+       "club": "Real Madrid",
+       "as_of": "2026-12-02",
+       "was_tm_club": null
+      },
+      {
+       "player": "Omari Hutchinson",
+       "club": "AC Milan",
+       "as_of": "2026-11-30",
+       "was_tm_club": null
+      },
+      {
+       "player": "Rayan Fofana",
+       "club": "Le Havre AC",
+       "as_of": "2026-11-20",
+       "was_tm_club": null
+      },
+      {
+       "player": "Zian Flemming",
+       "club": "Ipswich Town",
+       "as_of": "2026-11-21",
+       "was_tm_club": null
+      },
+      {
+       "player": "Matthis Abline",
+       "club": "AS Monaco",
+       "as_of": "2026-11-29",
+       "was_tm_club": null
+      },
+      {
+       "player": "Matteo Ruggeri",
+       "club": "Aston Villa",
+       "as_of": "2026-10-10",
+       "was_tm_club": null
+      },
+      {
+       "player": "Marcus Rashford",
+       "club": "Manchester United",
+       "as_of": "2026-09-20",
+       "was_tm_club": null
+      },
+      {
+       "player": "Ferran Torres",
+       "club": "Paris Saint-Germain",
+       "as_of": "2026-12-04",
+       "was_tm_club": null
+      }
+     ]
+    },
+    "snapshot_dates": {
+     "players_table": "frozen, early July 2026",
+     "player_valuations": "latest 2026-06-12",
+     "transfers_and_games": "latest 2026-07-06"
+    }
+   },
+   "settle_rule": "بيتسوى بعد ما يقفل ميركاتو صيف ٢٠٢٧ (٢٠٢٧-٠٩-٠٢). بناخد النادي اللي اللاعب انتقل ليه فعلاً من Transfermarkt، أو بقاءه لو مازال في نفس النادي. بنحسب مجموع مربعات الخطأ على الخانات اللي نشرناها (البقاء + كل نادي مسمّى). لو انتقل لنادي مش من اللي سميناهم، كل الخانات بتتحسب غلط والنادي ده مبيتحسبش في أي خانة. السطر بيتكتب مرة واحدة ومبيتعدلش.",
+   "settle_note": "بيتسوى بعد ما يقفل ميركاتو صيف ٢٠٢٧ (٢٠٢٧-٠٩-٠٢)",
+   "settle_after": "2027-09-02",
+   "settled": false,
+   "corrects": "transfer|2026-12-05|fit-0922"
   }
  ]
 }
