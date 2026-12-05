@@ -1,0 +1,42 @@
+[
+ {
+  "at": "2026-12-05T00:25:41Z",
+  "decision": "kept",
+  "reasons": [
+   "all checks passed, but the retrained weights are identical to the current ones, nothing to swap"
+  ],
+  "n_matches": 44569,
+  "n_cross": 1501,
+  "data_through": "2026-12-03",
+  "holdout": {
+   "from": "2026-10-20",
+   "to": "2026-12-03",
+   "n": 850,
+   "n_cross": 54
+  },
+  "log_loss": {
+   "current_weights": 0.9765,
+   "candidate_unseen": 0.9782,
+   "base_rates": 1.0607,
+   "candidate_minus_current": 0.0017,
+   "allowed_worse_by": 0.005,
+   "paired_se": 0.00023
+  },
+  "sanity": {
+   "last_n": 500,
+   "mean_probs": [
+    0.436,
+    0.239,
+    0.325
+   ],
+   "observed_rates": [
+    0.434,
+    0.242,
+    0.324
+   ],
+   "mean_abs_change_vs_current": 0.0,
+   "min_prob": 0.0166,
+   "max_prob": 0.9361
+  }
+ }
+]
