@@ -77,6 +77,10 @@
     #list>.r,#ledger>.r{margin-bottom:0}
     .stats{max-width:640px;margin-inline:auto}
   }
+  .r .rown{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:var(--s2)}
+  .r .rown div{text-align:center;background:var(--card);border-radius:var(--r1);padding:var(--s2) var(--s1)}
+  .r .rown strong{display:block;font-size:var(--t5);color:var(--accent);line-height:1.4;direction:ltr;unicode-bidi:isolate}
+  .r .rown small{color:var(--muted);font-size:var(--t1);display:block}
   .r .t span:last-child{white-space:nowrap;direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
@@ -91,7 +95,7 @@
     <p class="calnote">النسب دي اتقاست على الدوريات المحلية بس. دوري الأبطال لسه ما اتقاسش، فالمستوى هناك بيبقى "غير مقاس" ومفيش معنى للنسب دي عليه.</p></details>
   <div id="list"><p class="empty">بيحمّل…</p></div>
   <div class="d">توقعات لسه مفتوحة</div>
-  <p class="sub2" id="lgnote">إسقاط الترتيب ومعادلة الكرة الذهبية بيتسجلوا قبل ما نعرف النتيجة، وبيتحسموا بعدين. مبنعدلهمش في أي حال.</p>
+  <p class="sub2" id="lgnote">التوقعات دي بتتسجل وتتقفل قبل ما النتيجة تظهر، عشان محدش يقدر يصلّح توقع غلط بعد ما يحصل. وبتتحسم بعدين.</p>
   <div id="ledger"><p class="empty">بيحمّل…</p></div>
   <footer>التوقع = أعلى احتمال. بيتسجل قبل الماتش ومبيتعدلش بعد كده.</footer>
 </div>
@@ -99,8 +103,9 @@
 const $ = id => document.getElementById(id);
 const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function fmt(d){ const [y,m,dd]=d.split("-").map(Number); return DAYS[new Date(Date.UTC(y,m-1,dd)).getUTCDay()]+" "+dd+" "+MONTHS[m-1]; }
+const noteFmt = t => esc(String(t).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/(\d{4})-(\d{2})-(\d{2})/g, m => fmt(m)));
 const PK = {H:"فوز صاحب الأرض", D:"تعادل", A:"فوز الضيف"};
 function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n) + '</a>' : esc(n); }
 (async()=>{
@@ -146,8 +151,10 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
         + '</div></div></div>';
     }
     if(Array.isArray(cal) && cal.length){
-      h += '<div class="ln">المعايرة على النافذة اللي الموديل ماشفهاش: ' + num(md.test_rows) + ' لاعب، '
-        + pct(md.test_rate) + ' منهم انتقلوا فعلاً</div>'
+      h += '<div class="cells"><div class="c"><div class="row3">'
+        + '<div><strong>' + num(md.test_rows) + '</strong><small>لاعب في نافذة الاختبار</small></div>'
+        + '<div><strong>' + pct(md.test_rate) + '</strong><small>انتقلوا فعلاً</small></div>'
+        + '<div></div></div></div></div>'
         + '<div class="cal"><div class="hd"><span>العُشر</span><span>المتوقع</span><span>اللي حصل</span><span>عدد</span></div>'
         + cal.map(d => '<div class="rw"><span>' + num(d.decile) + '</span><span>' + pct(d.predicted) + '</span><span>'
             + pct(d.actual) + '</span><span>' + num(d.n) + '</span></div>').join("")
@@ -170,18 +177,22 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
     let h = "";
     for(const e of (K.projection || []).filter(e => e.status === "pending")){
       const c = e.claims || {}, L = c.leader || {};
-      h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتسجل ' + num(e.publish_date) + '</span></div>'
-        + '<div class="ln"><b>' + esc(L.team || "-") + '</b> أول عندنا بـ' + num(L.exp_pts) + ' نقطة، وفرصة اللقب ' + num(L.title_pct + "%") + '</div>'
-        + '<div class="pk"><span>' + esc(e.settle_note || "") + '</span><span class="badge wait">مستنية</span></div></div>';
+      h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتسجل ' + esc(fmt(e.publish_date)) + '</span></div>'
+        + '<div class="cells"><div class="c"><div class="who"><b>' + esc(L.team || "-") + '</b> <i>الأول عندنا</i></div><div class="rown">'
+        + '<div><strong>' + num(L.exp_pts) + '</strong><small>نقاط متوقعة</small></div>'
+        + '<div><strong>' + num(L.title_pct + "%") + '</strong><small>فرصة اللقب</small></div>'
+        + '</div></div></div>'
+        + '<div class="pk"><span>' + noteFmt(e.settle_note || "") + '</span><span class="badge wait">مفتوح</span></div></div>';
     }
     const trCard = e => {
       const c = e.claims || {}, sm = c.sample || [];
-      return '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتسجل ' + num(e.publish_date) + '</span></div>'
-        + '<div class="ln">البقاء وكل نادي مع بعض = ١٠٠٪ لكل لاعب</div>'
-        + sm.map(p => '<div class="ln"><b>' + esc(p.player) + '</b> يفضل ' + num(p.stay_pct + "%")
-            + ' · ' + (p.destinations || []).map(d => esc(d.club) + ' ' + num(d.pct + "%")).join(" · ") + '</div>').join("")
+      return '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتسجل ' + esc(fmt(e.publish_date)) + '</span></div>'
+        + '<div class="cells">' + sm.map(p => '<div class="c"><div class="who"><b>' + esc(p.player) + '</b></div><div class="rown">'
+            + '<div><strong>' + num(p.stay_pct + "%") + '</strong><small>يفضل</small></div>'
+            + (p.destinations || []).map(d => '<div><strong>' + num(d.pct + "%") + '</strong><small>' + esc(d.club) + '</small></div>').join("")
+            + '</div></div>').join("") + '</div>'
         + renderCal(c)
-        + '<div class="pk"><span>' + esc(e.settle_note || "") + '</span><span class="badge wait">مستنية</span></div></div>';
+        + '<div class="pk"><span>' + noteFmt(e.settle_note || "") + '</span><span class="badge wait">مفتوح</span></div></div>';
     };
     // نفس الموضوع بيتكتب أكتر من مرة (تصحيح أو نسخة موديل جديدة): بنعرض الأحدث
     // مفتوح، والقديم كله تحت «نسخ سابقة» عشان يفضل في السجل من غير ما يلخبط الصفحة.
@@ -198,6 +209,7 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
           + list.slice(0, -1).map(trCard).join("") + '</details>';
       }
     }
+    const aw = [];
     for(const e of (K.awards || []).filter(e => e.status === "pending")){
       const c = e.claims || {}, w = c.weights || {}, r = c.record_before || {};
       const pk = c.pick && c.pick.player ? c.pick : null;
@@ -221,15 +233,30 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
       } else {
         continue;   /* إدخال أوزان/منهج من غير اسم: مكانه في البيانات مش على الصفحة */
       }
-      h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتسجل ' + num(e.publish_date) + '</span></div>'
-        + body
-        + '<div class="pk"><span>' + esc(e.settle_note || "") + '</span><span class="badge wait">مستنية</span></div></div>';
+      aw.push({e, body});
+    }
+    for(let i = 0; i < aw.length; ){
+      let j = i;
+      while(j + 1 < aw.length && aw[j + 1].body === aw[i].body) j++;
+      const first = aw[i].e, lastE = aw[j].e;
+      const y1 = (String(first.subject).match(/\d{4}/) || [])[0], y2 = (String(lastE.subject).match(/\d{4}/) || [])[0];
+      const grouped = j > i && y1 && y2;
+      const subj = grouped ? String(first.subject).replace(y1, y1 + "–" + y2) : first.subject;
+      const note = grouped ? "بيتحسم كل سنة بعد إعلان جايزتها. الموديل بيدي نفس الإجابة في السنين دي." : (first.settle_note || "");
+      h += '<div class="r"><div class="t"><span>' + esc(subj) + '</span><span>اتسجل ' + esc(fmt(first.publish_date)) + '</span></div>'
+        + aw[i].body
+        + '<div class="pk"><span>' + noteFmt(note) + '</span><span class="badge wait">مفتوح</span></div></div>';
+      i = j + 1;
     }
     for(const e of (K.awards || []).filter(e => e.status === "settled")){
       const r = e.result || {};
       h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتحسم</span></div>'
-        + '<div class="ln">الفايز صح في ' + num(r.winner_hits) + ' من ' + num(r.seasons) + ' مواسم</div>'
-        + '<div class="ln">وفي أول 3: ' + num(r.top3_hits) + ' من ' + num(r.seasons) + ' · وفي أول 5: ' + num(r.top5_hits) + ' من ' + num(r.seasons) + '</div></div>';
+        + '<div class="cells"><div class="c"><div class="rown">'
+        + '<div><strong>' + num(r.seasons) + '</strong><small>مواسم</small></div>'
+        + '<div><strong>' + num(r.winner_hits) + '</strong><small>الفايز صح</small></div>'
+        + '<div><strong>' + num(r.top3_hits) + '</strong><small>ضمن أول ثلاثة</small></div>'
+        + '<div><strong>' + num(r.top5_hits) + '</strong><small>ضمن أول خمسة</small></div>'
+        + '</div></div></div></div>';
     }
     $("ledger").innerHTML = h || '<p class="empty">لسه مفيش توقعات مفتوحة.</p>';
   }catch(e){ $("ledger").innerHTML = '<p class="empty">مش قادرين نحمّل التوقعات دلوقتي.</p>'; }

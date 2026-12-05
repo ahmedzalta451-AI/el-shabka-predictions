@@ -54,6 +54,9 @@
   .dl a:active{background:var(--card2)}
   .cf{margin-top:var(--s3);border-radius:var(--r1);padding:var(--s3);background:#0f1815;border-right:3px solid var(--muted)}
   .cf.lo0{border-color:#6b7d76}.cf.hi{border-color:#25d366}.cf.mid{border-color:#f5b301}.cf.lo{border-color:#ff8b8b}
+  .cfh .cfn{display:flex;align-items:baseline;gap:var(--s2);direction:rtl}
+  .cfh .cfn strong{font-size:var(--t6);color:var(--text);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  .cfh .cfn small{font-size:var(--t2);color:var(--muted)}
   .cfh b:first-child{font-size:var(--t4)}.cfh span{display:block;color:var(--muted);font-size:var(--t2);margin-top:var(--s1);line-height:1.6}
   .cf summary{cursor:pointer;color:var(--accent);font-size:var(--t3);padding:var(--s2) 0 var(--s1);min-height:32px}
   .cf ul{margin:var(--s2) 0 0;padding:0;list-style:none;font-size:var(--t2);line-height:1.7}
@@ -116,7 +119,7 @@ function conf(c){
   let why = "";
   if(pos.length) why += '<li class="gh">اللي بيخلينا واثقين أكتر</li>' + pos.map(li).join("");
   if(neg.length) why += '<li class="gh">اللي بيقلل ثقتنا</li>' + neg.map(li).join("");
-  return '<div class="cf ' + cl + '"><div class="cfh"><b>ثقة ' + esc(c.level) + '</b><span>التوقعات اللي زي دي بتصح <b>' + c.hit + '</b> مرة من كل 100</span></div>'
+  return '<div class="cf ' + cl + '"><div class="cfh"><b>ثقة ' + esc(c.level) + '</b><span class="cfn"><strong>' + c.hit + '%</strong><small>نسبة الصح فعلاً لتوقعات بنفس الثقة</small></span></div>'
     + '<details><summary>ليه؟</summary><ul>' + why + '</ul><p>الأرقام دي من اختبار الموديل ومن بياناته، مش تقدير.</p></details></div>';
 }
 function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n) + '</a>' : esc(n); }

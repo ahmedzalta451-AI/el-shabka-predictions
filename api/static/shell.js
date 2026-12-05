@@ -146,3 +146,27 @@
   document.addEventListener("keydown", function(e){ if(e.key==="Escape") set(false); });
   wrap.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ set(false); }); });
 })();
+
+/* رقم واحد في الصفحة: الأرقام اللاتينية بس، حتى لو النص اللي جاي من البيانات بالهندي */
+(function(){
+  var AR = /[\u0660-\u0669\u06F0-\u06F9\u066A]/;
+  function fix(t){
+    return t.replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+            .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
+            .replace(/\u066A/g, "%");
+  }
+  function walk(n){
+    if(n.nodeType === 3){ if(AR.test(n.nodeValue)) n.nodeValue = fix(n.nodeValue); return; }
+    if(n.nodeType !== 1 || n.tagName === "SCRIPT" || n.tagName === "STYLE") return;
+    for(var c = n.firstChild; c; c = c.nextSibling) walk(c);
+  }
+  var busy = false;
+  function run(){ if(busy) return; busy = true; walk(document.body); busy = false; }
+  run();
+  new MutationObserver(function(ms){
+    ms.forEach(function(m){
+      if(m.type === "characterData") walk(m.target);
+      m.addedNodes && m.addedNodes.forEach(walk);
+    });
+  }).observe(document.body, {childList:true, subtree:true, characterData:true});
+})();
