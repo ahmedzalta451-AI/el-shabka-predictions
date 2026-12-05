@@ -224,6 +224,86 @@ def fit(X, y):
     return dict(coef=clf.coef_.tolist(), intercept=clf.intercept_.tolist(), mean=mu.tolist(), scale=sd.tolist())
 
 
+
+# ------------------------------------------------------------------ 2b. domestic state (team_state.csv)
+STATE_PATH = ROOT / "data" / "team_state.csv"
+STATE_META = ROOT / "data" / "team_state_meta.json"
+STATE_BASE = "2026-11-30"          # team_state.csv was built through this date (model/metrics.json trained_until)
+ELO_METHOD = ("approximation: the original Elo formula behind the stored ratings could not be reproduced, so new results are "
+              "added to the stored Elo with K=20, home advantage 60, 1500 start (same constants as the global scale). "
+              "Form, last-5, home/away-3, match counts and dates are recomputed exactly from the results.")
+
+
+def refresh_state(df, entry):
+    """Brings data/team_state.csv up to date with the results in df. Returns True if the files changed."""
+    st = pd.read_csv(STATE_PATH)
+    try:
+        meta = json.loads(STATE_META.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        meta = {"base": STATE_BASE, "applied": []}
+    applied = set(meta.get("applied", []))
+    dom = df[df.comp == "dom"]
+    base = pd.Timestamp(meta.get("base", STATE_BASE))
+    pts = lambda a, b: 3 if a > b else 1 if a == b else 0
+    elo = {r.team: float(r.elo) for r in st.itertuples()}   # one rating per team (a promoted/relegated team keeps it)
+    l5 = defaultdict(lambda: deque(maxlen=5)); hL = defaultdict(lambda: deque(maxlen=3)); aL = defaultdict(lambda: deque(maxlen=3))
+    cnt = defaultdict(int); last = {}
+    cnt_base = defaultdict(int)
+    new_keys, skipped, elo_in = [], 0, dict(elo)
+    for r in dom.itertuples():
+        h, a = r.HomeTeam, r.AwayTeam; gh, ga = int(r.FTHG), int(r.FTAG)
+        l5[h].append((pts(gh, ga), gh, ga)); l5[a].append((pts(ga, gh), ga, gh)); hL[h].append(pts(gh, ga)); aL[a].append(pts(ga, gh))
+        cnt[h] += 1; cnt[a] += 1; last[h] = last[a] = r.dt.date().isoformat()
+        if r.dt <= base:
+            cnt_base[h] += 1; cnt_base[a] += 1
+            continue
+        key = "%s|%s|%s" % (r.dt.date().isoformat(), r.HomeTeam, r.AwayTeam)
+        if key in applied:
+            continue
+        if h not in elo or a not in elo:
+            skipped += 1; continue
+        e = G.expected(elo[h], elo[a]); sc = 1.0 if gh > ga else 0.5 if gh == ga else 0.0
+        elo[h] += G.K * (sc - e); elo[a] -= G.K * (sc - e); new_keys.append(key)
+    info = {"through": dom.dt.max().date().isoformat(), "new_results_applied": len(new_keys), "unknown_team_skipped": skipped, "elo_method": ELO_METHOD}
+    # validation: for teams with no new result, the exact columns must equal what is stored (proves the recompute matches the stored pipeline)
+    touched = {k for k in cnt if cnt[k] != cnt_base[k]}
+    bad = []
+    for r in st.itertuples():
+        k = r.team
+        if k in touched:
+            continue
+        m = lambda q, i: round(float(np.mean([x[i] for x in q])), 3) if q else None
+        mine = (m(l5[k], 0), m(l5[k], 1), m(l5[k], 2), cnt[k])
+        if any((a is not None and abs(a - b) > 0.0011) for a, b in zip(mine[:3], (r.form5_pts, r.form5_gf, r.form5_ga))) or mine[3] != r.matches:
+            bad.append(r.team)
+    if bad:
+        info.update(status="refused: recompute disagrees with the stored state for %d untouched teams (e.g. %s), state left as is" % (len(bad), bad[:3]))
+        entry["domestic_state"] = info; return False
+    if not new_keys:
+        info["status"] = "no new domestic results since the last refresh"; entry["domestic_state"] = info; return False
+    out = st.copy()
+    moved = 0.0
+    for i, r in st.iterrows():
+        k = r.team
+        if k not in touched:
+            continue
+        out.at[i, "elo"] = round(elo[k], 1); moved = max(moved, abs(elo[k] - elo_in[k]))
+        out.at[i, "form5_pts"] = round(float(np.mean([x[0] for x in l5[k]])), 3); out.at[i, "form5_gf"] = round(float(np.mean([x[1] for x in l5[k]])), 3)
+        out.at[i, "form5_ga"] = round(float(np.mean([x[2] for x in l5[k]])), 3)
+        if hL[k]: out.at[i, "home3_pts"] = round(float(np.mean(hL[k])), 3)
+        if aL[k]: out.at[i, "away3_pts"] = round(float(np.mean(aL[k])), 3)
+        out.at[i, "matches"] = cnt[k]; out.at[i, "last_date"] = last[k]
+    if moved > 80:
+        info["status"] = "refused: an Elo moved by %.0f points in one refresh, state left as is" % moved
+        entry["domestic_state"] = info; return False
+    info.update(status="updated", teams_changed=len(touched & set(st.team)), max_elo_move=round(moved, 1))
+    entry["domestic_state"] = info
+    out.to_csv(STATE_PATH, index=False)
+    meta = {"base": meta.get("base", STATE_BASE), "through": info["through"], "applied": sorted(applied | set(new_keys)), "elo_method": ELO_METHOD}
+    STATE_META.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    return True
+
+
 # ------------------------------------------------------------------ 3. run
 def smoke_test():
     code = ("import sys;sys.path.insert(0,%r);import predictor as p;P=p.Predictor();"
@@ -260,6 +340,11 @@ def main(push=False, dry=False):
     except Exception as exc:  # noqa: BLE001
         entry["reasons"] = ["ESPN/openfootball fetch failed, kept the current model: " + str(exc)[:120]]
         return finish(entry, push, dry)
+    state_changed = False
+    if not dry:
+        state_changed = refresh_state(df, entry)
+        if state_changed:
+            P = _pred.Predictor()          # reload with the refreshed state
     prev_logged = [e for e in load_log() if e.get("n_matches")]
     entry.update(n_matches=int(len(df)), n_cross=int(ncl), data_through=df.dt.max().date().isoformat())
     prev_n = max([gj.get("n_matches", 0)] + [e["n_matches"] for e in prev_logged[-1:]])
@@ -342,7 +427,7 @@ def finish(entry, push, dry):
     if push:
         env = git_env()
         run = lambda *a: subprocess.run(a, cwd=str(ROOT), env=env, capture_output=True, text=True)
-        files = ["data/retrain_log.json"] + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
+        files = ["data/retrain_log.json"] + (["data/team_state.csv", "data/team_state_meta.json"] if (entry.get("domestic_state") or {}).get("status") == "updated" else []) + (["model/logreg_weights_cross.json", "model/previous/logreg_weights_cross.json"] if entry["decision"] == "swapped" else [])
         run("git", "add", *files)
         msg = "Retrain: %s (%s matches)%s" % (entry["decision"], entry.get("n_matches", "-"), "" if entry["decision"] == "swapped" else "")
         c = run("git", "commit", "-m", msg)
