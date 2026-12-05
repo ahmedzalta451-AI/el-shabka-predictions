@@ -492,7 +492,7 @@ def today(date: str = ""):
                     "prev": days[-1] if days else None, "next": None}
         day, fallback = later[0], True
     ms = [r for r in rows if r[0] == day]
-    ms.sort(key=lambda r: (_comp_rank(r[2]["competition"]), r[1], r[2]["home"]))
+    ms.sort(key=lambda r: (_comp_rank(r[2]["competition"]), r[2]["competition"], r[1], r[2]["home"]))
     out = [_match(r[2], r[0], r[1]) for r in ms]
     i = days.index(day)
     return {"date": day, "asked": asked, "fallback": fallback, "matches": out,
@@ -643,7 +643,7 @@ def week():
             m["goals_norm"] = round(gn, 3)
             m["score"] = round(0.5 * en + 0.5 * gn, 4)
             m["reason"] = "النسب قريبة" if en >= gn else "متوقع أهداف كتير"
-    out.sort(key=lambda m: (-m["score"], _comp_rank(m["competition"]), m["date"], m["time"]))
+    out.sort(key=lambda m: (-m["score"], _comp_rank(m["competition"]), m["competition"], m["date"], m["time"]))
     return {"from": today.isoformat(), "to": (horizon - timedelta(days=1)).isoformat(),
             "basis": "الترتيب على حاجتين بالتساوي: قد إيه النسب التلاتة قريبة، وقد إيه الماتش متوقع فيه أهداف "
                      "حسب هجوم ودفاع الفريقين في آخر 5 ماتشات.",
