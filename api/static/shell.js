@@ -44,7 +44,7 @@
     + 'body{padding-left:24px;padding-right:24px}'
     + '.wrap{max-width:880px}'
     + '}'
-    + '@media (min-width:1024px){'
+    + '@media (min-width:768px){'
     + '.wrap{max-width:1160px}'
     + 'h1{font-size:30px}'
     + '.sub{font-size:14.5px}'
