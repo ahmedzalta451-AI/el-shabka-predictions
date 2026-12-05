@@ -98,7 +98,9 @@
     + '.wrap{max-width:1360px}'
     + '#body:has(>.m),#body:has(>.cf){grid-template-columns:repeat(3,minmax(0,1fr))}'
     + 'h1{font-size:34px}'
-    + '}';
+    + '}'
+    + '@media (min-width:1100px){.tabbar{display:none!important}body{padding-bottom:24px!important}}'
+    + '@media (min-width:1700px){.wrap{max-width:1560px}}';
   css += RESP;
   css += '.tl{color:#25d366 !important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;max-width:100%;box-sizing:border-box}.tl:active{background:#18231f;border-radius:8px}';
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
