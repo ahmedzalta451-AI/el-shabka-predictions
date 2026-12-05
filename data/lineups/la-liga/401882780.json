@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "event_id": "401882780",
+ "competition": "الدوري الإسباني",
+ "competition_slug": "la-liga",
+ "espn_comp": "esp.1",
+ "home": "Santander",
+ "away": "La Coruna",
+ "espn_home": "Racing Santander",
+ "espn_away": "Deportivo",
+ "kickoff_utc": "2026-12-05T13:00:00Z",
+ "espn_kickoff_utc": "2026-12-05T13:00Z",
+ "captures": [
+  {
+   "fetched_at": "2026-12-05T11:59:23Z",
+   "type": "pre",
+   "status": "STATUS_SCHEDULED",
+   "minutes_to_kickoff": 60.6,
+   "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882780",
+   "lineups_present": false,
+   "lineup_hash": null,
+   "injuries": {
+    "summary_has_injuries_field": false,
+    "entries": 0
+   },
+   "teams": null,
+   "key_events": null
+  }
+ ],
+ "complete": false
+}
