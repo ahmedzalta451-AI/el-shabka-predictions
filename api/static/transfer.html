@@ -64,7 +64,7 @@
   .cr div{display:grid;gap:3px;margin-top:8px;font-size:10.5px;color:#8fa8a0;line-height:1.6}
   .cr b{color:var(--text);font-weight:700;direction:ltr;text-align:right}
   .cr a{color:#7fb99f;text-decoration:none;direction:ltr;unicode-bidi:isolate}
-  .rule{margin:14px 2px 0;color:var(--muted);font-size:11px;line-height:1.9;max-width:70ch}
+  .srcnote{margin:var(--s2) 0 0;color:var(--muted);font-size:11px;line-height:1.9;max-width:70ch}
   .empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
 
   @media (min-width:720px){
@@ -92,8 +92,7 @@
   <div class="bar"><b id="count"></b><span id="sort" role="button" tabindex="0">الأكثر احتمالاً للرحيل ⇅</span></div>
 
   <div id="list"><div class="empty">بنحسب الأرقام…</div></div>
-  <p class="rule" id="rule"></p>
-  <details class="cr" id="cr"><summary>مصادر الصور وتراخيصها</summary><div id="crlist"></div></details>
+  <details class="cr" id="cr"><summary>المصادر والتراخيص</summary><p class="srcnote">نسب الانتقالات تقدير من موديل إحصائي متدرّب على انتقالات مواسم سابقة، وهي مش أودز سوق ومش مصدرها أي شركة مراهنات.</p><div id="crlist"></div></details>
 </div>
 <script src="/shell.js"></script>
 <script>
@@ -225,8 +224,6 @@
   ]).then(function(res){
     DATA = res[0] || {}; FACES = res[1] || {};
     if (!(DATA.players||[]).length) { $("list").innerHTML = '<div class="empty">البيانات مش متاحة دلوقتي.</div>'; return; }
-    $("rule").textContent = "النسب دي تقدير من موديل متدرّب على انتقالات المواسم الماضية، مش أودز سوق. "
-      + "البقاء وكل الوجهات بتجمع ١٠٠٪ لكل لاعب، والمعايرة (المتوقع مقابل اللي حصل) في السجل.";
     chips(); render(); credits();
   }).catch(function(){
     $("list").innerHTML = '<div class="empty">البيانات مش متاحة دلوقتي.</div>';
