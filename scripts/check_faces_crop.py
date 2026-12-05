@@ -15,7 +15,7 @@ import face_pipeline as F  # noqa: E402
 ROOT = F.FACES.parents[2]
 SECOND_RATIO = 0.55
 MIN_CROP_FACE = 70
-MIN_FRAME_SHARE = 0.015   # مساحة الوش من كادر الصورة الأصلية
+MIN_FRAME_SHARE = 0.035   # مساحة الوش من كادر الصورة الأصلية
 
 
 def main():

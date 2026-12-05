@@ -60,6 +60,11 @@
   .r .row4 div{text-align:center;background:var(--card);border-radius:10px;padding:7px 2px}
   .r .row4 strong{display:block;font-size:18px;color:var(--accent);line-height:1.4;direction:ltr;unicode-bidi:isolate}
   .r .row4 small{color:var(--muted);font-size:11.5px;display:block}
+  .prev{margin:6px 2px 0}
+  .prev summary{cursor:pointer;color:var(--muted);font-size:12px;list-style:none;padding:6px 2px}
+  .prev summary::-webkit-details-marker{display:none}
+  .prev summary::before{content:"▾ ";color:var(--accent)}
+  .prev .r{opacity:.72}
   .sub2{color:var(--muted);font-size:12.5px;line-height:1.8;margin:2px 4px 10px}
   footer{text-align:center;color:#5d7269;font-size:11px;margin-top:16px;line-height:1.7}
 
@@ -168,14 +173,29 @@ function tl(n, sl){ return sl ? '<a class="tl" href="/team/' + sl + '">' + esc(n
         + '<div class="ln"><b>' + esc(L.team || "-") + '</b> أول عندنا بـ' + num(L.exp_pts) + ' نقطة، وفرصة اللقب ' + num(L.title_pct + "%") + '</div>'
         + '<div class="pk"><span>' + esc(e.settle_note || "") + '</span><span class="badge wait">مستنية</span></div></div>';
     }
-    for(const e of (K.transfer || [])){
+    const trCard = e => {
       const c = e.claims || {}, sm = c.sample || [];
-      h += '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتسجل ' + num(e.publish_date) + '</span></div>'
+      return '<div class="r"><div class="t"><span>' + esc(e.subject) + '</span><span>اتسجل ' + num(e.publish_date) + '</span></div>'
         + '<div class="ln">البقاء وكل نادي مع بعض = ١٠٠٪ لكل لاعب</div>'
         + sm.map(p => '<div class="ln"><b>' + esc(p.player) + '</b> يفضل ' + num(p.stay_pct + "%")
             + ' · ' + (p.destinations || []).map(d => esc(d.club) + ' ' + num(d.pct + "%")).join(" · ") + '</div>').join("")
-        + renderCal(c) 
+        + renderCal(c)
         + '<div class="pk"><span>' + esc(e.settle_note || "") + '</span><span class="badge wait">مستنية</span></div></div>';
+    };
+    // نفس الموضوع بيتكتب أكتر من مرة (تصحيح أو نسخة موديل جديدة): بنعرض الأحدث
+    // مفتوح، والقديم كله تحت «نسخ سابقة» عشان يفضل في السجل من غير ما يلخبط الصفحة.
+    const trGroups = {};
+    for(const e of (K.transfer || [])){
+      const k = String(e.id || "").split("|").slice(0, 2).join("|");
+      (trGroups[k] = trGroups[k] || []).push(e);
+    }
+    for(const k in trGroups){
+      const list = trGroups[k];
+      h += trCard(list[list.length - 1]);
+      if(list.length > 1){
+        h += '<details class="prev"><summary>نسخ سابقة (' + num(list.length - 1) + ')</summary>'
+          + list.slice(0, -1).map(trCard).join("") + '</details>';
+      }
     }
     for(const e of (K.awards || []).filter(e => e.status === "pending")){
       const c = e.claims || {}, w = c.weights || {}, r = c.record_before || {};

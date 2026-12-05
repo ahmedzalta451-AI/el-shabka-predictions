@@ -305,5 +305,214 @@
   "why": "second face in the crop (92 vs 109)",
   "was": "/faces/joshua-kimmich-f2bdba.jpg",
   "source": "https://en.wikipedia.org/wiki/Joshua_Kimmich"
+ },
+ "Andrija Maksimovic": {
+  "author": "Вячеслав Евдокимов",
+  "box": [
+   223,
+   80,
+   273
+  ],
+  "credit": "https://en.wikipedia.org/wiki/Andrija_Maksimovi%C4%87",
+  "face_px": 119,
+  "file": "FC_Zenit_Saint_Petersburg_v_Red_Star_Belgrade,_8_July_2024_11_(cropped).jpg",
+  "frame_share": 0.03282,
+  "from": "article",
+  "license": "CC BY-SA 3.0",
+  "source": "https://en.wikipedia.org/wiki/Andrija_Maksimovi%C4%87",
+  "src": "/faces/andrija-maksimovic-b4bcf6.jpg",
+  "src_h": 802,
+  "src_w": 538,
+  "reason": "face too small in the frame (0.0328 < 0.035)"
+ },
+ "Archie Gray": {
+  "author": "Jim Easton",
+  "box": [
+   34,
+   0,
+   126
+  ],
+  "credit": "https://en.wikipedia.org/wiki/Archie_Gray",
+  "face_px": 55,
+  "file": "Rangers_v_Tottenham_Hotspur_-_54202663229_(Archie_Gray).jpg",
+  "frame_share": 0.02788,
+  "from": "article",
+  "license": "CC0",
+  "source": "https://en.wikipedia.org/wiki/Archie_Gray",
+  "src": "/faces/archie-gray-e4b09d.jpg",
+  "src_h": 434,
+  "src_w": 250,
+  "reason": "face too small in the frame (0.0279 < 0.035)"
+ },
+ "Fikayo Tomori": {
+  "author": "Werner100359",
+  "box": [
+   126,
+   138,
+   124
+  ],
+  "credit": "https://en.wikipedia.org/wiki/Fikayo_Tomori",
+  "face_px": 54,
+  "file": "FC_Salzburg_vs._AC_Mailand_(UEFA_Championsleague_2022-09-06)_42.jpg",
+  "frame_share": 0.02598,
+  "from": "article",
+  "license": "CC BY-SA 4.0",
+  "source": "https://en.wikipedia.org/wiki/Fikayo_Tomori",
+  "src": "/faces/fikayo-tomori-02f395.jpg",
+  "src_h": 449,
+  "src_w": 250,
+  "reason": "face too small in the frame (0.0260 < 0.035)"
+ },
+ "Jacob Murphy": {
+  "author": "",
+  "box": [
+   101,
+   0,
+   149
+  ],
+  "credit": "https://www.newcastleunited.com/en/teams/mens-team",
+  "face_px": 65,
+  "file": "26_04_08_NUFC_ECOMM_HOME_23_MURPHY_255_EDIT-3-2.png?fm=webp&fit=fill&f=top&w=360",
+  "frame_share": 0.0326,
+  "from": "club",
+  "license": "press/club media - source named",
+  "source": "https://www.newcastleunited.com/en/teams/mens-team",
+  "src": "/faces/jacob-murphy-866b5e.jpg",
+  "src_h": 360,
+  "src_w": 360,
+  "reason": "face too small in the frame (0.0326 < 0.035)"
+ },
+ "Joe Willock": {
+  "author": "Timmy96",
+  "box": [
+   29,
+   7,
+   124
+  ],
+  "credit": "https://en.wikipedia.org/wiki/Joe_Willock",
+  "face_px": 54,
+  "file": "Joe_Willock_24052026_(4).jpg",
+  "frame_share": 0.02751,
+  "from": "article",
+  "license": "CC0",
+  "source": "https://en.wikipedia.org/wiki/Joe_Willock",
+  "src": "/faces/joe-willock-5b8961.jpg",
+  "src_h": 424,
+  "src_w": 250,
+  "reason": "face too small in the frame (0.0275 < 0.035)"
+ },
+ "Junior Kroupi": {
+  "author": "Timmy96",
+  "box": [
+   34,
+   34,
+   142
+  ],
+  "credit": "https://en.wikipedia.org/wiki/Eli_Junior_Kroupi",
+  "face_px": 62,
+  "file": "Eli_Junior_Kroupi.jpg",
+  "frame_share": 0.02929,
+  "from": "article",
+  "license": "CC BY-SA 4.0",
+  "source": "https://en.wikipedia.org/wiki/Eli_Junior_Kroupi",
+  "src": "/faces/junior-kroupi-eeb42f.jpg",
+  "src_h": 525,
+  "src_w": 250,
+  "reason": "face too small in the frame (0.0293 < 0.035)"
+ },
+ "Ramon Hendriks": {
+  "author": "Werner100359",
+  "box": [
+   94,
+   0,
+   117
+  ],
+  "credit": "https://en.wikipedia.org/wiki/Ramon_Hendriks",
+  "face_px": 51,
+  "file": "FC_Red_Bull_Salzburg_versus_Feyenoord_Rotterdam_(Testspiel_12._Juli_2019)_20_(cropped).jpg",
+  "frame_share": 0.02408,
+  "from": "article",
+  "license": "CC BY-SA 4.0",
+  "source": "https://en.wikipedia.org/wiki/Ramon_Hendriks",
+  "src": "/faces/ramon-hendriks-70dc0f.jpg",
+  "src_h": 432,
+  "src_w": 250,
+  "reason": "face too small in the frame (0.0241 < 0.035)"
+ },
+ "Rico Lewis": {
+  "author": "Hameltion",
+  "box": [
+   355,
+   11,
+   673
+  ],
+  "credit": "https://en.wikipedia.org/wiki/Rico_Lewis",
+  "face_px": 293,
+  "file": "ManCity20240722-027.jpg",
+  "frame_share": 0.03414,
+  "from": "article",
+  "license": "CC BY-SA 4.0",
+  "source": "https://en.wikipedia.org/wiki/Rico_Lewis",
+  "src": "/faces/rico-lewis-6f435b.jpg",
+  "src_h": 1911,
+  "src_w": 1316,
+  "reason": "face too small in the frame (0.0341 < 0.035)"
+ },
+ "Sean Longstaff": {
+  "author": "Mattythewhite",
+  "box": [
+   106,
+   135,
+   144
+  ],
+  "credit": "https://en.wikipedia.org/wiki/Sean_Longstaff",
+  "face_px": 63,
+  "file": "Sean_Longstaff_2021-08-07_1.jpg",
+  "frame_share": 0.03474,
+  "from": "article",
+  "license": "CC BY-SA 4.0",
+  "source": "https://en.wikipedia.org/wiki/Sean_Longstaff",
+  "src": "/faces/sean-longstaff-56cf5f.jpg",
+  "src_h": 457,
+  "src_w": 250,
+  "reason": "face too small in the frame (0.0347 < 0.035)"
+ },
+ "Senny Mayulu": {
+  "author": "SonoGrazy",
+  "box": [
+   73,
+   0,
+   128
+  ],
+  "credit": "https://en.wikipedia.org/wiki/Senny_Mayulu",
+  "face_px": 56,
+  "file": "Match_Football_Paris_SG_x_AS_Saint_Étienne_Stade_Parc_Princes_-_Paris_XVI_(FR75)_-_2025-01-12_-_65.jpg",
+  "frame_share": 0.03216,
+  "from": "article",
+  "license": "CC BY-SA 4.0",
+  "source": "https://en.wikipedia.org/wiki/Senny_Mayulu",
+  "src": "/faces/senny-mayulu-b91f34.jpg",
+  "src_h": 390,
+  "src_w": 250,
+  "reason": "face too small in the frame (0.0322 < 0.035)"
+ },
+ "Tino Livramento": {
+  "author": "Timmy96",
+  "box": [
+   53,
+   0,
+   133
+  ],
+  "credit": "https://en.wikipedia.org/wiki/Tino_Livramento",
+  "face_px": 58,
+  "file": "Tino_Livramento_07112026_(5).jpg",
+  "frame_share": 0.03072,
+  "from": "article",
+  "license": "CC0",
+  "source": "https://en.wikipedia.org/wiki/Tino_Livramento",
+  "src": "/faces/tino-livramento-4eb3d0.jpg",
+  "src_h": 438,
+  "src_w": 250,
+  "reason": "face too small in the frame (0.0307 < 0.035)"
  }
 }
